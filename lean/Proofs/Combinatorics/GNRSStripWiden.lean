@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripDomain
+module
+
+public import Proofs.Combinatorics.GNRSStripDomain
 
 /-!
 # Reserve the two outermost marked columns for the turns
@@ -8,6 +10,8 @@ only marks of the first buffer. To turn a crossing around a spare bar
 one may need a whole extra column at either end. Include every mark
 of the second buffer lying in the society in the allowed support.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -35,9 +39,4 @@ lemma available_disjoint (h : F.Clean G Z i) (ne : i ≠ j) :
   exact Set.disjoint_left.mp (domain_disjoint h ne (S := S))
     (u.resolve_right (fun a => bad (F.marked i a.2)))
     (v.resolve_right (fun a => bad (F.marked j a.2)))
-
-#print axioms available
-#print axioms available_sub
-#print axioms available_mark
-#print axioms available_disjoint
 end GNRS.Strip

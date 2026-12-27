@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnMass
-import Proofs.Combinatorics.GNRSColumnGeometryTree
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+module
+
+public import Proofs.Combinatorics.GNRSColumnMass
+public import Proofs.Combinatorics.GNRSColumnGeometryTree
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # The full radial law on positive real weighted trees
@@ -11,6 +13,8 @@ product exceeds t. Every directed loss from x in a directed ball of
 radius r uses the same half-open interval of length r/2. This includes
 the singleton graph and the single-column case of §3.2.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -97,11 +101,5 @@ theorem radialLaw_tree (h : G.IsTree) : RadialLaw G 1 (1 / 2) := by
     constructor <;> linarith only [dx, dy, hm, hc]
   exact ⟨A.law, fun x y => (ids x y).1, fun x y => (ids x y).2.le,
     fun x y => by rw [one_mul, (ids x y).2], tree_variation h hl o⟩
-
-#print axioms tree_active
-#print axioms tree_interval
-#print axioms tree_drop
-#print axioms tree_variation
-#print axioms radialLaw_tree
 
 end GNRS.Column

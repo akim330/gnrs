@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWalkEstimate
-import Proofs.Combinatorics.GNRSWitnessTransfer
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Proofs.Combinatorics.GNRSWalkEstimate
+public import Proofs.Combinatorics.GNRSWitnessTransfer
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Selected centers supply marks for the GNRS walk estimate
@@ -15,6 +17,8 @@ The argument applies to pseudometric spaces admitting shortest segments.
 It does not require independence of any of the tests. The existence of
 a probe law giving enough records on good windows is a separate issue.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Windows.SelectedCenters
@@ -231,16 +235,5 @@ theorem hasMarks_of_cutoff (hseg : HasSegments X) (hQ : LipschitzOnWith 1 Q (Set
   obtain ⟨x, hx, hclose⟩ := near_of_cutoff_pos hb hpos
   obtain ⟨hxV, d, hlo, hhi, hs⟩ := hchosen r hr x hx
   exact ⟨x, hxV, d, hlo, hhi, hclose.le, hs⟩
-
-#print axioms Experiment.record_bounds
-#print axioms Experiment.measurable_record
-#print axioms Experiment.success_nonneg
-#print axioms Experiment.counted
-#print axioms hasMarks
-#print axioms cutoff_bounds
-#print axioms continuous_cutoff
-#print axioms cutoff_lip
-#print axioms near_of_cutoff_pos
-#print axioms hasMarks_of_cutoff
 
 end GNRS.Windows.SelectedCenters

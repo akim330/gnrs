@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryUnfold
-import Proofs.Combinatorics.GNRSColumnGeometryFlat
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryUnfold
+public import Proofs.Combinatorics.GNRSColumnGeometryFlat
 
 /-!
 # From the two forbidden minors to an arbitrary rooted contour
@@ -22,6 +24,8 @@ positive lengths, the root and the shortest-path predecessor tree.
 This establishes the combinatorial input in the contour construction
 of the pinned planar source, geometry.tex.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,11 +94,5 @@ Neither a drawing nor a choice of rotation is supplied as a hypothesis. -/
 theorem Root.contour_of_excluded {l : V → V → ℝ} {o : V}
     (R : Root G l o) (ex : TwoExcluded G) : Nonempty R.Contour :=
   R.contour_of_rotation (rotation_of_excluded ex)
-
-#print axioms rotation_start
-#print axioms rotation_edge
-#print axioms rotation_supported
-#print axioms rotation_of_excluded
-#print axioms Root.contour_of_excluded
 
 end GNRS.Column

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFanBasic
-import Mathlib.Data.Set.Card
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
+public import Mathlib.Data.Set.Card
 
 /-!
 # The direct fan case of Step 15
@@ -10,6 +12,8 @@ nothing else. Deleting their first edges gives a vertex-disjoint
 linkage in the graph with the apex removed. The retained paths may
 be single vertices when a neighbor is already on the rim.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -98,10 +102,5 @@ theorem direct_exit (link : Inside G {z}ᶜ (G.neighborSet z) Y (m+1)) :
     · intro i
       exact ⟨⟨i,rfl⟩,(ends i.castSucc).2⟩
     · exact fun i j ne => apart _ _ ((Fin.castSucc_injective _).ne ne)
-
-#print axioms inside_of_direct
-#print axioms direct_of_inside
-#print axioms direct_iff
-#print axioms direct_exit
 
 end GNRS.Fan

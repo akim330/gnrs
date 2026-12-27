@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarShelter
+module
+
+public import Proofs.Combinatorics.GNRSEarShelter
 
 /-!
 # The arcs of a candidate ear
@@ -8,6 +10,8 @@ Their complementary arcs are O and Y respectively. Peeling the disk
 on the W side replaces a, W, c by the splitting path P, leaving the
 two common flanks A and B unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -103,18 +107,4 @@ lemma span {T : I → Set V} (h : w.Spans T) (nd : (w.center P ++ R).Nodup) (i :
   exact List.sublist_append_of_sublist_left (w.order au bv hx)
 
 end Arcs
-
-#print axioms Arcs
-#print axioms Arcs.rotated
-#print axioms Arcs.initial
-#print axioms Arcs.core_nodes
-#print axioms Arcs.rim_nodes
-#print axioms Arcs.flank
-#print axioms Arcs.first
-#print axioms Arcs.last
-#print axioms Arcs.interior
-#print axioms Arcs.full
-#print axioms Arcs.order
-#print axioms Arcs.Spans
-#print axioms Arcs.span
 end GNRS.Ear

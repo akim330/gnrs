@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthMix
+module
+
+public import Proofs.Combinatorics.GNRSWidthMix
 
 /-!
 # Passing a one-point estimate through a branch
@@ -9,6 +11,8 @@ adjoining its branch the same lower bound holds for a difference
 of column masses. We use one statement for both portions of the
 path so that intervening transitions can be treated uniformly.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,16 +89,6 @@ theorem success {p d a : ℝ} {E : α → Prop} (chance : p ≤ F.chance E)
     exact add_nonneg (Trial.le _ (fun _ => abs_nonneg _)) ha
   · intro u hit
     exact sub_le_iff_le_add.mp (h u hit t)
-
-#print axioms Present.mono
-#print axioms reading
-#print axioms Estimate
-#print axioms bind
-#print axioms left
-#print axioms right
-#print axioms lift
-#print axioms mix
-#print axioms success
 
 end Estimate
 end GNRS.Width

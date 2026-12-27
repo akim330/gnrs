@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexRoutes
+module
+
+public import Proofs.Combinatorics.GNRSVortexRoutes
 
 /-!
 # Connectivity under pruning a forest
@@ -10,6 +12,8 @@ the original graph was connected. For the proof, replace each vertex
 on a walk by its root. A forest step now has equal images, and any
 extra step can be lifted through the two retained routes.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Descent
@@ -79,13 +83,6 @@ theorem connected (hc : B.Connected) : (B.induce R).Connected := by
   intro x y
   obtain ⟨p⟩ := hc x y
   exact (h.to_root x x.property).trans ((h.walk p).trans (h.to_root y y.property).symm)
-
-#print axioms Follows.parent_mem
-#print axioms rep_parent
-#print axioms to_root
-#print axioms step
-#print axioms walk
-#print axioms connected
 
 end Pruned
 end GNRS.Vortex.Descent

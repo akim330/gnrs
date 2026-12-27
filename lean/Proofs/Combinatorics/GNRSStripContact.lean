@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripReceives
+module
+
+public import Proofs.Combinatorics.GNRSStripReceives
 
 /-!
 # Reaching a buffer contact within the available part of a window
@@ -8,6 +10,8 @@ Stop the traversal as soon as a mark is encountered. All earlier
 unmarked vertices stay in the window by component closure. This
 ensures that the route avoids every third window as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -92,10 +96,5 @@ lemma contact (screen : M.Quiet W Z i) (free : Disjoint (nodes (U.wheel t).rim) 
   rintro v ⟨hv,d|b⟩
   · exact ⟨hv,fun t => d (.inl t)⟩
   exact ⟨hv,Set.disjoint_right.mp (s.earlier t lo.le hi _ le_rfl) b⟩
-
-#print axioms contact
 end Approach
-#print axioms Belt.room
-#print axioms Belt.room_clear
-#print axioms Belt.Quiet.contact
 end GNRS.Strip

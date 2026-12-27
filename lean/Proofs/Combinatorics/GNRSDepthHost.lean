@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthInteriors
+module
+
+public import Proofs.Combinatorics.GNRSDepthInteriors
 
 /-!
 # The retained host and its capped graph
@@ -9,6 +11,8 @@ names of the ordinary vertices twice, but every spoke keeps its
 original ends. Transport the entire cellular structure by this
 isomorphism, including its Euler identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,22 +96,6 @@ theorem follows (i : Fin P.q) (j l : Fin (P.n i)) (e : j.val + 1 = l.val) :
     (U.flags.old U.mark).Adj (U.port (P.site i j)) (U.port (P.site i l)) := by
   have old := P.follow i j l e
   exact ⟨U.port.injective.ne old.1,old.2⟩
-
-#print axioms host
-#print axioms ground
-#print axioms ordinarySet
-#print axioms portSet
-#print axioms inside
-#print axioms ord
-#print axioms port
-#print axioms owner
-#print axioms iso
-#print axioms flags
-#print axioms mark
-#print axioms genus
-#print axioms pole
-#print axioms spoke
-#print axioms follows
 
 end Trim
 end Patch

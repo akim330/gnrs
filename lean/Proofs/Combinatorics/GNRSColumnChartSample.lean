@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnMode
+module
+
+public import Proofs.Combinatorics.GNRSColumnMode
 
 /-!
 # Persistence for the complete random step
@@ -9,6 +11,8 @@ upper bound, even after both radial offsets, the orientation, and the
 entire coin table have been exposed. Average first over those choices
 and then charge the two height tests exactly once.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,8 +71,4 @@ theorem sample_bound (ht : 0 < t) (rel : t/r ≤ 1/10^120) (fine : 1/(n : ℝ) �
       (fun e => good (.inl e)) (fun e => good (.inr e)) same
   · rw [Draw.noise_prob]
     exact step_bound Z.pos ht Z.count fine false true (point R x).2
-
-#print axioms loss_nonneg
-#print axioms fixed_stability
-#print axioms sample_bound
 end GNRS.Column.Root.Contour.Stage

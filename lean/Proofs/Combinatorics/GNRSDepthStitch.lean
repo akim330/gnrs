@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSurface
+module
+
+public import Proofs.Combinatorics.GNRSDepthSurface
 
 /-!
 # Attaching a polygonal layer to an existing surface
@@ -8,6 +10,8 @@ side count. The remaining perimeters are the symmetric difference
 of exposed sides. Chords shared in the interiors are harmless.
 Only their extra copies are subdivided.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,12 +100,6 @@ theorem band {r : ℕ} (disk : e = 1)
     (eq : n+1 = d+r) :
     ∃ B : Surface (S ∪ T) R' n, ∀ x y, B.Edge x y ↔ A.Edge x y ∨ Side Q x y :=
   A.attach M h (by omega)
-
-#print axioms sharedSides
-#print axioms Stitch
-#print axioms seam
-#print axioms attach
-#print axioms band
 
 end Surface
 end GNRS.Depth

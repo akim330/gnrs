@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundContacts
+module
+
+public import Proofs.Combinatorics.GNRSRoundContacts
 
 /-!
 # Two sectors with disjoint rims occupy disjoint parts of the annulus
@@ -9,6 +11,8 @@ Thus neither of two disjoint sector rims can enter the other
 sheet. A common interior vertex would then propagate to every
 vertex of the ambient connected support, including those rims.
 -/
+
+@[expose] public section
 
 namespace GNRS.Round.Sheet
 open SimpleGraph Set Disc List Depth.Strip
@@ -68,10 +72,6 @@ theorem opposite (r : C.Cuts H a b c d U W X Y P Q)
     List.mem_cons_self
   exact ⟨e,first,fun m => Set.disjoint_left.mp off
     (s.outer.subset (show e ∈ r.sheet.face ∩ nodes L from ⟨m,t.top⟩)).1 first⟩
-
-#print axioms opposite
 end Cuts
-#print axioms rim_avoids
-#print axioms disjoint_of_rims
 
 end GNRS.Round.Sheet

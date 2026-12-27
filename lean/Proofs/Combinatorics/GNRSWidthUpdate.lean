@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPlan
+module
+
+public import Proofs.Combinatorics.GNRSWidthPlan
 
 /-!
 # The paired field update
@@ -8,6 +10,8 @@ the mean. The remaining pair carries the freshly drawn coefficients.
 Opposite signs give exact cancellation for every realization, so the
 assembly list bound controls all later preparations on every branch.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -117,16 +121,6 @@ theorem plus_level (hg : Free dist B g) :
 
 theorem frozen (hg : Free dist B g) {i : C.Index} (hi : i ∉ P.slots) :
     (P.commit hg).field i = Z.field i := P.outside g hi
-
-#print axioms outside
-#print axioms changed
-#print axioms cancellation
-#print axioms shift_bounds
-#print axioms changed_bounds
-#print axioms legal
-#print axioms commit
-#print axioms plus_level
-#print axioms frozen
 
 end Plan
 end GNRS.Width

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningLoop
-import Proofs.Combinatorics.GNRSTilesBridge
+module
+
+public import Proofs.Combinatorics.GNRSJoiningLoop
+public import Proofs.Combinatorics.GNRSTilesBridge
 
 /-!
 # The middle strip between two deeper rows
@@ -8,6 +10,8 @@ The middle part of the strip is prolonged through the short sectors of the
 two annuli. It then joins the inner rims of the two forks. The rim which
 remains after gluing it is the inner rim of the ring around the strip.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,7 +71,4 @@ theorem rim_same : Surface.Same (two c (f'.far ++ d :: (R ++ a :: f.far)) b Q)
   simpa [two,four,far,left,right,Row.rail] using this
 
 end Fork
-
-#print axioms Fork.bridge
-#print axioms Fork.rim_same
 end GNRS.Tiles

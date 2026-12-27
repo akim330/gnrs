@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryGlue
-import Proofs.Combinatorics.GNRSColumnGeometryCompress
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryGlue
+public import Proofs.Combinatorics.GNRSColumnGeometryCompress
 
 /-!
 # Separating a graph into two smaller minors
@@ -10,6 +12,8 @@ Contract one such component to provide the virtual edge. This is why
 the two smaller rotations required by gluing can be obtained from
 the same excluded-minor hypothesis as the original graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -153,11 +157,5 @@ theorem rotation_of_cut (sup : Supported G S) (ex : TwoExcluded G)
     exact fun h => (h (sj hj)).elim (fun hi => Set.disjoint_left.mp side.dis hi hj)
       (fun hc => side.right.outside hc hj)
   exact seam.glue (small seam sa sb cut.outside) (small seam.flip sb sa cut.inside)
-
-#print axioms closed_component
-#print axioms Seam.border
-#print axioms Seam.panel_excluded
-#print axioms separator_exists
-#print axioms rotation_of_cut
 
 end GNRS.Column

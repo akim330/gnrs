@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentPartition
-import Mathlib.Data.Fintype.Card
+module
+
+public import Proofs.Combinatorics.GNRSAugmentPartition
+public import Mathlib.Data.Fintype.Card
 
 /-!
 # The partition with a fixed family of major endpoints
@@ -10,6 +12,8 @@ the deletion step, the original paths still have differently colored
 ends, and the transfer to a majority equivalent family uses only the
 colors of the new endpoints.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open Finset
@@ -85,10 +89,5 @@ theorem Spaced.recover (spaced : Spaced bit S X l)
   refine ⟨fun i => spaced.of_ne (left i) (right i) (different i),?_⟩
   intro i j ne
   exact spaced.of_ne (left i) (left j) fun e => far ne ((same i).symm.trans (e.trans (same j)))
-
-#print axioms injective_major
-#print axioms partition_indexed
-#print axioms partition_pairs
-#print axioms Spaced.recover
 
 end GNRS.Augment

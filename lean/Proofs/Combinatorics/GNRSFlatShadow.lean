@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscTorso
-import Proofs.Combinatorics.GNRSFlatTarget
+module
+
+public import Proofs.Combinatorics.GNRSDiscTorso
+public import Proofs.Combinatorics.GNRSFlatTarget
 
 /-!
 # Projecting connected sets onto a torso
@@ -9,6 +11,8 @@ vertex. Each excursion outside the retained set gives a single edge
 of the torso when it returns. In particular a cross in the original
 graph projects to a cross of the retained endpoints.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set
@@ -57,8 +61,5 @@ theorem unshadow {D O : Set V} {p : ℕ} {f : Fin p → V} (sub : D ⊆ H)
     (shadow (sp.trans sub) cp ⟨_,a,inside _⟩) (shadow (sq.trans sub) cq ⟨_,c,inside _⟩)
     (free.mono inter_subset_left inter_subset_left)
     ⟨a,inside _⟩ ⟨b,inside _⟩ ⟨c,inside _⟩ ⟨d,inside _⟩
-
-#print axioms shadow
-#print axioms unshadow
 
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendBank
+module
+
+public import Proofs.Combinatorics.GNRSBendBank
 
 /-!
 # Four rungs around a jump
@@ -9,6 +11,8 @@ interval containing the third. Either endpoint may occur on either
 bank. The join may be an edge or a connected set outside the two
 banks, for instance a reserved interval of the remaining rim.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open SimpleGraph Grid.Route
@@ -45,10 +49,6 @@ structure Bridges (S : JumpBlocks M o f q) (A : Annulus G M h) (E : ℕ → Set 
   dis : ∀ i j, i < q → j < q → i ≠ j → Disjoint (E i) (E j)
   off : ∀ i j r, i < q → j < 4*q → r ≤ 2*h →
     Disjoint (E i) (A.strip S.X j r) ∧ Disjoint (E i) (A.strip S.Y j r)
-
-#print axioms JumpBlocks
-#print axioms both
-#print axioms Bridges
 
 end JumpBlocks
 end GNRS.Bend

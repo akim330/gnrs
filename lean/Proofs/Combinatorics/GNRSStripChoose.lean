@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripDouble
+module
+
+public import Proofs.Combinatorics.GNRSStripDouble
 
 /-!
 # Selecting a strip of any prescribed width
@@ -8,6 +10,8 @@ between the two cut columns. An extra initial column ensures the
 complementary arc has a route back to the perimeter. The strip
 retains all t interior bars in the compressed graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -66,9 +70,4 @@ theorem Joined.choose [Finite V] (j : Joined s z m o b f g rev)
   have := W.start i
   have := W.stop i
   exact ⟨W.left i-1,left i,W.right i+1,Z,d,A,T,X,Y,F,small,by omega,by omega,label,ins,bars⟩
-
-#print axioms width
-#print axioms layout
-#print axioms Chosen
-#print axioms Joined.choose
 end GNRS.Strip

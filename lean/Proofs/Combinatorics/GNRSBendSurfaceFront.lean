@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceRoutes
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceRoutes
 
 /-!
 # Extending a partial clique model through one pattern
@@ -8,6 +10,8 @@ column. The new routes each use just their starting cell in
 that column. This permits reuse of the final column even when
 the next pattern immediately follows the last endpoint.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -83,12 +87,6 @@ theorem touch (F : Front A o c Z B) (depth : p ≤ 2*q) (i j : Fin p)
   have e := A.vert c ((F.bound i).trans_le depth)
   rw [h] at e
   exact e.mono (F.last i) (F.last j)
-
-#print axioms Front
-#print axioms start
-#print axioms fresh
-#print axioms extend
-#print axioms touch
 
 end Front
 end Surface

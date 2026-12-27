@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerState
+module
+
+public import Proofs.Combinatorics.GNRSSteinerState
 
 /-!
 # A local update of the free region
@@ -8,6 +10,8 @@ Both kinds of update assign a subset `A` of the current free component
 newly assigned point we retain the union of the original and new bags,
 so no older guard certificate is discarded at that point.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -153,18 +157,5 @@ theorem frame [Finite V] (Z : Zone G s S B) (F : Frame G h s)
       (lt_of_le_of_lt (Nat.zero_le _) (F.valid x j hj)) (F.clique x xo i hi j hj ne)
 
 end Edit
-
-#print axioms Zone.edit
-#print axioms Edit.free
-#print axioms Edit.free_iff
-#print axioms Edit.count
-#print axioms Edit.decreases
-#print axioms Edit.outside
-#print axioms Edit.unchanged
-#print axioms Edit.mono
-#print axioms Edit.below
-#print axioms Edit.touch
-#print axioms Edit.part
-#print axioms Edit.frame
 
 end GNRS.Steiner

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentPartition
-import Proofs.Combinatorics.GNRSChordTarget
+module
+
+public import Proofs.Combinatorics.GNRSAugmentPartition
+public import Proofs.Combinatorics.GNRSChordTarget
 
 /-!
 # Separation by the columns of the actual rim
@@ -10,6 +12,8 @@ Away from the two endpoints, membership distinguishes the complementary
 open arcs. Exchanging the roles of the chord and the queried pair leaves
 alternation unchanged, giving the distance of KTW Definition 6.1.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Augment
@@ -95,15 +99,5 @@ theorem distance_all (hm : Matching P) (inj : Function.Injective f)
   have eq : (univ : Finset ↥P).image Subtype.val = P := by ext; simp
   have h := distance_sub hm inj univ u v (by rwa [eq]) (by rwa [eq])
   rwa [eq] at h
-
-#print axioms inner
-#print axioms bit
-#print axioms bit_at
-#print axioms inner_pair
-#print axioms separates_symm
-#print axioms opposite_sorted
-#print axioms opposite
-#print axioms distance_sub
-#print axioms distance_all
 
 end GNRS.Augment

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerRounds
+module
+
+public import Proofs.Combinatorics.GNRSSteinerRounds
 
 /-!
 # The stage covers the inner annulus
@@ -11,6 +13,8 @@ is eligible. Thus the arrival time increases by at most twice the
 number of distinct names per block. The resulting bound contradicts
 the clipped arrival time of any vertex still waiting after the stage.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -156,12 +160,5 @@ theorem Round.advance (gc : G.Connected) (hl : Lengths G l) (hd : 0 < d)
     · exact (H.scale hd hx).trans (mul_le_mul_of_nonneg_left (start.far x h) P.L_nonneg)
     · rw [(H.old x h).1]
       exact start.radius x h
-
-#print axioms allowed_of_close
-#print axioms Round.block
-#print axioms Round.travel
-#print axioms Round.coverage
-#print axioms Round.scale
-#print axioms Round.advance
 
 end GNRS.Steiner

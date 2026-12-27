@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnChartSecondaryLaw
-import Proofs.Combinatorics.GNRSColumnSeparationAdmission
-import Proofs.Combinatorics.GNRSColumnSeparationTransfer
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryLaw
+public import Proofs.Combinatorics.GNRSColumnSeparationAdmission
+public import Proofs.Combinatorics.GNRSColumnSeparationTransfer
 
 /-!
 # Success of the actual main and secondary offers
@@ -10,6 +12,8 @@ table, including ties and both ends of each offset grid. A proposal
 arising at one admitted group cannot reach the other endpoint of the
 pair. See `main-packing.tex` and `secondary.tex` of the pinned proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Region
@@ -103,11 +107,5 @@ theorem elsewhere (wide : S.Wide) (closed : IsClosed J) (hr : 0 < r)
   linarith only [hr,far,near,close v hv,D.links.metric_triangle (point x) (point v) (point y)]
 
 end SecondaryClip
-
-#print axioms cell.small
-#print axioms cell.elsewhere
-#print axioms MainClip.raises
-#print axioms SecondaryClip.raises
-#print axioms SecondaryClip.elsewhere
 
 end GNRS.Column.Root.Contour.Region

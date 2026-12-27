@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGridPassage
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Proofs.Combinatorics.GNRSGridPassage
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Turning disjoint exterior passages into grid branches
@@ -10,6 +12,8 @@ connected. Its last vertex has a neighbor on the second path, giving
 the required edge of the model. Pairs of paths already joined by an
 edge need no passage, so their assigned sets can be ignored.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -90,6 +94,4 @@ theorem grid_of_passages {n : ℕ} (P : Fin n × Fin n → Set V)
     Nonempty (Model G n) :=
   ⟨⟨branch G P U,connected_branch paths routes,disjoint_branch apart disjoint routes,
     fun i j edge => touch_branch paths routes i j edge.ne⟩⟩
-
-#print axioms grid_of_passages
 end GNRS.Grid

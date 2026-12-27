@@ -1,6 +1,8 @@
-import Mathlib.MeasureTheory.Measure.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.MeasureTheory.Measure.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Detecting unrefined activity on a whole column ball
@@ -15,6 +17,8 @@ The comparison hypotheses below refer to a fixed execution and system.
 `Run.comparison` in `GNRSColumnChartRun` derives them from the update
 records, including the case where the ball never splits.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -125,9 +129,5 @@ theorem detector (hr : 0 < r) (hH : ∀ v, |H v - H x| ≤ d x v) :
   exact (agree v hv).trans (agree x (C.center.le.trans hr.le)).symm
 
 end Comparison
-
-#print axioms Chart.interval
-#print axioms Comparison.steep
-#print axioms Comparison.detector
 
 end GNRS.Column

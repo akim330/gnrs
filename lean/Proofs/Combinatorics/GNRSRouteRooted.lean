@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteGates
+module
+
+public import Proofs.Combinatorics.GNRSRouteGates
 
 /-!
 # Rooting a crooked transaction at prescribed radial paths
@@ -9,6 +11,8 @@ new paths stay entirely on the inner side, apart from their two
 prescribed gate vertices. They have no other gate contacts. Only
 the incidence and annulus separation hypotheses are needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -114,11 +118,5 @@ theorem rooted [Finite V] [NeZero m] (s : Band G H I f) (D : Gates H f J g)
   obtain ⟨W,v⟩ := D.crop w.toPacking w.crooked.toMatching s.sub inJ
   exact ⟨_,W,c,eq.trans card,v⟩
 
-
-#print axioms Gates.zone
-#print axioms Gates.route
-#print axioms Gates.crop
-#print axioms Gates.renew
-#print axioms rooted
 
 end GNRS.Route

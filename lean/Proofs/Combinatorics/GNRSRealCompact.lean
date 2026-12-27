@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealNetwork
-import Proofs.Combinatorics.GNRSWalkEstimate
+module
+
+public import Proofs.Combinatorics.GNRSRealNetwork
+public import Proofs.Combinatorics.GNRSWalkEstimate
 
 /-!
 # Finite meshes on the geometric graph
@@ -10,6 +12,8 @@ handles the connected graph on a single vertex. Mathlib's
 `IsCompact.finite_cover_balls` then gives a common finite mesh for all
 the tests of §3 of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -77,10 +81,5 @@ theorem test_mesh (W : Finset T.Point) (levels tests : Finset ℕ) (K : ℕ)
   intro j hj n hn x
   obtain ⟨y, hy, hxy⟩ := hS x
   exact ⟨y, hy, hxy.le.trans (hp (j,n) (Finset.mem_insert_of_mem (Finset.mem_product.mpr ⟨hj,hn⟩)))⟩
-
-#print axioms cover
-#print axioms compact
-#print axioms finite_net
-#print axioms test_mesh
 
 end GNRS.Trace.Tight

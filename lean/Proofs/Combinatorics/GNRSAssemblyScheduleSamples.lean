@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleRates
-import Proofs.Combinatorics.GNRSAssemblyRefreshSampler
-import Proofs.Combinatorics.GNRSAssemblyDisintegrate
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleRates
+public import Proofs.Combinatorics.GNRSAssemblyRefreshSampler
+public import Proofs.Combinatorics.GNRSAssemblyDisintegrate
 
 /-!
 # One averaged separator law with a fresh block for every test
@@ -11,6 +13,8 @@ root and each incoming adhesion. Finally apply the threshold sampler
 to the resulting prepared tree. The disintegration theorem permits
 testing any one of the launches in this *same* averaged law.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -76,8 +80,5 @@ theorem sample (B : Parameters (max 1 k) α π) (D : Plan T B.m h o)
   · intro e g
     exact D.refresh (f e g) (carry e g) P gc hl hx ho hy sep st atime td tu un outside
       (agree i x hx) ur hz
-
-#print axioms Testable
-#print axioms sample
 end Parameters
 end GNRS.Assembly.Schedule

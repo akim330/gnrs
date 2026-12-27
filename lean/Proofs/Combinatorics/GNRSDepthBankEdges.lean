@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthAlternating
+module
+
+public import Proofs.Combinatorics.GNRSDepthAlternating
 
 /-!
 # Boundary accounting for a strip
@@ -7,6 +9,8 @@ The common sides are exactly those on the sewing paths. The
 remaining old and inserted sides partition the new boundary.
 All other holes stay unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,15 +102,6 @@ theorem update (x y : V) : Rim (R' ∪ H) x y ↔
   · have neg : ¬Border L x y := fun e => other _ _ m (inside e.left)
     simp [neg,m]
   simp [m]
-
-#print axioms Separate
-#print axioms double
-#print axioms rim_union
-#print axioms Exchange
-#print axioms shared
-#print axioms change_iff
-#print axioms full
-#print axioms update
 
 end Exchange
 end Strip

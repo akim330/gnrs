@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripInterval
+module
+
+public import Proofs.Combinatorics.GNRSStripInterval
 
 /-!
 # The order test on one bank
@@ -7,6 +9,8 @@ Rotate the active circuit to the first of the two spare columns.
 The local list is bracketed by their pins, with all unused columns
 and all of the other bank on the complementary interval.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -87,15 +91,4 @@ lemma sorted_dis (h : Channel.Sorted o f rev) (ij : i < j) (jk : j < k) (kt : k 
   simp only [spread,mem_ofPred_eq]
   rcases sorted_span h with e | e <;> have a := e ij <;> have b := e jk <;> have c := e kt <;>
     simp only [Function.comp_apply] at a b c <;> intro <;> omega
-
-#print axioms remote
-#print axioms Bracket
-#print axioms bracket
-#print axioms remote_left
-#print axioms remote_right
-#print axioms remote_other
-#print axioms sorted_span
-#print axioms sorted_inside
-#print axioms sorted_outside
-#print axioms sorted_dis
 end GNRS.Strip

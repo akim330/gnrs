@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSEarAvoid
-import Mathlib.Data.List.NodupEquivFin
-import Mathlib.Data.List.FinRange
+module
+
+public import Proofs.Combinatorics.GNRSEarAvoid
+public import Mathlib.Data.List.NodupEquivFin
+public import Mathlib.Data.List.FinRange
 
 /-!
 # Passing between rim positions and ordered sublists
@@ -9,6 +11,8 @@ The order of three marked points is preserved by a rotation of the
 ambient rim. The list formulation also handles replacing an unmarked
 arc, since only the order of marked points is involved.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -87,14 +91,4 @@ lemma subcycle_indices (nd : L.Nodup) :
     Subcycle [L.get i,L.get j,L.get k] L ↔ Bend.Between i j k := by
   rw [subcycle_three,triple_indices nd,triple_indices nd,triple_indices nd]
   rfl
-
-#print axioms indices
-#print axioms pair_indices
-#print axioms triple_indices
-#print axioms four_indices
-#print axioms Subcycle
-#print axioms Subcycle.rotated
-#print axioms Subcycle.grow
-#print axioms subcycle_three
-#print axioms subcycle_indices
 end GNRS.Ear

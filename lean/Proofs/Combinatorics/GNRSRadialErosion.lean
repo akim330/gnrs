@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRadialDepth
-import Proofs.Combinatorics.GNRSExtendCorrect
+module
+
+public import Proofs.Combinatorics.GNRSRadialDepth
+public import Proofs.Combinatorics.GNRSExtendCorrect
 
 /-!
 # Erosion with a prescribed height on a test set
@@ -10,6 +12,8 @@ bound and a lower factor on the test set. Their one-masses do not enter
 the construction. The conclusion has the prescribed one-mass differences
 and the nonexpansion and lower estimates on the same set.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Radial
@@ -122,12 +126,5 @@ theorem erosion [Fintype V] (geo : Geometry T d H h)
     rw [Law.scale_cost, Law.plus_cost, aux]
     refine one_endpoint hK (lower x hx y hy) near (main x hx y hy).2 (le_max_right _ _) ?_
     exact sum_nonneg (fun i _ => by split <;> first | exact le_rfl | exact M.pos i)
-
-#print axioms sweep_rows
-#print axioms normalize
-#print axioms corrected
-#print axioms one_endpoint
-#print axioms half_gap
-#print axioms erosion
 
 end GNRS.Trace.Radial

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCellular
+module
+
+public import Proofs.Combinatorics.GNRSDepthCellular
 
 /-!
 # A central cellular piece from bounded-depth vortices
@@ -14,6 +16,8 @@ site per vortex bag.
 All depth and edge-cover hypotheses refer to the original graph or
 the given cell graphs. Only the central piece uses completed edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,11 +73,6 @@ theorem admissible [Finite V] : Admissible a g p (2*(k-1)+2) U.center U.graph :=
   intro x y e
   exact e.2.resolve_right (not_or.mpr ⟨x.property.2,y.property.2⟩)
 
-#print axioms all_base
-#print axioms no_poles
-#print axioms completed
-#print axioms admissible
-
 end Trim
 
 open Structure
@@ -90,8 +89,6 @@ theorem center [Fintype V] (P : Patch G a g p k) :
         (Flap G Set.univ (unionCells P.Y P.cell ∪ P.Z) C ∨ ∃ i, C ⊆ P.cell i \ P.Y) := by
   obtain ⟨U⟩ := P.trim
   exact ⟨U.center,U.graph,U.retained,U.admissible,U.covers,U.flaps⟩
-
-#print axioms center
 
 end Patch
 end GNRS.Depth

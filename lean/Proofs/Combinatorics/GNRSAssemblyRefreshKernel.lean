@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyRefreshRows
-import Proofs.Combinatorics.GNRSAssemblyRefreshData
-import Proofs.Combinatorics.GNRSAssemblyRefreshBranch
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefreshRows
+public import Proofs.Combinatorics.GNRSAssemblyRefreshData
+public import Proofs.Combinatorics.GNRSAssemblyRefreshBranch
 
 /-!
 # Transition matrices of the prepared separator sampler
@@ -12,6 +14,8 @@ interval for every index. Refreshing even the free indices is allowed,
 since it preserves both the input bits and the marginal. Each step of
 a frozen index after its launch consists of the interval draw alone.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -209,13 +213,5 @@ lemma first_interval_same {X : Set V} {U : Finset (Fin m)}
   refine mul_eq_zero.mpr (.inr ?_)
   by_contra h'
   exact bad ((g.interval_same X f' c b h' x hx).trans (firstStep.same a c h x hx))
-
-#print axioms exact_sweep
-#print axioms tag_mass
-#print axioms first
-#print axioms interval
-#print axioms interval_act
-#print axioms interval_same
-#print axioms first_interval_same
 end Grid
 end GNRS.Assembly.Refresh

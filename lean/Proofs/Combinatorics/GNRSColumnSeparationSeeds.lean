@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationProfile
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationProfile
 
 /-!
 # Packing surviving seeds on the contour
@@ -14,6 +16,8 @@ to be unique or canonical.
 The constants are those of `scale-setup.tex` and `main-packing.tex`,
 lines 303–497 of the pinned planar proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Region
@@ -233,15 +237,6 @@ theorem bound [Fintype W] (hr : 0 < r) (thin : S.a ≤ r/10^20) (room : r < S.B)
     (sub : J ⊆ I) : Fintype.card W ≤ 1600000002 := by
   obtain ⟨B⟩ := L.model hr thin room sub
   exact B.bound
-
-#print axioms skipped_reverse
-#print axioms UnitBand.scaled
-#print axioms UnitBand.descent
-#print axioms spaced
-#print axioms witness
-#print axioms no_drop
-#print axioms model
-#print axioms bound
 
 end Selection
 end GNRS.Column.Root.Contour.Region

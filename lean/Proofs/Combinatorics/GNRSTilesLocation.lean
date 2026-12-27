@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesInherit
+module
+
+public import Proofs.Combinatorics.GNRSTilesInherit
 
 /-!
 # Boundary lists on the two sides of a vertical cut
@@ -7,6 +9,8 @@ The upper bank is listed left to right and the lower bank right
 to left. In the left piece the new bar is traversed downwards.
 In the right piece it is traversed upwards.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,21 +87,6 @@ theorem right_flank : nodes (Depth.segment d.b d.W d.c) ⊆ nodes Z.rightArc := 
   simp only [Depth.segment,mem_nodes,List.mem_cons,List.mem_append,List.not_mem_nil,or_false] at h
   simp only [rightArc,mem_nodes,List.mem_cons,List.mem_append]
   tauto
-
-#print axioms Location
-#print axioms leftArc
-#print axioms rightArc
-#print axioms left
-#print axioms right
-#print axioms rotation
-#print axioms left_order
-#print axioms right_order
-#print axioms left_nodes
-#print axioms right_nodes
-#print axioms left_sub
-#print axioms right_sub
-#print axioms left_flank
-#print axioms right_flank
 
 end Location
 end GNRS.Tiles

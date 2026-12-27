@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundFourCuts
+module
+
+public import Proofs.Combinatorics.GNRSRoundFourCuts
 
 /-!
 # Intersections in a quadrisection
@@ -7,6 +9,8 @@ Two consecutive sheets share exactly the intervening radial
 path. Opposite sheets have empty intersection. Both assertions
 include every vertex on either old boundary.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Round
@@ -102,12 +106,6 @@ theorem meet :
   intro x m
   simp [Depth.segment] at m ⊢
   tauto
-
-#print axioms adjacent_inter
-#print axioms opposite_inter
-#print axioms opposite_arrows
-#print axioms opposite
-#print axioms meet
 
 end Sectors
 end Sheet

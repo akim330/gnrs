@@ -1,20 +1,22 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Analysis.Normed.Lp.PiLp
-import Mathlib.Basic.Real.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Lattice
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Analysis.Normed.Lp.PiLp
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Lattice
 
 /-!
 # The GNRS theorem, stated with Mathlib alone
@@ -25,6 +27,8 @@ The imports are the Mathlib modules those files use. With `import Mathlib`
 Lean finds other, equal instances for `Disjoint` in `Minor`, and Comparator
 compares definitions term by term.
 -/
+
+@[expose] public section
 
 noncomputable section
 open SimpleGraph

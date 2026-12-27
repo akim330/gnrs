@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSCappingMerge
-import Proofs.Combinatorics.GNRSOpeningFar
-import Proofs.Combinatorics.GNRSOpeningTrace
-import Proofs.Combinatorics.GNRSGluingInside
+module
+
+public import Proofs.Combinatorics.GNRSCappingMerge
+public import Proofs.Combinatorics.GNRSOpeningFar
+public import Proofs.Combinatorics.GNRSOpeningTrace
+public import Proofs.Combinatorics.GNRSGluingInside
 
 /-!
 # The inner bars miss the new cell
@@ -11,6 +13,8 @@ ring. A bar strictly inside the middle piece misses both. The columns
 through its two ends run in the sectors that prolong the strip, and
 then beyond row b, so they also miss the new cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -232,10 +236,4 @@ theorem bar_miss (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented a.U b g) (h
   exact Set.disjoint_left.mp clear (.inr (F.two.subset ⟨t.sub r,q⟩)) r
 
 end Crown
-
-#print axioms Crown.near_middle
-#print axioms Crown.arm_sector
-#print axioms Crown.ring_last
-#print axioms Crown.arm_miss
-#print axioms Crown.bar_miss
 end GNRS.Tiles

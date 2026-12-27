@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingArc
-import Proofs.Combinatorics.GNRSTilesCanonical
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingArc
+public import Proofs.Combinatorics.GNRSTilesCanonical
 
 /-!
 # A prescribed wheel interval in an arbitrary rotation
@@ -8,6 +10,8 @@ A forward interval between two different blocks contains every
 strictly intermediate block, without using any site beyond those
 two endpoint blocks. This also applies to one-edge intervals.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Wheel
 open SimpleGraph Set Disc List Strip Tiles
@@ -60,9 +64,5 @@ theorem between_outer (lt : offset o x < offset o y) (hp : p ∈ W.block x)
     ∃ i, offset o x ≤ offset o i ∧ offset o i ≤ offset o y ∧ z ∈ W.block i := by
   obtain ⟨i,lo,hi,h⟩ := W.run_mem o (offset_lt o y) ((W.between o lt hp hq rot).1.subset m)
   exact ⟨i,lo,by omega,h⟩
-
-#print axioms between
-#print axioms between_inner
-#print axioms between_outer
 
 end GNRS.Flat.Wheel

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # The two societies after deleting a separator
@@ -15,6 +17,8 @@ This is the input for the fans of KTW Step 15.
 
 This file contains definitions only.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

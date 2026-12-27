@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSClosingCrossTrace
-import Proofs.Combinatorics.GNRSStripRooted
-import Proofs.Combinatorics.GNRSGrowState
+module
+
+public import Proofs.Combinatorics.GNRSClosingCrossTrace
+public import Proofs.Combinatorics.GNRSStripRooted
+public import Proofs.Combinatorics.GNRSGrowState
 
 /-!
 # A cross at the bare rim gives a cross on the gates
@@ -9,6 +11,8 @@ A cross of a protected cell at its bare rim yields a cross inside row 8,
 which is then rerouted through six rows and ends on the gates of row 7.
 Hence such a cell with at least s+7 rows is not free of crosses.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -28,8 +32,6 @@ theorem rooted_cross (o : Oriented U b h) (u : Nest G Z K R D₀ U) (v : Oriente
   have : NeZero n := ⟨by omega⟩
   exact Strip.root_cross ⟨h.band g.sub (fun _ _ => g.off),g.gates,
     Strip.one_band w.layers w.shield⟩ bad
-
-#print axioms rooted_cross
 end GNRS.Flat.Oriented
 
 namespace GNRS.Tiles
@@ -52,6 +54,4 @@ theorem Active.crossed (a : Active E T Z M n d) (hn : 6 ≤ n) (hd : 9 ≤ d) (h
     crooked.nested_one (Finset.card_pos.mp (by omega)),fun p hp => ?_,routes.disjoint⟩
   have r := routes.route p hp
   exact ⟨r.sub,r.conn.mono fun _ _ (e : h.rest.Adj _ _) => e.1.1,r.ends⟩
-
-#print axioms Active.crossed
 end GNRS.Tiles

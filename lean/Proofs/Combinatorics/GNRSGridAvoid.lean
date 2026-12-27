@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSGridAvoidBound
-import Proofs.Combinatorics.GNRSGridMinimal
-import Proofs.Combinatorics.GNRSGridPassage
+module
+
+public import Proofs.Combinatorics.GNRSGridAvoidBound
+public import Proofs.Combinatorics.GNRSGridMinimal
+public import Proofs.Combinatorics.GNRSGridPassage
 
 /-!
 # Rerouting a bundle to avoid most columns
@@ -12,6 +14,8 @@ Minimize the resulting graph while retaining the columns and the
 linkage size. If too many columns meet many new paths, pigeonholing
 their contact sets produces a tight array in this spanning subgraph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph Finset
@@ -106,6 +110,4 @@ theorem avoid {V : Type u} [Fintype V] {G : SimpleGraph V} {W S T : Set V}
   intro i hi j hj
   obtain ⟨z,hz,hq⟩ := hits i hi j hj
   exact ⟨z,hz,hq⟩
-
-#print axioms avoid
 end GNRS.Grid

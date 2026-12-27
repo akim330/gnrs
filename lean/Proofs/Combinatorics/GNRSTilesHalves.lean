@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesLocation
+module
+
+public import Proofs.Combinatorics.GNRSTilesLocation
 
 /-!
 # Stable bisection of a rectangular ladder
@@ -8,6 +10,8 @@ are the prescribed pins, its interior avoids the entire old rim,
 and its support misses all other bar reserves. Each child again
 has a robust disk frame with every one of its bars intact.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -66,9 +70,5 @@ theorem after (li : l < i) (Z : Location d (pin true i) (pin false i))
   exact Ear.before_split (Z.lower ▸ R.lower_nd) (Z.lower ▸ R.desc _ _ li it tr)
 
 end Ladder
-
-#print axioms Ladder.location
-#print axioms Ladder.before
-#print axioms Ladder.after
 
 end GNRS.Tiles

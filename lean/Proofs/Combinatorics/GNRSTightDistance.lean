@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTightHeight
+module
+
+public import Proofs.Combinatorics.GNRSTightHeight
 
 /-!
 # The exact metric after tightening an arbitrary height
@@ -9,6 +11,8 @@ bound on distances. For the reverse bound extend the original distance
 from one endpoint to the inserted vertices. Its increment on each new
 edge is at most the reassigned length, so no new walk can be shorter.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.WeightedHeight
@@ -122,13 +126,5 @@ theorem distance_preserved (v w : V) :
   have hl := A.adjusted_lengths T
   exact along_walk (d := A.recovered T) (fun _ => hl.dist_zero gc _)
     (fun _ _ _ => hl.triangle gc _ _ _) (A.recovered_edge T) p
-
-#print axioms bridge_min
-#print axioms extend_edge
-#print axioms distance_contraction
-#print axioms original_le
-#print axioms recovered_up
-#print axioms recovered_edge
-#print axioms distance_preserved
 
 end GNRS.Trace.WeightedHeight

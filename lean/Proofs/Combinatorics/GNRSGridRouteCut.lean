@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridTight
+module
+
+public import Proofs.Combinatorics.GNRSGridTight
 
 /-!
 # A critical edge cuts all the rows in order
@@ -12,6 +14,8 @@ Each row must carry a mark. Counting shows that the position of the
 mark on each row is unique. This gives an order statement on every
 row, even when the separator includes endpoints of the linkage.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical Sym2
@@ -143,14 +147,6 @@ theorem split [Fintype V] (hm : m < (R.p u).length)
     obtain ⟨l,kl,_,_,mark⟩ := R.entry hm sep i hk le_rfl h (by simpa using b i)
     apply lt_of_le_of_ne (kl.trans_eq (forced i l mark))
     exact fun e => off ⟨h,e.symm ▸ side i⟩
-
-#print axioms Rows
-#print axioms identify
-#print axioms deleted
-#print axioms Mark
-#print axioms unique_mark
-#print axioms entry
-#print axioms split
 
 end Rows
 end GNRS.Grid.Route

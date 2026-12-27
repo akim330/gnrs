@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendGrasp
-import Proofs.Combinatorics.GNRSBendHandle
+module
+
+public import Proofs.Combinatorics.GNRSBendGrasp
+public import Proofs.Combinatorics.GNRSBendHandle
 
 /-!
 # Successive thick handles and crosscaps on an annulus
@@ -15,6 +17,8 @@ we can send the last of them to row zero or send the first to the
 last, while the rows beyond the prefix are unchanged. Two such
 moves bring any prescribed pair of branches into adjacent rows.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -65,11 +69,6 @@ only realize a single prescribed displacement of a prefix endpoint. -/
 structure Moves (M : Family n) (o c d : Fin n) (p : ℕ) : Prop where
   front : ∀ k, 1 ≤ k → k ≤ p → ∃ σ, Nonempty (Jump M o c d k σ) ∧ σ (k-1) = 0
   back : ∀ k, 1 ≤ k → k ≤ p → ∃ σ, Nonempty (Jump M o c d k σ) ∧ σ 0 = k-1
-
-#print axioms Successive
-#print axioms Within
-#print axioms Jump
-#print axioms Moves
 
 end Surface
 end GNRS.Bend

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFinishBase
+module
+
+public import Proofs.Combinatorics.GNRSFinishBase
 
 /-!
 # The central piece of a system with no crooked cell
@@ -9,6 +11,8 @@ unchanged. In the end the absence of a crooked transaction in each
 cell is exactly the hypothesis under which the whole system can be
 compressed to one admissible piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,9 +87,5 @@ theorem central_of_calm {g a γ p : ℕ} {f : Fin q → List V} {cell : Fin q �
     settle Finset.univ A sys ok no sup calm (by simp)
   obtain ⟨C,F,keep,rest⟩ := sys'.central apex poles genus big done
   exact ⟨C,F,(sub.trans Set.subset_union_left).trans keep,rest⟩
-
-#print axioms Calm
-#print axioms settle
-#print axioms central_of_calm
 
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthHost
+module
+
+public import Proofs.Combinatorics.GNRSDepthHost
 
 /-!
 # Connectivity of the retained host
@@ -9,6 +11,8 @@ every retained point to its panel's site. Replace each auxiliary
 walk by a walk between these representatives. This argument does
 not require a connected ordinary base, or even a single pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,16 +101,6 @@ theorem connected : U.host.Connected := by
   intro x
   obtain ⟨u,hu⟩ := U.reaches x
   exact (U.reach_walk (P.connected.preconnected o u).some).trans hu
-
-#print axioms point
-#print axioms image
-#print axioms within
-#print axioms along
-#print axioms along_spoke
-#print axioms reach_edge
-#print axioms reach_walk
-#print axioms reaches
-#print axioms connected
 
 end Trim
 end Patch

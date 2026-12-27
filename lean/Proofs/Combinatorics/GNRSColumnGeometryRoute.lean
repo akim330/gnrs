@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPotential
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPotential
 
 /-!
 # Vertex isometry and ascending root paths in the column model
@@ -17,6 +19,8 @@ to a graph vertex from below, including excursions into the tails.
 This proves existence of column geodesics between graph vertices,
 which is all that the directed variation argument uses.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -221,24 +225,6 @@ theorem vertex_isometry (x y : V) :
   refine ⟨?_, fun _ h => L.no_shortcut h⟩
   rw [distance_eq hp]
   exact L.lift p
-
-#print axioms reverse_switch
-#print axioms reverse
-#print axioms height_bound
-#print axioms prefix_route
-#print axioms switch_bound
-#print axioms compact_switch
-#print axioms potential_bound
-#print axioms no_shortcut
-#print axioms from_root
-#print axioms ascending
-#print axioms enter
-#print axioms rise
-#print axioms tree_edge
-#print axioms other_edge
-#print axioms edge
-#print axioms lift
-#print axioms vertex_isometry
 
 end Links
 end GNRS.Column.Root

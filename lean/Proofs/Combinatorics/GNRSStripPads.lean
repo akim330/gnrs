@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripRanks
+module
+
+public import Proofs.Combinatorics.GNRSStripRanks
 
 /-!
 # Consecutive rail cells around a window
@@ -8,6 +10,8 @@ central mesh cell at either bend. Thus all required connections
 are present, with no internal overlap between ordinary blocks and
 with the only repeated cell at the start and end of the rail.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip.Marks
@@ -103,14 +107,4 @@ lemma pad_gate (room : l+n+1 < w) (i : Fin (2*n)) :
   split
   · exact m.pad_upper room (by simp only [ranks]; split <;> omega) (m.point true col)
   exact m.pad_lower room (by simp only [ranks]; split <;> omega) (m.point false col)
-
-#print axioms pad
-#print axioms pad_upper
-#print axioms pad_lower
-#print axioms pad_in
-#print axioms pad_close
-#print axioms pad_conn
-#print axioms pad_dis
-#print axioms pad_touch
-#print axioms pad_gate
 end GNRS.Strip.Marks

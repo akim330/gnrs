@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthTable
+module
+
+public import Proofs.Combinatorics.GNRSWidthTable
 
 /-!
 # The pendant metric on the display
@@ -8,6 +10,8 @@ of its cell. Replacing two distinct points by arbitrary incident
 vertices never increases their distance. Replacing them by the same
 incident vertex when the points coincide handles the diagonal as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -127,19 +131,5 @@ theorem around (hx : x ∈ P.cell p) (hy : y ∈ P.cell q) :
   rw [P.D_comm] at hq
   linarith only [P.D_triangle p (.inl x) q, P.D_triangle (.inl x) (.inl y) q,
     P.close hx, hq]
-
-#print axioms stem_nonneg
-#print axioms stem_pos
-#print axioms D_self
-#print axioms D_comm
-#print axioms D_true
-#print axioms D_nonneg
-#print axioms D_pos
-#print axioms D_le
-#print axioms D_triangle
-#print axioms metric
-#print axioms project
-#print axioms close
-#print axioms around
 
 end GNRS.Width.Display

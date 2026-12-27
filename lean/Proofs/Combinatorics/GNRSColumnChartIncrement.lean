@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartAdvance
-import Proofs.Combinatorics.GNRSColumnAction
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartAdvance
+public import Proofs.Combinatorics.GNRSColumnAction
 
 /-!
 # Deterministic ordered increment and no-change modes on two planes
@@ -9,6 +11,8 @@ These modes introduce no identifiers. Every permitted outcome is legal,
 and its metadata satisfy the invariant for an arbitrary sufficiently
 smaller next scale. No probability or separation assumption is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,12 +95,6 @@ theorem increment_edit (hr : 0 < r) (hk : 0 ≤ κ) (tiny : κ ≤ 1/1000000) (�
       (exterior F (F.name x)) hr x).2.2 y ne
     obtain ⟨a,b,c⟩ := Base.change_bound _ hr hk tiny σ _ x fac nz
     exact ⟨a,b,c.trans (by linarith only [D.links.metric_nonneg x y])⟩
-
-#print axioms Base.change_bound
-#print axioms idle
-#print axioms amount
-#print axioms unchanged
-#print axioms increment_edit
 end Valid
 
 variable (F : R.Duo) (A : Valid D κA r false (F 0)) (B : Valid D κB r true (F 1))
@@ -151,14 +149,5 @@ lemma increment_ordered (σ : Bool) (x : R.Index × ℝ)
   change (B.advance σ).field x = _
   rw [← sub_eq_iff_eq_add', B.amount,h]
   rfl
-
-#print axioms stay
-#print axioms increment
-#print axioms stay_legal
-#print axioms increment_legal
-#print axioms increment_next
-#print axioms increment_left
-#print axioms increment_same
-#print axioms increment_ordered
 
 end GNRS.Column.Root.Contour

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningEdges
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSOpeningEdges
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # The surface step after a planar strip
@@ -8,6 +10,8 @@ The compressed cell is advanced in one step. The new surface contains the
 disk beyond row b and the long strip, and has two openings in place of
 one. All that is left of the cell is the common society of the two rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -105,7 +109,4 @@ theorem glued (fr : x.Framed) (base : Base t G S Z A cell net i W K H) (u : a.Cu
     (ri.swap.inside.trans fun _ r => .inr r)
 
 end Crest
-
-#print axioms Base.old
-#print axioms Crest.glued
 end GNRS.Tiles

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidPadding
-import Proofs.Combinatorics.GNRSWidthAvoidField
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidPadding
+public import Proofs.Combinatorics.GNRSWidthAvoidField
 
 /-!
 # Distances to a recording station
@@ -9,6 +11,8 @@ from a true vertex to an enlarged and an ordinary station respectively.
 For a single marker we can also use the particular incidence chosen at
 the station. This pointwise comparison is needed for the far group.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,13 +82,5 @@ theorem reach_lip (B : Set V) (p q : P.X) :
   let _ := P.metric
   rw [← Real.dist_eq]
   exact ((lipschitz_infDist_pt (P.record B)).dist_le_mul p q).trans (by simp; exact le_rfl)
-
-#print axioms record_ne
-#print axioms pin_le
-#print axioms reach_true
-#print axioms toBag_nonneg
-#print axioms toBag_le
-#print axioms reach_zero
-#print axioms reach_lip
 
 end GNRS.Width.Display

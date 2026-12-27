@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundStrip
+module
+
+public import Proofs.Combinatorics.GNRSRoundStrip
 
 /-!
 # A pair of sides and two radial cuts
@@ -7,6 +9,8 @@ The radial interiors avoid both old boundaries, and the two
 outer arcs may be chosen by a cut in either original list.
 Their lengths can differ and either arc may consist of one edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -105,23 +109,6 @@ lemma nd : (four a U b Q d X.reverse c P.reverse).Nodup := by
       ⟨(s.mono_right Set.subset_union_left).symm,r.apart.symm⟩,
       (s.mono_right Set.subset_union_right).symm⟩
 
-#print axioms flip
-#print axioms outer_nd
-#print axioms inner_nd
-#print axioms sep
-#print axioms upper
-#print axioms lower
-#print axioms top
-#print axioms bottom
-#print axioms upper_nd
-#print axioms lower_nd
-#print axioms outside_left
-#print axioms dis
-#print axioms quad
-#print axioms nd
-
 end Cuts
-#print axioms Radial
-#print axioms Cuts
 end Sheet
 end GNRS.Round

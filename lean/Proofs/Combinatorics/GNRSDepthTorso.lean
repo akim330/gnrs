@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthTrim
+module
+
+public import Proofs.Combinatorics.GNRSDepthTrim
 
 /-!
 # The small-bag torso of a bounded-depth society
@@ -10,6 +12,8 @@ no paths between distinct rim segments. Such a region is returned
 as a child of bounded attachment size. All edges on the retained
 part and all required consecutive occurrences are certified here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -66,10 +70,5 @@ separations. No injectivity assumption on the ordered rim is needed. -/
 theorem decompose [Fintype V] (menger : Menger.{u})
     (hn : 0 < n) (hk : 0 < k) (bounded : Bounded G rim k) :
     Nonempty (Torso G rim k) := (bounded.separable menger).decompose hn hk
-
-#print axioms Torso
-#print axioms Sequence.torso
-#print axioms Separable.decompose
-#print axioms decompose
 
 end GNRS.Depth

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDrawSweep
-import Proofs.Combinatorics.GNRSRealPoints
+module
+
+public import Proofs.Combinatorics.GNRSDrawSweep
+public import Proofs.Combinatorics.GNRSRealPoints
 
 /-!
 # A law of prescribed height on a tight graph
@@ -11,6 +13,8 @@ with equal weights and apply the finite sweep. Every uphill edge has
 disagreement equal to the increase in the mean, so shortest walks give
 the upper bound with constant one.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -93,10 +97,5 @@ theorem height_pair (hp : ∀ v, P.mean v = T.h v) (hq : ∀ v, Q.mean v = T.h v
   obtain ⟨M, hm, hu, hg⟩ := two T P Q hp hq up uq
   obtain ⟨L, hl, hs, hc⟩ := height T M hm hu
   exact ⟨L, hl, hs, fun v z d h => (hg v z d h).variation.trans_eq (hc v z).symm⟩
-
-#print axioms two
-#print axioms variation_rise
-#print axioms height
-#print axioms height_pair
 
 end GNRS.Draw

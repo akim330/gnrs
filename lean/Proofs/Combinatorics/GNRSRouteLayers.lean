@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteSplit
+module
+
+public import Proofs.Combinatorics.GNRSRouteSplit
 
 /-!
 # Forcing the middle segments past all outer layers
@@ -9,6 +11,8 @@ separator misses a layer and a radial path meeting that layer, so
 the missing layer stays entirely on the side of the ports. The
 barrier argument then forces every middle into the inner region.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,13 +102,5 @@ theorem Tight.inside [Finite V] (w : Tight G H f M U) (big : 4 ≤ M.card)
   exact b i (U p).core (w.holds p hp).conn (w.enters w.crooked s hp)
     (h.mono_right sub) hx
 
-
-#print axioms Layers
-#print axioms untouched
-#print axioms on_side
-#print axioms Layers.survives
-#print axioms Layers.shield
-#print axioms Packing.enters
-#print axioms Tight.inside
 
 end GNRS.Route

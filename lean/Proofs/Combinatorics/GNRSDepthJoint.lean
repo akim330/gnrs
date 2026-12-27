@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthMesh
+module
+
+public import Proofs.Combinatorics.GNRSDepthMesh
 
 /-!
 # Incidences of a gluing of polygonal meshes
@@ -8,6 +10,8 @@ At every common vertex there must be a common edge. These precise
 conditions prevent a third face on an edge and keep all vertex
 links connected. They allow several seams at once.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,13 +87,6 @@ theorem pair (M : Mesh S P d) (N : Mesh T Q e) {i j k : J ⊕ K}
   · exact (ki (congrArg Sum.inr ((h.exposed ⟨_,hj⟩ ⟨_,hi⟩).2.unique hk hi))).elim
   · exact (ji (congrArg Sum.inr ((h.exposed ⟨_,hk⟩ ⟨_,hi⟩).2.unique hj hi))).elim
   exact congrArg Sum.inr (N.pair hi hj hk (fun m => ji (congrArg _ m)) (fun m => ki (congrArg _ m)))
-
-#print axioms glue
-#print axioms Joint
-#print axioms side
-#print axioms edges
-#print axioms border
-#print axioms pair
 
 end Joint
 end GNRS.Depth

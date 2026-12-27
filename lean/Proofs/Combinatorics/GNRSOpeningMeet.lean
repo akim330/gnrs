@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningCell
-import Proofs.Combinatorics.GNRSCylinderIntersection
+module
+
+public import Proofs.Combinatorics.GNRSOpeningCell
+public import Proofs.Combinatorics.GNRSCylinderIntersection
 
 /-!
 # Where the new surface meets the common society
@@ -9,6 +11,8 @@ meets each ring only in the far circuit of that ring, and it meets the
 rest of the common society only on the rings. Together the surface and
 the society cover the whole cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -244,10 +248,4 @@ theorem covers (cb : c < b) (bd : b ≤ d) : K ⊆ g.core ∪ y.midSet ∪ y.cel
 
 end Rings
 end Crest
-
-#print axioms Crest.mid_out
-#print axioms Crest.mid_in
-#print axioms Crest.mid_cell
-#print axioms Crest.core_cell
-#print axioms Crest.covers
 end GNRS.Tiles

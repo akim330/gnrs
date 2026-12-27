@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChopGraph
-import Proofs.Combinatorics.GNRSAvailable
-import Mathlib.Algebra.Order.Archimedean.Basic
+module
+
+public import Proofs.Combinatorics.GNRSChopGraph
+public import Proofs.Combinatorics.GNRSAvailable
+public import Mathlib.Algebra.Order.Archimedean.Basic
 
 /-!
 # Uniform parameters of the changing-lengths construction
@@ -11,6 +13,8 @@ the slope `a` from the excluded clique order. The tolerance in the
 radial input at slope `a/16` can then be arbitrarily small and positive.
 Only after this choice do we specify the mesh scales and discount rate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing
@@ -178,28 +182,5 @@ lemma M_one : 1 ≤ P.M := by linarith only [P.M_ge, P.J_ge]
 lemma H_pos : 0 < P.H := by linarith only [P.H_ge]
 
 end Parameters
-
-#print axioms C₀_pos
-#print axioms A_pos
-#print axioms eps_pos
-#print axioms eps_le
-#print axioms C₀_ge
-#print axioms A_ge
-#print axioms A_scale
-#print axioms C₀_scale
-#print axioms a_pos
-#print axioms a_le
-#print axioms c₀_pos
-#print axioms slope
-#print axioms step
-#print axioms Parameters.slow_rate
-#print axioms Parameters.exists_uniform
-#print axioms Parameters.tol
-#print axioms Parameters.tiny_κ
-#print axioms Parameters.transfer_le
-#print axioms Parameters.fit_le
-#print axioms Parameters.payment
-#print axioms Parameters.M_one
-#print axioms Parameters.H_pos
 
 end GNRS.Changing

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRetreatSites
+module
+
+public import Proofs.Combinatorics.GNRSTilesRetreatSites
 
 /-!
 # Returning all the selected rings to the societies
@@ -7,6 +9,8 @@ The ring graph contributes exactly its old edges to the new
 society. No pieces outside the covered region can attach to it,
 by the support invariant of the actual compressed graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -37,8 +41,6 @@ def Active.rename (a : Active E C Z M n d) (graph : E = P) (dom : C = K)
   sub := by rw [← dom]; exact a.sub
   real := by rw [← graph,← dom]; exact a.real
   casing := by rw [← graph,← dom]; exact a.casing
-
-#print axioms Active.rename
 
 namespace Retreat
 variable (r : Retreat A B I Y H)
@@ -102,13 +104,6 @@ def passive (r : Retreat A B I Y H) (h : k ∉ I)
     (a : Active (net k) (cell k) Z (g k) n d) :
     Active (graphs I H cell net k) (cells I Y cell k) Z (f k) n d :=
   a.rename (by rw [graphs,ite_eq_right h]) (by rw [cells,ite_eq_right h]) (r.same k h)
-
-#print axioms old_edge
-#print axioms added_edge
-#print axioms system
-#print axioms faithful
-#print axioms active
-#print axioms passive
 
 end Retreat
 end GNRS.Tiles

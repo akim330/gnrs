@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthRecording
+module
+
+public import Proofs.Combinatorics.GNRSWidthRecording
 
 /-!
 # Proxies for interpolated levels
@@ -9,6 +11,8 @@ particular both endpoints of the interpolation are represented
 exactly. We choose a single proxy per vertex even if several
 different shortest paths pass through it.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,13 +93,5 @@ theorem linear_right (x y : V) : linear (distance G l) h x y y = h y := by
   unfold linear
   rw [div_mul_cancel₀ _ (P.hl.dist_pos P.gc e).ne']
   ring
-
-#print axioms Proxy
-#print axioms Proxy.mem
-#print axioms marker
-#print axioms original
-#print axioms proxies
-#print axioms linear_left
-#print axioms linear_right
 
 end GNRS.Width.Display

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthRejoin
+module
+
+public import Proofs.Combinatorics.GNRSDepthRejoin
 
 /-!
 # Choosing the starting point and orientation of a port order
@@ -7,6 +9,8 @@ The unoriented mesh is insensitive to cyclic rotations and
 reversals. During strip surgery these choices can be made anew
 for each active hole, independently of all passive ones.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -110,22 +114,6 @@ theorem Advance.change {A : Surface S R d} {B : Surface T R' e}
   ⟨h.old,h.support,h.sub,h.paid,h.cover,
     fun x y m => last x y (h.kept _ _ (first x y m)),
     fun x hx y hy e => (h.edges x hx y hy e).imp_left (last x y)⟩
-
-#print axioms Same
-#print axioms Same.refl
-#print axioms Same.symm
-#print axioms Same.trans
-#print axioms Same.vertices
-#print axioms Same.size
-#print axioms Same.simple
-#print axioms Same.side
-#print axioms Same.one
-#print axioms Same.two
-#print axioms Same.separate
-#print axioms reorder
-#print axioms Window.one
-#print axioms Window.two
-#print axioms Advance.change
 
 end Surface
 end GNRS.Depth

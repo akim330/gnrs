@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridCornerOrder
+module
+
+public import Proofs.Combinatorics.GNRSGridCornerOrder
 
 /-!
 # Two well-linked sets in an edge-minimal graph
@@ -10,6 +12,8 @@ side could be moved away. An edge in the open side now supplies a cut.
 One of the two repaired opposite corners retains enough vertices of
 `Y` to contradict minimality.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -106,11 +110,5 @@ theorem no_remote [Fintype V] (positive : 0 < m) (linked : WellLinked G X)
   have hL := few linked cut low hX least c.flip hy
   have h := count (Y ∩ D) c.cover
   omega
-
-#print axioms Corner.Remote
-#print axioms Corner.count
-#print axioms Corner.inner_edge
-#print axioms Corner.few
-#print axioms no_remote
 
 end GNRS.Grid

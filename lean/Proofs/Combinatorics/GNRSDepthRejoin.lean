@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthNarrow
+module
+
+public import Proofs.Combinatorics.GNRSDepthNarrow
 
 /-!
 # Keeping genuine cell graphs during reconstruction
@@ -8,6 +10,8 @@ cell and the vertices paid for at the final split. Neither set can
 hit a passive cell. The same excluded balanced biclique parameter
 therefore suffices for the following stage.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,9 +81,6 @@ theorem rejoin [Finite V] (names : H = Set.range M) (no : NoBiclique G Z m) :
       ∀ x y, D'.Edge x y ↔ C₀.Edge x y := by
   obtain ⟨D',sys,edges⟩ := h.install step part names
   exact ⟨D',sys,h.install_faithful ok step real part,no.enlarge Set.subset_union_left,edges⟩
-
-#print axioms install_faithful
-#print axioms rejoin
 
 end System
 end Surface

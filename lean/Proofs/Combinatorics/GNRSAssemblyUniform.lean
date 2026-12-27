@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyCombine
-import Proofs.Combinatorics.GNRSAssemblyDirect
-import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCombine
+public import Proofs.Combinatorics.GNRSAssemblyDirect
+public import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
 
 /-!
 # The uniform implication for §§7–8
@@ -11,6 +13,8 @@ local core and separator laws is a separate proposition `Construction`,
 proved in `GNRSAssemblyTheorem`.
 The active-run and both temporary laws are obtained from the inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -90,11 +94,6 @@ theorem separates (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
   rw [station,E.symm y x] at step
   obtain ⟨z,hz,eq⟩ := (T.input a).toFinite.isCompact.exists_infDist_eq_dist (P.meets a ha) x
   exact ⟨z,hz,eq.ge.trans step⟩
-
-#print axioms tiny_pos
-#print axioms loss_ge
-#print axioms lower_range
-#print axioms separates
 end Rates
 
 /-- Joint specification of the local core and separator laws for
@@ -136,7 +135,4 @@ theorem assembly_of_construction (build : Construction.{u}) : AssemblyTheorem.{u
     exact combine gc hl hg (Slots.runFactor_pos k hα hπ (Rates.tiny_pos hg)) tiny
       (min_le_right ..) (r.loss_ge k)
       hr hA he direct frozen (r.separates P gc hl tests)
-
-#print axioms Construction
-#print axioms assembly_of_construction
 end GNRS.Assembly

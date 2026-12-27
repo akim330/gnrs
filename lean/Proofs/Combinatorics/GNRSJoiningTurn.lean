@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningSecond
-import Proofs.Combinatorics.GNRSGluingMarks
+module
+
+public import Proofs.Combinatorics.GNRSJoiningSecond
+public import Proofs.Combinatorics.GNRSGluingMarks
 
 /-!
 # The direction of a strip on its two wheels
@@ -10,6 +12,8 @@ are met in increasing order, so the side is read forwards. On the second
 wheel it is read forwards if the strip is compatible with the two
 channels, and backwards if it is reversed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -108,15 +112,5 @@ theorem turn_lower' (pos : 0 < k) (rev : σ.rev = false)
     (inc (Fin.mk_lt_mk.mpr (show σ.l+1 < σ.l+k+1 by omega)))
     (σ.mem_lower (by omega)) (σ.mem_lower (by omega)) (σ.mem_lower (by omega)) s
     (σ.marks_lower pos)
-
-#print axioms Wheel.forward_of_marks
-#print axioms Wheel.backward_of_marks
-#print axioms mem_upper
-#print axioms mem_lower
-#print axioms marks_upper
-#print axioms marks_lower
-#print axioms turn_upper
-#print axioms turn_lower
-#print axioms turn_lower'
 end ThreeCuts.Second
 end GNRS.Flat

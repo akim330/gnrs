@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundTrim
+module
+
+public import Proofs.Combinatorics.GNRSRoundTrim
 
 /-!
 # The annulus between arbitrary nested circuit sides
@@ -7,6 +9,8 @@ Menger supplies two paths wherever the ambient support is
 biconnected. Without a prescribed order on one of the rims we
 can simply reverse that rim when needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -132,16 +136,6 @@ lemma sub_arrows (back : nodes O ⊆ C.face) (front : Disjoint (nodes L) H.face)
   have m := C.contained H back front e.1
   obtain ⟨u,v,w,_⟩ := H.arrow_iff.mp e
   exact C.arrow_iff.mpr ⟨u,v,w,(C.step_off m.1 m.2 u).1⟩
-
-#print axioms cuts
-#print axioms aligned
-#print axioms reverse
-#print axioms reverse_face
-#print axioms reverse_graph
-#print axioms reverse_strip
-#print axioms ring
-#print axioms contained
-#print axioms sub_arrows
 
 end Sheet
 end GNRS.Round

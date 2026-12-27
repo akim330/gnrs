@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundChain
-import Proofs.Combinatorics.GNRSRoundDivide
+module
+
+public import Proofs.Combinatorics.GNRSRoundChain
+public import Proofs.Combinatorics.GNRSRoundDivide
 
 /-!
 # Cutting a side along a specified path
@@ -9,6 +11,8 @@ directions and the complementary old arcs. The cutting path
 can have arbitrary additional chords. Even when one of the old
 arcs has no internal vertex the two new circuits can be used.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -104,20 +108,6 @@ omit h in
 def right (h : C.Seam a b U W P) : Sheet D S (two b P.reverse a U) :=
   h.flip.left
 
-#print axioms old
-#print axioms ne
-#print axioms flip
-#print axioms old_arc
-#print axioms arc
-#print axioms inside
-#print axioms left_nd
-#print axioms left_long
-#print axioms left_cycle
-#print axioms left_sub
-#print axioms left
-#print axioms right
-
 end Seam
-#print axioms Seam
 end Sheet
 end GNRS.Round

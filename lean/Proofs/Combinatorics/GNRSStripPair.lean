@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripSingle
+module
+
+public import Proofs.Combinatorics.GNRSStripSingle
 
 /-!
 # Strip extraction from a linkage between two wheels
@@ -7,6 +9,8 @@ Two independently oriented surveys with disjoint interior regions
 are sufficient. Preserve the rotation of each old wheel separately
 as well as the exact radial portions of every bar.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -64,8 +68,4 @@ theorem Survey.two [Finite V] (s : Survey U S K a c) (z : Survey T S J a' c')
       ∃ l x r Z d A T X Y F, Chosen m t l x r Z d A T X Y F := by
   obtain ⟨M,m,u⟩ := s.double z h h' room hw up down r dis bands off
   exact ⟨M,m,u,u.joined.choose t wide excluded⟩
-
-#print axioms BetweenWheels
-#print axioms Survey.double
-#print axioms Survey.two
 end GNRS.Strip

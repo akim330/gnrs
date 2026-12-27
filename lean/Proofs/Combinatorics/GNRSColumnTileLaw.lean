@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnJoint
-import Proofs.Combinatorics.GNRSColumnTiles
+module
+
+public import Proofs.Combinatorics.GNRSColumnJoint
+public import Proofs.Combinatorics.GNRSColumnTiles
 
 /-!
 # Transferring the active component's marginal to a whole plane
@@ -9,6 +11,8 @@ of every processed band. On a ball avoiding height boundaries a single
 marginal controls all changes of identifier. In particular there is
 no union bound over the number of columns, components or bands.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,10 +77,5 @@ theorem persistence {x : V}
       by_contra fun ne => h ⟨y,hy,ne⟩)
   · rw [tables,Draw.marginal,Draw.noise_prob]
     exact bound z (T.here _ _) window
-
-#print axioms tables
-#print axioms collect
-#print axioms stable
-#print axioms persistence
 
 end GNRS.Column.Root.Contour.Tiles

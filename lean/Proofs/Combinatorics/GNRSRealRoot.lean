@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealCompact
-import Proofs.Combinatorics.GNRSRealSubdivision
+module
+
+public import Proofs.Combinatorics.GNRSRealCompact
+public import Proofs.Combinatorics.GNRSRealSubdivision
 
 /-!
 # Breakpoints of the distance to a root
@@ -10,6 +12,8 @@ an edge. That distance is the minimum of two affine functions with
 opposite unit slopes. Add their crossing point for each edge. On any
 further refinement the root distance is tight on all new edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -82,12 +86,5 @@ theorem root_mesh (W : Finset T.Point) (levels tests : Finset ℕ) (K : ℕ)
   classical
   obtain ⟨S, h, hv, hs⟩ := T.test_mesh (W ∪ T.rootMarks o) levels tests K hε
   exact ⟨S, (Finset.union_subset_iff.mp h).1, (Finset.union_subset_iff.mp h).2, hv, hs⟩
-
-#print axioms rootMark_mem
-#print axioms breakpoint_mem
-#print axioms root_edge
-#print axioms root_gap
-#print axioms root_tight
-#print axioms root_mesh
 
 end GNRS.Trace.Tight

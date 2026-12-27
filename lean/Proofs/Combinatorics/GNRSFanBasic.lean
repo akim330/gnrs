@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
-import Proofs.Combinatorics.GNRSDiscPath
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
+public import Proofs.Combinatorics.GNRSDiscPath
 
 /-!
 # Cuts and fans at a deleted apex
@@ -9,6 +11,8 @@ Notation for Kawarabayashi, Thomas and Wollan, arXiv:2010.12397,
 All sets use the original vertex type, including the endpoints of
 a linkage taken in an induced graph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph
@@ -39,8 +43,4 @@ def Layers (G : SimpleGraph V) (z : V) (Y J U : Set V) (r : ℕ) : Prop :=
     ∀ i, (G.induce (C i)).Connected ∧ (∃ m : ℕ, r ≤ m ∧ Grid.Linkage G Y (C i) m) ∧
       ∃ D E : Set V, Grid.Separation G D E ∧ C i = D ∩ E ∧
         z ∈ D \ E ∧ Y ⊆ E \ D ∧ D ⊆ insert z J ∧ D \ E ⊆ insert z (J \ U)
-
-#print axioms Inside
-#print axioms Direct
-#print axioms Layers
 end GNRS.Fan

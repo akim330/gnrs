@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesActiveCuts
+module
+
+public import Proofs.Combinatorics.GNRSTilesActiveCuts
 
 /-!
 # Absorbing any intermediate layer at an active index
@@ -7,6 +9,8 @@ Move from the bare rim to the chosen circuit. The active graph
 becomes the actual halo residual, with no further edge restrictions.
 Neither the covered labels nor the support bound change.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -39,7 +43,5 @@ theorem slide (b : a.Cuts D) (hi : 0 < i) (id : i < d)
   obtain ⟨B,s,r,u,edges⟩ := sys.slide_live w ok no (fun _ _ _ _ e => (Active.rest_le h e).1)
   refine ⟨B,s,r,u,?_,edges⟩
   rwa [w.area]
-
-#print axioms slide
 end Active
 end GNRS.Tiles

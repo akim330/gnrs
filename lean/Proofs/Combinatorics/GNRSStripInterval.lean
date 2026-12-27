@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripSurvey
+module
+
+public import Proofs.Combinatorics.GNRSStripSurvey
 
 /-!
 # The two intervals between selected radial paths
@@ -9,6 +11,8 @@ middle arc and a complementary arc. The middle one fits inside
 the angular span of the two chosen columns, including endpoints.
 The opposite arc contains every column outside that span.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -163,15 +167,5 @@ lemma far (s : Panel W o i j B E L Y) : Y ⊆ nodes W.rim := by
   exact subset_union_right
 
 end Panel
-
-#print axioms spread
-#print axioms strictSpread
-#print axioms sector
-#print axioms Panel
-#print axioms Panel.symm
-#print axioms Panel.exists_panel
-#print axioms Panel.on_rim
-#print axioms Panel.closed
-#print axioms Panel.far
 
 end GNRS.Strip

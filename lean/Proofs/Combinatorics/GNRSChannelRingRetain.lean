@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingAssemble
-import Proofs.Combinatorics.GNRSChannelRingOriginal
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingAssemble
+public import Proofs.Combinatorics.GNRSChannelRingOriginal
 
 /-!
 # Obtaining a protected row directly from two cut columns
@@ -9,6 +11,8 @@ the annulus. The result is a real tile and disjoint paths in the
 tile graph itself. Its selected radial lists are those of the old
 channel in the original graph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan.Layout
 open SimpleGraph Set Disc List Tiles Round Depth.Strip
@@ -87,8 +91,5 @@ theorem start (pos : 0 < d) (hw : 4 ≤ width)
   rw [mid]
   funext v i
   rw [U.thin_mid]
-
-#print axioms rails
-#print axioms start
 
 end GNRS.Flat.Channel.Fan.Layout

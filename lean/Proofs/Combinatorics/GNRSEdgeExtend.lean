@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSNetwork
+module
+
+public import Proofs.Combinatorics.GNRSNetwork
 
 /-!
 # Extending a signed vertex potential along every edge
@@ -10,6 +12,8 @@ subintervals. On an uphill edge take the larger of the two lower bounds
 propagated from its endpoints, using weighted arclength as coordinate.
 The endpoint inequalities ensure agreement at the vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -159,9 +163,3 @@ theorem extend (f : C(X, ℝ)) (hf : ∀ x, 0 < f x) (P : V → ℝ)
   exact ⟨F, hF⟩
 
 end GNRS.Trace.Network
-
-#print axioms GNRS.Trace.Network.integral_reverse
-#print axioms GNRS.Trace.Network.length_symm
-#print axioms GNRS.Trace.Network.glue
-#print axioms GNRS.Trace.Network.extend_with_vertices
-#print axioms GNRS.Trace.Network.extend

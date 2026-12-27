@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCappingFar
+module
+
+public import Proofs.Combinatorics.GNRSCappingFar
 
 /-!
 # The new ring closes the gap between the two surfaces
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSCappingFar
 The far surface and the ring meet exactly in the far circuit, and
 together they are the near surface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -189,9 +193,4 @@ theorem area (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented a.U b g) (hc : 
   exact .inr (F.right_sub p)
 
 end Crown
-
-#print axioms Crown.far_nodes
-#print axioms Crown.strip_ring
-#print axioms Crown.core_ring
-#print axioms Crown.area
 end GNRS.Tiles

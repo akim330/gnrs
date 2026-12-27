@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSOpeningRoute
+module
+
+public import Proofs.Combinatorics.GNRSOpeningRoute
 
 /-!
 # Routes off the band
@@ -9,6 +11,8 @@ off the band, that is, not between its first and its last bar, has no
 end between them. It also misses every connected piece of the strip
 which lies between two bars of the band.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -283,10 +287,4 @@ theorem off_middle {i₀ j₀ : ℕ} (ti : t < i₀) (jt : j₀ < t')
 
 end Off
 end Extract
-
-#print axioms Extract.gate_left
-#print axioms Extract.gate_right
-#print axioms Extract.off_bars
-#print axioms Extract.out_all
-#print axioms Extract.off_middle
 end GNRS.Tiles

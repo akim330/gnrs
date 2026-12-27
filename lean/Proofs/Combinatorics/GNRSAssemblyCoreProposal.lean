@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreTable
-import Proofs.Combinatorics.GNRSAssemblyCoreCompare
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreTable
+public import Proofs.Combinatorics.GNRSAssemblyCoreCompare
 
 /-!
 # The random proposal at a piece
@@ -10,6 +12,8 @@ with the mean sweep. The trace of every proposal is exactly the incoming
 table trace on the input. The averaged proposal has the prescribed
 one-masses, but its different realizations retain individual fluctuations.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -314,25 +318,5 @@ theorem Block.upper [Fintype V] (B : Block S X) (Y : Draw V) (x y : V)
   have sum := B.affine b c total selected
   have upper := mul_le_mul_of_nonneg_left base (Nat.cast_nonneg (size k))
   linarith only [old,flat.trans picked,fixed,sum,upper]
-
-#print axioms sweep_spec
-#print axioms bit_eq
-#print axioms gap_eq
-#print axioms Block.outside_eq
-#print axioms Block.insert_eq
-#print axioms Block.insert_expanded
-#print axioms Block.average_eq
-#print axioms Block.mean_sweep
-#print axioms Block.new_sweep
-#print axioms Block.incoming
-#print axioms Block.insert_height
-#print axioms Block.fresh_mass
-#print axioms Block.fresh_height
-#print axioms Block.fresh_cost
-#print axioms Block.average_height
-#print axioms Block.sample_gap
-#print axioms centered_variation
-#print axioms Block.fluctuation
-#print axioms Block.upper
 
 end GNRS.Assembly.Core

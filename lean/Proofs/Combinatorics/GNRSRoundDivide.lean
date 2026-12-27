@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundLinear
+module
+
+public import Proofs.Combinatorics.GNRSRoundLinear
 
 /-!
 # Recovering the support of a polygon from its directed edges
@@ -7,6 +9,8 @@ Every off-rim vertex on the chosen side sees only edges of that
 side. Hence a connected ambient support supplies access to this
 rim, and outgoing arrows detect the support exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,20 +133,6 @@ lemma Divides.smaller :
   have f := (Set.ncard_pos (s := F.arrows)).mpr F.arrows_nonempty
   rw [cut.cover,Set.ncard_union_eq cut.disjoint]
   omega
-
-#print axioms access
-#print axioms step_off
-#print axioms step
-#print axioms vertices
-#print axioms forward_arrow
-#print axioms arrows
-#print axioms arrows_nonempty
-#print axioms Divides
-#print axioms Divides.cover
-#print axioms Divides.disjoint
-#print axioms Divides.union
-#print axioms Divides.meet
-#print axioms Divides.smaller
 
 end Sheet
 end GNRS.Round

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnChartDomain
-import Proofs.Combinatorics.GNRSColumnChartVertical
-import Proofs.Combinatorics.GNRSColumnThinBand
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartDomain
+public import Proofs.Combinatorics.GNRSColumnChartVertical
+public import Proofs.Combinatorics.GNRSColumnThinBand
 
 /-!
 # Height shields and constants in original length units
@@ -11,6 +13,8 @@ is 1/(30000κ). Its random additive offset is on an endpoint grid.
 Both types of clipping use the same lower noise width r/10⁵⁶, maximum
 mesh r/m and sufficient ball radius r/10⁵⁸.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,15 +96,6 @@ lemma ramp_list (hr : 0 < r) (hk : 0 < κ) (hm : 0 < m) {E : ℝ}
 lemma slope_room (hk : 0 < κ) (tiny : κ ≤ 1/10^6) (hr : 0 ≤ ρ) : 5*ρ ≤ ρ/κ := by
   rw [le_div_iff₀ hk]
   linarith only [mul_le_mul_of_nonneg_left tiny hr,hr]
-
-#print axioms ramp_record
-#print axioms ramp_ends
-#print axioms ramp_top
-#print axioms ramp_lip
-#print axioms grid_range
-#print axioms grid_list
-#print axioms ramp_list
-#print axioms slope_room
 end Competition
 
 namespace Root.Contour.Region
@@ -154,11 +149,6 @@ theorem cones [Fintype V] {p : S.Point → ℝ} {E ζ : ℝ}
   · rw [interp.noise]
     exact div_le_div_of_nonneg_right high (by positivity)
   · linarith only [slope_room hk tiny pos,pos]
-
-#print axioms within
-#print axioms reaches
-#print axioms height
-#print axioms cones
 end Views
 end Root.Contour.Region
 end GNRS.Column

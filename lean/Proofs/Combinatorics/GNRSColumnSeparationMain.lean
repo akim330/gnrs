@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationCells
-import Proofs.Combinatorics.GNRSColumnSeparationTravel
-import Proofs.Combinatorics.GNRSColumnThinBand
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationCells
+public import Proofs.Combinatorics.GNRSColumnSeparationTravel
+public import Proofs.Combinatorics.GNRSColumnThinBand
 
 /-!
 # Frontier clipping on actual broad-band cells
@@ -14,6 +16,8 @@ second case we obtain a shortest band path, with a prefix estimate.
 
 See `main-packing.tex`, lines 23–224 of the pinned planar proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Region
@@ -199,19 +203,5 @@ theorem main_movement (hr : 0 < r) (here : S.Here x.col)
   apply (min_le_left ..).trans
   linarith only [hr,h.cap hr x,(abs_le.mp (interp.error hn a x here)).2,
     (abs_le.mp (h x hx)).1]
-
-#print axioms cell.variation
-#print axioms CellVariation.bounded
-#print axioms CellVariation.cap
-#print axioms CellVariation.boundary
-#print axioms CellVariation.step
-#print axioms CellVariation.contraction
-#print axioms CellVariation.interpolate
-#print axioms Descends.nonconstant
-#print axioms Descends.prefix
-#print axioms descend_of_small
-#print axioms main_alternative
-#print axioms main_frontier
-#print axioms main_movement
 
 end GNRS.Column.Root.Contour.Region

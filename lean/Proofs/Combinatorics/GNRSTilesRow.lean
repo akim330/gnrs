@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesDisk
+module
+
+public import Proofs.Combinatorics.GNRSTilesDisk
 
 /-!
 # Appending rectangular tiles
@@ -7,6 +9,8 @@ The labels of the left and right tiles may refer to unrelated
 graphs. The output graph is their union. An identification of the
 two complete seam paths is the only overlap assumption.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -59,13 +63,6 @@ theorem closing : four b X a L.reverse d Y c W.reverse ~r
 theorem restore : Surface.Same (two b U.reverse a X.reverse) (two a U b X) := by
   right
   simpa [two] using (List.isRotated_append (l := X) (l' := a :: (U ++ [b])))
-
-#print axioms right_first
-#print axioms joined
-#print axioms extend
-#print axioms backwards
-#print axioms closing
-#print axioms restore
 
 end Row
 end GNRS.Tiles

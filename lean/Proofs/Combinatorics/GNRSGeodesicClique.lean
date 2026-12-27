@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSMinorSize
-import Proofs.Combinatorics.GNRSHereditary
-import Proofs.Combinatorics.GNRSExtendShortest
+module
+
+public import Proofs.Combinatorics.GNRSMinorSize
+public import Proofs.Combinatorics.GNRSHereditary
+public import Proofs.Combinatorics.GNRSExtendShortest
 
 /-!
 # Large clique models and geodesic deletion
@@ -15,6 +17,8 @@ points of distinct branches are in the half-open interval `[R,2R)`.
 A shortest walk is isometric to a subset of a line and therefore meets
 at most two branches. No allocation of unmodeled vertices is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -148,12 +152,5 @@ theorem two {l : V → V → ℝ} (hl : Lengths G l)
     exact sep _ _ ik _ hx _ hz
   · rw [Extend.shortest_line gc hl hp hyp hzp]
     exact sep _ _ jk _ hy _ hz
-
-#print axioms positive
-#print axioms lower
-#print axioms within
-#print axioms separated
-#print axioms no_triple
-#print axioms two
 
 end GNRS.Geodesic

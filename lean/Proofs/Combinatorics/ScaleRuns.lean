@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.CliqueShortening
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Nat.Find
+module
+
+public import Proofs.Combinatorics.CliqueShortening
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Nat.Find
 
 /-!
 # One backward comparison for two cut laws on a path of bags
@@ -10,6 +12,8 @@ incoming intersection. The two laws can supply the direct estimate in
 different bags. They do not have to have the same trace as one another.
 See Research/GNRSSingleCrossing.md, Section 5.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Runs
@@ -145,7 +149,3 @@ theorem common_pair (geo : Geodesic G d) (A B : ℕ → Set V) (n : ℕ)
     linarith only [direct n le_rfl x hx y hy far, mul_nonneg hg (geo.nonneg x y)]
 
 end GNRS.Runs
-
-#print axioms GNRS.Runs.suffix
-#print axioms GNRS.Runs.inactive
-#print axioms GNRS.Runs.common_pair

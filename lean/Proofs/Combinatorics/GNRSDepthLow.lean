@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthAssignment
+module
+
+public import Proofs.Combinatorics.GNRSDepthAssignment
 
 /-!
 # The low-connectivity outcome after opening two holes
@@ -8,6 +10,8 @@ theorem supplies fewer than k exceptional vertices. Assign the
 two open sides to different cells and keep the boundary vertices
 of the separator as isolated ports in their proper orders.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,9 +82,6 @@ theorem low [Finite V] (w : Window S K {L,M} H)
     exact few (Grid.menger (fun A B h l r => none A B h l r))
   obtain ⟨A,B,h,l,r,count⟩ := smaller
   exact ⟨_,_,lt_of_le_of_lt (Set.ncard_le_ncard Set.inter_subset_right) count,cut w sep h l r⟩
-
-#print axioms cut
-#print axioms low
 
 end Assignment
 end Surface

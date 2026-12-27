@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSHeightProperty
-import Proofs.Combinatorics.GNRSNormalized
-import Proofs.Combinatorics.GNRSPlanarClosure
-import Proofs.Combinatorics.GNRSRadialSuffix
+module
+
+public import Proofs.Combinatorics.GNRSHeightProperty
+public import Proofs.Combinatorics.GNRSNormalized
+public import Proofs.Combinatorics.GNRSPlanarClosure
+public import Proofs.Combinatorics.GNRSRadialSuffix
 
 /-!
 # From the directed radial theorem to arbitrary prescribed heights
@@ -11,6 +13,8 @@ prescribed-height conclusion of §6 in `Papers/gnrs-article.tex`.
 The input quantifies over roots and lengths. The output handles
 every real contraction on the original weighted graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -40,8 +44,5 @@ is assumed by any of the definitions. -/
 theorem Problem.conjecture_of_radial (rad : PlanarRadial.{u})
     (structural : PlanarReduction.{u}) : Conjecture.{u,v} :=
   conjecture_of_planar_reduction rad.planarHeight structural
-
-#print axioms Trace.PlanarRadial.planarHeight
-#print axioms Problem.conjecture_of_radial
 
 end GNRS

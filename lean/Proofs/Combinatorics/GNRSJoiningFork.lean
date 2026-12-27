@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningSector
-import Proofs.Combinatorics.GNRSGluingSeam
+module
+
+public import Proofs.Combinatorics.GNRSJoiningSector
+public import Proofs.Combinatorics.GNRSGluingSeam
 
 /-!
 # The two sectors of an annulus at one end of a strip
@@ -12,6 +14,8 @@ A `Fork` records this without an orientation, so that a reversed strip
 can use the same statements. Its arc `far` leads from p to p' along both
 cuts and the long way around the inner rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -226,9 +230,4 @@ def _root_.GNRS.Flat.Lune.fork (s : Lune l h conn o q X Y) :
 theorem _root_.GNRS.Flat.Lune.fork_far (s : Lune l h conn o q X Y) : s.fork.far = s.far := rfl
 
 end Build
-#print axioms Fork.flip_far
-#print axioms arcs_common
-#print axioms sectors_common
-#print axioms GNRS.Flat.Lune.fork
-#print axioms GNRS.Flat.Lune.fork_far
 end GNRS.Tiles

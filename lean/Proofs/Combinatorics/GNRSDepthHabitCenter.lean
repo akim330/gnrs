@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthHabitLift
+module
+
+public import Proofs.Combinatorics.GNRSDepthHabitLift
 
 /-!
 # Central pieces directly on the original vertex type
@@ -9,6 +11,8 @@ quantitative adhesion and width estimates are unchanged. Each
 removed component is identified in the original graph as either
 a residual hole or part of a single vortex interior.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,9 +87,6 @@ theorem center [Finite V] :
   intro x hx
   obtain ⟨⟨y,hy,e⟩,off⟩ := m (Set.mem_image_of_mem A.incl hx)
   exact ⟨A.incl.injective e ▸ hy,fun h => off ((A.exact x).mpr h)⟩
-
-#print axioms lifted
-#print axioms center
 
 end Surface.Habitat
 end GNRS.Depth

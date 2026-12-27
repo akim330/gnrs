@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesTogether
-import Proofs.Combinatorics.GNRSCylinderProtected
+module
+
+public import Proofs.Combinatorics.GNRSTilesTogether
+public import Proofs.Combinatorics.GNRSCylinderProtected
 
 /-!
 # The initial compressed disk has biconnected support
@@ -8,6 +10,8 @@ In the topological graph the old port perimeter is completed.
 This gives precisely the tile graph of the compressed disk.
 The physical host graph used for minors retains only real edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -70,10 +74,5 @@ theorem Disk.protected_biconnected (b : Disk G Z D f G) (c : Cylinder D f N)
   intro _ j
   have x := ((U.wheel r).line j).start
   exact ⟨c.row r,.inr ⟨_,(u _ x).1,(U.wheel r).sub _ x⟩⟩
-
-#print axioms Disk.planeGraph_eq_tile
-#print axioms Disk.biconnected
-#print axioms Disk.tile_disk
-#print axioms Disk.protected_biconnected
 
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerEdit
+module
+
+public import Proofs.Combinatorics.GNRSSteinerEdit
 
 /-!
 # Preserving geometry outside the update
@@ -8,6 +10,8 @@ only decrease as assignments are made. Consequently packing for every
 old group carries over. The same monotonicity allows retaining the
 guards except at a dropped bag entry or the birth of a new group.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -120,12 +124,5 @@ theorem preserve (hd : 0 < d) (Z : Zone G s S B) (H : Buffered G l h d s)
     · exact E.old_reserve hd Z H budget (hx.trans_eq (E.rank x xa)) fr
 
 end Edit
-
-#print axioms Reaches.weaken
-#print axioms Edit.inherit_pack
-#print axioms Edit.reaches
-#print axioms Edit.old_reserve
-#print axioms Edit.new_reserve
-#print axioms Edit.preserve
 
 end GNRS.Steiner

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFinishAdvance
-import Proofs.Combinatorics.GNRSFinishStructure
+module
+
+public import Proofs.Combinatorics.GNRSFinishAdvance
+public import Proofs.Combinatorics.GNRSFinishStructure
 
 /-!
 # GNRS from the surgery step and the descent of the bounds
@@ -16,6 +18,8 @@ The number s of spare rows and the least number n₀ of columns are left
 to the two hypotheses. `Stepping` and `Descent` are hypotheses in this
 file. They are not proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,14 +123,5 @@ theorem gnrs_of_large (step : ∀ t, 1 ≤ t → ∀ s, SteppingAt.{u} t s)
   obtain ⟨s₀,h⟩ := fall t pos
   obtain ⟨n₀,d⟩ := h (max s₀ (rowsBase t)) (le_max_left _ _)
   exact ⟨_,n₀,le_max_right _ _,step t pos _,d⟩
-
-#print axioms separation_last
-#print axioms separation_step
-#print axioms separation_le
-#print axioms bounds_valid
-#print axioms structureAt_of_step
-#print axioms structure_of_steps
-#print axioms gnrs_of_steps
-#print axioms gnrs_of_large
 
 end GNRS.Tiles

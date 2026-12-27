@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerGuardedWalk
+module
+
+public import Proofs.Combinatorics.GNRSSteinerGuardedWalk
 
 /-!
 # Routing through the buffered groups
@@ -9,6 +11,8 @@ parent walk. This removes an entry at every point of the gap by the
 guard property. Counting the full bag size again on the gap would not
 give the required strict decrease.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,11 +122,5 @@ theorem shortcuts [Fintype V] (hl : Lengths G l) (ha : 0 < a)
     p lp (2 * (h + 1))
   push_cast
   exact lp.trans_eq exactScale.symm
-
-#print axioms usable_lt
-#print axioms Full.shortcut
-#print axioms Full.short_route
-#print axioms count_pos
-#print axioms shortcuts
 
 end GNRS.Steiner

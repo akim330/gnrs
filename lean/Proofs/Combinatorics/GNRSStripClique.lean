@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripBanks
+module
+
+public import Proofs.Combinatorics.GNRSStripBanks
 
 /-!
 # Disjoint crossed windows force a clique minor
@@ -7,6 +9,8 @@ Stack the contracted banks, absorb the links into the last upper
 row, and apply the paired-grid clique theorem. This step is the same
 for the twisted and untwisted orderings of the original two banks.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip.Banks
@@ -111,19 +115,4 @@ def pairGrid : Bend.PairGrid G p q where
 theorem clique (S : Sequence G D B.front w q) (wide : Bend.PairGrid.needed p ≤ q) :
     Problem.Minor (completeGraph (Fin p)) G :=
   (B.pairGrid S.links).clique wide
-
-#print axioms slab
-#print axioms slab_conn
-#print axioms slab_off
-#print axioms slab_dis
-#print axioms slab_vert
-#print axioms slab_hor
-#print axioms stack
-#print axioms slab_sub
-#print axioms thread_sub
-#print axioms bot_sub
-#print axioms stack_conn
-#print axioms stack_dis
-#print axioms pairGrid
-#print axioms clique
 end GNRS.Strip.Banks

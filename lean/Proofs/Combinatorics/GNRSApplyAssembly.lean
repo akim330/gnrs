@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
-import Proofs.Combinatorics.GNRSChopGraph
-import Proofs.Combinatorics.GNRSHereditary
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
+public import Proofs.Combinatorics.GNRSChopGraph
+public import Proofs.Combinatorics.GNRSHereditary
 
 /-!
 # Applying assembly to an excluded-clique host
@@ -12,6 +14,8 @@ The unweighted input still needed is a suitable tree of pieces with
 cores supporting the uniform height estimate. We use the very same
 `AssemblyTheorem` as the independent proof of §§7–8.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -86,10 +90,5 @@ theorem Problem.PlanarHeight.on_components (planar : PlanarHeight.{u}) :
   apply h _ _ C.connected_toSimpleGraph
   exact ⟨fun m => ex.1 (m.injective_map Subtype.val Subtype.val_injective (fun _ _ e => e)),
     fun m => ex.2 (m.injective_map Subtype.val Subtype.val_injective (fun _ _ e => e))⟩
-
-#print axioms Problem.Lengths.padding
-#print axioms Assembly.AssemblyTheorem.on_pieces
-#print axioms Assembly.AssemblyTheorem.on_class
-#print axioms Problem.PlanarHeight.on_components
 
 end GNRS

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesCommon
+module
+
+public import Proofs.Combinatorics.GNRSTilesCommon
 
 /-!
 # Presenting a surface in a fixed ambient type
@@ -7,6 +9,8 @@ Both meshes will use the same map f for the original vertices.
 Subdivision vertices occur separately. The fields record the
 membership and boundary tests needed after identifying the seam.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,13 +85,6 @@ theorem seam (both : X ∩ Y = f '' (S ∩ T)) (live : (S ∩ T).Nonempty)
   obtain ⟨x,m,rfl⟩ := both.subset ⟨h,k⟩
   obtain ⟨y,u,v⟩ := meets x m
   exact ⟨f y,(A.listed inj).mpr u,(B.listed inj).mpr v⟩
-
-#print axioms View
-#print axioms present
-#print axioms sharedRims
-#print axioms listed
-#print axioms shared
-#print axioms seam
 
 end View
 end Surface

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscDivide
-import Mathlib.Data.Nat.Find
+module
+
+public import Proofs.Combinatorics.GNRSDiscDivide
+public import Mathlib.Data.Nat.Find
 
 /-!
 # Packing jumps from disjoint regions
@@ -18,6 +20,8 @@ disjoint. Hence all such contacts are covered by one vertex or by
 excluding one core. No second maximization over auxiliary paths is
 needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -247,10 +251,6 @@ theorem Best.exception (h : Best P) (a : W.Arc G) (ha : a ∈ P) :
     intro j t second
     exact or_iff_not_imp_left.mpr (fun ne => h.contact_eq ha ne second first)
   exact ⟨a.id,a.x,fun j t e => (hit ⟨j,t,e⟩).elim⟩
-
-#print axioms Best.contact_eq
-#print axioms Best.hit
-#print axioms Best.exception
 
 end Windows
 end GNRS.Flat

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryActive
-import Proofs.Combinatorics.GNRSColumnSeparationPacking
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryActive
+public import Proofs.Combinatorics.GNRSColumnSeparationPacking
 
 /-!
 # From a contour of terminal tips to noncrossing switches
@@ -15,6 +17,8 @@ inactive tip then separates active components.
 The input order is supplied by `Root.contour_of_excluded` in
 `GNRSColumnGeometryPlanar` from the two ordinary minor exclusions.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -132,14 +136,6 @@ theorem separated (μ : MeasureTheory.Measure Ω) {x y : V}
     (outside : D.rank (.inl y) < D.rank a ∨ D.rank (R.mate a) < D.rank (.inl y))
     (off : ω ∉ A.region a (R.top a)) : ¬ (A.system μ true).rel ω x y :=
   fun h => off (D.tip_of_path A inside outside (h.2.2 rfl))
-
-#print axioms near_symm
-#print axioms neighbors
-#print axioms links
-#print axioms switch_link
-#print axioms noncrossing
-#print axioms tip_of_path
-#print axioms separated
 
 end Contour
 end GNRS.Column.Root

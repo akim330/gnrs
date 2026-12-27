@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealCrossing
+module
+
+public import Proofs.Combinatorics.GNRSRealCrossing
 
 /-!
 # Extracting a simple vertex path from a timed geometric walk
@@ -14,6 +16,8 @@ enough time left to pay the suffix of the new path. Unlike a comparison
 of total lengths alone, this transfers (3) in §2 of
 `Research/GNRSChangingLengths.md` even for nonlinear probes.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -159,13 +163,5 @@ theorem timed_path (hg : Geodesic N.Piece) (hN : LipschitzWith 1 N.h)
         refine ⟨r, ⟨ha.trans hr.1, hr.2.trans hb⟩, hpr, ?_⟩
         linarith only [hlen, htime.length_le hb]
   exact reduce Finset.univ s v hst hp hs (fun _ _ _ _ => Finset.mem_univ _)
-
-#print axioms Timed.earlier
-#print axioms Timed.start
-#print axioms Timed.length_le
-#print axioms Timed.suffix
-#print axioms last_departure
-#print axioms Timed.visit
-#print axioms timed_path
 
 end GNRS.Trace.Network

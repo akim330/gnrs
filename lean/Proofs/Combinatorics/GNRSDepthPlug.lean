@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthFanMesh
+module
+
+public import Proofs.Combinatorics.GNRSDepthFanMesh
 
 /-!
 # Closing one boundary component of a mesh
@@ -7,6 +9,8 @@ A fan and the old mesh meet on the entire boundary cycle and
 nowhere else. Gluing a full cycle decreases the Euler parameter
 by one. No orientations of the old polygons enter the formula.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,14 +111,6 @@ theorem plug (eq : n+1 = d) :
   apply (M.fan_joint nd long fresh rim).join M (Fan.mesh nd long off)
   rw [inside,count,rim_count nd long]
   omega
-
-#print axioms rim_count
-#print axioms rim_sub
-#print axioms fan_common
-#print axioms fan_sides
-#print axioms fan_joint
-#print axioms fan_border
-#print axioms plug
 
 end Mesh
 end GNRS.Depth

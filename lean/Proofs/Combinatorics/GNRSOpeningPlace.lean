@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSOpeningGlue
-import Proofs.Combinatorics.GNRSOpeningReachColumn
-import Proofs.Combinatorics.GNRSGluingInside
+module
+
+public import Proofs.Combinatorics.GNRSOpeningGlue
+public import Proofs.Combinatorics.GNRSOpeningReachColumn
+public import Proofs.Combinatorics.GNRSGluingInside
 
 /-!
 # Position of the two rings in the parent
@@ -10,6 +12,8 @@ rest of such a column up to row b, with its block on row b, is connected
 in the ring and misses its first rows. After row b the column has left
 the common society. So both rings are children of the parent.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -160,8 +164,4 @@ theorem out_conn {l width : ℕ}
 
 end Place
 end Crest
-
-#print axioms Crest.child
-#print axioms Crest.in_conn
-#print axioms Crest.out_conn
 end GNRS.Tiles

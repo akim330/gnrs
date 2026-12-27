@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthEarCenter
+module
+
+public import Proofs.Combinatorics.GNRSDepthEarCenter
 
 /-!
 # Reading the alternating sides of a boundary
@@ -8,6 +10,8 @@ of the four half-open blocks. Ignoring orientations preserves
 disjointness since a simple cycle of length at least three never
 uses opposite darts of the same side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,17 +89,6 @@ theorem four_steps (nd : (four a U b M c O r N).Nodup) :
   rw [eq] at nd ⊢
   rw [two_steps nd,split_segment,split_segment]
   tauto
-
-#print axioms two
-#print axioms four
-#print axioms reverse
-#print axioms line_reverse
-#print axioms single
-#print axioms start
-#print axioms split
-#print axioms split_segment
-#print axioms two_steps
-#print axioms four_steps
 
 end Strip
 end GNRS.Depth

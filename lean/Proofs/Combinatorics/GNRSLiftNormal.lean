@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSSurgeryState
-import Proofs.Combinatorics.GNRSRotateActive
-import Proofs.Combinatorics.GNRSGrowPlace
-import Proofs.Combinatorics.GNRSGrowRank
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryState
+public import Proofs.Combinatorics.GNRSRotateActive
+public import Proofs.Combinatorics.GNRSGrowPlace
+public import Proofs.Combinatorics.GNRSGrowRank
 
 /-!
 # Small patterns in normal form inside one cell
@@ -12,6 +14,8 @@ from the first column. This is done separately for successive surface
 patterns, nested crosses and leaps. The number of rows used depends only
 on the size of the pattern.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,12 +103,5 @@ theorem Routed.leap (h : a.Routed r (Leaping t k)) (pos : 0 < n) (few : 4*k*t+2*
   obtain ⟨τ,⟨o,h⟩,_,line,lp'⟩ := lp.place id ⟨0,pos⟩ (zero_clock pos)
     (by rw [← sites_marks]; omega)
   exact ⟨fs,τ,turns_of_rides h,_,_,Finset.image_union _ _,line,lp'⟩
-
-#print axioms Routed.shrink
-#print axioms turns_of_rides
-#print axioms few_sites
-#print axioms Routed.thick
-#print axioms Routed.nested
-#print axioms Routed.leap
 
 end GNRS.Tiles.Active

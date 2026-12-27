@@ -1,5 +1,7 @@
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Data.Set.Card
 
 /-!
 # Flags of a cellular graph
@@ -11,6 +13,8 @@ change the endpoint, side or edge, respectively. This convention
 works unchanged for twists. The equal-tail relation includes the
 connectedness of the link at each nonisolated vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -110,15 +114,6 @@ inductive Joins : Set (Sym2 W) → List I → Prop
   | cons {S : Set (Sym2 W)} {i : I} {L : List I}
       (hne : ¬ D.dual S i (D.b i)) (next : Joins (insert (D.edge i) S) L) :
       Joins S (i :: L)
-
-#print axioms edge_mem
-#print axioms tail_b
-#print axioms tail_c
-#print axioms edge_a
-#print axioms edge_b
-#print axioms same_edge
-#print axioms flags_of_mem
-#print axioms face_eq
 
 end FlagMap
 end GNRS.Vortex

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthStep
+module
+
+public import Proofs.Combinatorics.GNRSWidthStep
 
 /-!
 # Propagation from common bags to all ordered pairs
@@ -8,6 +10,8 @@ recording bag. For the global comparison, choose a farthest active
 interpolation proxy on the geodesic interval. The exit-step lemma
 shows that it must be the destination.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -105,12 +109,5 @@ theorem propagate (guard : P.Guarded bit) (rise : a * distance G l x y ≤ h y -
     rwa [(hf y).exact_of_eq (P.linear_right x y)] at act
   obtain ⟨w, on, ht, gt⟩ := P.advance guard ne rise hf onpath act more
   exact (gt.not_ge (far w ⟨on, ht⟩)).elim
-
-#print axioms orderUnit_pos
-#print axioms orderUnit_small
-#print axioms Guarded
-#print axioms mandatory
-#print axioms advance
-#print axioms propagate
 
 end GNRS.Width.Display

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordBlocks
+module
+
+public import Proofs.Combinatorics.GNRSChordBlocks
 
 /-!
 # Two diagonal contacts from one jump
@@ -11,6 +13,8 @@ strips at rung one stay separate and its rung supplies the edge
 from bottom left to top right. All four terminals use only the
 innermost layer and their own exterior bridge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,7 +92,7 @@ namespace Bridges
 variable (br : S.Bridges A E)
 
 /-- Retain the external bridge only if its use is necessary. -/
-private def left (S : JumpBlocks M o f q) (A : Annulus G M h) (E : ℕ → Set V) (i : ℕ) :=
+def left (S : JumpBlocks M o f q) (A : Annulus G M h) (E : ℕ → Set V) (i : ℕ) :=
   if Touch G (S.both A (4*i)) (S.both A (4*i+2)) then S.both A (4*i)
   else S.both A (4*i) ∪ E i
 
@@ -106,7 +110,7 @@ private lemma left_ok (hi : i < q) :
 
 /-- The two off-diagonal terminals meet via rung one. The other
 two terminals are the pieces prepared for the jump. -/
-private def pad (S : JumpBlocks M o f q) (A : Annulus G M h) (E : ℕ → Set V)
+def pad (S : JumpBlocks M o f q) (A : Annulus G M h) (E : ℕ → Set V)
     (u : Bool) (c : ℕ) :=
   if u then
     if c%2 = 0 then left S A E (c/2) else S.tile A true (anchor true c) 0
@@ -118,7 +122,7 @@ lemma anchor_lt (u : Bool) (hc : c < 2*q) : anchor u c < 4*q := by
   split <;> omega
 
 include br in
-private lemma pad_conn (u : Bool) (hc : c < 2*q) : (G.induce (pad S A E u c)).Connected := by
+lemma pad_conn (u : Bool) (hc : c < 2*q) : (G.induce (pad S A E u c)).Connected := by
   have ct := S.tile_conn A true (anchor_lt true hc) (Nat.zero_le _)
   have cb := S.tile_conn A false (anchor_lt false hc) (Nat.zero_le _)
   cases u <;> by_cases par : c%2 = 0
@@ -131,7 +135,7 @@ private lemma pad_conn (u : Bool) (hc : c < 2*q) : (G.induce (pad S A E u c)).Co
   · rw [show pad S A E true c = S.tile A true (anchor true c) 0 by simp [pad,par]]
     exact ct
 
-private lemma pad_sub (u : Bool) (c : ℕ) : S.tile A u (anchor u c) 0 ⊆ pad S A E u c := by
+lemma pad_sub (u : Bool) (c : ℕ) : S.tile A u (anchor u c) 0 ⊆ pad S A E u c := by
   cases u <;> by_cases par : c%2 = 0
   · exact (show pad S A E false c = S.tile A false (anchor false c) 0 by simp [pad,par]).ge
   · have e : anchor false c = 4*(c/2)+2 := by simp [anchor]; omega
@@ -183,7 +187,7 @@ private lemma off_tile (hi : i < q) (u : Bool) (hj : j < 4*q) (hr : r ≤ 2*h) :
   · exact (br.off _ _ _ hi hj hr).1
 
 include br in
-private lemma pad_dis (hc : c < 2*q) (hd : d < 2*q) (ne : u ≠ v ∨ c ≠ d) :
+lemma pad_dis (hc : c < 2*q) (hd : d < 2*q) (ne : u ≠ v ∨ c ≠ d) :
     Disjoint (pad S A E u c) (pad S A E v d) := by
   apply Set.disjoint_left.mpr
   intro x hx hy
@@ -228,27 +232,6 @@ def ports (br : S.Bridges A E) : S.Ports A where
     have eq' : anchor true (2*i+1) = 4*i+1 := by simp [anchor]; omega
     exact ((S.tile_rung A (j := 4*i+1) (by omega)).symm).mono
       (eq ▸ pad_sub false (2*i)) (eq' ▸ pad_sub true (2*i+1))
-
-#print axioms tile
-#print axioms tile_conn
-#print axioms tile_horiz
-#print axioms tile_vert
-#print axioms tile_dis
-#print axioms tile_rung
-#print axioms both_conn
-#print axioms anchor
-#print axioms Ports
-#print axioms left
-#print axioms left_ok
-#print axioms pad
-#print axioms anchor_lt
-#print axioms pad_conn
-#print axioms pad_sub
-#print axioms locate
-#print axioms unique
-#print axioms off_tile
-#print axioms pad_dis
-#print axioms ports
 
 end Bridges
 end GNRS.Bend.JumpBlocks

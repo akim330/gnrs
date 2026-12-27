@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyPadded
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyPadded
 
 /-!
 # Temporary laws for distances to exceptional vertices
@@ -9,6 +11,8 @@ Use the same uniform index throughout the tree, with an extra index
 for distance to the entire set. Each tested pair needs only one of
 these indices, so correlation across bags is immaterial.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -102,11 +106,6 @@ lemma anchor_gap [PseudoMetricSpace V] {X : Set V} {x y z : V}
   have hy : infDist y (insert z X) ≤ dist y z := infDist_le_dist_of_mem (Set.mem_insert ..)
   exact le_trans (by linarith only [hx,hy,near]) (le_abs_self _)
 
-#print axioms gainFactor_pos
-#print axioms distances
-#print axioms pool
-#print axioms anchor_gap
-
 /-- A loss depending only on the adhesion and anchor counts. -/
 def anchorFactor (k B : ℕ) := gainFactor k / 1024 / ((B : ℝ) + 1)
 
@@ -150,7 +149,4 @@ theorem anchors (T : Decomposition G n) (P : Pieces T k) (gc : G.Connected)
   apply div_le_div_of_nonneg_right _ (by positivity)
   convert row using 1
   ring
-
-#print axioms anchorFactor_pos
-#print axioms anchors
 end GNRS.Assembly.Slots

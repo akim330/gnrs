@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSplice
+module
+
+public import Proofs.Combinatorics.GNRSDepthSplice
 
 /-!
 # The explicit orders for the three strip operations
@@ -8,6 +10,8 @@ choice of direction on the other path determines whether an
 old hole splits in two or acquires a half twist. Starting at
 two holes instead produces a single new hole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,11 +76,6 @@ theorem Exchange.attach_at [Finite V] (h : Exchange R R' L (pair A C) J K)
       ∀ x y, C.Edge x y ↔ B.Edge x y ∨ Side (polygons F) x y := by
   obtain ⟨C,m⟩ := h.attach paths meet other (B.reindex input) D
   exact ⟨C.reindex output.symm,m⟩
-
-#print axioms split_order
-#print axioms twist_order
-#print axioms join_order
-#print axioms Exchange.attach_at
 
 end Strip
 end GNRS.Depth

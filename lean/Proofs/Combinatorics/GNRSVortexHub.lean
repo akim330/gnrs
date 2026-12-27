@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlagPlane
-import Proofs.Combinatorics.GNRSVortexPrunedCount
+module
+
+public import Proofs.Combinatorics.GNRSFlagPlane
+public import Proofs.Combinatorics.GNRSVortexPrunedCount
 
 /-!
 # Recognizing the single retained boundary after pruning
@@ -10,6 +12,8 @@ component. Deleting one edge per discarded vertex permits at most
 one new component per discarded vertex. Thus equality of places is
 exactly equality of labels, and the spherical Euler count persists.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,12 +90,5 @@ theorem preserve (gc : G.Connected) (hk : K.Nonempty) (sub : R ⊆ S) (inside : 
   refine ⟨⟨sub.trans inside, fun i => (eq _ _).mpr (.inl (D.tail_b i)), ?_⟩, eq⟩
   rw [piece_count] at hi lo
   omega
-
-#print axioms piece_eq
-#print axioms piece_onto
-#print axioms piece_count
-#print axioms tail_surjective
-#print axioms piece_respects
-#print axioms preserve
 
 end GNRS.Vortex.FlagMap

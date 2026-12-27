@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSLiftModel
-import Proofs.Combinatorics.GNRSRealSuppression
+module
+
+public import Proofs.Combinatorics.GNRSLiftModel
+public import Proofs.Combinatorics.GNRSRealSuppression
 
 /-!
 # Applying the lifting theorem in the GNRS minor convention
@@ -8,6 +10,8 @@ Translate between ambient branch sets and subtypes, including
 isolated vertices of the target. The lifting result has no minimum
 degree requirement and applies on any finite vertex set.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -56,10 +60,5 @@ theorem lift_biclique [Finite V] {J : Type*} (small : Small G D K) (sub : K ⊆ 
   refine lift_minor small sub ?_ h
   rintro (_|_) (_|_) (_|_) <;> simp [completeBipartiteGraph]
 
-
-#print axioms Model.induced
-#print axioms model_of_induced
-#print axioms lift_minor
-#print axioms lift_biclique
 
 end GNRS.Lift

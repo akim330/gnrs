@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscBanks
+module
+
+public import Proofs.Combinatorics.GNRSDiscBanks
 
 /-!
 # Recursive certificate for a disk with no cross
@@ -8,6 +10,8 @@ remain. Both open arcs are nonempty at every split, so both children
 have strictly fewer vertices. Orient the chord oppositely in the two
 new rim lists, as required for gluing oriented faces.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -66,8 +70,4 @@ theorem Clear.cuts (h : Clear G S L) (nd : L.Nodup) (inside : nodes L ⊆ S) :
       Cuts (torso G (S \ K)) K L := by
   obtain ⟨K,r,s,small,robust,clear⟩ := h.compress inside
   exact ⟨K,r,s,small,Frame.cuts ⟨nd,r,clear,robust⟩⟩
-
-#print axioms Frame.slice
-#print axioms Frame.cuts
-#print axioms Clear.cuts
 end GNRS.Disc

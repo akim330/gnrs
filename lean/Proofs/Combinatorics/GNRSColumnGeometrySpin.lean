@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRotation
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRotation
 
 /-!
 # Comparing consecutive blocks in a local rotation
@@ -10,6 +12,8 @@ For balanced rows, a block placed before all others contributes
 nothing against its complement. These identities are used for both
 joining pieces and reversing a contraction.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -147,23 +151,5 @@ lemma append_inj (hr : Set.InjOn r (B ∩ A)) (hs : Set.InjOn s (B \ A)) :
 comparisons between rotations. -/
 lemma adj {c : V → V → ℤ} {G : SimpleGraph V} (hc : Circulation G c) (h : c i j ≠ 0) :
     G.Adj i j := by_contra fun off => h (hc.support _ _ off)
-
-#print axioms keep_in
-#print axioms keep_out
-#print axioms keep_ne
-#print axioms keep_split
-#print axioms mass_add
-#print axioms pair_add_left
-#print axioms pair_add_right
-#print axioms pair_swap
-#print axioms ahead
-#print axioms pair_blocks
-#print axioms pair_cut
-#print axioms pair_atom
-#print axioms append_lt
-#print axioms append_in
-#print axioms append_out
-#print axioms append_inj
-#print axioms adj
 
 end GNRS.Column.Spin

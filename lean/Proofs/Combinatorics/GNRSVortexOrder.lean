@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSVortexExclusion
-import Proofs.Combinatorics.GNRSPolygonExpand
-import Proofs.Combinatorics.GNRSBagMinor
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Proofs.Combinatorics.GNRSVortexExclusion
+public import Proofs.Combinatorics.GNRSPolygonExpand
+public import Proofs.Combinatorics.GNRSBagMinor
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Perimeter order under contraction of the base
@@ -17,6 +19,8 @@ Only region vertices incident with the base need a designated site.
 Sites can become vacant on restriction to a component. This convention
 also permits the empty region, by taking one empty bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -127,13 +131,5 @@ theorem excludes [Finite V] {r : ℕ} (gc : G.Connected)
   exact T.excludes small
 
 end Ordered
-
-#print axioms Clean
-#print axioms Ordered
-#print axioms Ordered.bridge
-#print axioms Ordered.incident
-#print axioms Ordered.compatible
-#print axioms Ordered.restored
-#print axioms Ordered.excludes
 
 end GNRS.Vortex

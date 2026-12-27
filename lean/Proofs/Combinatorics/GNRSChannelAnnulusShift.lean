@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusBase
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusBase
 
 /-!
 # A selected band in a different ambient graph
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSChannelAnnulusBase
 Only the edges used on a specified interval of wheels and radial
 paths are needed. Keep the original blocks and paths literally.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set
@@ -51,7 +55,7 @@ theorem rim (hr : r ≤ q) : (h.row r).rim = (C.wheel (u+r)).rim := by
   rw [h.block hr]
 
 include h in
-private theorem path (hr : r < q) (i) :
+theorem path (hr : r < q) (i) :
     Line G (C.start (u+r) i) (C.stop (u+r) i)
       (Depth.segment (C.start (u+r) i) (C.mid (u+r) i) (C.stop (u+r) i)) := by
   have rt : u+r < d := by have := h.depth; omega
@@ -106,12 +110,6 @@ theorem band_sub (fit : a+k ≤ q) : h.shift.band a k ⊆ C.band (u+a) k := by
   · rw [h.shift_rim (rk.trans fit)] at m
     exact .inl ⟨u+r,by omega,by omega,m⟩
   exact .inr ⟨u+r,by omega,by omega,i,m⟩
-
-#print axioms shift
-#print axioms shift_rim
-#print axioms shift_block
-#print axioms gate
-#print axioms band_sub
 
 end Live
 end Channel

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureAdmissible
+module
+
+public import Proofs.Combinatorics.GNRSStructureAdmissible
 
 /-!
 # Putting the prescribed clique into a central piece
@@ -11,6 +13,8 @@ recompute the flaps. Each new flap lies in a unique old one, so the
 old neighborhood together with the local prescribed vertices pays for
 every new adhesion. There is no loss depending on recursion depth.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure
@@ -78,9 +82,5 @@ theorem LocalPiece.center (b : LocalPiece G W X q a g p w B H)
   have lost : X ⊆ rim G (B ∪ X) C := fun _ hx =>
     (all (large.sub hx)).resolve_left (fun hc => (c.sub hc).2 (Or.inr hx))
   exact strict.not_ge (large.full.ge.trans (Set.ncard_le_ncard lost))
-
-#print axioms LocalPiece
-#print axioms Flap.enlarged
-#print axioms LocalPiece.center
 
 end GNRS.Structure

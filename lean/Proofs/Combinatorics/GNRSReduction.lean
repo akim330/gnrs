@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSStructureExclusion
-import Proofs.Combinatorics.GNRSAssemblyTheorem
-import Proofs.Combinatorics.GNRSPlanarHeight
+module
+
+public import Proofs.Combinatorics.GNRSStructureExclusion
+public import Proofs.Combinatorics.GNRSAssemblyTheorem
+public import Proofs.Combinatorics.GNRSPlanarHeight
 
 /-!
 # GNRS from the unweighted structure theorem and two metric inputs
@@ -12,6 +14,8 @@ premise concerns unweighted graphs only. The conclusion is the
 original finite-dimensional real ℓ₁ conjecture, with independent
 universe levels for the host and the excluded graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -51,11 +55,6 @@ theorem conjecture_of_structure (structure_input : StructureTheorem.{u})
     (radial : Trace.PlanarRadial.{u}) (width : Extend.WidthTheorem.{u}) :
     Conjecture.{u,v} :=
   conjecture_of_radial radial (reduction_of_structure structure_input width)
-
-#print axioms Assembly.assembly
-#print axioms Assembly.cellular_height
-#print axioms reduction_of_structure
-#print axioms conjecture_of_structure
 
 end Problem
 end GNRS

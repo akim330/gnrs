@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCellLaw
-import Proofs.Combinatorics.GNRSAssemblyCoreScalar
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCellLaw
+public import Proofs.Combinatorics.GNRSAssemblyCoreScalar
 
 /-!
 # Centering the random bit field in one assembly piece
@@ -11,6 +13,8 @@ positive row, so centering cannot reverse the height order. When the
 increment is small, use the expected variation instead. All estimates
 use one sample space for the piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -104,12 +108,6 @@ lemma outside_bound (apart : ¬ ∃ j, x ∈ P.cell j ∧ y ∈ P.cell j) :
   rw [P.outside (not_exists.mp covered)]
   exact dist_nonneg
 
-#print axioms centered
-#print axioms raw_range
-#print axioms point_bound
-#print axioms raw_within
-#print axioms outside_bound
-
 /-- Global expected variation, including pairs across cells. -/
 lemma raw_bound (within : ∀ j, x ∈ P.cell j → y ∈ P.cell j →
     L.cost x y ≤ dist x y / P.size j) :
@@ -177,10 +175,6 @@ lemma center_upper (hδ : 0 < δ) (rawLe : (raw P L one).variation x y ≤ 2 * d
   change A.variation x y ≤ 2 * dist x y at rawLe
   linarith only [mul_le_mul_of_nonneg_left rawLe hδ.le,
     mul_nonneg hδ.le (dist_nonneg (x := x) (y := y))]
-
-#print axioms raw_bound
-#print axioms raw_step
-#print axioms center_upper
 
 /-- On an oriented steep edge no positive row reverses order. The
 pointwise centering then gives equality of the expected cost and the
@@ -256,9 +250,6 @@ theorem flat (hδ : 0 < δ)
     center_upper P L one hδ (bound a b)
   linarith only [e]
 
-#print axioms steep_eq
-#print axioms flat
-
 /-- Uniform gain conditional on the correct parity and padding. -/
 def cellFactor (α β δ : ℝ) : ℝ :=
   3 * (δ/16) * α * Real.exp (-4) * β * δ / 8
@@ -315,8 +306,4 @@ theorem cell_gain (hδ : 0 < δ) (ha : 0 < α)
     exact mul_nonneg (L.pos _) (abs_nonneg _)
   · rename_i ne
     exact mul_le_mul_of_nonneg_left (changed P L one hδ hx hy heavy tiny upper i ne) (L.pos _)
-
-#print axioms cellFactor_pos
-#print axioms changed
-#print axioms cell_gain
 end GNRS.Assembly.Core

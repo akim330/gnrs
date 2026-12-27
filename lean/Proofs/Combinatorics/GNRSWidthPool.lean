@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreCompare
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreCompare
 
 /-!
 # Pooling scalar slots
@@ -8,6 +10,8 @@ selected slots. Pooling remembers the slot tag in the sample
 space. Thus an implication on all positive pooled rows can also
 be used independently on each selected slot.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,15 +77,5 @@ theorem pool_rising : Rising (pool s A) x y ↔ ∀ i ∈ s, Rising (A i) x y :=
     exact poolrise ⟨⟨i, hi⟩, j⟩ (by simpa [pool, Sampling.mixture] using pos)
   · rintro rise ⟨i, j⟩ pos
     exact rise i.val i.property j (by simpa [pool, Sampling.mixture] using pos)
-
-#print axioms pool_congr
-#print axioms pool_integral
-#print axioms pool_cost
-#print axioms pool_oneMass
-#print axioms pool_mass
-#print axioms pool_pattern
-#print axioms pool_agree
-#print axioms Rising.transfer
-#print axioms pool_rising
 
 end GNRS.Width

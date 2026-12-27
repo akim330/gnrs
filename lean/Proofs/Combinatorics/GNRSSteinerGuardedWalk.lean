@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSteinerConstruct
-import Proofs.Combinatorics.GNRSSteinerRoute
+module
+
+public import Proofs.Combinatorics.GNRSSteinerConstruct
+public import Proofs.Combinatorics.GNRSSteinerRoute
 
 /-!
 # The oldest group on a short walk
@@ -9,6 +11,8 @@ have cluster centers within the packing range. Moreover every point
 has that rank in its bag. These two facts replace the partition-tree
 arguments in the shortcut construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,13 +103,5 @@ theorem cover (hl : Lengths G l) {p : G.Walk x y} (hp : Inside (s.below (s.rank 
   exact pack z e q hq lq
 
 end Full
-
-#print axioms subroute
-#print axioms Full.center
-#print axioms Full.within
-#print axioms Full.same_route
-#print axioms Full.mandatory
-#print axioms Full.centers_close
-#print axioms Full.cover
 
 end GNRS.Steiner

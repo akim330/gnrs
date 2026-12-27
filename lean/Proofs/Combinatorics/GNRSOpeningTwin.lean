@@ -1,11 +1,13 @@
-import Proofs.Combinatorics.GNRSOpeningOff
-import Proofs.Combinatorics.GNRSOpeningRecut
-import Proofs.Combinatorics.GNRSOpeningRest
-import Proofs.Combinatorics.GNRSOpeningReach
-import Proofs.Combinatorics.GNRSOpeningBypass
-import Proofs.Combinatorics.GNRSGluingRoutes
-import Proofs.Combinatorics.GNRSGluingNarrow
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSOpeningOff
+public import Proofs.Combinatorics.GNRSOpeningRecut
+public import Proofs.Combinatorics.GNRSOpeningRest
+public import Proofs.Combinatorics.GNRSOpeningReach
+public import Proofs.Combinatorics.GNRSOpeningBypass
+public import Proofs.Combinatorics.GNRSGluingRoutes
+public import Proofs.Combinatorics.GNRSGluingNarrow
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # Two rings after a planar strip
@@ -15,6 +17,8 @@ the arms between them. The middle piece and two short sectors of the
 annulus go to the surface, which then has two openings. Each outer piece
 of the strip and the sector over its gap form a protected ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -172,7 +176,4 @@ theorem opening (t s : ℕ) : Opening.{u} t s := by
   have sp := st.spare
   exact x'.twin fr st.base (st.site.faith i) st.cuts st.first st.second st.low
     (by omega) (by omega) (by omega) (by omega)
-
-#print axioms Extract.twin
-#print axioms opening
 end GNRS.Tiles

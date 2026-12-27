@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripSlices
+module
+
+public import Proofs.Combinatorics.GNRSStripSlices
 
 /-!
 # A polygonal patch for the retained strip
@@ -9,6 +11,8 @@ to an actual disk. The disk meets the old boundary exactly in the
 two seams. Its only possible edges to the residual graph start on
 the two exposed side paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -103,12 +107,4 @@ lemma near {I : Type*} {B : I → Set V} (off : Disjoint (⋃ i, B i) T) :
   exact ⟨y,m,t.mono (fun _ h => ⟨c.sub h,Set.disjoint_right.mp off h⟩)⟩
 
 end Carve
-#print axioms Carve
-#print axioms Slices.sub
-#print axioms Slices.old
-#print axioms Slices.exits
-#print axioms Slices.carve
-#print axioms Carve.stays
-#print axioms Carve.reaches
-#print axioms Carve.near
 end GNRS.Strip

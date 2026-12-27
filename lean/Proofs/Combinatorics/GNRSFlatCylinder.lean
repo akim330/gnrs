@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSFlatBranches
-import Proofs.Combinatorics.GNRSFlatTrack
-import Proofs.Combinatorics.GNRSFlatTrim
-import Mathlib.Data.Fin.Rev
+module
+
+public import Proofs.Combinatorics.GNRSFlatBranches
+public import Proofs.Combinatorics.GNRSFlatTrack
+public import Proofs.Combinatorics.GNRSFlatTrim
+public import Mathlib.Data.Fin.Rev
 
 /-!
 # The cylinder in the disk
@@ -11,6 +13,8 @@ their selected ports. A simultaneous reversal in every ring preserves
 the grid edges and the closing edges. Every new branch contains the
 trimmed cell on its own chosen original column.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Spokes
 open SimpleGraph Disc Grid Set
@@ -83,8 +87,5 @@ theorem tracked [Finite V] {s r R : ℕ} {X : Set V} {P : Model G s}
   have th : T.t i < s := by have := T.rows i; omega
   obtain ⟨u,hu⟩ := Disc.inhabited (Q.conn (cw j) th)
   exact ⟨⟨T.t i,th⟩,u,cell _ _ hu,sub (col j) _ hu⟩
-
-#print axioms cylinder
-#print axioms tracked
 
 end GNRS.Flat.Spokes

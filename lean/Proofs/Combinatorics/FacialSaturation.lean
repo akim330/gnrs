@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.CliqueAssembly
-import Proofs.Combinatorics.FacialCenter
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Tactic.FinCases
+module
+
+public import Proofs.Combinatorics.CliqueAssembly
+public import Proofs.Combinatorics.FacialCenter
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Exact distances on one facial triangle
@@ -12,6 +14,8 @@ real functions satisfying all edge bounds, avoiding a choice of weighted
 shortest-path library. Section 1 of Research/GNRSTriangles.md explains
 the external planar input. The exclusion of the rooted minor is explicit.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Facial
@@ -410,10 +414,3 @@ theorem saturate (geo : Geodesic G d) (exactEdge : EdgeExact G β) (hb : 0 ≤ �
   exact witness.trans (lower i x y)
 
 end GNRS.Facial
-
-#print axioms GNRS.Facial.Geodesic.nonneg
-#print axioms GNRS.Facial.Geodesic.lip
-#print axioms GNRS.Facial.arm_budget
-#print axioms GNRS.Facial.edge_upper
-#print axioms GNRS.Facial.arm_estimates
-#print axioms GNRS.Facial.saturate

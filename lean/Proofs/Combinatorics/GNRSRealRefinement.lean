@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealSubdivision
-import Proofs.Combinatorics.GNRSRealWitness
+module
+
+public import Proofs.Combinatorics.GNRSRealSubdivision
+public import Proofs.Combinatorics.GNRSRealWitness
 
 /-!
 # Simultaneous finite refinement for the successful tests
@@ -14,6 +16,8 @@ retested in the new mesh.
 The final conclusion gives the connectivity statement used for the
 shifted exterior in §8 of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -83,8 +87,5 @@ theorem refine_witnesses {ι : Type*} [Finite ι] (W : Finset T.Point)
     change v.val ∈ exterior root.val (x i) (R i)
     rw [he, hr]
     exact hy j
-
-#print axioms witness_start
-#print axioms refine_witnesses
 
 end GNRS.Trace.Tight

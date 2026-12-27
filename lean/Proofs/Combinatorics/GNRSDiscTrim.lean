@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscLinks
+module
+
+public import Proofs.Combinatorics.GNRSDiscLinks
 
 /-!
 # Choosing both links of a cross
@@ -8,6 +10,8 @@ disjoint reserves of vertices. The links selected in those reserves
 have no intermediate rim points. Depending on where the linear order
 was cut, we may need to start the selection from the reverse order.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -67,9 +71,4 @@ lemma Link.opened (p : Link G (A \ R) x z) (sub : P ⊆ R) (far : ¬ G.Adj x z) 
     ∃ D ⊆ A \ P, Body G x z D := by
   obtain ⟨C,s,w⟩ := p.resolve_left far
   exact ⟨C,s.trans (sdiff_subset_sdiff_right sub),w⟩
-
-#print axioms Cross.pair
-#print axioms Pair.trim
-#print axioms Link.leg
-#print axioms Link.opened
 end GNRS.Disc

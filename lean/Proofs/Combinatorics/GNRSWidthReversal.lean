@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthComparison
+module
+
+public import Proofs.Combinatorics.GNRSWidthComparison
 
 /-!
 # Localization of every strict reversal
@@ -9,6 +11,8 @@ already forces one point to have small scale. The other point, if
 large, is in one interval around the opposite anchor. The interval
 count controls that set without first comparing anchor heights.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,12 +96,6 @@ theorem reversal (hu : Field B D H U ℓ) (hw : Field B D H W ℓ)
   have pos : 0 < ℓ * D (π p) (π q) := by
     linarith only [g, price, small, abs_nonneg (H p - H q)]
   exact ⟨pos_of_mul_pos_right pos P.pos.le, by linarith only [g, price, small, pos]⟩
-
-#print axioms Resolution
-#print axioms Resolution.unit
-#print axioms Distances
-#print axioms projected
-#print axioms reversal
 
 end Station
 end GNRS.Width

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Rooted columns and the switches at the tips
@@ -17,6 +19,8 @@ is needed in this file. Mathlib's `SimpleGraph.Dart` provides the
 two incidences and their reversal. `Function.iterate_add_apply`
 implements concatenation of predecessor chains.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -193,20 +197,6 @@ theorem between_bases (c : R.Index) :
   | inr d =>
     rw [R.arms_sum]
     exact R.lengths.dist_le_edge R.connected d.val.adj
-
-#print axioms rooted
-#print axioms refl
-#print axioms parent_ancestor
-#print axioms trans
-#print axioms comparable
-#print axioms mate_mate
-#print axioms top_mate
-#print axioms arms_sum
-#print axioms decreases
-#print axioms reaches_root
-#print axioms ancestor_dist
-#print axioms top_ge
-#print axioms between_bases
 
 end Root
 end GNRS.Column

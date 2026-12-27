@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripActive
+module
+
+public import Proofs.Combinatorics.GNRSStripActive
 
 /-!
 # An ordered family of reserves in the joint search graph
@@ -8,6 +10,8 @@ roots of the shifted channels. The two channels may have different
 numbers of columns and independent numbers of intermediate rows.
 Only the mesh height must agree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -60,9 +64,5 @@ theorem ordered {w : ℕ} (dis : Disjoint K J) (link : b.linked b' f g)
   obtain ⟨α,β,W,r⟩ := b.linked_across b' e e' dis link
   obtain ⟨p,rev,up,down,h⟩ := r.ordered o o' hw wide
   exact ⟨α ∘ p,β ∘ p,W ∘ p,rev,up,down,h⟩
-
-#print axioms linked
-#print axioms linked_across
-#print axioms ordered
 end ThreeCuts
 end GNRS.Flat

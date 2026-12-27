@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationActive
-import Proofs.Combinatorics.GNRSColumnGeometryGroups
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationActive
+public import Proofs.Combinatorics.GNRSColumnGeometryGroups
 
 /-!
 # Choice of a successful mode at the designated scale
@@ -9,6 +11,8 @@ descending paths make the pair a witness for both secondary groups.
 Use their chosen centers, even if neither endpoint is a center. The
 ordered argument then gives an admitted endpoint or a paid increment.
 -/
+
+@[expose] public section
 
 noncomputable section
 set_option maxRecDepth 4000
@@ -76,8 +80,5 @@ theorem decision (H : Secondary A B S J u v j) (K : Secondary A B T J u v j)
   · exact .inl ⟨a,sign,t,ha⟩
   · exact .inr (.inl ⟨b,sign,t',hb⟩)
   exact .inr (.inr gain)
-
-#print axioms descend_or
-#print axioms decision
 
 end GNRS.Column.Root.Contour.Eligible

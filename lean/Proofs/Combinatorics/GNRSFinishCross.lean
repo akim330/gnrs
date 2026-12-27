@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendNested
+module
+
+public import Proofs.Combinatorics.GNRSBendNested
 
 /-!
 # A crooked transaction contains a cross
@@ -8,6 +10,8 @@ linear order. Since it is not peripheral, there is a mark between its
 ends. The partner of that mark is not between them, by the choice of
 the chord. So these two chords cross.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -70,9 +74,5 @@ theorem Matching.cross (m : Matching M) (np : NoPeripheral M) (ne : M.Nonempty) 
 
 theorem Crooked.cross (h : Crooked M) (ne : M.Nonempty) : Nested M 1 :=
   h.toMatching.cross h.nonperipheral ne
-
-#print axioms nested_one
-#print axioms Matching.cross
-#print axioms Crooked.cross
 
 end GNRS.Bend

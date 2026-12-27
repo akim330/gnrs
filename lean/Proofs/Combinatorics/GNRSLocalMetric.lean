@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLocalEnvelope
+module
+
+public import Proofs.Combinatorics.GNRSLocalEnvelope
 
 /-!
 # Local tight metric after shortening
@@ -8,6 +10,8 @@ potential from (15) makes the envelope strictly increasing along every
 uphill edge. This file compares the induced tight metric with the one
 from the density, and proves the lower bound on each marked pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Patch
@@ -130,21 +134,5 @@ theorem marked_lower {i : ι} (hi : i ∈ I) :
   rw [mul_div_assoc]
   exact (mul_le_mul_of_nonneg_left (A.marked_third hi) A.c₀_pos.le).trans
     (A.dist_bounds _ _).1
-
-#print axioms δ_pos
-#print axioms δ_le
-#print axioms c₀_pos
-#print axioms ell_symm
-#print axioms cost_scale
-#print axioms uphill
-#print axioms ell_bounds
-#print axioms ell_pos
-#print axioms ell_lengths
-#print axioms changed
-#print axioms cost_le
-#print axioms dist_bounds
-#print axioms size_nonneg
-#print axioms marked_third
-#print axioms marked_lower
 
 end GNRS.Trace.Patch

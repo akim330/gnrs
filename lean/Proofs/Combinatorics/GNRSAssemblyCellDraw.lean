@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyPartitions
-import Proofs.Combinatorics.GNRSAssemblyBands
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyPartitions
+public import Proofs.Combinatorics.GNRSAssemblyBands
 
 /-!
 # A finite draw of local cells in the ambient metric
@@ -10,6 +12,8 @@ bands in the distance to the anchors. On that parity, use one partition
 per band at a sixteenth of its lower radius. All cells live on the host,
 so the same draw also controls the weight at points outside the piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -62,8 +66,6 @@ private lemma region_hit {x y : V} {Q : Set V} {J : Finset ℤ} {j : ℤ} (hj : 
   exact ⟨i,all x (by rw [dist_comm]; linarith only [short,hs]),center,
     P.padded center small (fun z hz => all z hz.le),short⟩
 
-#print axioms region_hit
-
 /-- One experiment works simultaneously for every short pair. The
 probability for a given pair loses only the factor two for parity.
 The proof also covers empty hosts and empty anchor sets. -/
@@ -114,7 +116,5 @@ theorem cells {V : Type u} [Fintype V] [MetricSpace V] {α π : ℝ}
   have hit := ball i hiS
   rw [scale] at hit
   exact region_hit hj ha ha' near lo hi (L i) hit
-
-#print axioms cells
 
 end GNRS.Assembly.Core

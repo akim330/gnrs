@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartRound
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRound
 
 /-!
 # Deterministic gluing of component maxima
@@ -11,6 +13,8 @@ At switches either the proposal is available on both sides or a frontier
 margin rules out a win. These one-sided arguments apply separately to
 the two endpoint winners, irrespective of the number of proposals.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -149,15 +153,6 @@ theorem edit (hr : 0 < r) :
     Plane.Edit D.links.metric Prod.snd r F (C.award.new A) (C.award.signal F κ) :=
   C.award.edit A hr (fun _ _ h => (C.support (s := 0) h).2.2.1)
     (C.movement hr hk tiny T.gain) (T.pieces hk tiny)
-
-#print axioms old_to_result
-#print axioms line
-#print axioms cross_le
-#print axioms signal_bound
-#print axioms pieces
-#print axioms edit
 end Tests
 end Round
-#print axioms split_length
-#print axioms line_travel
 end GNRS.Column.Root.Contour.Region

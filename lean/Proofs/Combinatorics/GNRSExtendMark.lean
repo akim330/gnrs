@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtendIntrinsic
-import Proofs.Combinatorics.GNRSExtendJoint
-import Proofs.Combinatorics.GNRSExtendSweep
+module
+
+public import Proofs.Combinatorics.GNRSExtendIntrinsic
+public import Proofs.Combinatorics.GNRSExtendJoint
+public import Proofs.Combinatorics.GNRSExtendSweep
 
 /-!
 # Marked bits in every small cell
@@ -11,6 +13,8 @@ bounded by half the height slack, and marking divides this by another
 `2R`. These bounds on a common bit experiment will pay for correcting
 the preliminary sweep in `lem:loc`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -57,9 +61,5 @@ theorem marks [Fintype ι] (P : Family V ι)
   obtain ⟨h₁, h₂⟩ := hM i x hx y hy
   rw [h₁, h₂]
   exact hd i x hx y hy
-
-#print axioms Marked
-#print axioms mark
-#print axioms marks
 
 end GNRS.Extend

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripFlanks
+module
+
+public import Proofs.Combinatorics.GNRSStripFlanks
 
 /-!
 # Restoring deleted vertices with no attachment to the window
@@ -8,6 +10,8 @@ a restored vertex contributes no new attachment to any removed
 component. It also has no edge to the strip in the torso: such
 an edge would start in D, or be witnessed through D.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -61,11 +65,6 @@ theorem restore [Finite V] : Piece G Q D d (A ∪ (Q \ P)) T X Y F := by
   · exact off _ t _ (u.within m) e.symm
   obtain ⟨z,zs,e⟩ := r.right
   exact off _ t _ (u.deleted (b zs)) e
-
-#print axioms deleted
-#print axioms same
-#print axioms restore_small
-#print axioms restore
 end Piece
 
 namespace Belt
@@ -91,10 +90,5 @@ lemma no_return (M : Belt G S p w h k) (W : Blocks w q) (Z : Finset V) (i : Fin 
   intro y m e
   have z : x ∈ Z := by_contra fun v => h.2 ⟨h.1.1,v⟩
   exact h.1.2 (Finset.mem_filter.mpr ⟨z,h.1.1,y,m,e⟩)
-
-#print axioms pay
-#print axioms paid
-#print axioms saved
-#print axioms no_return
 end Belt
 end GNRS.Strip

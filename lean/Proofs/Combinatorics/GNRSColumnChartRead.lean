@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartBranch
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartBranch
 
 /-!
 # The exact records carried by main and secondary clipping
@@ -9,6 +11,8 @@ It does not depend on the point where the winning comparison was
 made. In the ordered case the old height band is retained and the
 new list of scale corrections starts empty.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -42,9 +46,6 @@ theorem realized (hk : 0 < κ) (tag : Branch R → W') (x : S.Point) :
     · exact cone_value closed interval hm (a ∘ slots.cone) offset τ _ true x
   · refine ⟨.height,Set.mem_insert _ _,rfl,Record.height_allowed _ _,?_⟩
     exact height_value offset τ (M.s M.c) hk low _ x
-
-#print axioms record
-#print axioms realized
 end MainClip
 
 /-- Incorporate the center and the ordered branch's random offset into
@@ -112,10 +113,5 @@ theorem realized (hk : 0 < κ) (tag : Branch R → W') (x : S.Point)
         unfold orderedBase
         ring
     · exact shallow
-
-#print axioms record
-#print axioms realized
 end SecondaryClip
-#print axioms ordered_allowed
-#print axioms ordered_value
 end GNRS.Column.Root.Contour.Region

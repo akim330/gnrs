@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderSpare
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSpare
 
 /-!
 # Consistent orientation throughout a protected nest
@@ -7,6 +9,8 @@ The signs agree for every eligible pair of depths. In particular,
 all choices of radial cuts give complementary sectors, even when
 the two prescribed cuts leave no spare column on the other arc.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,9 +87,6 @@ theorem sectors (ha : 2 ≤ a) (ab : a < b) (bd : b < d) (ne : i ≠ j) :
   exact fun _ _ m _ _ => (l.sheet conn).annular_sum (h.sheet conn) r₀.sheet
     r₀.flip.sheet r₀.loop_eq rfl rfl (o.direction u v conn ha ab bd)
     ((l.sheet conn).inside r₀.top) (r₀.seam_step s) m _
-
-#print axioms direction
-#print axioms sectors
 
 end Oriented
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthCrowding
+module
+
+public import Proofs.Combinatorics.GNRSWidthCrowding
 
 /-!
 # Bounding the total charge on one negative sweep row
@@ -8,6 +10,8 @@ threshold intervals cancels the reciprocal scale in the fee.
 All factors in the resulting bound are independent of the graph,
 the actual marker count and the particular anchor separation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -114,11 +118,5 @@ theorem fee_bound [Fintype V] (S : Station D H R A B π k m M β)
   apply mul_le_mul_of_nonneg_left _ (mul_nonneg pos.le (res.nn _))
   exact row_density S hM hℓ small he ha mean old narrow hv diag hd ratio sweep
     (neg.nested _ pos)
-
-#print axioms density_nonneg
-#print axioms amount_union
-#print axioms row_density
-#print axioms fee_exchange
-#print axioms fee_bound
 
 end GNRS.Width

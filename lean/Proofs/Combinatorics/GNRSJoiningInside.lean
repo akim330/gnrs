@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGluingInside
+module
+
+public import Proofs.Combinatorics.GNRSGluingInside
 
 /-!
 # A ring around a strip inside a compressed cell
@@ -16,6 +18,8 @@ only together with earlier rows. And the parent's blocks on rows between
 r+q and β need not be the blocks of the first child. A vertex of the new
 cell on the parent's block must lie on the first child's column.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,7 +101,4 @@ theorem Inside.wrap_of_conn (w : Inside A a g s e F K l₀) (pos : 0 < q)
     exact (Set.disjoint_left.mp (far j) ⟨.inr ⟨t,by omega,up,h⟩,eq⟩ hC).elim
   rw [stop _ (by omega),show r+(q-1) = r+q-1 by omega]
   exact .inr ⟨r+q,le_rfl,low,.inl (a.U.stop_block (by omega) (by omega) _)⟩
-
-#print axioms Inside.wrap_of_outer
-#print axioms Inside.wrap_of_conn
 end GNRS.Tiles

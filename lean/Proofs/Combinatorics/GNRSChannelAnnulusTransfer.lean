@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusArm
-import Proofs.Combinatorics.GNRSCylinderAvailable
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusArm
+public import Proofs.Combinatorics.GNRSCylinderAvailable
 
 /-!
 # Preserving selected column lists in a restricted channel
@@ -8,6 +10,8 @@ Parts of a radial path may be used in several different host
 graphs. Although the graph and numbering change, the two gates
 and the block alone determine the traversal of a wheel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Available
 open SimpleGraph Set Disc List
@@ -62,12 +66,5 @@ theorem channel_privatePath (hb : 1 ≤ b) (bq : b ≤ q) :
     v.channel.privatePath a b = U.privatePath (u+a) (u+b) := by
   funext i
   rw [privatePath,privatePath,v.channel_stop hb,v.channel_column bq]
-
-#print axioms channel_run
-#print axioms channel_track
-#print axioms channel_leg
-#print axioms channel_stem
-#print axioms channel_column
-#print axioms channel_privatePath
 
 end GNRS.Flat.Channel.Available

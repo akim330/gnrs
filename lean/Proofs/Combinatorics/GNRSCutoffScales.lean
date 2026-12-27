@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSelectedCenters
-import Proofs.Combinatorics.GNRSScaleInduction
+module
+
+public import Proofs.Combinatorics.GNRSSelectedCenters
+public import Proofs.Combinatorics.GNRSScaleInduction
 
 /-!
 # Dyadic cutoff profiles for the scale induction
@@ -9,6 +11,8 @@ the continuous profiles in §6. A real upper bound on the radii cuts out
 a consecutive piece of the original list of levels, as required in §4.
 This holds also for a sparse list and for a cutoff below its first entry.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing
@@ -23,7 +27,7 @@ private lemma scale_strictMono : StrictMono scale :=
 
 /-- Extend the continuous profiles by zero at all unlisted radii.
 Continuity is required in the spatial variable only. -/
-private def realProfile (levels : Finset ℕ) (centers : ℕ → Set X) (b : ℝ) :
+def realProfile (levels : Finset ℕ) (centers : ℕ → Set X) (b : ℝ) :
     ℝ → C(X, ℝ) :=
   Function.extend scale (fun j => if j ∈ levels then
     ⟨cutoff centers b j, continuous_cutoff centers b j⟩ else 0) 0
@@ -96,9 +100,5 @@ theorem Scales.prefix {S : Scales X} {levels : Finset ℕ} (h : S.radii = levels
   · intro r i j _ hj hi _ hij
     exact mem_filter.mpr ⟨hi, (scale_strictMono.monotone hij).trans (mem_filter.mp hj).2⟩
   · rw [Scales.through, h, filter_image]
-
-#print axioms cutoffScales
-#print axioms cutoffScales_profile
-#print axioms Scales.prefix
 
 end GNRS.Changing

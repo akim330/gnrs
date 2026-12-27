@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripMarks
+module
+
+public import Proofs.Combinatorics.GNRSStripMarks
 
 /-!
 # One side of a transaction belt
@@ -8,6 +10,8 @@ outside the active society. Each level-zero cell is the whole
 contiguous block assigned to its selected pin. Reflecting a wing
 reverses both the sequence of blocks and each block individually.
 -/
+
+@[expose] public section
 
 namespace GNRS.Strip
 open SimpleGraph Flat Disc Set
@@ -49,7 +53,7 @@ theorem rim_mem {z} : z ∈ A.rim ↔ ∃ i < w, z ∈ A.cell i 0 := by
 theorem here (hi : i < w) (hr : r ≤ k) : A.cell i r ⊆ A.footprint :=
   A.toMesh.marked hi (Nat.lt_succ_of_le hr)
 
-private theorem inv (hi : i < w) : w-1-i < w := by omega
+theorem inv (hi : i < w) : w-1-i < w := by omega
 
 /-- Reflection keeps the original graph edges. -/
 def flip : Wing G S w k where
@@ -88,9 +92,6 @@ theorem flip_rim : A.flip.rim = A.rim.reverse := by
         List.reverse_append,lt,show w-(r+1) = w-1-r by omega]
       rfl
   simpa only [rim,Nat.sub_self] using partial' w le_rfl
-
-#print axioms flip
-#print axioms flip_rim
 
 end Wing
 end GNRS.Strip

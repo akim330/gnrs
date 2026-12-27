@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagGirth
+module
+
+public import Proofs.Combinatorics.GNRSFlagGirth
 
 /-!
 # Edge bounds in a planar complement
@@ -9,6 +11,8 @@ least six, or at least eight in the presence of a two-coloring.
 Together with the local Euler inequality these prove the familiar
 edge bounds without assuming a planar graph library.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,10 +93,5 @@ theorem bipartite_edges (gc : G.Connected) (color : D.boundary R → Bool)
   omega
 
 end Web
-
-#print axioms flag_bound
-#print axioms Web.sides
-#print axioms Web.edges
-#print axioms Web.bipartite_edges
 
 end GNRS.Vortex.FlagMap

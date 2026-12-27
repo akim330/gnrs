@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridBrambleSplit
+module
+
+public import Proofs.Combinatorics.GNRSGridBrambleSplit
 
 /-!
 # Extracting many mutually linkable paths
@@ -9,6 +11,8 @@ must cover the subfamily met by at least one of them, since the two
 subfamilies intersect across every pair of members. Apply vertex Menger
 separately to each pair.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -85,10 +89,5 @@ theorem extraction (men : Menger.{u}) : Extraction.{u} := by
   rcases separator_covers (X := X) hs hi hj with hc | hc
   · exact (Nat.le_succ k).trans ((hQ i).2.2 _ hc)
   · exact (Nat.le_succ k).trans ((hQ j).2.2 _ hc)
-
-#print axioms Bramble.walk_meets
-#print axioms Bramble.separator_covers
-#print axioms Bramble.transversal_order
-#print axioms extraction
 
 end GNRS.Grid

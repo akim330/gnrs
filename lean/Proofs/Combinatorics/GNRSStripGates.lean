@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripPorts
+module
+
+public import Proofs.Combinatorics.GNRSStripPorts
 
 /-!
 # The exterior graph used to reroute a crossing
@@ -9,6 +11,8 @@ Every exterior connection entirely outside J is consequently
 constant. Gates are the original active pins, with the identity
 connection at the outer end.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -85,14 +89,4 @@ def gates (X : SimpleGraph V) (I : Set V) (n : Fin m → V)
   outer i _ p := nd.injective_get ((t.matchPin i).trans (gate_trivial p))
 
 end Ports
-
-#print axioms leads
-#print axioms gateGraph
-#print axioms gate_le
-#print axioms gate_conn
-#print axioms gate_cut
-#print axioms gate_trivial
-#print axioms gate_away
-#print axioms Ports.outside
-#print axioms Ports.gates
 end GNRS.Strip

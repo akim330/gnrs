@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderWheel
+module
+
+public import Proofs.Combinatorics.GNRSCylinderWheel
 
 /-!
 # Extracting a simple cycle from every row of a cylindrical minor
@@ -8,6 +10,8 @@ a cell can coincide, in which case its simple path can be a
 singleton. Any choice of one point per block retains the column
 order in the full rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,13 +92,5 @@ lemma Traces.disjoint (w : M.Traces r W) (u : M.Traces s U) (hr : r < d) (hs : s
   exact Set.disjoint_left.mp (M.sep r hr s hs i j (.inl ne)) h k
 
 
-#print axioms Traces
-#print axioms trace
-#print axioms Traces.locate
-#print axioms Traces.inside
-#print axioms Traces.disjoint
-
 end Drum
-#print axioms Wheel.before
-#print axioms Wheel.index
 end GNRS.Flat

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleBumps
-import Proofs.Combinatorics.GNRSAssemblyScheduleFrozen
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleBumps
+public import Proofs.Combinatorics.GNRSAssemblyScheduleFrozen
 
 /-!
 # Conditioning on a fresh launch block
@@ -10,6 +12,8 @@ fixed. The newly selected positive slot is therefore affine in each
 individual grid coordinate at that launch. The slope can be read
 from the unscaled noise and divided by the single list constant.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -161,12 +165,4 @@ theorem steep_gap (label : ℤ → V → V) {α t : ℝ}
     exact (mul_le_mul_of_nonneg_left mon (by positivity)).trans amp.1
 
 end Plan
-
-#print axioms noise_fiber
-#print axioms perturb_zero
-#print axioms perturb_lip
-#print axioms Plan.level_fiber
-#print axioms Plan.steep
-#print axioms Plan.steep_launch
-#print axioms Plan.steep_gap
 end GNRS.Assembly.Schedule

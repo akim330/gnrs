@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesBypass
-import Proofs.Combinatorics.GNRSTilesDisk
+module
+
+public import Proofs.Combinatorics.GNRSTilesBypass
+public import Proofs.Combinatorics.GNRSTilesDisk
 
 /-!
 # Biconnectivity of a disk with its perimeter completed
@@ -8,6 +10,8 @@ A corner y-a-z belongs to a simple face. Traversing the rest of
 that face gives a bypass from y to z avoiding a. Connectivity of
 the link chains these bypasses between arbitrary neighbors.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,11 +76,6 @@ theorem single : Biconnected (tile G S L) S := by
 already exist. -/
 theorem original (boundary : ∀ x y, Border L x y → G.Adj x y) : Biconnected G S :=
   (single D).mono (fun _ _ _ _ e => e.elim And.left (fun h => boundary _ _ h.2))
-
-#print axioms connected
-#print axioms corner
-#print axioms single
-#print axioms original
 
 end Biconnected
 end GNRS.Tiles

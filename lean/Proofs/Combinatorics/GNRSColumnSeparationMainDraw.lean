@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationMainLaw
-import Proofs.Combinatorics.GNRSColumnChartConstants
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationMainLaw
+public import Proofs.Combinatorics.GNRSColumnChartConstants
 
 /-!
 # The main law with exposed coins and offsets
@@ -9,6 +11,8 @@ coin table. This file gives the uniform estimates conditional on all
 these choices, including the finite cylinder sufficient for success in
 either ordering of the pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,10 +76,5 @@ theorem mainDraw_success (k : (Z.broad h).Levels) (E : D.Eligible F r x y)
   have off : c L = false := by simpa [pick,ne.symm] using hc L (by simp)
   apply Draw.every_map
   exact fun a => (Z.mainRun h (j false) c).pays a k E hx pad flat other no on off rfl
-
-#print axioms mainDraw
-#print axioms mainDraw_valid
-#print axioms mainDraw_bound
-#print axioms mainDraw_success
 
 end GNRS.Column.Root.Contour.Stage

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Arrays with an edge-minimal linkage
@@ -8,6 +10,8 @@ connected sets and the excluded grid theorem*, uses critical edges to
 order repeated contacts. A column that is not selected may still
 share edges with the linkage, so we keep the full family of columns.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -45,9 +49,4 @@ def TightSelection : Prop :=
 def TightRouting : Prop :=
   ∀ n : ℕ, 0 < n → ∃ r d : ℕ, 0 < r ∧ 0 < d ∧
     ∀ {V : Type u} [Fintype V] {G : SimpleGraph V}, TightArray G r d → Nonempty (Model G n)
-
-#print axioms Critical
-#print axioms TightArray
-#print axioms TightSelection
-#print axioms TightRouting
 end GNRS.Grid

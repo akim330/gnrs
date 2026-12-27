@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusJoin
-import Proofs.Combinatorics.GNRSChannelAnnulusAssign
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusJoin
+public import Proofs.Combinatorics.GNRSChannelAnnulusAssign
 
 /-!
 # Preserving specified bar paths in the marked belt
@@ -8,6 +10,8 @@ Using the original bar lists, rather than selecting arbitrary paths
 inside connected reserves, preserves any prescribed radial portions
 at the two ends. Beyond the selected range the list can be empty.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Disc Set Strip
@@ -60,8 +64,5 @@ theorem Bars.belt (bars : Bars G S R u v P) {A B : Wing G S w k}
       m.pin true = A.pin ∧ m.pin false = B.pin ∧ ∀ i : Fin w, m.bar i.val = P i := by
   have h := bars.join dis rim top bot
   exact ⟨h.belt room,h.marks room,rfl,rfl,rfl,rfl,total_at P⟩
-
-#print axioms Bars.join
-#print axioms Bars.belt
 
 end GNRS.Flat.Channel

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteLayers
+module
+
+public import Proofs.Combinatorics.GNRSRouteLayers
 
 /-!
 # Passing through a radial collar
@@ -14,6 +16,8 @@ entrance, a return must be to the same inside neighbor. Thus there
 is a connection in the original reserve up to the designated
 entrance using no other outside vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,14 +92,6 @@ lemma cross [NeZero m] (hx : x ∈ J) (p : Via H B (f a) x) :
   rw [D.index_port]
   exact ⟨rfl,c,h⟩
 
-
-#print axioms Gates
-#print axioms trace
-#print axioms step
-#print axioms reach
-#print axioms index
-#print axioms index_port
-#print axioms cross
 
 end Gates
 end GNRS.Route

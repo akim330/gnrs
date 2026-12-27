@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSeam
+module
+
+public import Proofs.Combinatorics.GNRSDepthSeam
 
 /-!
 # A polygonal surface on the labels of the original graph
@@ -9,6 +11,8 @@ the original labels. The exposed sides are exactly those of the
 prescribed cyclic holes, without any ghost vertices on the holes.
 No consistent orientation of the mesh is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -84,17 +88,6 @@ theorem together :
   rintro ⟨⟨x,y⟩,⟨h,k⟩,e⟩
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
   exact ⟨A.open_iff.mpr h,(Promote.at_border A.injective).mpr k⟩
-
-#print axioms Rim
-#print axioms rim_one
-#print axioms Surface
-#print axioms Edge
-#print axioms open_iff
-#print axioms listed
-#print axioms first
-#print axioms last
-#print axioms shared
-#print axioms together
 
 end Surface
 end GNRS.Depth

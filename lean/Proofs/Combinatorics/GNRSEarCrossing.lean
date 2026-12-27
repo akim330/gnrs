@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarPattern
+module
+
+public import Proofs.Combinatorics.GNRSEarPattern
 
 /-!
 # A transverse path through nested rim intervals
@@ -8,6 +10,8 @@ certifies a crooked transaction. The two cuts precede the ends of
 the transverse path. Each of the other paths is a witness for both
 of its open arcs, and conversely.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -58,7 +62,4 @@ theorem crossing [Fintype I] [Nonempty I] (nd : L.Nodup)
   rintro (_|j)
   · exact ⟨_,t i (path i).right,(ord i).turn.turn.front⟩
   exact ⟨_,d special.left,(ord j).turn.turn.turn.front⟩
-
-#print axioms Crooked.thin
-#print axioms crossing
 end GNRS.Ear

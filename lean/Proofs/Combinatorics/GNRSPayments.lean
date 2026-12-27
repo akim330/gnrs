@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEdgeWalks
-import Proofs.Combinatorics.GNRSDirected
+module
+
+public import Proofs.Combinatorics.GNRSEdgeWalks
+public import Proofs.Combinatorics.GNRSDirected
 
 /-!
 # The two nonnegative costs on the same traced paths
@@ -10,6 +12,8 @@ additional path representation is necessary. An exact linear combination
 of its two functionals removes the extra reward. This keeps the same
 admissible subwalks, including all interior turns.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -172,17 +176,6 @@ theorem payments (dir : Bool) (f : C(X, ℝ)) {v w : V} (p : G.Walk v w) :
       rw [sub_zero, hl, Signed.cost_cons]
     · rw [Data.payment_join, hc, Signed.cost_cons, N.price_eq]
       exact congrArg (· + _) (N.payment_arc dir v u e _ _ f)
-
-#print axioms GNRS.Trace.Data.payment_join
-#print axioms GNRS.Trace.Data.payment_stop
-#print axioms tariff_bounds
-#print axioms price_eq
-#print axioms payment_arc
-#print axioms payment_bound
-#print axioms payment_one
-#print axioms measured
-#print axioms measured_param
-#print axioms payments
 
 end Network
 end GNRS.Trace

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripProtectedRows
+module
+
+public import Proofs.Combinatorics.GNRSStripProtectedRows
 
 /-!
 # Every marked wheel contact is on an appropriate leg
@@ -7,6 +9,8 @@ On a common wheel the contact can lie on either end of the
 marked bar. With distinct channels it must lie on the leg of
 the current wheel, as the two radial bands are disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -78,9 +82,4 @@ theorem BetweenWheels.receives {W₀ : Fin w → Set V}
   have m := (Approach.trace_on (u.traces j)).2.2 ⟨contact,.inr live⟩
   exact ⟨_,_,_,_,_,lower,Approach.tail z g lo hi j on
     (m.resolve_left (fun h => Set.disjoint_right.mp dis live (up j h)))⟩
-
-#print axioms Approach.bar_contact
-#print axioms Approach.tail
-#print axioms OnWheel.receives
-#print axioms BetweenWheels.receives
 end GNRS.Strip

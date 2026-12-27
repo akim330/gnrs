@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteRooted
+module
+
+public import Proofs.Combinatorics.GNRSRouteRooted
 
 /-!
 # Choosing the graph for rerouting
@@ -8,6 +10,8 @@ the original rim keep just its own connected path to the gate
 and one chosen edge into the layer region. Extra chords, even
 between two private paths, cannot change the order of the gates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,19 +123,5 @@ lemma separate (a : A ⊆ J \ I) (b : B ⊆ J \ I) (ne : i ≠ j) (h : Disjoint 
   · exact u.free _ q (.inr (a p).1)
   exact Set.disjoint_left.mp h p q
 
-#print axioms graph
-#print axioms sub
-#print axioms off
-#print axioms unique
-#print axioms border
-#print axioms cut
-#print axioms stay
-#print axioms trace
-#print axioms gates
-#print axioms inner
-#print axioms spoke
-#print axioms separate
-
 end Guide
-#print axioms Guide
 end GNRS.Route

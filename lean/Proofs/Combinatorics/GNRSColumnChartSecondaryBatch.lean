@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartRound
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRound
 
 /-!
 # Kept secondary groups on the entire column space
@@ -8,6 +10,8 @@ group. When this branch wins, its chart starts with an empty correction
 history. Every active group independently records its eligible identifier,
 allowing different old charts at distant points in the same component.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,14 +94,4 @@ lemma sign (x : R.Index × ℝ) :
 
 def valid (le : s ≤ r) : Valid D κ s true ((M.award hk a).new A) :=
   (M.round hk a).valid le
-
-#print axioms support_eq
-#print axioms round
-#print axioms agrees
-#print axioms award
-#print axioms allowed
-#print axioms inside
-#print axioms support
-#print axioms sign
-#print axioms valid
 end GNRS.Column.Root.Contour.Region.SecondaryBatch

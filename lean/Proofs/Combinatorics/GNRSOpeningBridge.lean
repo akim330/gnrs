@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningRing
-import Proofs.Combinatorics.GNRSGluingSystem
+module
+
+public import Proofs.Combinatorics.GNRSOpeningRing
+public import Proofs.Combinatorics.GNRSGluingSystem
 
 /-!
 # The surface with two openings
@@ -9,6 +11,8 @@ longer strip, which ends on row b. Glue it to the surface that reaches
 row b. The one opening becomes two, and the new circuits are the far
 circuits of the two rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -166,10 +170,4 @@ theorem opened {S : Set V} {q e : ℕ} {f : Fin q → List V} {i : Fin q}
     (B'.reindex swap).reorder (y.same_out.two y.same_in _),eq⟩
 
 end Crest
-
-#print axioms Crest.strip
-#print axioms Crest.same_in
-#print axioms Crest.same_out
-#print axioms Crest.mid_core
-#print axioms Crest.opened
 end GNRS.Tiles

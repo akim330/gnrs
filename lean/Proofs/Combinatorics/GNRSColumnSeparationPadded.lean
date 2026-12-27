@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationKeys
-import Proofs.Combinatorics.GNRSColumnStage
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationKeys
+public import Proofs.Combinatorics.GNRSColumnStage
 
 /-!
 # Joint probability of the four radial padding conditions
@@ -9,6 +11,8 @@ radial functions are computed before exposing the offsets. The same
 two offsets can be used everywhere because only four scalar boundary
 tests matter to this pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,8 +83,5 @@ theorem padded_chance (hn : 10000 ≤ n) :
   linarith only [whole]
 
 end Stage
-
-#print axioms Region.radial_bad
-#print axioms Stage.padded_chance
 
 end GNRS.Column.Root.Contour

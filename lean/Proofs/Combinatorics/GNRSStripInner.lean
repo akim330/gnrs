@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripOutput
+module
+
+public import Proofs.Combinatorics.GNRSStripOutput
 
 /-!
 # Every strictly internal bar starts on the retained upper arc
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSStripOutput
 This permits preservation of an arbitrary prescribed number of
 middle bars when the stable side paths are chosen.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -56,8 +60,4 @@ lemma Label.inner (z : Label m l i j r d) (lo : i < t) (hi : t < j) :
   rw [z.a,z.b] at e
   rw [z.c,z.low] at f
   exact ⟨mid true e,List.mem_reverse.mp (mid false f)⟩
-
-#print axioms no_reverse
-#print axioms between_mem
-#print axioms Label.inner
 end GNRS.Strip

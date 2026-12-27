@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingArch
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingArch
 
 /-!
 # Expanding wheel intervals give disjoint paths
@@ -8,6 +10,8 @@ A point on both paths would lie in the same old base cell on
 the same row. Its column rules out either later flank and its
 row rules out the later crossing arc.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Strip
@@ -93,13 +97,6 @@ theorem clear (hr : r < d) (hs : s ≤ d) {i}
   · exact lo.not_ge l
   · exact hi.not_ge u
   exact Set.disjoint_left.mp (U.clear (a+r) (by have := h.room; omega) i _ (h.depth hs)) hz rim
-
-#print axioms incl
-#print axioms order
-#print axioms depth
-#print axioms place
-#print axioms before
-#print axioms clear
 
 end Fan
 end GNRS.Flat.Channel

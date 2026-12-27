@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthReach
+module
+
+public import Proofs.Combinatorics.GNRSDepthReach
 
 /-!
 # Incidence conditions for the retained host
@@ -8,6 +10,8 @@ accounted for by the supplied site list of its pole. When there is
 at least one pole, a total home map is obtained by assigning the
 remaining ordinary vertices any pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,14 +76,6 @@ theorem site_injective (i : Fin P.q) : Function.Injective (P.site i) := by
   have h := P.exactSite (P.site i c)
   rw [P.owner] at h
   exact h.unique eq rfl
-
-#print axioms home
-#print axioms home_eq
-#print axioms assigned
-#print axioms used
-#print axioms parts_edge
-#print axioms parts
-#print axioms site_injective
 
 end Trim
 end Patch

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderColumn
+module
+
+public import Proofs.Combinatorics.GNRSCylinderColumn
 
 /-!
 # One round of moves in one row of a channel
@@ -9,6 +11,8 @@ radial path of column h up to but excluding the gate on the next row.
 A trip concatenates such layers in consecutive rows. Its last gate is
 the only vertex added on the final wheel.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -242,23 +246,5 @@ theorem reserve_dis (mc : ∀ t, C t ≤ C (t+1)) (md : ∀ t, D t ≤ D (t+1)) 
     exact Set.disjoint_left.mp (layer_dis U o (by omega) (mc t) (md t)
       (apart t).1 (apart t).2) m w
   exact Set.disjoint_left.mp (layer_rows U o (by omega) (by omega) (by omega)) m w
-
-#print axioms wrap_next
-#print axioms wrap_clock
-#print axioms wrap_ne
-#print axioms layer_section
-#print axioms layer_conn
-#print axioms layer_sub
-#print axioms layer_rim
-#print axioms layer_rows
-#print axioms layer_dis
-#print axioms trip_enter
-#print axioms trip_conn
-#print axioms reserve_conn
-#print axioms trip_rim
-#print axioms reserve_rim
-#print axioms reserve_band
-#print axioms reserve_start
-#print axioms reserve_dis
 
 end GNRS.Rotate

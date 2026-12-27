@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLiftDepth
+module
+
+public import Proofs.Combinatorics.GNRSDepthLiftDepth
 
 /-!
 # Flaps and adhesions under enlargement of the vertex set
@@ -8,6 +10,8 @@ flap meeting a genuine label is the image of a unique original
 flap. The rims also correspond, even for a bag that contains
 extra vertices. Restrict the completed host after the relabeling.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,13 +79,6 @@ theorem adhesion :
 
 theorem clique (h : H.IsClique (η '' C)) : (H.comap η).IsClique C :=
   fun _ m _ k ne => h (Set.mem_image_of_mem η m) (Set.mem_image_of_mem η k) (η.injective.ne ne)
-
-#print axioms good
-#print axioms flap
-#print axioms original
-#print axioms reflect
-#print axioms adhesion
-#print axioms clique
 
 end Transport
 end GNRS.Depth

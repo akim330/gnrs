@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderUsable
+module
+
+public import Proofs.Combinatorics.GNRSCylinderUsable
 
 /-!
 # Prescribed gates and separated layers for two chosen circuits
@@ -8,6 +10,8 @@ transaction is tested. The first a-1 layers are reserved
 for rerouting. The paths beginning at the gates on a use
 none of these layers.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,12 +97,6 @@ theorem rooted {k : ℕ} (ha : 2*k+2 < a) (ab : a < b) (bd : b ≤ d) (kn : 2*k+
   obtain ⟨g,w⟩ := o.screen u v (by omega) ab bd ha kn
   have : NeZero n := ⟨by omega⟩
   exact w.rooted (h.band g.sub (fun _ _ => g.off)) big le_rfl m
-
-#print axioms short
-#print axioms long
-#print axioms guide
-#print axioms screen
-#print axioms rooted
 
 end Oriented
 end GNRS.Flat

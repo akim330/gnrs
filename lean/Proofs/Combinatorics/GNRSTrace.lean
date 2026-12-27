@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSArclength
+module
+
+public import Proofs.Combinatorics.GNRSArclength
 
 /-!
 # Concatenation and replacement of subwalks
@@ -8,6 +10,8 @@ walk. Equality of these data suffices to perform replacement in the scale
 induction. A separate parametrization will witness all splits of a walk
 at arbitrary interior times, including times inside a single edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace

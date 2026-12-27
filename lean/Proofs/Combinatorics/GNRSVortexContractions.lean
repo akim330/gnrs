@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexNoInterlace
+module
+
+public import Proofs.Combinatorics.GNRSVortexNoInterlace
 
 /-!
 # Contracting only edges of designated regions
@@ -9,6 +11,8 @@ the new places coarsen the old places. Maximality forces all edges
 of U to have their ends in a common new place, even if some are
 not themselves used in the contraction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap.Plane
@@ -63,9 +67,5 @@ theorem cluster (hc : (G.induce A).Connected) {i j : I} (hi : D.tail i ∈ A)
     (hj : D.tail j ∈ A) : D.place R i = D.place R j := by
   obtain ⟨q⟩ := hc ⟨D.tail i, hi⟩ ⟨D.tail j, hj⟩
   exact p.transport joined q rfl rfl
-
-#print axioms fill
-#print axioms transport
-#print axioms cluster
 
 end GNRS.Vortex.FlagMap.Plane

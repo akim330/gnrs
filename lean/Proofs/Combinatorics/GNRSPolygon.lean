@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
-import Mathlib.Order.Preorder.Finite
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
+public import Mathlib.Order.Preorder.Finite
 
 /-!
 # Triangles from an ordered family of noncrossing edges
@@ -10,6 +12,8 @@ on ordered pairs of positions. In a maximal family, the extreme
 neighbors of any position themselves form a chord. The resulting
 triangles cover every chord and will be the bags of a decomposition.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,23 +133,6 @@ lemma extreme (lt : i < j) (e : (i,j) ∈ T.D) : T.hi i = j ∨ T.lo j = i := by
   rcases (T.lo_le e).eq_or_lt with f | f
   · exact .inr f
   exact (T.max.1 f lt h (T.lo_chord j) (T.hi_chord i)).elim
-
-#print axioms _root_.GNRS.Polygon.complete
-#print axioms add
-#print axioms narrow
-#print axioms wrap
-#print axioms mem_prev
-#print axioms mem_after
-#print axioms lo_chord
-#print axioms hi_chord
-#print axioms lo_le
-#print axioms le_hi
-#print axioms lo_self
-#print axioms self_hi
-#print axioms lo_lt
-#print axioms lt_hi
-#print axioms bridge
-#print axioms extreme
 
 end Complete
 end GNRS.Polygon

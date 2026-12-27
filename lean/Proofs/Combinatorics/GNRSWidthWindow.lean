@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthCopy
+module
+
+public import Proofs.Combinatorics.GNRSWidthCopy
 
 /-!
 # Mass on both sides of a threshold inside one station interval
@@ -9,6 +11,8 @@ specific station pattern. Each side of that split has mass at
 least `g`. Including one more column in the station gives the
 two-column estimate with the same argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -140,12 +144,5 @@ theorem Gap.inactive (gap : Gap L X x g) (ch : Chain L (insert x X)) :
         exact (exist ⟨y, hy, lt⟩).elim)
       simp [slice, win, off]
     · simpa using nn
-
-#print axioms Gap
-#print axioms slice_nonneg
-#print axioms active_window
-#print axioms inactive_window
-#print axioms Gap.active
-#print axioms Gap.inactive
 
 end GNRS.Width

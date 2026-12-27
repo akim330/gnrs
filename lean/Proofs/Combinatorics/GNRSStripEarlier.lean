@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripApex
+module
+
+public import Proofs.Combinatorics.GNRSStripApex
 
 /-!
 # Restoring a vertex charged to the first strip
@@ -8,6 +10,8 @@ gaps already gives the restoration witness. Its two endpoints
 lie on the near rims of the two collars. No other vertex enters
 either collar, so every vertex lies in both gate societies.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -56,10 +60,6 @@ lemma away {v : V} (m : v ∈ K) (off : y ∉ K) (seen : v ∈ nodes P) : v = x 
     (.inl m)
 
 end Earlier
-#print axioms Earlier
-#print axioms Earlier.reverse
-#print axioms Earlier.conn
-#print axioms Earlier.away
 end GNRS.Strip
 
 namespace GNRS.Flat.Halo
@@ -100,8 +100,4 @@ theorem earlier_witness (dis : Disjoint K J)
     ⟨x,p.path.start,l.to_gate left p.first⟩,⟨y,p.path.finish,j.to_gate right p.last⟩⟩
   intro v m
   exact or_iff_not_imp_left.mpr fun ne d => ne (p.paid.subset ⟨m,d⟩)
-
-#print axioms to_gate
-#print axioms earlier_inside
-#print axioms earlier_witness
 end GNRS.Flat.Halo

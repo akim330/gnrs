@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderCrossing
-import Proofs.Combinatorics.GNRSTilesActive
+module
+
+public import Proofs.Combinatorics.GNRSCylinderCrossing
+public import Proofs.Combinatorics.GNRSTilesActive
 
 /-!
 # The annulus is an actual part of the deeper exterior
@@ -9,6 +11,8 @@ without any virtual edges. Its adjacency is exactly the
 intersection of the first disk including its circuit with the
 second exterior including its circuit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -63,12 +67,6 @@ lemma annulus_actual (sep : Disjoint (nodes L) (nodes M)) :
   intro x y e
   have b := ((l.annulus_edge conn h sep).mp e).2
   exact ⟨b,h.before b,h.before b.symm⟩
-
-#print axioms strict_off
-#print axioms not_closed
-#print axioms annulus_edge
-#print axioms zone_eq
-#print axioms annulus_actual
 
 end Halo
 end GNRS.Flat

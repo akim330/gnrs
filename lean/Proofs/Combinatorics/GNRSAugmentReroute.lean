@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentRerouteTrack
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Proofs.Combinatorics.GNRSAugmentRerouteTrack
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # A disjoint arm for a majority-equivalent linkage
@@ -16,6 +18,8 @@ If an arm with unused start meets the minimizing linkage, a splice at
 first contact strictly lowers the sum. The chosen arm is consequently
 disjoint in its entirety. This proof uses no finiteness of the graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -146,13 +150,5 @@ theorem reroute [Fintype I] [Fintype J]
   obtain ⟨j,hj⟩ := D.unused R size
   exact ⟨_,_,_,j,D.pairs,fun i => (D.t i).fixed,fun i => (D.t i).diff,
     fun i => (D.t i).sub,fun i => (D.avoids R least hj).symm.mono_left (D.occupied i)⟩
-
-#print axioms Reroute.available
-#print axioms Reroute.Family.occupied
-#print axioms Reroute.Family.pairs
-#print axioms Reroute.Family.unused
-#print axioms Reroute.Family.replace
-#print axioms Reroute.Family.avoids
-#print axioms reroute
 
 end GNRS.Augment

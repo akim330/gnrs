@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationNarrow
-import Proofs.Combinatorics.GNRSColumnGeometryBatch
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationNarrow
+public import Proofs.Combinatorics.GNRSColumnGeometryBatch
 
 /-!
 # The actual secondary batch on the designated coin event
@@ -8,6 +10,8 @@ Turn on the admitted seed's coin and turn off every other incident
 coin at the partner. No condition on other coins at the seed is
 required. Both conclusions are uniform in all noise values.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -46,8 +50,5 @@ theorem secondary_untouched (hx : (point R x).2 ∈ I) (hy : (point R y).2 ∈ J
       (F 1) (1/10^106) (point R y) = (F 1).field (point R y) :=
   (c.batch σ coins hm draw indep).untouched a hy
     (fun b => c.isolated σ hx hy here far chosen mem coins off b.1 b.2)
-
-#print axioms secondary_moved
-#print axioms secondary_untouched
 
 end GNRS.Column.Root.Contour.Secondary.Component

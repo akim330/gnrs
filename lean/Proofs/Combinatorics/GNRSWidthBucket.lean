@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthIndependent
+module
+
+public import Proofs.Combinatorics.GNRSWidthIndependent
 
 /-!
 # Positive station patterns
@@ -9,6 +11,8 @@ so the pattern type stays small too. Ignore all classes of zero
 total mass. On a threshold chain the remaining classes are exactly
 the open intervals between successive station levels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,15 +102,6 @@ theorem draw_integral (k : Key L X) (f : L.Ω → ℝ) :
   apply sum_congr rfl
   intro i _
   rw [← mul_assoc, mul_div_cancel₀ _ (pos L X k).ne']
-
-#print axioms tag_eq
-#print axioms mem
-#print axioms nonempty
-#print axioms pos
-#print axioms same
-#print axioms grouped
-#print axioms draw
-#print axioms draw_integral
 
 end Bucket
 end GNRS.Width

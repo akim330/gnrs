@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripArea
+module
+
+public import Proofs.Combinatorics.GNRSStripArea
 
 /-!
 # Keeping witnesses on both sides of the chosen window
@@ -9,6 +11,8 @@ chosen window has earlier and later witnesses. Five earlier
 witnesses allow three distinct path tests and their intervening
 guards, even when the two banks use the same wheel.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,8 +89,5 @@ lemma filter (M : Belt G S p w h k) (W : Blocks w n) (Z : Finset V) :
   obtain ⟨j,h,l⟩ := (spec z m t).2
   obtain ⟨u,v⟩ := (Finset.mem_filter.mp h).2
   exact ⟨_,u,v,l⟩
-
-#print axioms Flanked
-#print axioms filter
 end Belt
 end GNRS.Strip

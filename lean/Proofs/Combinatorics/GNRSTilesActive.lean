@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesCutSystem
+module
+
+public import Proofs.Combinatorics.GNRSTilesCutSystem
 
 /-!
 # One protected active society
@@ -7,6 +9,8 @@ M is the rim on the bare surface, L is the rim nearest to the
 remaining society. The annulus graph has no virtual edges. All
 channel and halo statements use the actual internal cell graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -29,7 +33,5 @@ structure Active (E : SimpleGraph V) (T Z : Set V) (M : List V) (n d : ℕ) wher
   sub : K ⊆ T
   real : P ≤ internal E T
   casing : Casing (internal E T) P Z K (nodes L)
-
-#print axioms Active
 
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnRobust
+module
+
+public import Proofs.Combinatorics.GNRSColumnRobust
 
 /-!
 # Finding edges for the two connectivity inductions
@@ -13,6 +15,8 @@ The analogous two-connected argument can keep one endpoint fixed.
 We use it to preserve all designated vertices while constructing
 rooted minor models.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -166,13 +170,4 @@ theorem contractible_at (two : Robust G S 2) (size : 2 ≤ S.ncard) (hx : x ∈ 
     rw [show S \ {x,d} = S \ {d,x} by ext; simp; tauto]
     exact cut
   exact (ncard_lt_ncard lt).not_ge (smallest _ mem)
-
-#print axioms CutSide.shrink
-#print axioms cut_away_edge
-#print axioms neighbor_on
-#print axioms third_vertex
-#print axioms cut_exists
-#print axioms Robust.delete_pair
-#print axioms contractible_edge
-#print axioms contractible_at
 end GNRS.Column

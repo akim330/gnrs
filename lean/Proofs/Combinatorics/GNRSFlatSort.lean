@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatMesh
-import Proofs.Combinatorics.GNRSBendES
+module
+
+public import Proofs.Combinatorics.GNRSFlatMesh
+public import Proofs.Combinatorics.GNRSBendES
 
 /-!
 # Ordered selections of jump endpoints
@@ -9,6 +11,8 @@ selections, breaking ties in opposite orders, give a strictly monotone
 or a constant subsequence. For projected jump intervals we use the
 usual greedy interval packing argument, retaining the original indices.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 
@@ -126,8 +130,5 @@ theorem pack_intervals (L R : α → ℕ) (S : Finset α) {b : ℕ} (hb : 0 < b)
           exact lt_of_not_ge (Finset.mem_filter.mp (h j)).2
         | succ i => simpa only [Fin.cons_succ] using sep i j (Fin.succ_lt_succ_iff.mp ij)
     exact .inr ⟨z,T,tv.trans sub,bd,hi⟩
-
-#print axioms sort3
-#print axioms pack_intervals
 
 end GNRS.Flat.Mesh

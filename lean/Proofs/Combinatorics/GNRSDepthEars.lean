@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthBanks
+module
+
+public import Proofs.Combinatorics.GNRSDepthBanks
 
 /-!
 # Assembly of a cylindrical rendition on a surface
@@ -8,6 +10,8 @@ The exposed final rim can be used directly with nested minimum
 separations. A graph edge shared by two banks is still present on
 its original labels, even if it is an interior chord in both.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -57,8 +61,5 @@ theorem Rendition.assemble [Finite V] (r : Rendition G k S L)
     rcases cut.on_side hx hy e with h|h
     · exact .inl (C.kept x y ((sides x y).mpr (.inr (Polygons.actual disk h.1 h.2 e))))
     exact C.edges x h.1 y h.2 e
-
-#print axioms Assembled
-#print axioms Rendition.assemble
 
 end GNRS.Ear

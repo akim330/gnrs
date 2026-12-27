@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthGrowth
+module
+
+public import Proofs.Combinatorics.GNRSWidthGrowth
 
 /-!
 # A single choice of width parameters
@@ -8,6 +10,8 @@ simultaneously for both schedules. The free parameter `γ` is the
 mandatory comparison threshold. No size or diameter of a concrete
 graph occurs here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,8 +101,5 @@ theorem setup (k m reserve : ℕ) {M β γ : ℝ} (hM : 1 ≤ M) (hb : 0 < β) (
     rw [eq, ← mul_div_assoc, ← mul_div_assoc, ← mul_div_assoc, div_le_iff₀ npos, one_mul]
     unfold N
     linarith only [paid]
-
-#print axioms Setup
-#print axioms setup
 
 end GNRS.Width

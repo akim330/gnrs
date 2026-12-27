@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatCylinder
-import Proofs.Combinatorics.GNRSFlatRays
+module
+
+public import Proofs.Combinatorics.GNRSFlatCylinder
+public import Proofs.Combinatorics.GNRSFlatRays
 
 /-!
 # Flat disk extraction from a controlled square minor
@@ -13,6 +15,8 @@ rays from the core to obtain the cylindrical model. The original grid
 coordinates certify control of low-order separations in the original
 graph, before any deletions.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph
@@ -49,8 +53,5 @@ theorem extraction : Extraction.{u} := by
     old A B sep (lt_of_lt_of_le small (le_max_left _ _)) right
   obtain ⟨Z,D,p,g,bound,disk,model⟩ := force avoid ((le_max_right _ _).trans large) P keep
   exact ⟨Z,D,p,g,G,bound,disk,max 4 r,le_max_right _ _,model⟩
-
-#print axioms at_size
-#print axioms extraction
 
 end GNRS.Flat

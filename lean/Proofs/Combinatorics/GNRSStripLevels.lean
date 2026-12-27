@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSStripFar
-import Proofs.Combinatorics.GNRSStripCore
-import Proofs.Combinatorics.GNRSCylinderHost
+module
+
+public import Proofs.Combinatorics.GNRSStripFar
+public import Proofs.Combinatorics.GNRSStripCore
+public import Proofs.Combinatorics.GNRSCylinderHost
 
 /-!
 # Levels reserved for a two-wheel search
@@ -10,6 +12,8 @@ active rim, and retain another q levels for the mesh. The
 last cut at a+c+q+1 admits all these edges. The first radial
 step precedes the root used by the strip argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -81,15 +85,5 @@ lemma launch_space : U.band a 1 ⊆ b.active.society := by
 theorem excludes (no : Depth.Surface.NoBiclique G Z k) :
     ¬ Problem.Minor (completeGraph (Fin (k+k))) b.host :=
   b.high.envelope_excludes b.nest b.mid (by have := b.pos; omega) (by omega) b.depth no
-
-#print axioms host
-#print axioms available
-#print axioms large
-#print axioms advance
-#print axioms inside
-#print axioms launch_space
-#print axioms excludes
 end ThreeCuts
-#print axioms ThreeCuts
-#print axioms Nest.three
 end GNRS.Flat

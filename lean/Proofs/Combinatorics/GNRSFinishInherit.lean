@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSLiftTail
-import Proofs.Combinatorics.GNRSGrowCarry
-import Proofs.Combinatorics.GNRSFinishBase
+module
+
+public import Proofs.Combinatorics.GNRSLiftTail
+public import Proofs.Combinatorics.GNRSGrowCarry
+public import Proofs.Combinatorics.GNRSFinishBase
 
 /-!
 # A child inherits the bounds of its parent
@@ -12,6 +14,8 @@ returned to the old graph by the compression and extended along the
 columns of the parent to the parent's gates. The columns keep their
 cyclic order, so the same pattern appears there. No rotation is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,10 +101,5 @@ theorem Inside.nested (h : Inside a a' f r₀ e F K l) (p : Press (internal E T)
     (cut : a.Cuts D) (o : Oriented a.U e l) (ed : e + s ≤ d) (hs : 0 < s) (hn : 0 < n')
     {q : ℕ} (free : a.Free s (Nested · q)) : a'.Free s (Nested · q) :=
   h.free p cut o ed hs hn (fun _ _ _ ride q => ride.nested q) free
-
-#print axioms Inside.pushed
-#print axioms Inside.free
-#print axioms Inside.thick
-#print axioms Inside.nested
 
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLiftOwner
+module
+
+public import Proofs.Combinatorics.GNRSLiftOwner
 
 /-!
 # Lifting triangle-free models through order-three compressions
@@ -9,6 +11,8 @@ assigned components. For an adjacency between two branches the
 last edge at the opposite attachment witnesses adjacency in the
 uncompressed graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,12 +77,6 @@ theorem exact_on_kept (i : I) : territory F G D K B i ∩ K = B i := by
   exact ⟨fun h => h.1.resolve_right (fun a => a.1.2 h.2),
     fun h => ⟨.inl h,M.inside i h⟩⟩
 
-
-#print axioms follow
-#print axioms connected
-#print axioms adjacency
-#print axioms lift
-#print axioms exact_on_kept
 
 end Model
 end GNRS.Lift

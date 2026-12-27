@@ -1,6 +1,8 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # A finite bound for transporting separation across small intersections
@@ -10,6 +12,8 @@ Here we check the numerical implications, starting with the inequalities at
 one retirement. No existence of cut laws or of a graph embedding is assumed
 to follow from these inequalities alone.
 -/
+
+@[expose] public section
 
 namespace GNRS
 
@@ -159,8 +163,3 @@ theorem combine_bounds {d a b E F B C : ℝ} (hB : 0 ≤ B)
   linarith only [viaBag, both, mul_le_mul_of_nonneg_left both hB]
 
 end GNRS
-
-#print axioms GNRS.protected_of_length
-#print axioms GNRS.retirement_bound
-#print axioms GNRS.separator_bound
-#print axioms GNRS.combine_bounds

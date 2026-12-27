@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesAttachAll
-import Proofs.Combinatorics.GNRSTilesIndexedJoin
+module
+
+public import Proofs.Combinatorics.GNRSTilesAttachAll
+public import Proofs.Combinatorics.GNRSTilesIndexedJoin
 
 /-!
 # Locating just the new holes after a surgery
@@ -8,6 +10,8 @@ The old complementary summand is untouched. Extend each piece
 of data on a new hole by the bottom value on the old summand.
 For rings only the values on new indices will be used.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,17 +77,6 @@ theorem all_edges {x y : V} :
     exact ⟨i,by rwa [entry] at h⟩
   rintro ⟨i,h⟩
   exact ⟨placed I i,used i,by rwa [entry]⟩
-
-#print axioms placed
-#print axioms incoming
-#print axioms padded
-#print axioms value
-#print axioms entry
-#print axioms used
-#print axioms unused
-#print axioms previous
-#print axioms all_sites
-#print axioms all_edges
 
 end Retreat
 end GNRS.Tiles

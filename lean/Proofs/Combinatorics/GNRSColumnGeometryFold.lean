@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPanel
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPanel
 
 /-!
 # A single edge contraction and its circulations
@@ -8,6 +10,8 @@ to either endpoint becomes an incidence to x. Common-neighbor flows
 are added and the flow along xy itself disappears. The two endpoints
 therefore have the same total divergence before and after merging.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -181,25 +185,6 @@ theorem circulation (ne : x ≠ y) (hc : Circulation G c) :
       simp [mass]
   rw [away c hi,mass_add,mass_trim ne (hc.balance i)]
   simp [mass,← Finset.sum_mul]
-
-#print axioms old
-#print axioms at_center
-#print axioms supported
-#print axioms excluded
-#print axioms trim_in
-#print axioms trim_out
-#print axioms mass_trim
-#print axioms center
-#print axioms isolated
-#print axioms away
-#print axioms incoming
-#print axioms outgoing
-#print axioms elsewhere
-#print axioms to_isolated
-#print axioms balanced_sum
-#print axioms anti
-#print axioms support
-#print axioms circulation
 
 end Fold
 end GNRS.Column

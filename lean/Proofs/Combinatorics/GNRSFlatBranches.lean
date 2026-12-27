@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatPerimeter
+module
+
+public import Proofs.Combinatorics.GNRSFlatPerimeter
 
 /-!
 # Adding the spokes to the perimeter branches
@@ -7,6 +9,8 @@ Only the outermost ring is enlarged. Every vertex belonging to two
 putative branches determines a single pair of mesh coordinates, and
 the location tests show that the two branch labels must coincide.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Spokes
 open SimpleGraph Disc Set
@@ -84,10 +88,5 @@ theorem branch_dis (i j k l : Fin n) (ne : i ≠ k ∨ j ≠ l) :
   obtain ⟨rfl,rfl⟩ := M.unique uw vh aw bh hz ha
   have eq := A.unique_label loc other
   exact ne.elim (fun e => e eq.1) (fun e => e eq.2)
-
-#print axioms leads_to
-#print axioms deep
-#print axioms branch_conn
-#print axioms branch_dis
 
 end GNRS.Flat.Spokes

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGluingRoutes
+module
+
+public import Proofs.Combinatorics.GNRSGluingRoutes
 
 /-!
 # Two forms of the routes along bars
@@ -8,6 +10,8 @@ returns the row formed by these bars. `Extract.arms_select` takes any
 increasing choice of bars in a planar strip and allows a child cell which
 starts at a later row.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -95,8 +99,5 @@ theorem Extract.arms_select (x : Extract a h W K true k room) (u : a.Cuts D)
     rw [Finset.mem_singleton.mp t]
     exact (cols j).mono_right Set.subset_union_right
   exact (Finset.mem_insert.mp t).elim (ne i j).1 fun t => (ne i j).2 (Finset.mem_singleton.mp t)
-
-#print axioms Extract.arms
-#print axioms Extract.arms_select
 
 end GNRS.Tiles

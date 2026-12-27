@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripWiden
-import Mathlib.Data.Finset.Sort
+module
+
+public import Proofs.Combinatorics.GNRSStripWiden
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Extracting many disjoint crossings from an ordered belt
@@ -9,6 +11,8 @@ below the central row of the mesh. A window may use all of its
 second buffer to realize the two crossed connections. The second
 buffers then guarantee that their supports are pairwise disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip.Belt
@@ -89,12 +93,4 @@ theorem quiet (excluded : ¬ Problem.Minor (completeGraph (Fin p)) G)
       dis := fun i _ ne => available_disjoint (survive _ (out i)) (mono.injective.ne ne)
       swap := fun i => Classical.choice (exists_swap i) }
   exact excluded (M.banks.clique seq le_rfl)
-
-#print axioms level
-#print axioms level_ok
-#print axioms banks
-#print axioms Crossed
-#print axioms Quiet
-#print axioms skip
-#print axioms quiet
 end GNRS.Strip.Belt

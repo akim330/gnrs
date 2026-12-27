@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatRect
-import Proofs.Combinatorics.GNRSFlatTarget
-import Proofs.Combinatorics.GNRSBendES
+module
+
+public import Proofs.Combinatorics.GNRSFlatRect
+public import Proofs.Combinatorics.GNRSFlatTarget
+public import Proofs.Combinatorics.GNRSBendES
 
 /-!
 # Disjoint spokes from the top of a square to the disk ports
@@ -10,6 +12,8 @@ must hit a port. Using more columns than ultimately needed allows
 Erdős–Szekeres to order the chosen ports, up to a single reflection,
 without having to reconstruct the whole boundary permutation.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set
@@ -108,8 +112,5 @@ theorem spokes (disk : Disk G Z D g G) (size : 4 ≤ n)
       large with ⟨e,sorted,mono⟩ | ⟨e,sorted,anti⟩
   · exact use e sorted (.inl (fun _ _ h => mono h))
   exact use e sorted (.inr (fun _ _ h => anti h))
-
-#print axioms Disk.ray
-#print axioms spokes
 
 end GNRS.Flat

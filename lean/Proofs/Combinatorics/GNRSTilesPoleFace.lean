@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSTilesPoleTurn
-import Proofs.Combinatorics.GNRSRoundDivide
-import Proofs.Combinatorics.GNRSTilesBiconnected
+module
+
+public import Proofs.Combinatorics.GNRSTilesPoleTurn
+public import Proofs.Combinatorics.GNRSRoundDivide
+public import Proofs.Combinatorics.GNRSTilesBiconnected
 
 /-!
 # A prescribed facial boundary of a tiled annulus
@@ -9,6 +11,8 @@ The new rotation leaves every nonboundary edge on the opposite side.
 Connectivity rules out any vertices on the chosen side away from
 the rim. The resulting sheet has exactly the forward arrows.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,11 +73,6 @@ theorem First.only_rim : ∀ x ∈ L, ∀ y, (h.sheet u conn sub).graph.Adj x y 
   have := h.unit u I
   omega
 
-#print axioms face
-#print axioms arrows
-#print axioms First.sheet
-#print axioms First.only_rim
-
 end Pole
 
 /-- A facial rotation for the first rim. Only connectivity is needed. -/
@@ -92,8 +91,5 @@ theorem Ring.inner_facial (B : Ring G S L M) (conn : Biconnected G S) :
       ∀ x y, x ∈ S → y ∈ S → G.Adj x y → ((x,y) ∈ H.arrows ↔ Next M x y) := by
   obtain ⟨D,H,f,e⟩ := B.swap.facial conn.1
   exact ⟨D,H,f,fun x y _ _ _ => e x y⟩
-
-#print axioms Ring.facial
-#print axioms Ring.inner_facial
 
 end GNRS.Tiles

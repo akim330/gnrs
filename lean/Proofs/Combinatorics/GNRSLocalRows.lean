@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Saturated edges in a finite cut law
@@ -10,6 +12,8 @@ true of every row. Complementing every bit then reverses the orientation
 without changing any disagreement. These are the row operations of §8 of
 `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -95,12 +99,5 @@ theorem flipRows_rises (hr : L.RisesOn G T (fun v => -h v)) :
   have ht := hr y hy x hx e.symm (neg_lt_neg up) i
   change (!(L.bit i x)) = true → (!(L.bit i y)) = true
   cases hx' : L.bit i x <;> cases hy' : L.bit i y <;> simp [hx', hy'] at ht ⊢
-
-#print axioms clearNull_cost
-#print axioms clearNull_oneMass
-#print axioms saturated
-#print axioms clearNull_rises
-#print axioms flipRows_cost
-#print axioms flipRows_rises
 
 end GNRS.Assembly.Law

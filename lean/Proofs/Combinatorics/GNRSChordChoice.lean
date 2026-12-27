@@ -1,8 +1,12 @@
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Nat.Dist
-import Mathlib.Order.Preorder.Finite
+module
+
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Nat.Dist
+public import Mathlib.Order.Preorder.Finite
 
 /-!
 # Endpoint selection for a leap pattern
@@ -20,6 +24,8 @@ class of jumps has its other ends in one short interval, and its
 designated ends far from the boundaries and from the entire interval.
 These are available for pairing consecutively along one bank.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open Finset
@@ -195,7 +201,4 @@ theorem choose_jumps {k w ℓ g N : ℕ} (s t : Fin k → ℕ)
   have low := hs i
   unfold Nat.dist at near far
   exact ⟨by omega,by omega,left,right,by omega⟩
-
-#print axioms choiceBound
-#print axioms choose_jumps
 end GNRS.Chord

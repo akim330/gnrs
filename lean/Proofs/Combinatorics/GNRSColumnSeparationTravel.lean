@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnIntrinsic
+module
+
+public import Proofs.Combinatorics.GNRSColumnIntrinsic
 
 /-!
 # Attainment for the intrinsic band metric
@@ -10,6 +12,8 @@ columns *within a band*. In the minimization, every switch must be in
 the intersection of its old compact switch set with the closed band.
 The proof permits disconnected bands and free column tails.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -174,16 +178,5 @@ theorem Contour.Region.Wide.shortest [Fintype V] {C : R.Contour} {S : Contour.Re
     (hv : S.Here v.col) : C.links.Travel I u.col u.ht v.col v.ht (dist u v) := by
   obtain ⟨_,cap,path⟩ := wide u v hu hv
   exact path.shortest closed cap
-
-#print axioms Links.Travel.enlarge
-#print axioms Links.BandWord.mem
-#print axioms Links.BandWord.mono
-#print axioms Links.BandWord.travel
-#print axioms Links.BandWord.cut
-#print axioms Links.BandWord.prepend
-#print axioms Links.BandWord.simplify
-#print axioms Links.BandWord.compact
-#print axioms Links.Travel.shortest
-#print axioms Contour.Region.Wide.shortest
 
 end GNRS.Column.Root

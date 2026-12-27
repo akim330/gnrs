@@ -1,10 +1,12 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # From local planar certificates to one simultaneous lower bound
@@ -20,6 +22,8 @@ The costs here are the sum of the refined A and unrefined B costs. The final
 radial law additionally gives each system weight one half. The geometric
 construction producing the local estimates is a hypothesis of `lower`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -198,14 +202,5 @@ theorem lower {V : Type*} {Ω : Fin m → Type*} [∀ i, Fintype (Ω i)]
   obtain ⟨i, T⟩ := trial x y hd
   exact (T.expected S hp (hw i) (hn i) (fun ω => hc i ω x y)).trans
     (single_le_sum (fun j _ => nn j) (mem_univ i))
-
-#print axioms exists_spacing
-#print axioms drift
-#print axioms sum_histories
-#print axioms mass_loss
-#print axioms preserved
-#print axioms survives
-#print axioms Trial.expected
-#print axioms lower
 
 end GNRS.Column.Separation

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSClosingExitRooms
-import Proofs.Combinatorics.GNRSExtractingApex
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitRooms
+public import Proofs.Combinatorics.GNRSExtractingApex
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # The new system with two cells
@@ -16,6 +18,8 @@ No piece is dropped here. The surrounding graph is the graph H of the
 first compression, and only the separator X is moved to the exceptional
 set. Therefore the lift of `Rooms.next` is the lift of that compression.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -276,15 +280,4 @@ theorem parted (b : Base t G S Z A cell net i W K H) (he : 1 ≤ e) (ed : e ≤ 
   aside₂ := v.aside b small wide long 1
 
 end Rooms
-
-#print axioms Press.only
-#print axioms revise_updated
-#print axioms Rooms.assign
-#print axioms Rooms.install
-#print axioms Rooms.genuine
-#print axioms Rooms.carried
-#print axioms Rooms.next
-#print axioms Rooms.next_lift
-#print axioms Rooms.placed_in
-#print axioms Rooms.parted
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSplitWalk
+module
+
+public import Proofs.Combinatorics.GNRSDepthSplitWalk
 
 /-!
 # Links and corners after subdividing a side
@@ -8,6 +10,8 @@ two-neighbor rule for a polygon and connectivity of the vertex
 link lift directly. At the fresh vertex each incident polygon
 has the same two neighbors, namely the old endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,13 +92,6 @@ theorem split_link (a : Side (splitEdge P x y z) u v) (b : Side (splitEdge P x y
     (M.link ⟨i,(ra i).mp hi⟩ ⟨j,(rb j).mp hj⟩)
   rintro _ _ ⟨k,g,l⟩
   exact ⟨k,Split.step (fun _ _ => @M.symm k _ _) g,Split.step (fun _ _ => @M.symm k _ _) l⟩
-
-#print axioms fresh_ne
-#print axioms new_vertex
-#print axioms returns
-#print axioms split_turn
-#print axioms split_pair
-#print axioms split_link
 
 end Mesh
 end GNRS.Depth

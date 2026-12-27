@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFinishStage
-import Proofs.Combinatorics.GNRSStructureActive
-import Proofs.Combinatorics.GNRSMetricTheorem
+module
+
+public import Proofs.Combinatorics.GNRSFinishStage
+public import Proofs.Combinatorics.GNRSStructureActive
+public import Proofs.Combinatorics.GNRSMetricTheorem
 
 /-!
 # From surgeries to the structure theorem
@@ -10,6 +12,8 @@ disk. Its weight is the weight of the largest triple. If surgeries
 always lower the weight, the whole decomposition theorem follows at the
 given clique order, with constants chosen before the graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -38,8 +42,5 @@ theorem structureAt_zero : Problem.StructureAt.{u} 0 := by
   refine ⟨0,0,0,0,0,?_⟩
   intro V _ G _ no
   exact (no ⟨fun i => i.elim0,fun i => i.elim0,fun i => i.elim0,fun i => i.elim0⟩).elim
-
-#print axioms Advances.structureAt
-#print axioms structureAt_zero
 
 end GNRS.Tiles

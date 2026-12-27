@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundSeam
+module
+
+public import Proofs.Combinatorics.GNRSRoundSeam
 
 /-!
 # Exact partition for the specified cut
@@ -7,6 +9,8 @@ The first step of the cutting path belongs to the original side
 in both directions. The new rims traverse it in opposite directions.
 This fixes the common additive constant in the directed-edge identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,14 +86,6 @@ theorem shared (m : x ∈ h.left.face ∩ h.right.face) :
   obtain ⟨y,k|k⟩ := h.line.incident h.ne (h.overlap.subset m)
   · exact ⟨y,.inl ⟨h.forward k,h.backward k⟩⟩
   exact ⟨y,.inr ⟨h.forward k,h.backward k⟩⟩
-
-#print axioms forward
-#print axioms backward
-#print axioms initial
-#print axioms divides
-#print axioms nodes_two
-#print axioms overlap
-#print axioms shared
 
 end Seam
 end Sheet

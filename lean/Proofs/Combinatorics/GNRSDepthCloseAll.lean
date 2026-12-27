@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLids
+module
+
+public import Proofs.Combinatorics.GNRSDepthLids
 
 /-!
 # Closing all openings of a polygonal mesh
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSDepthLids
 The closed mesh has Euler parameter g and every ordered spoke
 pair in a common triangle. The index q may be zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,11 +73,5 @@ theorem Mesh.close_all (M : Mesh S P (g+q))
   · intro x y
     simp [H.border]
   simpa using H.sides
-
-#print axioms Perimeters.map
-#print axioms Border.map
-#print axioms Border.mapped
-#print axioms Lids.all
-#print axioms Mesh.close_all
 
 end GNRS.Depth

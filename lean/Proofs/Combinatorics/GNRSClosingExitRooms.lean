@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeHalves
-import Proofs.Combinatorics.GNRSLiftInside
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeHalves
+public import Proofs.Combinatorics.GNRSLiftInside
 
 /-!
 # Two disjoint cells of a twin state
@@ -12,6 +14,8 @@ The columns of one cell never enter the other cell. A column can only
 leave its own cell through the surface. If it entered the other cell it
 would do so at the other bare rim, which belongs to the other ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -207,14 +211,4 @@ theorem column_miss (ed : e â‰¤ d) {j k : Fin 2} (pos : 1 < v.deep j) (ne : j â‰
   exact Set.disjoint_left.mp (v.rooms_apart ne) own (all first)
 
 end Rooms
-
-#print axioms Halves.rooms
-#print axioms Active.bare
-#print axioms Active.arm_ring
-#print axioms Twin.surface
-#print axioms Twin.rings
-#print axioms Rooms.meet
-#print axioms Rooms.step_cell
-#print axioms Rooms.column_live
-#print axioms Rooms.column_miss
 end GNRS.Tiles

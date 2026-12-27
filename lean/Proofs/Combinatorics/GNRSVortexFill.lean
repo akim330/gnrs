@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexGuard
+module
+
+public import Proofs.Combinatorics.GNRSVortexGuard
 
 /-!
 # Completing the terminal labels while preserving marked branches
@@ -9,6 +11,8 @@ boundary of the unassigned set. Such an edge necessarily belongs
 to the base, since its first endpoint is not a terminal. Once no
 marked vertex remains, use connectivity of the whole host.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -84,10 +88,5 @@ theorem preserve [Finite V] :
   exact ⟨g, hg.toLabeled, fun i x hx => hg.keep i x hx (Set.notMem_empty _)⟩
 
 end Base
-
-#print axioms boundary
-#print axioms Base.step
-#print axioms Base.fill
-#print axioms Base.preserve
 
 end GNRS.Vortex

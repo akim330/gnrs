@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidBatch
-import Proofs.Combinatorics.GNRSWidthAvoidPair
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidBatch
+public import Proofs.Combinatorics.GNRSWidthAvoidPair
 
 /-!
 # Names and launches in the common-bag schedule
@@ -9,6 +11,8 @@ comparison. At an input, protect exactly the active names. Every name
 is either launched there or has the same run start as the corresponding
 name at the parent.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -61,10 +65,5 @@ theorem continuing (spec : ∀ i z, z ∈ active i ↔ Active d (T.input i) (2^z
     intro z' eq
     rw [← Option.some.inj eq]
     exact (spec _ _).mpr prev
-
-#print axioms names_card
-#print axioms mem_names
-#print axioms starts_sub
-#print axioms continuing
 
 end GNRS.Width.Avoid

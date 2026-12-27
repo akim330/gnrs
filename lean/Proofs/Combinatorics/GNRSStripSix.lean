@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripVertical
+module
+
+public import Proofs.Combinatorics.GNRSStripVertical
 
 /-!
 # Six crossed layers at one bank
@@ -7,6 +9,8 @@ Use the first six interior columns for the vertical paths and
 the last six levels below the active rim for the horizontal arcs.
 The two banks use disjoint halves of the common gate index.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -107,15 +111,5 @@ theorem six (quiet : M.Quiet W Z i) (first : 0 < W.base i) (wide : 6 ≤ W.count
     exact p.meet_spoke (above wide l) (below wide l) (by unfold t; omega) (hi j) (r j)
   intro j
   exact p.barrier quiet first (lo j) (hi j) (r j) (deep.away _ (by unfold t; omega) (hi j))
-
-#print axioms six
 end Approach
-#print axioms Blocks.selected
-#print axioms Blocks.entry
-#print axioms Blocks.above
-#print axioms Blocks.below
-#print axioms Blocks.selected_inj
-#print axioms Blocks.entry_inj
-#print axioms Blocks.halves
-#print axioms Blocks.selected_pin
 end GNRS.Strip

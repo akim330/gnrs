@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagPlane
+module
+
+public import Proofs.Combinatorics.GNRSFlagPlane
 
 /-!
 # A loop separates its two sides in a spherical complement
@@ -10,6 +12,8 @@ the two flags on one end of that edge lie in different components
 after the switch. Also, an insertion joining distinct components
 leaves any third component separate from their union.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,11 +89,6 @@ theorem divide (gc : G.Connected) (out : D.edge i ∉ R)
   have le := D.read_le (D.place_onto S) hm (D.place_c _)
   have gt := p.increase gc out he
   exact Nat.not_succ_le_self _ (gt.trans le)
-
-#print axioms Switch.transfer
-#print axioms Switch.separate
-#print axioms increase
-#print axioms divide
 
 end Plane
 end GNRS.Vortex.FlagMap

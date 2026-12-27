@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthDeck
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Proofs.Combinatorics.GNRSWidthDeck
+public import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
 # Extending the signed distance fields
@@ -10,6 +12,8 @@ the same Lipschitz constant on the whole extended space. Because
 it vanishes at that anchor it is also bounded by the diameter.
 Unused slots receive the zero field.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,10 +77,6 @@ theorem tilts [Fintype V] (T : Room H) : Nonempty (Tilts T A B π k) := by
   intro v hv
   let x : A := ⟨v, hv⟩
   exact ⟨e x, by rw [set _ x rfl]; exact eg x⟩
-
-#print axioms Tilts
-#print axioms extend_anchor
-#print axioms tilts
 
 end Station
 end GNRS.Width

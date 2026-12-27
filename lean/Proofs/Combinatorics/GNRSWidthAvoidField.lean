@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidEvents
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidEvents
 
 /-!
 # Reading gap tests on a prepared field
@@ -10,6 +12,8 @@ the available unit Lipschitz budget. We can freeze all other draws
 and test a single coefficient even when it affects some untested
 recorded points.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,11 +123,5 @@ theorem Avoid.Parameters.pass (hn : P.n₀ ≤ n) (hl : 0 < l) (hM : 0 < M)
     ((grid n).chance_mono ?_)
   intro i h z hz
   exact small.trans (h.2 z hz)
-
-#print axioms Prepared.field
-#print axioms Prepared.true_lip
-#print axioms Avoid.Parameters.frozen
-#print axioms Avoid.Parameters.pair
-#print axioms Avoid.Parameters.pass
 
 end GNRS.Width

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthRename
+module
+
+public import Proofs.Combinatorics.GNRSDepthRename
 
 /-!
 # A fan closing a circular boundary
@@ -8,6 +10,8 @@ p, y, x in that order. Its side y to x opposes the boundary, and
 the other two sides run along spokes. This establishes the result
 on any vertex type containing a fresh pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -100,16 +104,6 @@ theorem unique (h : Next L x y) (k : Next L u v) {a b : A}
   · exact (up bad).elim
   subst u
   rw [h.succ k nd]
-
-#print axioms fan
-#print axioms mem
-#print axioms triangle
-#print axioms first
-#print axioms second
-#print axioms last
-#print axioms uses
-#print axioms simple
-#print axioms unique
 
 end Fan
 end GNRS.Depth

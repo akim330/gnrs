@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripPair
+module
+
+public import Proofs.Combinatorics.GNRSStripPair
 
 /-!
 # Connected domains of simultaneous windows
@@ -8,6 +10,8 @@ buffer. The retained area consists exactly of components attached
 to these cells. This makes an area a private source of paths from
 any neighboring deleted vertex to either bank of the transaction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -70,14 +74,6 @@ lemma reaches (m : Marks M R) (e : Bool) (h : M.sees W Z i x) :
     Via G (insert x (M.area W i Z)) x (m.pin e (W.left i)) := by
   obtain ⟨y,b,adj⟩ := h.2
   exact Via.along (insert_connected u.connected b adj) Subset.rfl (.inl rfl) (.inr (u.pin m e))
-
-#print axioms line
-#print axioms connected
-#print axioms pin
-#print axioms reaches
 end Quiet
-#print axioms sees
-#print axioms inside_area
-#print axioms mark_area
 end Belt
 end GNRS.Strip

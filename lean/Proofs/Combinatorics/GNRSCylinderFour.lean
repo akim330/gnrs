@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatTarget
-import Proofs.Combinatorics.GNRSDiscTorso
+module
+
+public import Proofs.Combinatorics.GNRSFlatTarget
+public import Proofs.Combinatorics.GNRSDiscTorso
 
 /-!
 # Four boundary cells in a cylindrical grid
@@ -11,6 +13,8 @@ neighboring columns. From the cell immediately below, step twice
 to the right before going up. This fourth route avoids the other
 three, including when the column count is four.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,13 +94,6 @@ lemma Coloring.four (h : Coloring P Q) (hn : 4 ≤ n)
   refine ⟨(u,j),(v,l),(w,r),(x,y),qu,qv,qw,q,?_,?_,?_,?_,?_,?_⟩ <;>
     simp only [ne_eq,Prod.mk.injEq] <;> omega
 
-
-#print axioms Next
-#print axioms consecutive
-#print axioms Coloring
-#print axioms Coloring.above
-#print axioms Coloring.up
-#print axioms Coloring.four
 
 end Boundary
 end GNRS.Flat

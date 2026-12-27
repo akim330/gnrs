@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyLocal
-import Proofs.Combinatorics.GNRSAssemblyScheduleLaw
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyLocal
+public import Proofs.Combinatorics.GNRSAssemblyScheduleLaw
 
 /-!
 # Assembly on a tree of pieces
@@ -9,6 +11,8 @@ the reweightable componentwise bound, while the separator law uses
 the adhesion bound and padding. The two laws are constructed for the
 same prescribed height, with their constants fixed before the host.
 -/
+
+@[expose] public section
 
 namespace GNRS.Assembly
 
@@ -32,7 +36,4 @@ edges. Each prescribed contraction has a finite cut law with the
 given height differences and both metric bounds on every pair. -/
 theorem assembly : AssemblyTheorem.{u} :=
   assembly_of_construction construction
-
-#print axioms construction
-#print axioms assembly
 end GNRS.Assembly

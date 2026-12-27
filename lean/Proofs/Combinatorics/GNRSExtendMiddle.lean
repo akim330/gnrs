@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendMix
-import Proofs.Combinatorics.GNRSDrawSigns
+module
+
+public import Proofs.Combinatorics.GNRSExtendMix
+public import Proofs.Combinatorics.GNRSDrawSigns
 
 /-!
 # Paired sweeps for pairs leaving a cell
@@ -10,6 +12,8 @@ implement the second perturbation in `lem:loc` in
 Paired sweeps remove the perturbation from the height without losing
 its expected absolute difference.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -55,8 +59,5 @@ theorem out_law [Fintype ι] (hh : ∀ x y, |h x - h y| ≤ dist x y)
   refine ⟨M, hm, hu, ?_⟩
   intro i x hx y hy
   exact (div_le_div_of_nonneg_right (hg i x hx y hy).variation (by norm_num)).trans (hl x y)
-
-#print axioms paired_draw
-#print axioms out_law
 
 end GNRS.Extend

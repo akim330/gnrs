@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelRingSector
-import Proofs.Combinatorics.GNRSChannelRingChannel
-import Proofs.Combinatorics.GNRSTilesDisk
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingSector
+public import Proofs.Combinatorics.GNRSChannelRingChannel
+public import Proofs.Combinatorics.GNRSTilesDisk
 
 /-!
 # Rails through a sector tile of the old channel
@@ -9,6 +11,8 @@ The retained sector consists of consecutive old base cells. It
 can be strictly smaller than the whole tile. Completing the rim
 of that tile preserves all the edges needed for the new rails.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open SimpleGraph Set Disc List Tiles
@@ -59,7 +63,4 @@ theorem radial_sub (hr : r < d) {i : Fin n}
   refine ⟨r+1,hr,i,l.trans lo.le,hi.le.trans u,?_⟩
   rw [U.next_row]
   exact .inl (U.last _ rd i)
-
-#print axioms rails
-#print axioms radial_sub
 end GNRS.Flat.Channel.Fan

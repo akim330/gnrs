@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexTurns
+module
+
+public import Proofs.Combinatorics.GNRSVortexTurns
 
 /-!
 # A cyclic index for each matching pair
@@ -9,6 +11,8 @@ have the same position precisely when they are equal or paired by
 the edge matching. Positions off the chosen component default to zero
 and are never used in the order assertions.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -104,15 +108,5 @@ theorem slot_eq (hx : D.place R x = D.place R o) (hy : D.place R y = D.place R o
   · rintro (rfl | rfl)
     · rfl
     · exact D.slot_mate hy
-
-#print axioms visited_mate
-#print axioms visited_c
-#print axioms visit_all
-#print axioms visit_index
-#print axioms slot_spec
-#print axioms slot_at
-#print axioms slot_visit
-#print axioms slot_mate
-#print axioms slot_eq
 
 end GNRS.Vortex.FlagMap

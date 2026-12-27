@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripCorners
-import Proofs.Combinatorics.GNRSEarThread
+module
+
+public import Proofs.Combinatorics.GNRSStripCorners
+public import Proofs.Combinatorics.GNRSEarThread
 
 /-!
 # Cutting out the middle strip
@@ -11,6 +13,8 @@ protect every surviving guard during the second cut. The guards
 cannot remain on the final side because they reach only old terminals
 in the two discarded intervals.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -97,9 +101,4 @@ theorem slices [Finite V] (f : Frame G K d.rim) :
     Set.disjoint_left.mp (gone t inter_subset_right apart survive) ⟨b,t.side.sub y⟩ y
 
 end Seeds
-
-#print axioms Seeds
-#print axioms Slices
-#print axioms Seeds.right_cut
-#print axioms Seeds.slices
 end GNRS.Strip

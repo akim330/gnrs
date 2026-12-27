@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryMetric
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryMetric
 
 /-!
 # Shortest paths between arbitrary column representatives
@@ -10,6 +12,8 @@ lines 42–75. Delete repeated columns, then minimize over a compact set
 of first-switch heights and remaining lengths. This avoids selecting
 a minimizer as a function of a moving endpoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -153,14 +157,5 @@ theorem shortest (D : R.Links) (p q : R.Index × ℝ) :
     exact (least (a := (z,d)) w).trans hd
   rw [eq]
   exact path
-
-#print axioms Word.mem
-#print axioms Word.mono
-#print axioms Word.route
-#print axioms Word.cut
-#print axioms Word.prepend
-#print axioms Word.simplify
-#print axioms Word.compact
-#print axioms shortest
 
 end GNRS.Column.Root.Links

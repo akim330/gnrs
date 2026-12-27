@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtendLocalization
-import Proofs.Combinatorics.GNRSExtendDirected
-import Proofs.Combinatorics.GNRSExtendShortest
+module
+
+public import Proofs.Combinatorics.GNRSExtendLocalization
+public import Proofs.Combinatorics.GNRSExtendDirected
+public import Proofs.Combinatorics.GNRSExtendShortest
 
 /-!
 # From terminal estimates to prescribed heights on the whole graph
@@ -10,6 +12,8 @@ These are the two uses of §10 in `Papers/gnrs-article.tex`. For
 the edge lengths. For `lem:sphere`, the auxiliary graph and its metric
 may also depend on the weighting. The constants are chosen in advance.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -109,11 +113,5 @@ theorem prescribed_of_width (hb : 0 < β) (hB : 1 ≤ B) (hc : 0 < c) (hu : 0 < 
   intro x hx y hy
   exact (mul_le_mul_of_nonneg_right (min_le_right _ _) (hl.dist_nonneg gc x y)).trans
     (he x hx y hy)
-
-#print axioms factor_le_left
-#print axioms widthFactor_pos
-#print axioms prescribed
-#print axioms prescribed_of_paths
-#print axioms prescribed_of_width
 
 end GNRS.Extend

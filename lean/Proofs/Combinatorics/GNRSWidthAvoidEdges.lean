@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidRates
-import Proofs.Combinatorics.GNRSAssemblyCombine
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidRates
+public import Proofs.Combinatorics.GNRSAssemblyCombine
 
 /-!
 # From route tests to separating edges
@@ -10,6 +12,8 @@ separating adhesion is an internal station on a route leading to the
 chosen descendant occurrence. A minimizing point in that adhesion
 witnesses separation for the original vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Width
@@ -73,11 +77,5 @@ theorem margin {C : Set V} (hc : C.Nonempty) (small : δ ≤ 1) (x : V) :
   exact ⟨x,y,(mul_le_of_le_one_left (P.toBag_nonneg C x) small).trans (P.toBag_le x hy)⟩
 
 end Display
-
-#print axioms retirementLoss_one
-#print axioms Display.OnRoutes
-#print axioms Display.edges
-#print axioms Display.launch_sub
-#print axioms Display.margin
 
 end GNRS.Width

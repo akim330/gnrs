@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRoundAligned
-import Proofs.Combinatorics.GNRSCylinderHost
-import Proofs.Combinatorics.GNRSTilesOutside
+module
+
+public import Proofs.Combinatorics.GNRSRoundAligned
+public import Proofs.Combinatorics.GNRSCylinderHost
+public import Proofs.Combinatorics.GNRSTilesOutside
 
 /-!
 # Annuli on the actual wall and the exact graph of a disk
@@ -9,6 +11,8 @@ The core region of the signed cut agrees with its polygonal
 side. The only difference in their edge conventions is that
 the polygonal side also retains the rim edges themselves.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,15 +100,5 @@ lemma band_zone (ha : 1 ≤ a) (ab : a < b) (bd : b ≤ d) :
     exact h.free (o.before r rb) t bad.1
   exact h.free (o.inward bd (by omega) j) t bad.1
 
-#print axioms beyond
-#print axioms ring
-#print axioms band_zone
-
 end Oriented
-#print axioms Halo.sheet
-#print axioms Halo.sheet_core
-#print axioms Halo.sheet_adj
-#print axioms Halo.sheet_edge
-#print axioms Halo.supported
-#print axioms Halo.tile_disk
 end GNRS.Flat

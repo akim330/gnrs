@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripLinks
-import Proofs.Combinatorics.GNRSBendPairGrid
+module
+
+public import Proofs.Combinatorics.GNRSStripLinks
+public import Proofs.Combinatorics.GNRSBendPairGrid
 
 /-!
 # Contracting the exterior grids to the swapped contacts
@@ -8,6 +10,8 @@ On each row take a connected interval from a selected column to
 just before the next one. The chosen columns can be different on
 the two banks. The rows are numbered from the seam outwards.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -115,18 +119,4 @@ lemma vertical (s : Bool) (hi : i < 2*q) (hr : r < 2*p) :
   (B.ver s hr (A.bound s hi)).mono (B.part A s i _) (B.part A s i _)
 
 end Banks
-#print axioms Banks
-#print axioms Banks.front
-#print axioms Banks.band
-#print axioms Banks.hit
-#print axioms Banks.bound
-#print axioms Banks.next
-#print axioms Banks.earlier
-#print axioms Banks.row
-#print axioms Banks.part
-#print axioms Banks.connected
-#print axioms Banks.outside
-#print axioms Banks.separate
-#print axioms Banks.horizontal
-#print axioms Banks.vertical
 end GNRS.Strip

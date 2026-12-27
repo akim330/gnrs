@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingDisjoint
-import Proofs.Combinatorics.GNRSChannelRingOrder
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingDisjoint
+public import Proofs.Combinatorics.GNRSChannelRingOrder
 
 /-!
 # Moving the initial cut past a gap
@@ -8,6 +10,8 @@ For the sector that wraps around the original origin, start the
 new order at its own left spare column. The left bank is still
 decreasing and the right bank increasing in that order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open Bend Set
@@ -75,17 +79,4 @@ theorem spare_disjoint {l j k i : Fin n} (li : clock o l < clock o i)
   rintro x ⟨ix,xj⟩ ⟨_,xl⟩
   exact (offset_mono _ (shift_before (li.trans_le (clock_le ix))
     ((clock_le xj).trans_lt jk))).not_ge xl
-
-#print axioms advance
-#print axioms wrap
-#print axioms shift_before
-#print axioms shift_across
-#print axioms LeftOrder.before
-#print axioms RightOrder.after
-#print axioms LeftOrder.bound
-#print axioms RightOrder.bound
-#print axioms LeftOrder.recut
-#print axioms RightOrder.recut
-#print axioms clock_le
-#print axioms spare_disjoint
 end GNRS.Flat.Channel.Fan

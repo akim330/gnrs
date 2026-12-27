@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthWiden
+module
+
+public import Proofs.Combinatorics.GNRSDepthWiden
 
 /-!
 # Simultaneously trimming disjoint vortices
@@ -8,6 +10,8 @@ vortex graph may have unrelated isolated vertices. Restrict each
 family of bags to its own cell before forming the union. A point
 on a cell and in the base belongs to that cell's prescribed rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,25 +110,6 @@ theorem indexed (hx : x ∈ U.main) (which : x ∉ P.Y ∨ x ∈ P.T) : ∃ i, x
 
 theorem cover (hx : x ∈ U.live i) : x ∈ U.panel i ((U.part i).slot x) :=
   ⟨hx.1, (U.part i).original _ ((U.part i).cover x hx.2)⟩
-
-#print axioms unique
-#print axioms Trim
-#print axioms trim
-#print axioms live
-#print axioms main
-#print axioms center
-#print axioms panel
-#print axioms ordinary
-#print axioms sites
-#print axioms following
-#print axioms panel_live
-#print axioms live_main
-#print axioms panel_main
-#print axioms width
-#print axioms main_cells
-#print axioms live_iff
-#print axioms indexed
-#print axioms cover
 
 end Trim
 end Patch

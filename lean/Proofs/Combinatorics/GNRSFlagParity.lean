@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagBoundary
+module
+
+public import Proofs.Combinatorics.GNRSFlagBoundary
 
 /-!
 # Parity on a boundary component
@@ -8,6 +10,8 @@ of times on each component. Count exits from a particular color.
 Inside it the corner matching pairs every flag and the edge matching
 pairs every flag except the exits. This needs no orientability.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,10 +89,5 @@ lemma second_exit [Finite I] {f : I → L} (hc : ∀ i, f (D.c i) = f i)
   have h : 0 < (S.erase i).card := by rw [card_erase_of_mem hi]; omega
   obtain ⟨j,hj⟩ := card_pos.mp h
   exact ⟨j,(mem_erase.mp hj).1,D.mem_exits.mp (mem_erase.mp hj).2⟩
-
-#print axioms paired
-#print axioms mem_exits
-#print axioms exits_even
-#print axioms second_exit
 
 end GNRS.Vortex.FlagMap

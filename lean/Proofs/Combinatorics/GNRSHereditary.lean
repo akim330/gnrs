@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSHeightProperty
-import Proofs.Combinatorics.GNRSTightScale
+module
+
+public import Proofs.Combinatorics.GNRSHeightProperty
+public import Proofs.Combinatorics.GNRSTightScale
 
 /-!
 # Heredity of prescribed heights
@@ -13,6 +15,8 @@ an isometry, and composing with the retraction extends every height.
 Mathlib supplies `Function.leftInverse_invFun` and the connectivity of
 the induced subgraph on a component via `connected_toSimpleGraph`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,13 +122,5 @@ theorem Prescribed.componentwise (hp : Prescribed G c) : Componentwise G c := by
 /-- A reweighted component can always invoke the common height bound. -/
 theorem Componentwise.weaken (hp : Componentwise G c) {c' : ℝ} (h : c' ≤ c) :
     Componentwise G c' := fun C => (hp C).weaken h
-
-#print axioms Lengths.of_edges
-#print axioms Lengths.retract
-#print axioms Prescribed.subgraph
-#print axioms Componentwise.connected_subgraph
-#print axioms Componentwise.subgraph
-#print axioms Prescribed.componentwise
-#print axioms Componentwise.weaken
 
 end GNRS.Problem

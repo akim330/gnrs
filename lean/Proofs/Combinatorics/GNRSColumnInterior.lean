@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnStage
-import Proofs.Combinatorics.GNRSColumnSeparationOffers
-import Proofs.Combinatorics.GNRSColumnSeparationSurvives
+module
+
+public import Proofs.Combinatorics.GNRSColumnStage
+public import Proofs.Combinatorics.GNRSColumnSeparationOffers
+public import Proofs.Combinatorics.GNRSColumnSeparationSurvives
 
 /-!
 # Interior height offsets for a pair
@@ -10,6 +12,8 @@ Passing both tests puts the vertices on the two plateaus. Moreover
 the whole closed narrow band lies inside the same broad band, so
 its canonical outer index agrees with the broad index of the pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,11 +113,5 @@ theorem interior (h : Noises Bool n) (E : D.Eligible F r x y)
     (by linarith only [E.height])
   obtain ⟨outer,sub⟩ := Z.nested h (P.level x) (T.level x) (x := x) hx bx
   exact ⟨P.level x,T.level x,outer,sub,hx,hy,bx,by',nx,ny⟩
-
-#print axioms threat_bound
-#print axioms clear_chance
-#print axioms flat_of_clear
-#print axioms nested
-#print axioms interior
 
 end GNRS.Column.Root.Contour.Stage

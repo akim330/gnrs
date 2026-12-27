@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingTraversal
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingTraversal
 
 /-!
 # A traversal with either exposed flank of a strip on the lower side
@@ -7,6 +9,8 @@ Rotate the ladder to begin at either of its two exposed flanks.
 Reflection then supplies both directions along each flank.
 The three operations preserve the original completed tile graph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Ladder
 open SimpleGraph Set Disc List Depth.Strip
@@ -56,10 +60,4 @@ theorem left_in :
   obtain ⟨P,t⟩ := h.left_out p valid inj
   obtain ⟨Q,r,_⟩ := P.flip
   exact ⟨Q,r t⟩
-
-#print axioms far_turn
-#print axioms left_out
-#print axioms right_out
-#print axioms left_in
-#print axioms right_in
 end GNRS.Tiles.Ladder

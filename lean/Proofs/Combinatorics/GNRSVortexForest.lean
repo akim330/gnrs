@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexRoutes
-import Proofs.Combinatorics.GNRSSteinerData
+module
+
+public import Proofs.Combinatorics.GNRSVortexRoutes
+public import Proofs.Combinatorics.GNRSSteinerData
 
 /-!
 # The forest of shortest paths toward the perimeter
@@ -11,6 +13,8 @@ base edge with both endpoints still in `Y`. Choose one predecessor
 using a nearest terminal and any minimizing ambient walk. Its distance
 to the perimeter decreases by exactly the edge length.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -117,14 +121,6 @@ lemma terminal_zero {z : V} (hz : z ∈ T) : A.radius z = 0 := by
   have ht := A.nearest.le z ⟨z, hz⟩
   exact le_antisymm (ht.trans_eq (A.lengths.dist_zero A.connected z))
     (A.nearest.nonneg A.connected A.lengths z)
-
-#print axioms first
-#print axioms predecessor
-#print axioms exists_forest
-#print axioms base_edge
-#print axioms root_mem
-#print axioms unique_terminal
-#print axioms terminal_zero
 
 end Forest
 end GNRS.Vortex

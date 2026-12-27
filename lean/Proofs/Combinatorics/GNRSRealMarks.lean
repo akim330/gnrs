@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealGaps
+module
+
+public import Proofs.Combinatorics.GNRSRealGaps
 
 /-!
 # Cutting an arbitrary subinterval at all its marks
@@ -9,6 +11,8 @@ free of internal marks lies in a single new closed edge. The last mark
 on its left and first mark on its right exist because all original
 vertices are included.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -98,9 +102,5 @@ theorem enclosing_gap (hv : ∀ v, Point.vertex (T := T) v ∈ S)
   have hu₂ : u < t := lt_of_not_ge fun h =>
     hu.2.not_ge (B.min'_le u (mem_filter.mpr ⟨hu', h⟩))
   exact free u ⟨hu₁, hu₂⟩ huS
-
-#print axioms mem_marks
-#print axioms split_marks
-#print axioms enclosing_gap
 
 end GNRS.Trace.Tight

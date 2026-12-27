@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthFrozen
+module
+
+public import Proofs.Combinatorics.GNRSWidthFrozen
 
 /-!
 # Independent gluing of two random assignments
@@ -9,6 +11,8 @@ prescribed interface is contained in both chains, so joining the
 two assignments can first align their threshold columns and then
 extend their remaining traces.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -124,19 +128,6 @@ theorem Ready.center_right (h : K.Ready P Q) (hx : x ∈ K.right)
   apply Trial.congr
   intro b
   rw [(h.right a b i).oneMass hx]
-
-#print axioms glue_E
-#print axioms glue_E_right
-#print axioms glue_all
-#print axioms Ready
-#print axioms Ready.left
-#print axioms Ready.right
-#print axioms Ready.chains
-#print axioms Ready.rise_left
-#print axioms Ready.rise_right
-#print axioms Ready.center_left
-#print axioms Ready.center_right
-#print axioms Trial.commute
 
 end Fork
 end GNRS.Width

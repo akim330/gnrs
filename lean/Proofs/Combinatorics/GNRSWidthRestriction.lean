@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthBracket
+module
+
+public import Proofs.Combinatorics.GNRSWidthBracket
 
 /-!
 # Restriction to true vertices
@@ -9,6 +11,8 @@ implications. Its lower estimates on true pairs are unchanged,
 all true pairs satisfy the stronger global order threshold, and
 the *whole* changing mass on every ball is bounded at once.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,11 +98,5 @@ theorem widthLaw (hL : P.Compatible L)
   · exact fun x y => hL.diff (.inl x) (.inl y)
   · intro i hi _ _ rise
     exact P.propagate (hL.guarded i hi) rise
-
-#print axioms Compatible
-#print axioms row_charge
-#print axioms variation
-#print axioms upper_cost
-#print axioms widthLaw
 
 end GNRS.Width.Display

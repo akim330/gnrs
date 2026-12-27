@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSVortexHub
-import Proofs.Combinatorics.GNRSVortexCutGraph
-import Proofs.Combinatorics.GNRSVortexCotree
+module
+
+public import Proofs.Combinatorics.GNRSVortexHub
+public import Proofs.Combinatorics.GNRSVortexCutGraph
+public import Proofs.Combinatorics.GNRSVortexCotree
 
 /-!
 # The planar complement of the actual retained graph
@@ -10,6 +12,8 @@ pruning comparison. The single boundary component of Γ contains
 all flags based at retained vertices. Distinct other vertices give
 distinct components, each with all its flags.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -88,11 +92,6 @@ boundary, and no two discarded vertices are identified. -/
 theorem gamma_place (i j : I) :
     D.place R i = D.place R j ↔ D.tail i = D.tail j ∨ D.tail i ∈ K ∧ D.tail j ∈ K :=
   (A.gamma_data D ho hb ht hj joins eq all).2 i j
-
-#print axioms FlagMap.preserve_cotree
-#print axioms gamma_data
-#print axioms gamma_plane
-#print axioms gamma_place
 
 end Forest
 end GNRS.Vortex

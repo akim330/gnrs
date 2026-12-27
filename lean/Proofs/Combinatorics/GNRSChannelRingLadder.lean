@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelRingRails
-import Proofs.Combinatorics.GNRSTilesLadder
-import Proofs.Combinatorics.GNRSTilesDisk
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRails
+public import Proofs.Combinatorics.GNRSTilesLadder
+public import Proofs.Combinatorics.GNRSTilesDisk
 
 /-!
 # Tight rails in a strip tile
@@ -9,6 +11,8 @@ The seams are the two entire horizontal sides of the rectangle.
 Any distinct interior bars supply the paths. In particular the
 bar indices may be read in either order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Ladder
 open SimpleGraph Set Disc List
@@ -62,6 +66,4 @@ theorem rails (h : Ladder G S c l r pin bar) (p : ℕ → ℕ)
   intro i hi z m rz
   exact ((thread i hi).ends z (sub i hi m) (seam (.inr rz))).resolve_left
     fun e => Set.disjoint_left.mp sep (e.symm ▸ lpin _ hi) rz
-
-#print axioms rails
 end GNRS.Tiles.Ladder

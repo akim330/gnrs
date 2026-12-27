@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidRunField
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidRunField
 
 /-!
 # The run launch test
@@ -8,6 +10,8 @@ part of the tested point has a definite amplitude after padding. It
 does not affect the other endpoint or any station level. The same
 experiment and constants work for every eligible pair in the run.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -130,11 +134,5 @@ theorem run (cfg : Parameters k (perScale k a) (α*radius k*γ/2) 1 (1/2))
     (good.parts j) base lo hi far pad
 
 end Display
-
-#print axioms Avoid.cube_unit
-#print axioms Avoid.update_zero
-#print axioms Avoid.cube_lower
-#print axioms Avoid.band_pair
-#print axioms Display.run
 
 end GNRS.Width

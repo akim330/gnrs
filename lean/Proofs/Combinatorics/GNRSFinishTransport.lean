@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSurgeryState
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryState
 
 /-!
 # Cells that a surgery does not touch
@@ -9,6 +11,8 @@ protected after W is added to the exceptional set, with the same
 circuits, gates and residual graphs. All patterns and all crooked
 transactions are therefore the same before and after.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,16 +90,6 @@ theorem Turbulent.back {k : ℕ} (h : (a.widen off).Turbulent k) : a.Turbulent k
   refine ⟨D,down_cuts c,down l,down_oriented o,?_⟩
   exact (congrArg (fun H => Ear.Crooked H (T ∩ (down l).society)
     (a.U.wheel (d-1)).rim.get k) (down_rest off l)).mpr w
-
-#print axioms widen
-#print axioms up
-#print axioms down
-#print axioms down_rest
-#print axioms down_oriented
-#print axioms down_cuts
-#print axioms Routed.back
-#print axioms Free.widen
-#print axioms Turbulent.back
 
 end Active
 end GNRS.Tiles

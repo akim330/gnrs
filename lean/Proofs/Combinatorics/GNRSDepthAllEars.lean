@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthStepHole
+module
+
+public import Proofs.Combinatorics.GNRSDepthStepHole
 
 /-!
 # Assembly of all cylindrical renditions
@@ -9,6 +11,8 @@ Every original edge within a cell either becomes an actual edge
 of the surface or has both ends in the final bounded-depth part
 of that same cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,11 +81,6 @@ theorem gather [Finite V] (D : Surface S (Set.range L) d)
     (pieces : ∀ i, Ear.Rendition (vortex i) k (cell i) (L i)) :
     Nonempty (Gathered k D cell vortex) :=
   Pending.gather (U := Set.univ) ⟨apart,meet,fun i _ => pieces i,by simp⟩
-
-#print axioms Gathered
-#print axioms Pending.gather
-#print axioms Pending.finished
-#print axioms gather
 
 end Surface
 end GNRS.Depth

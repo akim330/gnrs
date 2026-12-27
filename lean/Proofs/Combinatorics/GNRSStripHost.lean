@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripLevels
+module
+
+public import Proofs.Combinatorics.GNRSStripLevels
 
 /-!
 # Two search graphs in the same ambient graph
@@ -8,6 +10,8 @@ first collar survive at the second because their first endpoint
 is outside the second core. The two gate societies also embed
 in the new joint society.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -70,13 +74,5 @@ lemma departure (dis : Disjoint K J) :
 theorem no_clique (no : Depth.Surface.NoBiclique G Z k) :
     ¬ Problem.Minor (completeGraph (Fin (k+k))) (b.host ⊓ b'.host) :=
   fun m => b.excludes no (m.injective_map id Function.injective_id (fun _ _ e => e.1))
-
-#print axioms preserve
-#print axioms other
-#print axioms both
-#print axioms early
-#print axioms enlarged
-#print axioms departure
-#print axioms no_clique
 end ThreeCuts
 end GNRS.Flat

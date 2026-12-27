@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingBoundaries
-import Proofs.Combinatorics.GNRSChannelRingGuard
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingBoundaries
+public import Proofs.Combinatorics.GNRSChannelRingGuard
 
 /-!
 # Protecting the window in the first tile
@@ -9,6 +11,8 @@ kept by the index-zero rail. Its part from level d onward misses
 all earlier rails and reaches the upper boundary, staying clear
 of both seams. No chordless or induced-cycle assumption is used.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open SimpleGraph Set Disc List Tiles
@@ -88,8 +92,4 @@ theorem guard (A : Rails (tile G S C) S L R d (U.stop (a-1) ∘ x) (U.stop (a-1)
   exact ⟨E,fun _ m => ⟨inside m,fun t => Set.disjoint_left.mp off m (seams t)⟩,conn,
     ⟨_,.inr ⟨_,le_rfl,ab,.inl u⟩,h.central le_rfl (paths d le_rfl) left right u⟩,
     ⟨_,last,.inl rfl⟩,fun i t => h.below t ab.le bd (paths i t.le) t.le⟩
-
-#print axioms below
-#print axioms sector_sub
-#print axioms guard
 end GNRS.Flat.Channel.Fan

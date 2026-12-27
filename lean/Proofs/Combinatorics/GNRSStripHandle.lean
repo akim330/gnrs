@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripBridge
+module
+
+public import Proofs.Combinatorics.GNRSStripBridge
 
 /-!
 # The high-connectivity outcome gives an actual second strip
@@ -9,6 +11,8 @@ outside both bands. The guarded two-wheel theorem now operates
 in the joint host. Transfer its patch to the actual remaining
 graph before reading the two orders for the handle.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -58,7 +62,5 @@ theorem bridge_of_linked (dis : Disjoint K J) (link : b.linked b' f g)
     ⟨m,_,_,_,paid.chosen⟩
   rw [old,old'] at keep
   exact keep
-
-#print axioms bridge_of_linked
 end ThreeCuts
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthIndices
+module
+
+public import Proofs.Combinatorics.GNRSWidthIndices
 
 /-!
 # Finite scale data for all comparisons
@@ -9,6 +11,8 @@ suffices to choose one scale for every ordered triple of vertices,
 including triples which never occur on a common geodesic. A second
 finite list supplies the scales for bracketing closed balls.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,9 +81,5 @@ theorem display [Fintype V] (gc : G.Connected) (hl : Lengths G l)
   obtain ⟨I, hi⟩ := scales (distance G l) h k
   exact ⟨gc, hl, lip, pos, small, width, I, hi,
     fun _ => Classical.choice (connected_cover gc hl width (by positivity))⟩
-
-#print axioms scales
-#print axioms Display
-#print axioms display
 
 end GNRS.Width

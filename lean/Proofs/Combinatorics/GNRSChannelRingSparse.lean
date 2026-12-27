@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusTransfer
-import Proofs.Combinatorics.GNRSChannelRingSector
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusTransfer
+public import Proofs.Combinatorics.GNRSChannelRingSector
 
 /-!
 # Deleting unused chords of every old wheel
@@ -9,6 +11,8 @@ wheel. Between two vertices of the same wheel the channel uses
 only steps of its circuit. Removing all the other chords therefore
 leaves the complete system of ordered paths available.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List
@@ -85,14 +89,5 @@ theorem thin_sector (ad : a+d ≤ D) (l u : Fin n) :
 
 theorem Fan.thin {U : Channel G n D} (h : U.Fan o a d x y) :
     U.thin.Fan o a d x y := ⟨h.pos,h.room,h.gap,h.left,h.right⟩
-
-#print axioms radial_site
-#print axioms available_sparse
-#print axioms thin_block
-#print axioms thin_rim
-#print axioms thin_pin
-#print axioms thin_private
-#print axioms thin_sector
-#print axioms Fan.thin
 
 end GNRS.Flat.Channel

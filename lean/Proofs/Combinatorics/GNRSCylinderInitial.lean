@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderInterval
-import Proofs.Combinatorics.GNRSTilesActiveSlide
+module
+
+public import Proofs.Combinatorics.GNRSCylinderInterval
+public import Proofs.Combinatorics.GNRSTilesActiveSlide
 
 /-!
 # Starting the recursion at an interior circuit
@@ -8,6 +10,8 @@ Keep the disk on the deeper side. Its complementary society
 includes an annulus with a full channel and the last path out
 to the disk boundary. The apex set is the original one.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Flat
@@ -42,8 +46,6 @@ theorem active (ha : 1 ≤ a) (eq : b = a + (q+1)) (bd : b ≤ d) :
     o.annulus_casing u v conn ha ab bd⟩⟩
   rw [l.zone_eq conn h]
   exact inter_subset_right
-
-#print axioms active
 
 end Oriented
 
@@ -86,9 +88,6 @@ theorem initial :
     exact (bad (.inl (h.total.superset (mem_univ x)))).elim
   rw [h.total,Set.univ_union]
   exact fun _ _ _ => mem_univ _
-
-#print axioms total
-#print axioms initial
 
 end Halo
 end GNRS.Flat

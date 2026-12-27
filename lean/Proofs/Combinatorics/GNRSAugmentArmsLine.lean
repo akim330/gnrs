@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAugmentBasic
-import Proofs.Combinatorics.GNRSAugmentRerouteCost
-import Proofs.Combinatorics.GNRSDiscLine
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Proofs.Combinatorics.GNRSAugmentBasic
+public import Proofs.Combinatorics.GNRSAugmentRerouteCost
+public import Proofs.Combinatorics.GNRSDiscLine
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # Minimal disjoint arms to chosen targets
@@ -12,6 +14,8 @@ that can move the last vertex. We minimize the total number of steps
 not internal to any fixed reserve. Only the family of arms has to be
 finite for this argument.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Set Disc
@@ -100,10 +104,6 @@ lemma least [Fintype J] (Q : I → Set V) (w : ∀ j, ArmLine G S X (y j))
   · subst k
     exact strict.le
   rw [away k hk]
-
-#print axioms extract
-#print axioms arms
-#print axioms least
 
 end ArmLine
 end GNRS.Augment

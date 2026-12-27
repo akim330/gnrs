@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSAssemblyCube
-import Proofs.Combinatorics.GNRSAssemblyThresholds
-import Proofs.Combinatorics.GNRSAssemblyModel
-import Proofs.Combinatorics.GNRSMinorSize
-import Proofs.Combinatorics.GNRSMinorComponent
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCube
+public import Proofs.Combinatorics.GNRSAssemblyThresholds
+public import Proofs.Combinatorics.GNRSAssemblyModel
+public import Proofs.Combinatorics.GNRSMinorSize
+public import Proofs.Combinatorics.GNRSMinorComponent
 
 /-!
 # A fixed prescribed-height factor excludes a complete minor
@@ -14,6 +16,8 @@ levels, antipodes must get a large disagreement at every level,
 whereas scalar concentration bounds the sum over those levels.
 This is a finite obstruction for the all-reweightings input of assembly.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Cube
@@ -205,21 +209,5 @@ theorem excludes_components {V : Type*} [Fintype V] {G : SimpleGraph V}
     ¬ Minor (⊤ : SimpleGraph (Fin (order m))) G := by
   classical
   exact Minor.exclude_components (order_pos m) fun C => excludes (core C) hb large
-
-#print axioms price_self
-#print axioms price_symm
-#print axioms price_triangle
-#print axioms price_ends
-#print axioms price_opp
-#print axioms rises
-#print axioms room_next
-#print axioms room_base
-#print axioms room_peak
-#print axioms row_bound
-#print axioms sum_bound
-#print axioms obstruction
-#print axioms order_pos
-#print axioms excludes
-#print axioms excludes_components
 
 end GNRS.Assembly.Cube

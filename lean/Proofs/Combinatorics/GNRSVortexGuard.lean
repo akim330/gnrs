@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexData
-import Mathlib.Data.Set.Card
+module
+
+public import Proofs.Combinatorics.GNRSVortexData
+public import Mathlib.Data.Set.Card
 
 /-!
 # Preserving marked branch sets while contracting the base
@@ -10,6 +12,8 @@ exactly the terminals assigned. Each new vertex inherits the label
 of a neighbor along a base edge, preserving a connected path within
 its fiber and the marked branch condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,10 +96,6 @@ theorem attach (hx : x ∈ U) (hy : y ∉ U) (e : F.Adj x y)
     · have hu : v ∉ U := fun h => hv ⟨h, he⟩
       rw [old v hu]
       exact H.keep i v hi hu
-
-#print axioms start
-#print axioms outside
-#print axioms attach
 
 end Guarded
 end GNRS.Vortex

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLiftOne
+module
+
+public import Proofs.Combinatorics.GNRSLiftOne
 
 /-!
 # The two children of a split play the same role
@@ -8,6 +10,8 @@ Cut just before the second child instead. The order becomes second
 child, y reversed, first child, x. This is the same picture with the
 children exchanged and with y and x listed backwards.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,8 +83,4 @@ theorem Crossover.swap (c : Crossover a p a₁ a₂ f₁ f₂ s₁ s₂ e l (run
   intro w₂ h₂ w₁ h₁
   obtain ⟨X,s,conn,x₁,x₂,o₁,o₂,rest⟩ := join w₁ h₁ w₂ h₂
   exact ⟨X,s,conn,x₂,x₁,o₂,o₁,rest⟩
-
-#print axioms rungs_swap
-#print axioms Parted.swap
-#print axioms Crossover.swap
 end GNRS.Tiles

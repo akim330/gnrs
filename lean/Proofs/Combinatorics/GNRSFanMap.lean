@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFanBasic
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
 
 /-!
 # Moving linkages between the graphs of Step 15
@@ -8,6 +10,8 @@ a subset of a subtype. To return to the original vertex type, map all
 the paths by the same injective graph homomorphism. This preserves
 their simplicity and their disjointness, including at the two ends.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -62,12 +66,6 @@ lemma lift {B C : Set S}
   have inj : InjOn f B := Subtype.val_injective.injOn
   exact map_linkage h (induceHom f inside) (induceHom_injective f inside inj)
     (fun v hv => sub ⟨v.val,hv,rfl⟩) (fun _ hv => hv)
-
-#print axioms map_linkage
-#print axioms ambient
-#print axioms mono
-#print axioms reverse
-#print axioms lift
 
 end Inside
 end GNRS.Fan

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatRim
+module
+
+public import Proofs.Combinatorics.GNRSFlatRim
 
 /-!
 # Connectivity and supports of the perimeter branches
@@ -8,6 +10,8 @@ the mesh cells. A branch on a given ring uses only its boundary
 coordinates. On the top side the last branch can extend to both
 outside intervals, leaving all the other allotted intervals free.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Spokes
 open SimpleGraph Disc Set
@@ -163,10 +167,5 @@ theorem On.ray (loc : A.On i j (A.col k) v) (up : v ≤ y) : i = A.first ∧ j =
     exact ⟨by omega,by omega,le_rfl,by omega,.inr (.inr (.inl rfl)),
       fun _ => ⟨le_rfl,A.reaches k,rfl⟩,fun e => .inr (.inl (by rw [e]))⟩
   exact ⟨eq,(loc.unique here).2⟩
-
-#print axioms rim_conn
-#print axioms rim_inside
-#print axioms On.unique
-#print axioms On.ray
 
 end GNRS.Flat.Spokes

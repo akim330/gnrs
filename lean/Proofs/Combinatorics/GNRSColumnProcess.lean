@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnChartRun
-import Proofs.Combinatorics.GNRSColumnGeometryMetric
-import Proofs.Combinatorics.GNRSColumnGeometryActive
-import Proofs.Combinatorics.GNRSColumnAverage
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRun
+public import Proofs.Combinatorics.GNRSColumnGeometryMetric
+public import Proofs.Combinatorics.GNRSColumnGeometryActive
+public import Proofs.Combinatorics.GNRSColumnAverage
 
 /-!
 # From local chart updates on rooted columns to finite component laws
@@ -15,6 +17,8 @@ step. After a split of a zero class no further motion is possible there.
 This file uses the local hypotheses of `Update`. No uniformity, success
 probability or distribution on the schedules is needed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -197,20 +201,6 @@ def sample (split : Bool) : Sample J l o :=
 theorem controlled (split : Bool) :
     Controlled (distance J l) (distance J l o) (P.output split).law :=
   (P.recorded split).controlled R.connected R.lengths
-
-#print axioms Update.test_old
-#print axioms Update.no_move
-#print axioms Run.coincide
-#print axioms initial
-#print axioms history
-#print axioms compare
-#print axioms nested
-#print axioms agree
-#print axioms vertex_set
-#print axioms compared
-#print axioms recorded
-#print axioms sample
-#print axioms controlled
 
 end Process
 end Root.Links

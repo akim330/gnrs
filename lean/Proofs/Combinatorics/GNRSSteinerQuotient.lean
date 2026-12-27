@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerData
+module
+
+public import Proofs.Combinatorics.GNRSSteinerData
 
 /-!
 # The terminal quotient with original distances on its edges
@@ -8,6 +10,8 @@ exactly an adjacency between two distinct fibers, so all surviving edges
 are kept. For each edge, regardless of the witnessing original edge,
 its new length is the original distance of its two terminal endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,15 +113,5 @@ theorem Final.edge (gc : G.Connected) (hl : Lengths G l) (H : Final G l r P f)
     · exact (quotient_lengths gc hl f).dist_le_edge (H.connected gc) ⟨h, x, y, rfl, rfl, e⟩
   linarith only [step, H.close x, H.close y, hl.dist_symm gc x (f x),
     hl.triangle gc (f x) x (f y), hl.triangle gc x y (f y), hl.dist_le_edge gc e]
-
-#print axioms projected
-#print axioms Labeled.connected
-#print axioms Labeled.fiber
-#print axioms Labeled.minor
-#print axioms quotient_lengths
-#print axioms Labeled.lower
-#print axioms Labeled.diag
-#print axioms Labeled.tri
-#print axioms Final.edge
 
 end GNRS.Steiner

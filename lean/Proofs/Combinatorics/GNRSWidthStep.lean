@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthProxy
-import Proofs.Combinatorics.GNRSSteinerWalk
+module
+
+public import Proofs.Combinatorics.GNRSWidthProxy
+public import Proofs.Combinatorics.GNRSSteinerWalk
 
 /-!
 # Moving between interpolation proxies
@@ -10,6 +12,8 @@ scale. The previous vertex is still in the current proxy cell.
 A zero scale thus moves across exactly one edge. Neither an upper
 bound on edge lengths nor a subdivision of the graph is necessary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,11 +101,5 @@ theorem next_scale (left : P.Proxy z u p) (right : P.Proxy w u' q)
   linarith only [P.discrepancy z w lo hi, left.high, right.low,
     mul_le_mul_of_nonneg_left step hm.le, P.hl.dist_nonneg P.gc z w,
     mul_le_mul_of_nonneg_right (cover_pos k) (P.hl.dist_nonneg P.gc z w)]
-
-#print axioms exit_step
-#print axioms increment
-#print axioms discrepancy
-#print axioms enough
-#print axioms next_scale
 
 end GNRS.Width.Display

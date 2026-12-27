@@ -1,9 +1,11 @@
-import Mathlib.MeasureTheory.Measure.Hausdorff
-import Mathlib.MeasureTheory.Integral.Bochner.Set
-import Mathlib.Topology.Order.Compact
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.MeasureTheory.Measure.Hausdorff
+public import Mathlib.MeasureTheory.Integral.Bochner.Set
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Contact with a running maximum in a GNRS window
@@ -22,6 +24,8 @@ mass and rise on each such outcome are inputs. We also verify that contact
 forces the record event of §4 on a fitted, nearly minimizing walk, given
 padding and the radial estimate at the starting point.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -460,22 +464,5 @@ theorem window_of_successful_probes {T : Finset Ω} {parts : Ω → Set X}
   exact weighted_window_band he ht ha hℓ (by linarith) (fun i hi => hp i (hS hi)) hq
     hsuccess hu hrise hlo hhi hnear
     (fun x _ => (recordMass_le_event_probability hS hp hsub x).trans (hprob x)) hG
-
-#print axioms isCompact_contacts
-#print axioms levels_subset_image_contacts
-#print axioms lipschitzOnWith_contacts
-#print axioms contact_length
-#print axioms isCompact_records
-#print axioms records_subset
-#print axioms record_suffix
-#print axioms records_length
-#print axioms weighted_records_integral
-#print axioms weighted_window
-#print axioms weighted_window_band
-#print axioms record_witness
-#print axioms records_subset_event
-#print axioms recordMass_le_event_probability
-#print axioms measurableSet_recordEvent
-#print axioms window_of_successful_probes
 
 end GNRS.RecordContact

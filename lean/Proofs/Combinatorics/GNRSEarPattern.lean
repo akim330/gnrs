@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSplit
+module
+
+public import Proofs.Combinatorics.GNRSEarSplit
 
 /-!
 # Certifying crooked transactions directly from cyclic words
@@ -7,6 +9,8 @@ The two cuts are made immediately before s and t. Orient each chord
 from the half-open arc [s,t) to [t,s). A marked point on each open
 side of every chord is exactly the nonperipheral condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -90,16 +94,4 @@ theorem pattern [Fintype I] (nd : L.Nodup) (hs : s ∈ L) (ht : t ∈ L) (st : s
     exact Visible.position (by rw [p,q]; exact inside i) nd
   intro i
   exact Visible.position (by rw [p,q]; exact outside i) nd
-
-#print axioms Subcycle.subset
-#print axioms Subcycle.shorter
-#print axioms Subcycle.shift
-#print axioms Subcycle.turn
-#print axioms Subcycle.front
-#print axioms Forward
-#print axioms Visible
-#print axioms Visible.mono
-#print axioms positions_split
-#print axioms Visible.position
-#print axioms pattern
 end GNRS.Ear

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartMass
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartMass
 
 /-!
 # Choosing the common chart in a finite execution
@@ -15,6 +17,8 @@ proposals, proving their field bounds and estimating their probabilities
 of success are distinct obligations. The label space can already include
 all the finitely many sign extensions in `GNRSColumnChartTransport`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -250,13 +254,5 @@ theorem comparison (R : Run d H S F L) (hr : 0 < r) (center : d x x = 0)
   exact initial ▸ small ω v
 
 end Run
-
-#print axioms withSign_sub
-#print axioms Run.history
-#print axioms Run.fine
-#print axioms Run.after_split
-#print axioms Run.compare_record
-#print axioms Run.first
-#print axioms Run.comparison
 
 end GNRS.Column

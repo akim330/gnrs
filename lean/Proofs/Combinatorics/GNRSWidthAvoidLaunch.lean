@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidBumps
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidBumps
 
 /-!
 # Separator launch and far tests
@@ -8,6 +10,8 @@ launch station. A padded bump separates that same point from any
 subset of a later station outside its support. In either case, fix the
 other coefficients only for the duration of the test.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,11 +91,6 @@ theorem far {p : ℝ} (cfg : Parameters k m (a*p*τ/12) 1 ε)
   refine L.fixed cfg S hn hM ha small hτ.le base pos sub i ?_ high
     (fun z hz => off _ (outside z hz)) le
   linarith only [mul_le_mul_of_nonneg_left low ha.le]
-
-#print axioms valid
-#print axioms fixed
-#print axioms own
-#print axioms far
 
 end Launch
 end GNRS.Width.Avoid

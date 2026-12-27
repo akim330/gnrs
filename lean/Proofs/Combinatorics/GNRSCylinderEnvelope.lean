@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderAvailable
-import Proofs.Combinatorics.GNRSChannelAnnulusReady
+module
+
+public import Proofs.Combinatorics.GNRSCylinderAvailable
+public import Proofs.Combinatorics.GNRSChannelAnnulusReady
 
 /-!
 # The graph used for a strip search
@@ -9,6 +11,8 @@ to the testing row b. Pay special attention to edges with both
 ends on wheel a. One cannot in general give both sides all chords
 of that wheel. Every step of every spoke survives the restriction.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -110,13 +114,6 @@ theorem available (ha : 1 ≤ a) (ab : a < b) (bd : b ≤ d)
     (hr : 1 ≤ r) (room : r+q < b) : U.Available (h.envelope l) r q :=
   ⟨by omega,fun _ _ _ => o.wheel_graph u v ha ab bd (by omega) (by omega),
     fun _ _ _ => o.path_graph u v ha ab bd (by omega) (by omega)⟩
-
-#print axioms later_row
-#print axioms later_middle
-#print axioms ready
-#print axioms wheel_graph
-#print axioms path_graph
-#print axioms available
 
 end Oriented
 end GNRS.Flat

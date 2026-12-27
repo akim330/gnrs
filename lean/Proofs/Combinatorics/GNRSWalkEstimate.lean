@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAffineEnergy
-import Proofs.Combinatorics.GNRSRecordBlocks
-import Proofs.Combinatorics.GNRSWindowAverage
-import Proofs.Combinatorics.GNRSBadWindows
+module
+
+public import Proofs.Combinatorics.GNRSAffineEnergy
+public import Proofs.Combinatorics.GNRSRecordBlocks
+public import Proofs.Combinatorics.GNRSWindowAverage
+public import Proofs.Combinatorics.GNRSBadWindows
 
 /-!
 # Integrating the record count along one walk
@@ -21,6 +23,8 @@ Retain all n ≤ j at radius 2^j, using a common finite superset for simplicity.
 Omitted indices at level j then cost at most 2^(-j) per unit length, even
 without a lower bound on the smallest positive cutoff value.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -419,16 +423,5 @@ theorem estimate (hF : OnWalk F T.L) (hG : OnWalk G T.L)
     mul_nonneg (inv_nonneg.mpr hh.le) m, mul_nonneg b (mul_nonneg (inv_nonneg.mpr hh.le) m)]
 
 end Table
-
-#print axioms scale_sum
-#print axioms Table.weight_int
-#print axioms Table.receive_nonneg
-#print axioms Table.receive_int
-#print axioms Table.cap_nonneg
-#print axioms Table.mass_nonneg
-#print axioms Table.received_mass
-#print axioms Table.radius_pos
-#print axioms Table.mass_bound
-#print axioms Table.estimate
 
 end GNRS.Windows

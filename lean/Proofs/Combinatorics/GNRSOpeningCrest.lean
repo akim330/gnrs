@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningAside
-import Proofs.Combinatorics.GNRSCappingFrame
+module
+
+public import Proofs.Combinatorics.GNRSOpeningAside
+public import Proofs.Combinatorics.GNRSCappingFrame
 
 /-!
 # The four sectors around a planar strip
@@ -11,6 +13,8 @@ between rows c and b. Two opposite sectors extend the middle of the
 strip to row b. The other two lie over the two gaps and will form two
 different rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -148,7 +152,4 @@ theorem crest (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented a.U b g) (hc :
   exact ⟨⟨A,C,B₀,B₁,D₀,D₁,X₁,X₂,X₃,X₄,P₁,P₂,P₃,P₄,e₁,e₂,w,p₁,p₂,p₃,p₄⟩⟩
 
 end Extract
-
-#print axioms Extract.open_rim
-#print axioms Extract.crest
 end GNRS.Tiles

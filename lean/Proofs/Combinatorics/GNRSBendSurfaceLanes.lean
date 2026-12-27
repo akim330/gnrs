@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceTraces
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceTraces
 
 /-!
 # Horizontal and vertical parts of an annular route
@@ -7,6 +9,8 @@ Use the two strips of a bank with two marks for the closed
 horizontal interval. This makes extending through unmarked cells
 independent of the number of columns between successive chords.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -97,14 +101,6 @@ theorem shaft_conn (x : Fin n) (hi : i ≤ 2*q) :
     rw [eq]
     exact join (ih (by omega)) (A.conn x hi)
       ((A.vert x hi).mono (fun _ h => ⟨i,le_rfl,h⟩) (Set.Subset.refl _))
-
-#print axioms tiles
-#print axioms lane
-#print axioms shaft
-#print axioms join
-#print axioms overlap
-#print axioms lane_conn
-#print axioms shaft_conn
 
 end Surface
 end GNRS.Bend

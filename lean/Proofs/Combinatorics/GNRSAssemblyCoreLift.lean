@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreGlue
-import Mathlib.Analysis.Convex.Cone.Extension
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreGlue
+public import Mathlib.Analysis.Convex.Cone.Extension
 
 /-!
 # Exact extension in submodular order
@@ -17,6 +19,8 @@ bounded above by `M(F)` for every submodular test. Its values on point
 indicators give the desired finite law, with the exact incoming trace.
 This avoids a separate compactness and separation argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -283,18 +287,5 @@ theorem Below.implication (h : L.Below M X) {x y : V} (hx : x ∈ X) (hy : y ∈
   · simp [← hw]
   have inc := rise j hw
   cases e : M.bit j x <;> cases f : M.bit j y <;> simp [e,f] at inc ⊢
-
-#print axioms Below.mono
-#print axioms Below.trans
-#print axioms AgreeOn.below
-#print axioms integral_add
-#print axioms integral_smul
-#print axioms integral_mono
-#print axioms Below.lift
-#print axioms Below.modular
-#print axioms Below.mass
-#print axioms Below.oneMass
-#print axioms Below.cost
-#print axioms Below.implication
 
 end GNRS.Assembly.Law

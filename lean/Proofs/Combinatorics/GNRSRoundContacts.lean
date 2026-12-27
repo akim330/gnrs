@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundSectors
+module
+
+public import Proofs.Combinatorics.GNRSRoundSectors
 
 /-!
 # The supporting sets of the two sectors
@@ -7,6 +9,8 @@ Each sector meets each old circuit exactly in its declared
 interval, and the pair meet precisely in the two radial paths.
 No unlabeled vertex survives on both sides of either cut.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -80,11 +84,6 @@ theorem meet :
   intro x m
   simp [Depth.segment] at m ⊢
   tauto
-
-#print axioms top_meet
-#print axioms bottom_meet
-#print axioms common
-#print axioms meet
 
 end Cuts
 end Sheet

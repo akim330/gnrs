@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSplitCount
+module
+
+public import Proofs.Combinatorics.GNRSDepthSplitCount
 
 /-!
 # A subdivision preserves all other sides and all open edges
@@ -8,6 +10,8 @@ The new vertex may be chosen outside the ambient graph, which lets
 a construction retain a genuine unsubdivided edge from a second
 piece when the two drawings have repeated internal chords.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,12 +93,6 @@ theorem subdivide [Finite V] : Mesh (insert z S) (splitEdge P x y z) d := by
   rw [Set.ncard_insert_of_notMem fresh,M.split_count edge fresh]
   have := M.euler
   omega
-
-#print axioms split_border
-#print axioms split_inside
-#print axioms split_distinct
-#print axioms split_connected
-#print axioms subdivide
 
 end Mesh
 end GNRS.Depth

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatShadow
-import Proofs.Combinatorics.GNRSCylinderApex
+module
+
+public import Proofs.Combinatorics.GNRSFlatShadow
+public import Proofs.Combinatorics.GNRSCylinderApex
 
 /-!
 # Cutting a disk inside a planar torso
@@ -11,6 +13,8 @@ it. Only the ordered neighbors can have an edge out of the remaining
 disk. We also record a test ensuring a prescribed core stays strictly
 inside that disk.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set
@@ -91,9 +95,5 @@ theorem cut_disk [Finite V] {L : List V} {F : Set (List V)}
   intro x hx
   exact ⟨⟨wh hx,fun h => safe x hx (OneFlap.of_part au conn touch h)⟩,
     fun h => safe x hx (OneFlap.of_port (eq.subset h))⟩
-
-#print axioms OneFlap.of_port
-#print axioms OneFlap.of_part
-#print axioms cut_disk
 
 end GNRS.Flat

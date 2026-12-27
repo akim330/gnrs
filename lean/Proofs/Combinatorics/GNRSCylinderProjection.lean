@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCylinderSurvives
-import Proofs.Combinatorics.GNRSEarCompress
-import Proofs.Combinatorics.GNRSDiscEmbedding
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSurvives
+public import Proofs.Combinatorics.GNRSEarCompress
+public import Proofs.Combinatorics.GNRSDiscEmbedding
 
 /-!
 # A cylindrical grid in an actual polygonal patch
@@ -11,6 +13,8 @@ by looking at the transition between the two retained sets inside
 the union. The whole cylinder minus its last row survives, with
 its original column indexing and witnesses at the perimeter.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,12 +105,5 @@ def project : Drum (torso H (D \ K)) K f n (n-1) where
     inter_subset_left
 
 
-#print axioms project_edge
-#print axioms row
-#print axioms row_val
-#print axioms project
-
 end Cylinder
-#print axioms projected_contact
-#print axioms Drum
 end GNRS.Flat

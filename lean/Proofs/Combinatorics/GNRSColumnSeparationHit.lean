@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSchedule
-import Proofs.Combinatorics.GNRSColumnChartLocal
+module
+
+public import Proofs.Combinatorics.GNRSColumnSchedule
+public import Proofs.Combinatorics.GNRSColumnChartLocal
 
 /-!
 # Separation witnesses in the actual recorded frame
@@ -12,6 +14,8 @@ need to share the old chart. `GNRSColumnGeometryMode` supplies the
 choice of a successful test at suitable offsets, and `GNRSColumnStep`
 proves the probability bound after averaging over all the offsets.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -201,16 +205,6 @@ theorem ordered_hit (u : Update D.metric Prod.snd (radius base i j)
   apply gap_hit false u same
   right
   rwa [← moveX, ← moveY, add_sub_cancel, add_sub_cancel] at choice
-
-#print axioms ordered_plateau
-#print axioms ordered_choice
-#print axioms old_event
-#print axioms gap_hit
-#print axioms barrier_hit
-#print axioms moved_hit
-#print axioms main_hit_or_ray
-#print axioms admitted_hit
-#print axioms ordered_hit
 
 end Root.Links.Schedule
 end GNRS.Column

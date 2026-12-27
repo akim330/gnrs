@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCellBands
-import Proofs.Combinatorics.GNRSChopGraph
+module
+
+public import Proofs.Combinatorics.GNRSCellBands
+public import Proofs.Combinatorics.GNRSChopGraph
 
 /-!
 # A common finite family of padded refinements
@@ -11,6 +13,8 @@ The parity costs one more bit. This gives the probability bound in §9
 of `Research/GNRSChangingLengths.md` with no product over the list of
 nonempty bands.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,9 +86,5 @@ theorem refinement {G : SimpleGraph X} {m : X → X → ℝ}
     Nonempty (P.Refinement k) := by
   let _ := hm.metric gc
   exact P.refine_of_partitions fun j => hm.partition gc ex (size_pos j)
-
-#print axioms trial_total
-#print axioms Family.refine_of_partitions
-#print axioms refinement
 
 end GNRS.Cells

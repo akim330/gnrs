@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridTarget
+module
+
+public import Proofs.Combinatorics.GNRSGridTarget
 
 /-!
 # Interfaces for the qualitative grid minor theorem
@@ -9,6 +11,8 @@ imposes no order on the contacts and permits repeated intersections.
 All bounds precede the finite graph and there is no connectedness
 assumption on the whole graph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -68,15 +72,5 @@ def Routing : Prop :=
 def Uncontrolled : Prop :=
   ∀ n : ℕ, 0 < n → ∃ N : ℕ, ∀ {V : Type u} [Fintype V] {G : SimpleGraph V} {X : Set V},
     WellLinked G X → N ≤ X.ncard → Nonempty (Model G n)
-
-#print axioms PathSet
-#print axioms Linkage
-#print axioms Menger
-#print axioms LinkedPaths
-#print axioms Extraction
-#print axioms ArrayPaths
-#print axioms Selection
-#print axioms Routing
-#print axioms Uncontrolled
 
 end GNRS.Grid

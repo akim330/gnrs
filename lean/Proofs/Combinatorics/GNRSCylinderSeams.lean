@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCylinderSheets
-import Proofs.Combinatorics.GNRSChannelAnnulusArm
-import Proofs.Combinatorics.GNRSChannelRingBetween
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSheets
+public import Proofs.Combinatorics.GNRSChannelAnnulusArm
+public import Proofs.Combinatorics.GNRSChannelRingBetween
 
 /-!
 # Cutting the real channel at prescribed column indices
@@ -9,6 +11,8 @@ Take the outgoing point on the first wheel and the incoming
 point on the last. These need not equal the other contacts on
 their blocks. The open path misses both wheels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -61,10 +65,6 @@ lemma private_extend {p q : ℕ} (ap : p ≤ a) (ab : a ≤ b) (bq : b < q)
   rintro z (rfl|⟨r,h,g,m⟩)
   · exact ⟨b,by omega,bq,.inl (U.stop_block hb bd i)⟩
   exact ⟨r,by omega,by omega,m⟩
-
-#print axioms radial_sub
-#print axioms radial
-#print axioms private_extend
 
 end Channel
 end GNRS.Flat

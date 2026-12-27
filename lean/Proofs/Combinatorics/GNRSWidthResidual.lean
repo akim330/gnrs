@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPool
+module
+
+public import Proofs.Combinatorics.GNRSWidthPool
 
 /-!
 # Nonnegative residual costs for the station comparison
@@ -8,6 +10,8 @@ all integrals determined by one-masses. Applying it to two unit
 rows also proves the pointwise modular identity. Thus the residual
 is itself submodular and, by nonnegativity, subadditive on unions.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -124,16 +128,6 @@ theorem groups [Fintype V] (h : Residual B f F) (anc : ∀ p ∈ B, π p ∈ A)
       exact (hc _ hv).2.1 _ hp hit
   rw [h.reads _ _ eq]
   exact (h.union _ _).trans (sum_le_sum fun v hv => (hc v (Set.mem_toFinset.mp hv)).1)
-
-#print axioms Residual
-#print axioms pair_integral
-#print axioms modular_rows
-#print axioms residual_support
-#print axioms below_of_residual
-#print axioms cap
-#print axioms subadd
-#print axioms union
-#print axioms groups
 
 end Residual
 end GNRS.Width

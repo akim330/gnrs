@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnIntrinsic
+module
+
+public import Proofs.Combinatorics.GNRSColumnIntrinsic
 
 /-!
 # Deterministic lists and stability on intrinsic closed balls
@@ -8,6 +10,8 @@ Thus equality at the radius causes no problem even if shortest
 paths were not yet available. The same local list applies for all
 noises, independently of the table mesh.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,9 +90,4 @@ theorem Wide.stability [Fintype V] (w : S.Wide) (thin : Thin A) (hm : 0 < m)
   refine (mass_mono (fun a => by unfold uniform; positivity) ?_).trans h
   rintro a ⟨y,hy,hd,ne⟩
   exact ⟨y,w.path here hy hr hd,ne⟩
-
-#print axioms list_on_paths
-#print axioms Wide.path
-#print axioms Wide.list
-#print axioms Wide.stability
 end GNRS.Column.Root.Contour.Region

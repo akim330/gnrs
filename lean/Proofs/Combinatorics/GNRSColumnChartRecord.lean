@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartIncrement
-import Proofs.Combinatorics.GNRSColumnChartSlope
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartIncrement
+public import Proofs.Combinatorics.GNRSColumnChartSlope
 
 /-!
 # Recording the winning formulas of a clipping update
@@ -14,6 +16,8 @@ even on the ambient type of atoms. Only the ranges actually used matter.
 The old identifier, and therefore its old model, remains unchanged where
 the old branch wins.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,7 +94,7 @@ lemma finite_key : (Set.range (C.key F)).Finite :=
 include A in
 /-- Enumerate the range above the old codes. No ordering of the atoms
 or of the identifiers is used in the stochastic argument. -/
-private lemma codes_exist :
+lemma codes_exist :
     ∃ f : (GNRS.Column.Mark × Option ι) → ℕ,
       Set.InjOn f (Set.range (C.key F)) ∧
         ∀ x y, (F.name y).code < f (C.key F x) := by
@@ -224,16 +228,5 @@ theorem edit (hr : 0 < r)
     | some i => exact (diff (inside x i h y near)).elim
   simp only [new,name,chart,signal,hx,A.field,A.transv]
   exact ⟨trivial,trivial,trivial,.inl trivial⟩
-
-#print axioms Record.height_allowed
-#print axioms finite_key
-#print axioms name_eq
-#print axioms key_eq
-#print axioms finite_name
-#print axioms decode
-#print axioms new
-#print axioms valid
-#print axioms writes
-#print axioms edit
 end Award
 end GNRS.Column.Root.Contour

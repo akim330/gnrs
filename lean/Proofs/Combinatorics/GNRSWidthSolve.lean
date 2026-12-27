@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthBundle
+module
+
+public import Proofs.Combinatorics.GNRSWidthBundle
 
 /-!
 # Simultaneous realization of local scheduling rules
@@ -8,6 +10,8 @@ current bag. Its output is exposed to the parent. Process bags
 in decreasing index order so that the entire family of child
 procedures already exists when applying each rule.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -100,12 +104,6 @@ theorem solve (rules : Rules D localData) :
   obtain ⟨F,hF⟩ := solve_part rules univ (fun _ _ _ _ => mem_univ _)
   choose A hA using fun b => hF b (mem_univ _)
   exact ⟨F,A,hA⟩
-
-#print axioms Done
-#print axioms Done.update
-#print axioms Rules
-#print axioms solve_part
-#print axioms solve
 
 end Branch
 end GNRS.Width

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFanBasic
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
 
 /-!
 # Restoring the apex on the near side in Step 15
@@ -8,6 +10,8 @@ neighbors of the apex. Its vertices can each be reached from one of
 these neighbors. Restoring the apex joins the near side into one
 component and does not enlarge its intersection with the far side.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -65,7 +69,4 @@ theorem restore (sep : Grid.Separation (G.induce {z}ᶜ) A B)
       ((Disc.Via.refl G near).step (incl (sub cx)) hx)
       (fun _ _ _ h e p => p.step (incl (sub h)) e) cv
   · rw [insert_inter_of_notMem far, image_inter Subtype.val_injective]
-
-#print axioms restore_right
-#print axioms restore
 end GNRS.Fan

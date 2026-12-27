@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPortLists
+module
+
+public import Proofs.Combinatorics.GNRSDepthPortLists
 
 /-!
 # Capping a labeled surface
@@ -7,6 +9,8 @@ Introduce one new pole per ordered perimeter. The ordinary graph
 of this capped surface has all ordinary sides of the drawing,
 including any extra edges and subdivision vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,16 +103,6 @@ theorem crown_edges (x y : A.base ⊕ Fin q) :
   · rw [adj_comm,crown,auxiliary_spoke,H.spoke A.injective]
     simp [mark,Spoke,Promote.sides]
   simp [mark,Spoke,Promote.sides,crown,auxiliary]
-
-#print axioms graph
-#print axioms crown
-#print axioms mark
-#print axioms mark_inj
-#print axioms mark_range
-#print axioms rim
-#print axioms promoted
-#print axioms ports
-#print axioms crown_edges
 
 end Surface
 end GNRS.Depth

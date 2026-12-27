@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTightHeight
-import Proofs.Combinatorics.GNRSLocalRows
+module
+
+public import Proofs.Combinatorics.GNRSTightHeight
+public import Proofs.Combinatorics.GNRSLocalRows
 
 /-!
 # Rescaling the tight prescribed-height problem
@@ -11,6 +13,8 @@ every walk cost and every distance exactly. Divide all row weights by
 that same factor at the end. This leaves the distortion constant
 unchanged and recovers the original one-mass differences.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -112,16 +116,6 @@ theorem unscale {c : ℝ} (L : Law V)
     rw [T.dilate_distance, mul_left_comm] at h
     rw [Law.scale_cost, le_inv_mul_iff₀ hr, inv_mul_le_iff₀ hr]
     exact h
-
-#print axioms Law.scale_oneMass
-#print axioms Law.pullback_cost
-#print axioms Law.pullback_oneMass
-#print axioms dilate
-#print axioms dilate_cost
-#print axioms positive_lengths
-#print axioms dilate_distance
-#print axioms normalize
-#print axioms unscale
 
 end Trace.Tight
 end GNRS

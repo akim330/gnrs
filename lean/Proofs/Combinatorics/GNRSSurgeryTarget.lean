@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSurgeryState
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryState
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # The target of the surgery files
@@ -14,6 +16,8 @@ be reached from both sides by large linkages.
 This file contains definitions only. `Stepping` is a statement, not a
 theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

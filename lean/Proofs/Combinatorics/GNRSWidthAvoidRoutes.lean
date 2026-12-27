@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWidthAvoidPair
-import Proofs.Combinatorics.GNRSWidthAvoidTemporary
-import Proofs.Combinatorics.GNRSWidthAvoidRun
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidPair
+public import Proofs.Combinatorics.GNRSWidthAvoidTemporary
+public import Proofs.Combinatorics.GNRSWidthAvoidRun
 
 /-!
 # Direct and frozen estimates for one common-bag schedule
@@ -11,6 +13,8 @@ for scales that will not be launched. Each active scale is tested
 against its actual run start. The two lower bounds belong to a single
 law, so the final common-pair argument needs no additional averaging.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,8 +98,5 @@ theorem pair_routes (pieces : Pieces T k)
   rw [P.hl.dist_symm P.gc x y] at lo hi ⊢
   rw [Law.symm]
   exact frozen i z live y hy x hx lo hi fy
-
-#print axioms away_le
-#print axioms pair_routes
 
 end GNRS.Width.Display

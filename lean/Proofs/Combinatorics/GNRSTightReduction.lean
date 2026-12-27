@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSTightDistance
-import Proofs.Combinatorics.GNRSTightScale
-import Proofs.Combinatorics.GNRSRealMinor
-import Proofs.Combinatorics.GNRSLocalInput
+module
+
+public import Proofs.Combinatorics.GNRSTightDistance
+public import Proofs.Combinatorics.GNRSTightScale
+public import Proofs.Combinatorics.GNRSRealMinor
+public import Proofs.Combinatorics.GNRSLocalInput
 
 /-!
 # Arbitrary weighted graphs and arbitrary prescribed heights
@@ -15,6 +17,8 @@ this first subdivision. No general excluded-minor radial assertion
 is used. A family closed under subdivisions can supply this input
 on just its own members.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -100,10 +104,5 @@ theorem arbitrary_height_of_family (hk : 4 ≤ k) (norm : NormalizedHeight.{u} k
       ∀ v z, c * distance G len v z ≤ L.cost v z ∧ L.cost v z ≤ distance G len v z :=
   arbitrary_height hk norm G gc ex
     (fun U M hm T S hs => rad (closed (closed member U M hm) T S hs)) len hl h hh
-
-#print axioms unnormalized_height
-#print axioms WeightedHeight.restrict_law
-#print axioms arbitrary_height
-#print axioms arbitrary_height_of_family
 
 end GNRS.Trace

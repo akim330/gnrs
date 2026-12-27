@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingRetain
-import Proofs.Combinatorics.GNRSChannelRingTraversal
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRetain
+public import Proofs.Combinatorics.GNRSChannelRingTraversal
 
 /-!
 # Sector lengths and a traversal of an additional sector
@@ -8,6 +10,8 @@ A single reserved interior column witnesses positive length of
 the lower side. The upper side contains the two spare gates even
 when the radial interiors are empty.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan.Layout
 open SimpleGraph Set Disc List Tiles Round Depth.Strip
@@ -49,8 +53,4 @@ theorem traversal (f : Layout U o a d x y i g h k t j)
       ∀ v ≤ d, U.Arch o a v (x v) (y v) (M.rails.path v) := by
   obtain ⟨F,e,R,h,u⟩ := f.rails r s cut fit ab bd west east two
   exact ⟨⟨⟨F,e⟩,R,u⟩,h⟩
-
-#print axioms lower_length
-#print axioms upper_length
-#print axioms traversal
 end GNRS.Flat.Channel.Fan.Layout

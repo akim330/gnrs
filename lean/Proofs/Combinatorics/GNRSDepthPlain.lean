@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPole
+module
+
+public import Proofs.Combinatorics.GNRSDepthPole
 
 /-!
 # A connected cellular graph with no supplied vortices
@@ -7,6 +9,8 @@ A single repurposed vertex works whenever the graph has a real
 edge. The pole count is one and the bag size bound is two, even
 at a vertex of arbitrarily large degree.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -64,10 +68,6 @@ theorem of_edge (D : FlagMap G (Fin r)) (conn : G.Connected) {x y : V} (e : G.Ad
 theorem completed_of_core [Finite V] (h : Nonempty (Core G g p w)) :
     Completed g p w G := fun _ =>
   ⟨V,Fintype.ofFinite _,G,h,Subtype.val,Subtype.val_injective,fun _ _ e => e⟩
-
-#print axioms Marks.core
-#print axioms of_edge
-#print axioms completed_of_core
 
 end Plain
 end GNRS.Depth

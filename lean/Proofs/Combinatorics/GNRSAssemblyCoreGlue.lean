@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
 
 /-!
 # Conditional gluing of finite oriented cut laws
@@ -13,6 +15,8 @@ independent. Their joint weights are products divided by `p`. When `p = 0`,
 all those rows already have weight zero. The marginal identities below work
 without a positive total mass or a nonempty interface.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -174,18 +178,6 @@ theorem AgreeOn.glue (h : L.AgreeOn M (X ∩ Y)) :
         · simp [coupling, e]
       _ = _ := by rw [← sum_mul, coupling_sum h.symm]
 
-#print axioms AgreeOn.refl
-#print axioms AgreeOn.symm
-#print axioms AgreeOn.trans
-#print axioms AgreeOn.mono
-#print axioms AgreeOn.mass
-#print axioms AgreeOn.oneMass
-#print axioms AgreeOn.cost
-#print axioms patternMass_congr
-#print axioms AgreeOn.patternMass
-#print axioms le_patternMass
-#print axioms AgreeOn.glue
-
 end Law
 
 namespace Decomposition
@@ -263,9 +255,6 @@ theorem glue_height [Fintype V] {l : V → V → ℝ}
     obtain ⟨p,hp⟩ := hl.shortest gc x y
     rw [Problem.distance_eq hp]
     exact Problem.along_walk N.cost_self N.triangle (fun x y e => (step x y e).2) p
-
-#print axioms glue
-#print axioms glue_height
 
 end Decomposition
 end GNRS.Assembly

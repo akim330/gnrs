@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSGridBranches
-import Proofs.Combinatorics.GNRSGridDemand
-import Proofs.Combinatorics.GNRSGridFree
+module
+
+public import Proofs.Combinatorics.GNRSGridBranches
+public import Proofs.Combinatorics.GNRSGridDemand
+public import Proofs.Combinatorics.GNRSGridFree
 
 /-!
 # The choice of paths for a grid
@@ -12,6 +14,8 @@ leaves enough alternatives between each pair after all the other
 terminals are avoided. Then choose the connecting paths together
 in the exterior of the selected terminal paths.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph Finset
@@ -83,8 +87,4 @@ theorem selection (men : Menger.{u}) : TightSelection.{u} := by
     (S := fun e : I × I => Near G (Q e.1)) (T := fun e => Near G (Q e.2))
     D (fun e h => links e.1 e.2 h.1 h.2)
   exact grid_of_passages Q paths apart U dis (fun i j ne far => pass (i,j) ⟨ne,far⟩)
-
-#print axioms forbidden
-#print axioms terminals
-#print axioms selection
 end GNRS.Grid

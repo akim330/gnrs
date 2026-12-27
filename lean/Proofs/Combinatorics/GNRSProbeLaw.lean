@@ -1,10 +1,12 @@
-import Proofs.Combinatorics.GNRSProbeCones
-import Proofs.Combinatorics.GNRSProbeRise
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
+module
+
+public import Proofs.Combinatorics.GNRSProbeCones
+public import Proofs.Combinatorics.GNRSProbeRise
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 /-!
 # The finite probe experiment in §5 of `Research/GNRSChangingLengths.md`
@@ -18,6 +20,8 @@ contraction even for bit outcomes outside the event. Finally sum over
 independent draws of the two partition laws, the sign and the bits.
 The existence of the padded partition laws remains an input.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.ProbeLaw
@@ -268,14 +272,5 @@ theorem joint_event_bound (W : ProbeRise.Window P R)
   intro z hz
   obtain ⟨heq, hevent⟩ := hgood z hz
   exact ⟨by rw [heq]; exact hb, hevent⟩
-
-#print axioms probe_lipschitz
-#print axioms probe_le_cap
-#print axioms fairProb_mono
-#print axioms event_bound
-#print axioms weight_nonneg
-#print axioms weight_total
-#print axioms product_bound
-#print axioms joint_event_bound
 
 end GNRS.ProbeLaw

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderChannel
-import Proofs.Combinatorics.GNRSBendBank
+module
+
+public import Proofs.Combinatorics.GNRSCylinderChannel
+public import Proofs.Combinatorics.GNRSBendBank
 
 /-!
 # Branch sets obtained from a channel
@@ -9,6 +11,8 @@ assigned to its final block, leaving the first retained wheel
 unchanged. In particular all blocks of the first row are still
 available for attaching the ends of a matching.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Disc Set
@@ -126,12 +130,5 @@ theorem clock_step {o : Fin n} (h : Bend.clock o i + 1 = Bend.clock o j) :
   unfold Boundary.Next
   unfold Bend.clock at h
   split_ifs at h <;> omega
-
-#print axioms base_conn
-#print axioms base_dis
-#print axioms inj
-#print axioms base_across
-#print axioms base_down
-#print axioms clock_step
 
 end GNRS.Flat.Channel

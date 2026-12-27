@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusBars
-import Proofs.Combinatorics.GNRSChannelAnnulusAlong
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusBars
+public import Proofs.Combinatorics.GNRSChannelAnnulusAlong
 
 /-!
 # Joining two families of specified arms to private reserves
@@ -9,6 +11,8 @@ reserve may meet E only at the two roots allocated to it. Thus
 the resulting bar intersects the band in exactly the two arms,
 with their original lists preserved at the ends.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List
@@ -120,8 +124,5 @@ theorem extend (es : E ⊆ S) (re : R ⊆ E) :
   exact Set.disjoint_left.mp (h.apart i j ne) (old i m e) (old j t e)
 
 end Across
-
-#print axioms Trace.sub
-#print axioms Across.extend
 
 end GNRS.Flat.Channel

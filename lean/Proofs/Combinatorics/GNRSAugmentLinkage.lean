@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAugmentBasic
-import Proofs.Combinatorics.GNRSAugmentRerouteSplice
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSAugmentBasic
+public import Proofs.Combinatorics.GNRSAugmentRerouteSplice
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Linkage input and spare path for leap augmentation
@@ -10,6 +12,8 @@ sets. Trim each member inside its own support to ensure it has a
 unique terminal. At the end we trim the spare arm at both ends and
 extract an actual simple path in the original graph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Set Disc
@@ -107,12 +111,5 @@ theorem of_induced
     (R : Grid.Linkage (G.induce S) (Subtype.val ⁻¹' X) (Subtype.val ⁻¹' Y) m) :
     ∃ A : Fin m → Set V, ∃ s, Arms G X Y A s ∧ ∀ j, A j ⊆ S :=
   of_mapped (Embedding.induce S).toHom Subtype.val_injective (fun v => v.property) R
-
-#print axioms Spare
-#print axioms trim
-#print axioms spare
-#print axioms of_mapped
-#print axioms of_linkage
-#print axioms of_induced
 
 end GNRS.Augment

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDepthSurgery
-import Proofs.Combinatorics.GNRSDepthReorder
-import Proofs.Combinatorics.GNRSDiscGlue
+module
+
+public import Proofs.Combinatorics.GNRSDepthSurgery
+public import Proofs.Combinatorics.GNRSDepthReorder
+public import Proofs.Combinatorics.GNRSDiscGlue
 
 /-!
 # Attaching a rectangle along a single seam
@@ -10,6 +12,8 @@ Their interiors are nonempty. The seam itself may consist of just
 an edge, in which case a rule for nonempty ear interiors would
 not suffice. Count shared labels once when proving simplicity.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -60,8 +64,5 @@ theorem seam [Finite V] (old : (two a W b O).Nodup)
   rw [eq,both]
   have simple : (Depth.segment a W b ++ O).Nodup := by simpa [Depth.segment,two] using old
   exact Along.count (nodup_append'.mp simple).1 (by simp [Depth.segment])
-
-#print axioms opposite
-#print axioms seam
 
 end GNRS.Tiles

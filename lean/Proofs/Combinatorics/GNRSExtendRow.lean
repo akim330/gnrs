@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendData
-import Mathlib.Data.Set.Finite.Lemmas
+module
+
+public import Proofs.Combinatorics.GNRSExtendData
+public import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # The two directed distances attached to a terminal row
@@ -10,6 +12,8 @@ difference in the direction of travel. The order threshold keeps the
 sum strictly positive. The minimizing terminals may vary with the row
 and the ambient vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -104,21 +108,6 @@ lemma near (x : V) :
   have h₁ := dist_nonneg (x := x) (y := (P.i x : V))
   have h₂ := dist_nonneg (x := x) (y := (P.j x : V))
   constructor <;> linarith only [P.far x, h₁, h₂]
-
-#print axioms slack_bounds
-#print axioms slack_triangle
-#print axioms incoming
-#print axioms outgoing
-#print axioms i_active
-#print axioms j_inactive
-#print axioms a_min
-#print axioms b_min
-#print axioms a_nonneg
-#print axioms b_nonneg
-#print axioms steps
-#print axioms far
-#print axioms pos
-#print axioms near
 
 end Row
 end GNRS.Extend

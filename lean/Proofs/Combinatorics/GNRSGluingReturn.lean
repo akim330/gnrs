@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesRetreatOne
-import Proofs.Combinatorics.GNRSTilesPlaced
+module
+
+public import Proofs.Combinatorics.GNRSTilesRetreatOne
+public import Proofs.Combinatorics.GNRSTilesPlaced
 
 /-!
 # Return one new ring to the cell
@@ -9,6 +11,8 @@ does not contain the new protected ring, and the surface B contains it.
 Pass from B to D and put the ring back into the cell. It does not matter
 how many annuli were cut to build the ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,8 +93,4 @@ theorem return_one {D : Surface S (Set.range (revise I f (fun _ : Fin 1 => M))) 
   intro B edges sys
   have got := Retreat.single o (by rwa [at_new]) (by rwa [at_new]) edges sys ok sup clean real
   rwa [update_revise,update_revise,at_new,at_new] at got
-
-#print axioms update_revise
-#print axioms retreat_one
-#print axioms return_one
 end GNRS.Tiles

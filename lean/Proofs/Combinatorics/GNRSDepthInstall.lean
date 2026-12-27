@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLow
+module
+
+public import Proofs.Combinatorics.GNRSDepthLow
 
 /-!
 # Installing completed surgeries into the surrounding system
@@ -7,6 +9,8 @@ Only the selected cell participates. All passive indices are kept
 with their original graphs and perimeters. Additional apices come
 from the strip surgeries and the final separation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,10 +91,6 @@ theorem install [Finite V] (h : Surface.System G Z D cell vortex)
         (revise {i} vortex (Assignment.graph F W₀ block)) ∧
       ∀ x y, D'.Edge x y ↔ C₀.Edge x y :=
   h.install_aux step part names step.enlarge Set.inter_subset_right
-
-#print axioms window
-#print axioms install_aux
-#print axioms install
 
 end System
 end Surface

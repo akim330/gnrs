@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSurgeryTarget
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryTarget
 
 /-!
 # The bounds that fall after a surgery
@@ -11,6 +13,8 @@ never has to know which of them contains a cross.
 This file contains definitions only. `Descent` is a statement, not a
 theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

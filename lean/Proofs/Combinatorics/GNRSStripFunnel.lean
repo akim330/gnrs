@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripApproach
+module
+
+public import Proofs.Combinatorics.GNRSStripApproach
 
 /-!
 # Separation at each of the seven levels
@@ -8,6 +10,8 @@ rows form barriers, one at a time. Pick one unselected column
 ahead of the entire construction, so that complementary arcs
 always have a path to a remote point of the active perimeter.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -83,10 +87,4 @@ lemma Deep.off {D : Set V} (r : Deep s D I) :
   have b := s.later (c-7) (by omega) (by omega)
   rw [show c-7+1 = c-6 by omega] at b
   exact (r.away _ le_rfl (by omega)).mono_left b
-
-#print axioms Approach.side
-#print axioms Approach.barrier
-#print axioms Approach.returns
-#print axioms Deep
-#print axioms Deep.off
 end GNRS.Strip

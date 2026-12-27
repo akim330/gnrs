@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRotation
+module
+
+public import Proofs.Combinatorics.GNRSTilesRotation
 
 /-!
 # Moving the two boundary incidences to the front of a rotation
@@ -8,6 +10,8 @@ of two boundary edges. Put every boundary edge before every interior
 edge. For balanced flows, mixed comparisons contribute zero, since
 the sum on either part is the negative of the sum on the other.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,14 +77,6 @@ theorem local_pair (f g : V → ℤ) (hf : ∑ i, f i = 0) (hg : ∑ i, g i = 0)
   simp only [term,Finset.sum_sub_distrib,Finset.sum_add_distrib]
   simp_rw [← Finset.mul_sum,hg,mul_zero,Finset.sum_const_zero,← Finset.sum_mul,hf]
   ring
-
-#print axioms move
-#print axioms earlier
-#print axioms injective
-#print axioms backwards
-#print axioms restrict
-#print axioms term
-#print axioms local_pair
 
 end Pole
 end GNRS.Tiles

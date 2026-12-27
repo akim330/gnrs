@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEarDraft
-import Proofs.Combinatorics.GNRSBendPlanar
+module
+
+public import Proofs.Combinatorics.GNRSEarDraft
+public import Proofs.Combinatorics.GNRSBendPlanar
 
 /-!
 # A large planar transaction from failure of the depth bound
@@ -9,6 +11,8 @@ two rim contacts, on opposite sides of the cut. The trimmed family
 is a transaction. Apply the endpoint dichotomy to obtain a large
 planar subfamily or a forbidden crooked transaction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -78,7 +82,4 @@ lemma high (inj : Function.Injective f) (inside : Set.range f ⊆ S)
   · exact ⟨t,a,b,U,r,left,right,p⟩
   obtain ⟨W,w⟩ := r.realize
   exact (absent ⟨N,W,c,count,w.mono sub⟩).elim
-
-#print axioms of_linkage
-#print axioms high
 end GNRS.Ear

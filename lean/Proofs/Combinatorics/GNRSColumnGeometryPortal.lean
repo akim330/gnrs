@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryConnector
-import Proofs.Combinatorics.GNRSColumnBand
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryConnector
+public import Proofs.Combinatorics.GNRSColumnBand
 
 /-!
 # Two portals for the entrances of a high component
@@ -14,6 +16,8 @@ less than t+a. Every visited column outside the strict low sublevel
 at t−12a can reach the endpoint within 14a. The connected interiors
 of three disjoint such families would give the forbidden minor.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -302,22 +306,6 @@ theorem entrance_exists (ht : a/2 < t) (high : ∀ i ∈ C, t ≤ D.radial I u h
     by_cases hi : i ∈ C
     · exact ih hi
     exact ⟨j, hv, i, e.symm, lt_of_not_ge (fun h => hi (closed j hv i e.symm h))⟩
-
-#print axioms entrance_exists
-#print axioms Links.Travel.finish
-#print axioms Links.Travel.join
-#print axioms Links.Travel.back
-#print axioms extendWord
-#print axioms visits
-#print axioms reachable
-#print axioms short
-#print axioms low_connected
-#print axioms adjacent
-#print axioms cover
-#print axioms triple
-#print axioms flip
-#print axioms entrance_bounds
-#print axioms two_portals
 
 end Band
 end Contour

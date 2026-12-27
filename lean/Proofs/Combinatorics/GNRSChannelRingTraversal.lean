@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingBars
-import Proofs.Combinatorics.GNRSChannelRingGuarded
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingBars
+public import Proofs.Combinatorics.GNRSChannelRingGuarded
 
 /-!
 # Orienting a tile for a traversal of the entire ring
@@ -9,6 +11,8 @@ Reflection keeps the lower and upper sides in place, reverses
 their lists, and exchanges the two vertical seams. The adjacency
 graph of the tile is unchanged.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List Depth.Strip
@@ -76,11 +80,6 @@ theorem endpoints {x' y' : ℕ → V}
   exact ⟨⟨P.patch,P.rails.adapt le_rfl rfl rfl src dst,P.clear⟩,
     fun h => ⟨Rails.adapt_left h.1 le_rfl rfl rfl src dst,
       Rails.adapt_right h.2 le_rfl rfl rfl src dst⟩,rfl⟩
-
-#print axioms reflect
-#print axioms reflect_shores
-#print axioms flip
-#print axioms endpoints
 end Traversal
 
 end GNRS.Tiles

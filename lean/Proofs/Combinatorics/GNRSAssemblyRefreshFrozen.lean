@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyRefreshSample
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefreshSample
 
 /-!
 # Frozen thresholds in the simultaneous tree law
@@ -11,6 +13,8 @@ indices *after* its first redraw and charge the smaller of the two
 prediction errors to the outgoing marginal. This proves `lem:refresh`
 for the actual global law, including tests at immediate retirement.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -148,14 +152,6 @@ theorem frozen (C : T.Chain i) {t u : ℕ} (tu : t ≤ u) (ud : u ≤ C.depth)
   refine ⟨b, hb, low.trans ?_⟩
   rw [eq]
   exact A.charge_column out y (ok.interval (cuts T F (C.node t)))
-
-#print axioms Predicts.terminal
-#print axioms Predicts.interval
-#print axioms Predicts.fixed
-#print axioms fixed_step
-#print axioms continuation
-#print axioms charge_column
-#print axioms frozen
 
 end Sample
 end GNRS.Assembly.Refresh

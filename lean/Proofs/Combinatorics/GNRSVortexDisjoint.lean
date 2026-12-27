@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexContractions
+module
+
+public import Proofs.Combinatorics.GNRSVortexContractions
 
 /-!
 # Noncrossing connections off a common boundary component
@@ -10,6 +12,8 @@ the resulting boundary moves, so the two contracted vertices are
 distinct from each other and from the hub. The alternating-link
 obstruction then applies to the original order.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -87,10 +91,6 @@ theorem no_cross (gc : G.Connected)
   · exact fun e => Set.disjoint_left.mp ka (hub _ hz) ((ra.same e).mp az)
   · exact fun e => Set.disjoint_left.mp kb (hub _ hx) ((rb.same e).mp by')
   · exact fun e => Set.disjoint_left.mp ab az ((rb.same e).mp by')
-
-#print axioms within_pair
-#print axioms inside_respects
-#print axioms no_cross
 
 end Plane
 end GNRS.Vortex.FlagMap

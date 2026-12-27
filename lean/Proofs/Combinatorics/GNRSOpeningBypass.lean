@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningEdges
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSOpeningEdges
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # A deleted vertex joins the two rings
@@ -12,6 +14,8 @@ the path away from p has an end strictly inside row c, since only the
 two ends of the path lie on that row. Hence it is an edge of the common
 graph of the two rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -166,8 +170,4 @@ theorem bypass (ok : Narrow G E T Z) (ro : Ring y.outGraph y.outSet (nearOut x) 
   exact ⟨r,q,Q.reverse,back.reverse⟩
 
 end Crest
-
-#print axioms line_short
-#print axioms Extract.near_cases
-#print axioms Crest.bypass
 end GNRS.Tiles

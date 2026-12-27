@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationOffers
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationOffers
 
 /-!
 # From successful proposals to payment in either order
@@ -8,6 +10,8 @@ winning offer. The orientation and offset of the old identifier cancel
 in the absolute displacement. A displacement twice the idle cutoff at
 one endpoint is enough if the other endpoint stays unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 set_option maxRecDepth 4000
@@ -85,10 +89,5 @@ theorem secondary_pays (M : S.SecondaryClip r) (hm : 0 < m)
   linarith only [E.pos,raise,wins,le_abs_self (new - M.old (vertex S x hx))]
 
 end Eligible
-
-#print axioms Eligible.paid
-#print axioms Eligible.moves
-#print axioms Eligible.main_pays
-#print axioms Eligible.secondary_pays
 
 end GNRS.Column.Root.Contour

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripRooted
+module
+
+public import Proofs.Combinatorics.GNRSStripRooted
 
 /-!
 # Planar geometry at one bank of a strip window
@@ -9,6 +11,8 @@ On the planar side P one can then follow that frontier to a spare bar
 and return to an unused rim vertex z along the bar. This works also
 when the two opposite frontiers lie on distinct rims.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -32,7 +36,4 @@ structure Frontier (X : SimpleGraph V) (I : Set V) (A B : List V) where
 /-- A layer separates A from the deeper interior of X. -/
 def Barrier (X : SimpleGraph V) (I : Set V) (A : List V) (L : Set V) : Prop :=
   ∃ U, nodes A ⊆ U ∧ Disjoint U I ∧ ∀ ⦃x y⦄, x ∈ U → X.Adj x y → y ∈ U ∨ y ∈ L
-
-#print axioms Frontier
-#print axioms Barrier
 end GNRS.Strip

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFinishReplace
-import Proofs.Combinatorics.GNRSFinishInherit
-import Proofs.Combinatorics.GNRSSurgeryDescent
+module
+
+public import Proofs.Combinatorics.GNRSFinishReplace
+public import Proofs.Combinatorics.GNRSFinishInherit
+public import Proofs.Combinatorics.GNRSSurgeryDescent
 
 /-!
 # Each surgery lowers the total weight
@@ -10,6 +12,8 @@ least two, since otherwise the empty family or the cross in a crooked
 transaction would contradict a bound. The surgery gives one lighter
 cell or two cells whose weights add up to less than the old weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -125,9 +129,5 @@ theorem advances {ℓ h n₀ : ℕ} (v : c.Valid t) (order : 2*c.k ≤ h+1)
     · exact ⟨g₁,u₁,k₁⟩
     exact ⟨g₂,u₂,k₂⟩
   simpa using (weight_leap pu).trans_le le
-
-#print axioms Loaded.active
-#print axioms Stage.advance
-#print axioms advances
 
 end GNRS.Tiles

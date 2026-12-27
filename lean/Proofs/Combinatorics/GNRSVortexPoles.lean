@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexShortest
+module
+
+public import Proofs.Combinatorics.GNRSVortexShortest
 
 /-!
 # Attaching pole spokes to the geodesic forest
@@ -10,6 +12,8 @@ as fixed points. This realizes the first forest in `sub:cut` of
 `Papers/gnrs-article.tex` using the disjoint sum of the ordinary
 vertices and the poles.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -112,15 +116,5 @@ lemma pole_connected (x : Y) (p : P) :
     (A.poles π).graph.Reachable (inl x) (inr p) ↔ π (A.endpoint x) = p := by
   rw [(A.poles π).reachable_iff, A.pole_root, (A.poles π).root_self (A.up_pole π p)]
   simp
-
-#print axioms poles
-#print axioms up_terminal
-#print axioms up_ordinary
-#print axioms up_pole
-#print axioms ordinary_adj
-#print axioms spoke_adj
-#print axioms no_pole_edge
-#print axioms pole_root
-#print axioms pole_connected
 
 end GNRS.Vortex.Forest

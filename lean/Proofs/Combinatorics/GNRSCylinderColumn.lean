@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderProtected
-import Proofs.Combinatorics.GNRSChannelAnnulusBase
+module
+
+public import Proofs.Combinatorics.GNRSCylinderProtected
+public import Proofs.Combinatorics.GNRSChannelAnnulusBase
 
 /-!
 # Connected portions of a column between two circuits
@@ -9,6 +11,8 @@ them. Thus the last set in an interval ends immediately before
 the gate on the next row. This convention also works when both
 paths at an intermediate layer have the same endpoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -144,21 +148,6 @@ lemma private_dis (hb : 1 ≤ b) (bd : b ≤ d) (ne : i ≠ j) :
   · subst x
     exact Set.disjoint_left.mp (U.column_rim bd _) m (U.stop_rim hb bd j)
   exact Set.disjoint_left.mp (U.columns bd ne) m v
-
-#print axioms sectionAt
-#print axioms column
-#print axioms privatePath
-#print axioms stop_block
-#print axioms stop_rim
-#print axioms section_conn
-#print axioms last_edge
-#print axioms add_row
-#print axioms enter
-#print axioms column_conn
-#print axioms private_conn
-#print axioms column_rim
-#print axioms columns
-#print axioms private_dis
 
 end Channel
 end GNRS.Flat

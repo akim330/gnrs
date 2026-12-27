@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagCotree
+module
+
+public import Proofs.Combinatorics.GNRSFlagCotree
 
 /-!
 # Boundary inequalities for subsets of edges
@@ -7,6 +9,8 @@ Every time one includes an edge the number of boundary components
 can go up or down by at most one. For an edge between two different
 components the count always drops. The first fact is summed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -46,9 +50,5 @@ lemma complete_bound (sub : R ⊆ G.edgeSet) :
     Nat.card (D.faces ∅) + R.ncard ≤ Nat.card (D.boundary R) + G.edgeSet.ncard := by
   rw [← D.boundary_full]
   exact (D.compare sub (Set.Subset.refl _)).1
-
-#print axioms change_count
-#print axioms compare
-#print axioms complete_bound
 
 end GNRS.Vortex.FlagMap

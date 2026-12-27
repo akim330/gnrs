@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGridTarget
-import Mathlib.Data.Set.Finite.Lemmas
+module
+
+public import Proofs.Combinatorics.GNRSGridTarget
+public import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Corners of vertex separations
@@ -9,6 +11,8 @@ left sides increase and whose right sides decrease. Taking the
 opposite corners of two separations preserves their total order.
 An edge from an open side must end on the same closed side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,13 +71,5 @@ theorem balance (h : Separation G A B) (g : Separation G C D) :
   have left := Set.ncard_union_add_ncard_inter A C
   have right := Set.ncard_union_add_ncard_inter B D
   omega
-
-#print axioms side
-#print axioms reverse
-#print axioms neighbor
-#print axioms corner
-#print axioms opposite
-#print axioms sides
-#print axioms balance
 
 end GNRS.Depth

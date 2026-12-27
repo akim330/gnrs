@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripRails
+module
+
+public import Proofs.Combinatorics.GNRSStripRails
 
 /-!
 # The deletion set misses a prescribed number of outer rows
@@ -8,6 +10,8 @@ two tests ending on the same bank. The intermediate guards then
 rule them out. Thus no paid vertex lies on or outside any clean
 row with room for a deeper guard fence.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,11 +107,4 @@ theorem Approach.protect {Z : Finset V} (u : Approach s m e o f rev B)
   obtain ⟨t,lo,hi,free⟩ := s.clear_row depth
   exact ⟨t,lo,hi,Set.disjoint_union_left.mpr
     ⟨u.protected_region fl test lo (by omega) free,free.mono_right (M.paid W Z i)⟩⟩
-
-#print axioms Approach.protected_region
-#print axioms Survey.clear_row
-#print axioms Protected
-#print axioms Protected.band
-#print axioms Protected.rim
-#print axioms Approach.protect
 end GNRS.Strip

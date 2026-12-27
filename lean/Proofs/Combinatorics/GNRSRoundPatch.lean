@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundAttachment
+module
+
+public import Proofs.Combinatorics.GNRSRoundAttachment
 
 /-!
 # A polygonal disk for either side of any simple circuit
@@ -8,6 +10,8 @@ interior component or additional chord provides a cut. Induction
 on directed edges deals also with paths whose endpoints are
 already consecutive on the rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -61,11 +65,6 @@ theorem patch (two : Tiles.Biconnected G S) : ∃ F, Patch C.graph C.face L F :=
     obtain ⟨F,f⟩ := ih _ (h.divides.smaller.1.trans_eq hn) h.left rfl
     obtain ⟨J,j⟩ := ih _ (h.divides.smaller.2.trans_eq hn) h.right rfl
     exact ⟨F ∪ J,h.glue f j⟩
-
-#print axioms split_inside
-#print axioms split_chord
-#print axioms cases_of_connected
-#print axioms patch
 
 end Sheet
 end GNRS.Round

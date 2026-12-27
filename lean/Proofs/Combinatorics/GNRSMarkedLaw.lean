@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSMarking
-import Proofs.Combinatorics.GNRSLocalRows
+module
+
+public import Proofs.Combinatorics.GNRSMarking
+public import Proofs.Combinatorics.GNRSLocalRows
 
 /-!
 # A probability law on bits of a cell
@@ -11,6 +13,8 @@ miss for the decreasing one, with probability one half each. The two
 symmetric differences partition the original disagreement, proving
 (20) of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Marking
@@ -160,18 +164,5 @@ theorem cell_law (hr : L.RisesOn G T h)
   classical
   exact ⟨marked L E p hE, marked_mass _ _ _ _, marked_rises _ _ _ _ hr,
     fun _ hx _ hy => marked_bounds L E p hE (diam _ hx) (diam _ hy)⟩
-
-#print axioms sample_mass
-#print axioms sample_bounds
-#print axioms hit_rises
-#print axioms miss_rises
-#print axioms units_nonneg
-#print axioms split_mass
-#print axioms event_bounds
-#print axioms split_diff
-#print axioms marked_mass
-#print axioms marked_rises
-#print axioms marked_bounds
-#print axioms cell_law
 
 end GNRS.Marking

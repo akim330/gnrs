@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSChannelRingClip
-import Proofs.Combinatorics.GNRSChannelRingTop
-import Proofs.Combinatorics.GNRSChannelRingFirst
-import Proofs.Combinatorics.GNRSChannelRingReflect
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingClip
+public import Proofs.Combinatorics.GNRSChannelRingTop
+public import Proofs.Combinatorics.GNRSChannelRingFirst
+public import Proofs.Combinatorics.GNRSChannelRingReflect
 
 /-!
 # Assembling the sector patch with its marked sides
@@ -10,6 +12,8 @@ The cut determines which edges survive. The marked positions
 determine a new reading of the rim. The surface patch and the
 rail system use the same tile graph after this rotation.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Tiles Round Depth.Strip
@@ -84,11 +88,5 @@ theorem assemble :
   rw [U.thin_sector f.fan.room]
   exact f.high r.outer r.inner s ab bd west east
 
-#print axioms assemble
-
 end Fan.Layout
-
-#print axioms marked_rotation
-#print axioms marked_tile
-#print axioms marked_patch
 end GNRS.Flat.Channel

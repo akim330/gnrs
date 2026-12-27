@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthGrid
+module
+
+public import Proofs.Combinatorics.GNRSWidthGrid
 
 /-!
 # The finite marker indices at one cell
@@ -9,6 +11,8 @@ each desired level at distance between `100 M R` and `200 M R` from
 a true incident level. Its extra margins pay for the motion to the
 center and rounding to the prescribed color.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,10 +90,5 @@ theorem indices_approx (k c : ℕ) (ha : 0 < a) (small : a ≤ 1 / 4) (hr : 0 < 
     rw [abs_sub_comm H] at h2
     linarith only [h1, h2, e, motion, lo]
   · linarith only [abs_sub_le (height k a R j) v H, abs_sub_le v h H, e, motion, hi]
-
-#print axioms indices_count
-#print axioms indices_spec
-#print axioms indices_mem
-#print axioms indices_approx
 
 end GNRS.Width

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPayment
+module
+
+public import Proofs.Combinatorics.GNRSWidthPayment
 
 /-!
 # Paying for an active group by a negative distance sweep
@@ -9,6 +11,8 @@ such an inactive point determines the fee, while the largest
 tilted inactive level gives the threshold interval. These two
 witnesses need not coincide.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,10 +122,5 @@ theorem group_cover (res : Residual B f F) (narrow : Narrow B π D f u η)
     · intro _ _ e
       cases e
     · exact fun z hz ez bz => (live ⟨z, hz, ez, bz⟩).elim
-
-#print axioms prefix_nested
-#print axioms Narrow.block
-#print axioms group_blocked
-#print axioms group_cover
 
 end GNRS.Width

@@ -1,10 +1,12 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Finite cut gluing over cliques of order at most three
@@ -15,6 +17,8 @@ the first vertex leaves just two bits to couple. No strictly positive
 pattern probabilities or exponential sample size bounds are needed.
 See Research/GNRSTriangles.md for the geometric applications.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -504,10 +508,3 @@ theorem embedding (tree : Tree d k E Set.univ R ∅) (hk : 0 < k)
     linarith only [result.upper x trivial y trivial, mul_le_mul_of_nonneg_left (upper x y) h]
 
 end GNRS.Assembly
-
-#print axioms GNRS.Assembly.Law.trace_eq
-#print axioms GNRS.Assembly.Law.glue
-#print axioms GNRS.Assembly.Tree.nested
-#print axioms GNRS.Assembly.Tree.to_root
-#print axioms GNRS.Assembly.assemble
-#print axioms GNRS.Assembly.embedding

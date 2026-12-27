@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSubdivide
+module
+
+public import Proofs.Combinatorics.GNRSDepthSubdivide
 
 /-!
 # Extending the ambient vertex set of a polygonal mesh
@@ -7,6 +9,8 @@ An injection changes only the vertex labels. In particular, later
 subdivisions may use vertices outside its range without changing
 the labels of the original graph or any of its existing holes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,17 +110,6 @@ theorem mesh : Mesh (η '' S) (Promote η P) d := by
     exact map_chain η (fun _ _ => (at_side inj).mpr) (M.connected h g)
   rw [darts,Set.ncard_image_of_injective _ (inj.prodMap inj),Set.ncard_image_of_injective _ inj]
   exact M.euler
-
-#print axioms Promote
-#print axioms sides
-#print axioms darts
-#print axioms at_edge
-#print axioms at_side
-#print axioms at_border
-#print axioms border
-#print axioms turn
-#print axioms link
-#print axioms mesh
 
 end Promote
 end GNRS.Depth

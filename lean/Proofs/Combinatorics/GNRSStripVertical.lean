@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripHorizontal
+module
+
+public import Proofs.Combinatorics.GNRSStripHorizontal
 
 /-!
 # Six vertical paths inside a retained window
@@ -7,6 +9,8 @@ At an interior column take the half-open track from height c−6
 up to the active gate. It is nonempty and avoids the rim. Every
 contact with one of the six horizontal layers is retained.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -92,14 +96,5 @@ lemma meet_spoke (lo : c-6 ≤ t) (hi : t < c)
   have := s.space
   exact ⟨_,p.meets (by omega) hi b l r,
     along_track (by omega) lo hi s.size _⟩
-
-#print axioms along_track
-#print axioms track_last
-#print axioms column
-#print axioms path
-#print axioms spoke
-#print axioms track_conn
-#print axioms inward
-#print axioms meet_spoke
 end Approach
 end GNRS.Strip

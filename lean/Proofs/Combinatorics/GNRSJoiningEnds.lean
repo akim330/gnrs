@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSJoiningShort
-import Proofs.Combinatorics.GNRSJoiningMouth
-import Proofs.Combinatorics.GNRSChannelRingPins
-import Proofs.Combinatorics.GNRSChannelRingSupport
+module
+
+public import Proofs.Combinatorics.GNRSJoiningShort
+public import Proofs.Combinatorics.GNRSJoiningMouth
+public import Proofs.Combinatorics.GNRSChannelRingPins
+public import Proofs.Combinatorics.GNRSChannelRingSupport
 
 /-!
 # The two annuli at the ends of the second strip
@@ -13,6 +15,8 @@ the first annulus it carries the window for the new columns. In the second
 annulus the statement is the same for both types of strip. Only its lists
 are reversed in one of the two cases.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -270,8 +274,5 @@ theorem lower_end (pos : 0 < k) (o : Oriented T r' h) (deep : a'+c'+N < r') (hr 
   obtain ⟨f,F,A,Q,e,off,arc⟩ := base
   exact ⟨f,F,A,Q,e,off,fun M m => Arc.unique nd arc (Arc.two (σ.turn_lower pos rev m)).2⟩
 end Lower
-
-#print axioms upper_end
-#print axioms lower_end
 end ThreeCuts.Second
 end GNRS.Flat

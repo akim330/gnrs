@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRadialMetric
-import Proofs.Combinatorics.GNRSRadialErosion
+module
+
+public import Proofs.Combinatorics.GNRSRadialMetric
+public import Proofs.Combinatorics.GNRSRadialErosion
 
 /-!
 # From radial variation to the simultaneous suffix input
@@ -9,6 +11,8 @@ changes of length take place on the given graph. Erosion uses the original
 distances on the test set, since the target height need not be a contraction
 for the new metric. Only the radial law of Lemma 3.1 is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -80,10 +84,5 @@ theorem PlanarRadial.suffixInput (rad : PlanarRadial.{u}) (ha : 0 < a) (ha' : a 
   refine ⟨a * β / (24 * K), a * β / (128 * K), by positivity, by positivity, ?_⟩
   intro W _ F member
   exact (laws W F member).suffixInput hβ.le pos ha ha'
-
-#print axioms Radial.geometry
-#print axioms Radial.prepared
-#print axioms RadialLaw.suffixInput
-#print axioms PlanarRadial.suffixInput
 
 end GNRS.Trace

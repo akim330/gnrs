@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthFaceCount
-import Proofs.Combinatorics.GNRSDiscFaces
+module
+
+public import Proofs.Combinatorics.GNRSDepthFaceCount
+public import Proofs.Combinatorics.GNRSDiscFaces
 
 /-!
 # The cyclic sides of a simple polygon
@@ -9,6 +11,8 @@ predecessor and successor are distinct and are its only neighbors.
 The side relation connects the listed vertices. These results also
 apply when the polygon is given the opposite orientation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,15 +83,5 @@ theorem turn (nd : L.Nodup) (long : 3 ≤ L.length) (xy : Border L x y) :
   exact ⟨u,⟨(h u).mpr (.inl rfl),ne⟩,fun _ e => ((h _).mp e.1).resolve_right e.2⟩
 
 end Border
-
-#print axioms list_chain
-#print axioms Border
-#print axioms Border.symm
-#print axioms Border.left
-#print axioms Border.right
-#print axioms Border.ne
-#print axioms Border.chain
-#print axioms Border.pair
-#print axioms Border.turn
 
 end GNRS.Depth

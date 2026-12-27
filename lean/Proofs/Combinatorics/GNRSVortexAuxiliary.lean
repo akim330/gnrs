@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexPoles
+module
+
+public import Proofs.Combinatorics.GNRSVortexPoles
 
 /-!
 # The base augmented by poles
@@ -9,6 +11,8 @@ to its pole. The graph is independent of edge lengths, and the forest
 of shortest paths with all spokes is a spanning forest within it.
 Only ordinary base edges can be needed to extend it to a tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -74,12 +78,6 @@ graph to a spanning tree. -/
 theorem spanning (hc : (auxiliary F Y T π).Connected) :
     ∃ B : SimpleGraph (Y ⊕ P), (A.poles π).graph ≤ B ∧ B ≤ auxiliary F Y T π ∧ B.IsTree :=
   hc.exists_isTree_le_of_le_of_isAcyclic (A.poles_le π) (A.poles π).acyclic
-
-#print axioms auxiliary_ordinary
-#print axioms auxiliary_spoke
-#print axioms poles_le
-#print axioms extra_ordinary
-#print axioms spanning
 
 end Forest
 end GNRS.Vortex

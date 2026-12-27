@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLocalRows
+module
+
+public import Proofs.Combinatorics.GNRSLocalRows
 
 /-!
 # Interface for the radial cut theorem
@@ -13,6 +15,8 @@ For a combinatorial sufficient target we use the two ordinary
 forbidden minor models, with no embedding supplied. The general
 predicate `RadialLaw` is independent of any choice of planar model.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -52,10 +56,5 @@ the proof using this interface only needs an absolute finite bound. -/
 def PlanarRadial : Prop :=
   ∃ β K : ℝ, 0 < β ∧ β ≤ 1 ∧ 1 ≤ K ∧
     ∀ (W : Type u) [Fintype W] (F : SimpleGraph W), TwoExcluded F → RadialLaw F β K
-
-#print axioms DirectedVariation
-#print axioms RadialLaw
-#print axioms TwoExcluded
-#print axioms PlanarRadial
 
 end GNRS.Trace

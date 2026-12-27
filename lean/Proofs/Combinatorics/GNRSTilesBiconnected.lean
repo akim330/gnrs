@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscPath
+module
+
+public import Proofs.Combinatorics.GNRSDiscPath
 
 /-!
 # Biconnectivity on a specified support
@@ -8,6 +10,8 @@ vertex leaves every two distinct surviving sites joined by a
 path in the support. The two endpoints may also be identical.
 -/
 
+@[expose] public section
+
 namespace GNRS.Tiles
 open SimpleGraph
 
@@ -15,7 +19,5 @@ open SimpleGraph
 def Biconnected {V : Type*} (G : SimpleGraph V) (S : Set V) : Prop :=
   (G.induce S).Connected ∧ ∀ a : V, ∀ x ∈ S, x ≠ a → ∀ y ∈ S, y ≠ a →
     Disc.Via G (S \ {a}) x y
-
-#print axioms Biconnected
 
 end GNRS.Tiles

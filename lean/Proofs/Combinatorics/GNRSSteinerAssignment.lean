@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerDetour
+module
+
+public import Proofs.Combinatorics.GNRSSteinerDetour
 
 /-!
 # A finite deterministic terminal assignment
@@ -9,6 +11,8 @@ strictly exceeds every radius. The induction constructs the assignments
 forward and verifies their distance estimates while unwinding. There is
 no assumption on the aspect ratio of the input.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,10 +97,5 @@ theorem assignment (gc : G.Connected) (hl : Lengths G l) (hk : K.Nonempty)
   have bound (x) : r x < P.q ^ n * d := (hv _ (mem_univ _)).trans_lt ((div_lt_iff₀ hd).mp hn)
   obtain ⟨φ, F, _, _, short⟩ := H.complete gc hl hr sc n bound hd
   exact ⟨φ, F, short⟩
-
-#print axioms Ready.complete
-#print axioms Nearest.first_scale
-#print axioms initial
-#print axioms assignment
 
 end GNRS.Steiner

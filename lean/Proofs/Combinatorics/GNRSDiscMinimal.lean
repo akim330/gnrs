@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscLine
+module
+
+public import Proofs.Combinatorics.GNRSDiscLine
 
 /-!
 # A minimum region carrying the splitting path
@@ -10,6 +12,8 @@ exterior is now mandatory on every path in H between the fixed ends.
 This gives a short alternative to the bridge selection argument in
 the appendix to arXiv:1207.6927.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -78,10 +82,4 @@ lemma bypass (p : Line G a c P) (s : nodes P ⊆ H)
   have sub : nodes P \ {y} ⊆ H \ {y} := sdiff_subset_sdiff_left s
   exact fun bad => bad (((l.mono sub).trans (jump.via (sub l.finish)
     (sub r.start))).trans (r.mono sub))
-
-#print axioms Access.enlarge
-#print axioms minimum
-#print axioms required_on
-#print axioms Link.via
-#print axioms bypass
 end GNRS.Disc

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordArc
+module
+
+public import Proofs.Combinatorics.GNRSChordArc
 
 /-!
 # Using an arc of the inner rim as a bridge
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSChordArc
 Each arc includes both end cells and can be traversed in either
 direction. The construction uses horizontal edges at depth zero.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend Grid.Route
@@ -121,14 +125,5 @@ lemma slot_sub (B : JumpBlocks M o f q) (hi : i+1 < 4*q) (hu : slot B i u) :
     exact Or.inl ⟨u, lo, show clock o u ≤ B.X.stop i by omega, hx⟩
   · have h := B.Y.next (show i+1 < 2*(2*q) by omega)
     exact Or.inr ⟨u, lo, by omega, hx⟩
-
-#print axioms rim
-#print axioms sub_rim
-#print axioms rim_disjoint
-#print axioms rim_asc
-#print axioms rim_arc
-#print axioms in_hull
-#print axioms rim_off
-#print axioms slot_sub
 
 end GNRS.Chord

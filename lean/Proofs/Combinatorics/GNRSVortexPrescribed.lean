@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexScattering
-import Proofs.Combinatorics.GNRSExtendPrescribed
+module
+
+public import Proofs.Combinatorics.GNRSVortexScattering
+public import Proofs.Combinatorics.GNRSExtendPrescribed
 
 /-!
 # Prescribed heights from the one-vortex inputs
@@ -11,6 +13,8 @@ The remaining width-law input applies to the unweighted union of the
 base quotient and the prescribed extra vortex edges. Width and
 scattering are independent hypotheses here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,10 +80,5 @@ theorem prescribed_of_scattering (gc : G.Connected)
     (fun hz _ hl => D.of_parameters gc hl hz P (sc _ hl)) width
 
 end Base
-
-#print axioms WidthInput
-#print axioms Base.away
-#print axioms Base.prescribed
-#print axioms Base.prescribed_of_scattering
 
 end GNRS.Vortex

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSphere
+module
+
+public import Proofs.Combinatorics.GNRSDepthSphere
 
 /-!
 # Marking the prescribed orders of several perimeters
@@ -8,6 +10,8 @@ on each spoke. A common tile on every consecutive pair of spokes
 witnesses the old order for either choice. This argument works for
 twisted gluings, arbitrary genus and an arbitrary number of poles.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,19 +112,6 @@ def cap (h : R.Aligned T) (poles : R.q ≤ max 1 p) (le : m ≤ g)
   pole := R.pole T
   base := R.spoke T
   follow := R.follow T h
-
-#print axioms Rings
-#print axioms graph
-#print axioms base
-#print axioms edge
-#print axioms base_inj
-#print axioms site_inj
-#print axioms Aligned
-#print axioms mark
-#print axioms pole
-#print axioms spoke
-#print axioms follow
-#print axioms cap
 
 end Rings
 end GNRS.Depth

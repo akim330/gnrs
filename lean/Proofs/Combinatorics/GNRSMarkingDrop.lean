@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSMarking
+module
+
+public import Proofs.Combinatorics.GNRSMarking
 
 /-!
 # Ordered drop probability in the marking experiment
@@ -8,6 +10,8 @@ units of mass in each tested event and keep the two directions separate.
 The event that the first set is hit and the second missed is the
 difference of the events of missing the second and missing their union.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Marking
@@ -59,10 +63,5 @@ theorem drop_bounds [DecidableEq ι] (hw : ∀ i, 0 ≤ w i) (ha : mass w A ≤ 
   exact drop_gap (mass_nonneg w B hw)
     (mass_mono w B _ hw (fun i hi => by simp [hi]))
     ((mass_join_le w A B hw).trans (by linarith only [ha, hb]))
-
-#print axioms loss_join
-#print axioms drop_probability
-#print axioms drop_gap
-#print axioms drop_bounds
 
 end GNRS.Marking

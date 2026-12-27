@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnProcess
-import Proofs.Combinatorics.GNRSColumnSeparationScales
-import Proofs.Combinatorics.GNRSColumnSeparationDamage
+module
+
+public import Proofs.Combinatorics.GNRSColumnProcess
+public import Proofs.Combinatorics.GNRSColumnSeparationScales
+public import Proofs.Combinatorics.GNRSColumnSeparationDamage
 
 /-!
 # Certificates in an actual dyadic schedule
@@ -14,6 +16,8 @@ same updates that produce the finite law. In particular, a successful
 tip test may use a purely geometric separator fixed before exposing
 any of the later updates.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -163,13 +167,6 @@ theorem survives {split : Bool} {b : ℝ} {x y : V} {j : ℕ} (hj : j ≤ N)
   obtain ⟨hs, cut⟩ := bar h
   rw [event, Nat.sub_self]
   exact cut.forces (T.process gap).activity ω (rel.2.2 hs)
-
-#print axioms Update.movement
-#print axioms Barrier.forces
-#print axioms run
-#print axioms movement
-#print axioms finite_loss
-#print axioms survives
 
 end Schedule
 end Root.Links

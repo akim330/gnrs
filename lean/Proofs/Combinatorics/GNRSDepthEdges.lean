@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSequence
+module
+
+public import Proofs.Combinatorics.GNRSDepthSequence
 
 /-!
 # Every edge belongs to some interval bag
@@ -10,6 +12,8 @@ Thus both endpoints were on the closed right, as required.
 The argument includes a single repeated vertex to cover isolated
 vertices without an extra hypothesis.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,13 +72,6 @@ will be unique away from all adhesion sets. -/
 def slot (x : V) : Fin n := Classical.choose (U.cover x)
 
 theorem at_slot (x : V) : x ∈ U.raw (U.slot x) := Classical.choose_spec (U.cover x)
-
-#print axioms enter
-#print axioms common
-#print axioms cover
-#print axioms edge
-#print axioms slot
-#print axioms at_slot
 
 end Sequence
 end GNRS.Depth

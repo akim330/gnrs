@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesBiconnected
+module
+
+public import Proofs.Combinatorics.GNRSTilesBiconnected
 
 /-!
 # Bypassing a single vertex and gluing two connected pieces
@@ -7,6 +9,8 @@ It suffices to join any two neighbors of the removed vertex
 without using it. For gluing, two common vertices suffice since
 at least one remains after a deletion.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,11 +85,6 @@ theorem union (g : Biconnected G S) (h : Biconnected H T)
     · exact (l.2 a w hs wa z hz.1 za).mono (fun _ m => ⟨.inl m.1,m.2⟩)
     exact (r.2 a w ht wa z hz.2 za).mono (fun _ m => ⟨.inr m.1,m.2⟩)
   exact (to_z u hu ua).trans (to_z v hv va).symm
-
-#print axioms follow
-#print axioms of_links
-#print axioms mono
-#print axioms union
 
 end Biconnected
 end GNRS.Tiles

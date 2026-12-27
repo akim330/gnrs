@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartBatch
-import Proofs.Combinatorics.GNRSColumnProduct
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartBatch
+public import Proofs.Combinatorics.GNRSColumnProduct
 
 /-!
 # Joining component proposals into a single numerical edit
@@ -11,6 +13,8 @@ in the same orientation, so the chosen value is an oriented maximum
 of the individual fields, including the unchanged field. This gives
 the slope estimate even across different components and band ends.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -202,21 +206,6 @@ lemma common_out (A : Valid D κ r can F) (C : ∀ j, Award D (ι j)) {t : ℝ}
   intro y hy
   apply (combined loc C).name_eq A (old _ hy)
   rw [pick_out C ((place y hy).trans center),pick_out C center]
-
-#print axioms combined
-#print axioms pick_at
-#print axioms pick_out
-#print axioms signal_at
-#print axioms signal_out
-#print axioms chosen
-#print axioms selected
-#print axioms raise
-#print axioms dominates
-#print axioms slope
-#print axioms valid
-#print axioms legal
-#print axioms common_at
-#print axioms common_out
 
 end Joint
 end GNRS.Column.Root.Contour

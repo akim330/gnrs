@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCapping
+module
+
+public import Proofs.Combinatorics.GNRSDepthCapping
 
 /-!
 # Injective relabeling preserves bounded transactions
@@ -8,6 +10,8 @@ of a path starting at a labeled endpoint is itself labeled. This
 permits projection, even for length-zero paths. Erasing any loops
 of the projected walks only shrinks the supports.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -71,9 +75,5 @@ theorem Bounded.map {r : Fin n → V} (h : Bounded G r k) (i : V ↪ W) :
   apply h t pos low
   apply Transport.linkage (η := i)
   simpa only [Set.image_image] using links
-
-#print axioms Transport.support
-#print axioms Transport.linkage
-#print axioms Bounded.map
 
 end GNRS.Depth

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthTilts
+module
+
+public import Proofs.Combinatorics.GNRSWidthTilts
 
 /-!
 # Slot selection and the prepared mean
@@ -8,6 +10,8 @@ sampling the fresh noise. In each update one extra pair consists of
 copies of the mean on the station and carries opposite perturbations
 off it. This lets the same pair be used at empty stations.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -100,18 +104,6 @@ theorem distinct : P.plus ≠ P.minus := by
   have bad : (Sum.inl (0 : Fin (k+1)) : Fin (k+1) ⊕ Fin (k+1)) = .inr 0 :=
     P.order.injective (Subtype.ext e)
   cases bad
-
-#print axioms Plan
-#print axioms metric_laws
-#print axioms block_pos
-#print axioms Deck.plan
-#print axioms lipschitz
-#print axioms field
-#print axioms prepared
-#print axioms order
-#print axioms plus_mem
-#print axioms minus_mem
-#print axioms distinct
 
 end Plan
 end GNRS.Width

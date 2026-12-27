@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSEarCompress
-import Proofs.Combinatorics.GNRSDepthBiclique
-import Proofs.Combinatorics.GNRSCylinderQuiet
+module
+
+public import Proofs.Combinatorics.GNRSEarCompress
+public import Proofs.Combinatorics.GNRSDepthBiclique
+public import Proofs.Combinatorics.GNRSCylinderQuiet
 
 /-!
 # Compressing one active cell
@@ -20,6 +22,8 @@ piece, because that piece would have four attachments.
 The surrounding graph changes as well. `Returns` is the only fact about
 the old graph needed at the end of the process.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -206,14 +210,4 @@ theorem Returns.of_actual [Finite V] {d q : ℕ} {L : Fin q → List V}
     (Nat.add_le_add_left (le_max_left ..) a) c
 
 end Global
-
-#print axioms Press.kept
-#print axioms Press.miss
-#print axioms Press.free
-#print axioms Press.clean
-#print axioms Press.trans
-#print axioms Shrink.press
-#print axioms Shrink.edge
-#print axioms Returns.trans
-#print axioms Returns.of_actual
 end GNRS.Tiles

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartModel
-import Proofs.Combinatorics.GNRSColumnChartTiling
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartModel
+public import Proofs.Combinatorics.GNRSColumnChartTiling
 
 /-!
 # Advancing the list of corrections in one ordered identifier
@@ -9,6 +11,8 @@ coordinate is the one used in the list of previous terms. Append the new
 term in the chart's raw orientation, so that one physical sign can be
 shared by the entire plane, including negatively oriented identifiers.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -58,10 +62,6 @@ lemma push_value (A : Arc D K) (x : R.Index × ℝ) :
   intro t ht
   have diff : t ≠ r := by rintro rfl; exact ne ht
   simp only [ite_eq_right diff]
-
-#print axioms push
-#print axioms pushed
-#print axioms push_value
 end Corrections
 
 namespace Base
@@ -106,11 +106,6 @@ lemma advance_raw (ready : B.Ready r) (τ : Bool) (κ : ℝ) (x : R.Index × ℝ
     change C.Ready r at ready
     rw [advance,dite_eq_left ready,raw,raw,C.push_value,change]
     cases τ <;> cases σ <;> simp [orderedMove, Ordered.shape, withSign] <;> ring
-
-#print axioms advance_transv
-#print axioms advance_order
-#print axioms advance_ready
-#print axioms advance_raw
 end Base
 
 namespace Model
@@ -125,8 +120,6 @@ lemma advance_field (ready : M.base.Ready r) (κ : ℝ) (x : R.Index × ℝ) :
   unfold advance field raw
   dsimp only
   rw [M.base.advance_raw hr σ E ready,add_assoc]
-
-#print axioms advance_field
 end Model
 
 variable {F : Plane (R.Index × ℝ)} {canOrder : Bool}
@@ -205,13 +198,6 @@ lemma slope (hk : 0 ≤ κ) (tiny : κ ≤ 1/1000000) (x y : R.Index × ℝ)
   have bound := (A.model (F.name x)).base.slope (A.path same le_rfl)
   have step := mul_le_mul tiny bound (abs_nonneg _) (by norm_num)
   exact step.trans (by linarith only [D.links.metric_nonneg x y])
-
-#print axioms advance_name
-#print axioms advanced
-#print axioms later
-#print axioms window
-#print axioms path
-#print axioms slope
 end Valid
 
 end GNRS.Column.Root.Contour

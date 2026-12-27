@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripRungs
-import Proofs.Combinatorics.GNRSStripIntact
+module
+
+public import Proofs.Combinatorics.GNRSStripRungs
+public import Proofs.Combinatorics.GNRSStripIntact
 
 /-!
 # Clearing a quiet window by its two collars
@@ -8,6 +10,8 @@ Use the actual graph induced on the surviving local area for the
 crossing test. The outer rail additionally has the two extreme
 spare bars, enabling the crossed connections in the original host.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -79,9 +83,4 @@ theorem strip [Finite V] (m : Marks M R) (U : Blocks w n)
   exact ⟨Z,i,d,A,T,X,Y,F,size,l,patch,safe⟩
 
 end Marks
-#print axioms Marks.high
-#print axioms Marks.low
-#print axioms Marks.Collars
-#print axioms Marks.Collars.clear
-#print axioms Marks.strip
 end GNRS.Strip

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesSeam
+module
+
+public import Proofs.Combinatorics.GNRSTilesSeam
 
 /-!
 # The labelled graph of a row of tiles
@@ -8,6 +10,8 @@ This permits duplicate interior chords at the seams. Surface
 gluing can subdivide one of two copies, leaving all adjacencies
 between original vertices intact.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,16 +103,5 @@ abbrev Row (G : SimpleGraph V) (S : Set V) (a : V) (U : List V)
 theorem Row.single [Finite V] (D : Disc.Patch G S (four a U b W c O d L) F) :
     Row (tile G S (four a U b W c O d L)) S a U b W c O d L :=
   ⟨D.nd,D.long,Polygons.initial D,fun _ _ => sides D⟩
-
-#print axioms tile
-#print axioms tile_adj
-#print axioms sides
-#print axioms Disk
-#print axioms Disk.inside
-#print axioms Disk.boundary
-#print axioms Disk.reorder
-#print axioms Disk.append
-#print axioms Row
-#print axioms Row.single
 
 end GNRS.Tiles

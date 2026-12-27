@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSGluingNarrow
-import Proofs.Combinatorics.GNRSGluingQuarters
-import Proofs.Combinatorics.GNRSOpeningTrace
-import Proofs.Combinatorics.GNRSOpeningChord
-import Proofs.Combinatorics.GNRSChannelRingPins
+module
+
+public import Proofs.Combinatorics.GNRSGluingNarrow
+public import Proofs.Combinatorics.GNRSGluingQuarters
+public import Proofs.Combinatorics.GNRSOpeningTrace
+public import Proofs.Combinatorics.GNRSOpeningChord
+public import Proofs.Combinatorics.GNRSChannelRingPins
 
 /-!
 # The rim of a crosscap strip
@@ -12,6 +14,8 @@ rim. Between two of its bars we cut the annulus at four radial paths,
 one column away from the bars. The four sectors, the strip and its two
 gaps then give a single list of the rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -123,7 +127,4 @@ theorem Extract.cap_rim (x : Extract a h W K false k room) (hc : 1 ≤ c) (cd : 
     simpa [Corners.box] using this
   exact quarters nd rim (x.straight hc cd hk) F.upper low (by simpa using top)
     (by simpa using bot) outer
-
-#print axioms Extract.straight
-#print axioms Extract.cap_rim
 end GNRS.Tiles

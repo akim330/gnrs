@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripStop
+module
+
+public import Proofs.Combinatorics.GNRSStripStop
 
 /-!
 # Pushing an essential gate separator off the full rims
@@ -8,6 +10,8 @@ a surviving inner barrier. Every step into the protected side first
 hits a vertex of that barrier with a surviving route to a gate.
 Restoring a deleted rim vertex could therefore never be essential.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -81,11 +85,4 @@ theorem Gateway.alternative [Fintype V] (a : Gateway G A S T k) (b : Gateway G B
   obtain ⟨u,m,p⟩ := a.gate left hx
   obtain ⟨v,n,q⟩ := b.gate right hy
   exact h.stops u m v n (p.symm.trans (via.trans q))
-
-#print axioms Gateway
-#print axioms Gateway.protects
-#print axioms Gateway.gate
-#print axioms Divider
-#print axioms Divider.cut
-#print axioms Gateway.alternative
 end GNRS.Strip

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSChannelRingLive
-import Proofs.Combinatorics.GNRSChannelRingLift
-import Proofs.Combinatorics.GNRSChannelRingLayout
-import Proofs.Combinatorics.GNRSRoundContacts
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingLive
+public import Proofs.Combinatorics.GNRSChannelRingLift
+public import Proofs.Combinatorics.GNRSChannelRingLayout
+public import Proofs.Combinatorics.GNRSRoundContacts
 
 /-!
 # Retaining the old columns after an actual sector cut
@@ -12,6 +14,8 @@ edges. Its initial block lies in the retained sheet, so it can
 never leave that sheet. This argument includes the final pin on
 the other rim.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Tiles Round
@@ -67,8 +71,5 @@ theorem sector_keep (pa : 1 ≤ a) (ab : a < b) (bd : b ≤ D)
     (Q := U.sectorRim a b j i B I Q P) (fun _ h => r.sheet.rim h)
     (fun _ h => r.flip.sheet.rim h) ((strip_live ab bd fit).trans s.tiles.symm.le)
     live skip start)
-
-#print axioms sector_edges
-#print axioms sector_keep
 
 end GNRS.Flat.Channel

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthStation
+module
+
+public import Proofs.Combinatorics.GNRSWidthStation
 
 /-!
 # The marker count in a level interval
@@ -8,6 +10,8 @@ assigned to one anchor using a lower scale bound and the width of the level
 interval. The logarithmic bound is stated with an integer `n` such that the
 allowed scale ratio is at most `2^n`. Empty sets and repeated scales are permitted.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,10 +98,5 @@ theorem interval_count (hM : 0 < M) (hL : 0 ≤ L) (tiny : L ≤ 1)
     (show 0 ≤ (2^n - 6)*(50*M) from mul_nonneg nonneg (by positivity))
   apply le_of_mul_le_mul_left _ (by positivity : 0 < 50*M)
   linarith only [yl, zu, width y hy z hz, abs_sub_le (h0 y) (h0 z) (h0 x), scaled, lift]
-
-#print axioms scale_zpow
-#print axioms level_offset
-#print axioms scale_count
-#print axioms interval_count
 
 end GNRS.Width.Station

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexTwoLinks
-import Proofs.Combinatorics.GNRSVortexAlternating
+module
+
+public import Proofs.Combinatorics.GNRSVortexTwoLinks
+public import Proofs.Combinatorics.GNRSVortexAlternating
 
 /-!
 # Alternating spokes to two other components are impossible
@@ -11,6 +13,8 @@ two other distinct vertices, contract the third spoke and insert
 the first as a loop. The order forces the second and fourth spokes
 onto opposite sides, contrary to the two-link Euler estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap.Plane
@@ -83,8 +87,5 @@ theorem no_interlace (gc : G.Connected)
   have ez := p.distinct_edge sub whole hi hz iz az
   rw [matching i hi, (p.join az).1.fixed ez, (D.insert_switch out).fixed ex]
   exact D.place_mate _ _
-
-#print axioms distinct_edge
-#print axioms no_interlace
 
 end GNRS.Vortex.FlagMap.Plane

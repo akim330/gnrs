@@ -1,6 +1,8 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Tactic.Linarith
 
 /-!
 # The translated integer lattice in the changing-lengths proof
@@ -13,6 +15,8 @@ and the end of the whole row. These nonnegative integer ranks are distinct
 and at most one plus the total length at lower levels. This gives an
 explicit bound by Mathlib's geometric series for every shift.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Shifts
@@ -141,14 +145,5 @@ theorem vertex_sum (hψ : ∀ j ∈ L, 0 ≤ ψ j) {r : ℝ} (hr : 0 < r) :
       exact mul_le_mul_of_nonneg_left
         ((summable_geometric_of_lt_one hn hs).sum_le_tsum _ (fun _ _ => pow_nonneg hn _))
         (Real.exp_pos _).le
-
-#print axioms hit_iff
-#print axioms finish
-#print axioms total
-#print axioms ordered
-#print axioms cast_rank
-#print axioms rank_le
-#print axioms rank_lt
-#print axioms vertex_sum
 
 end GNRS.Shifts

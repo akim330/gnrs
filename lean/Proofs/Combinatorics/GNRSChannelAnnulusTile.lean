@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusCuts
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusCuts
 
 /-!
 # Grouping channel blocks into a bank
@@ -8,6 +10,8 @@ incoming radial path at the selected column. The resulting sets
 are connected, are covered by at most two simple paths, and use
 only original columns of the designated group.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Parts
 open SimpleGraph Disc Set Strip List
@@ -127,11 +131,5 @@ theorem tile_cover (hi : i < w) (ht : a+t ≤ d) :
       · exact ⟨1,Q.take_block C (a := a) (t := t+1) hi block⟩
       exact ⟨0,List.mem_append.mpr (.inl interior)⟩
     exact ⟨1,mem⟩
-
-#print axioms tile_conn
-#print axioms tile_across
-#print axioms tile_down
-#print axioms tile_dis
-#print axioms tile_cover
 
 end GNRS.Flat.Parts

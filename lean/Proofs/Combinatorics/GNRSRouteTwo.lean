@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteAugment
+module
+
+public import Proofs.Combinatorics.GNRSRouteAugment
 
 /-!
 # Two spare arms for a transaction
@@ -8,6 +10,8 @@ label takes each subsequent slide to either a slide or equality.
 Both new arms can therefore be found simultaneously while the original
 labelled hooks undergo only one-arm changes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,13 +82,5 @@ theorem twice [Finite ι] (P : Rack G S Y r) (h : Strong G S Y (Nat.card ι + 2)
   · exact fun _ k j => g k (some j)
   exact Set.disjoint_left.mpr fun _ k l => g l none k
 
-
-#print axioms extra
-#print axioms insert
-#print axioms old
-#print axioms spare
-#print axioms forget_slide
-#print axioms forget
-#print axioms twice
 
 end GNRS.Route.Rack

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexRetained
+module
+
+public import Proofs.Combinatorics.GNRSVortexRetained
 
 /-!
 # Pole paths and the edges that survive pruning
@@ -9,6 +11,8 @@ retained vertices the edges of the forest are precisely the union
 of the selected paths. This identifies the graph used in `sub:cut`
 of `Papers/gnrs-article.tex` without selecting further walks.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -119,16 +123,6 @@ theorem retained_edge {u v : Y ⊕ P} (hu : u ∈ A.retained S) (hv : v ∈ A.re
       exact A.retained_parent_edge π S hv (fun h => hne (he.symm.trans h))
   · rintro ⟨x, _, h⟩
     exact ((A.poles π).route (inl x)).edges_subset_edgeSet h
-
-#print axioms Descent.Follows.parent_edge
-#print axioms Descent.same_support
-#print axioms toPole_support
-#print axioms toPole_simple
-#print axioms pole_support
-#print axioms mem_pole_support
-#print axioms retained_path
-#print axioms retained_parent_edge
-#print axioms retained_edge
 
 end Forest
 end GNRS.Vortex

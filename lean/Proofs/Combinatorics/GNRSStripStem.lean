@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripContact
+module
+
+public import Proofs.Combinatorics.GNRSStripContact
 
 /-!
 # Prescribing the outer portion of an attachment path
@@ -8,6 +10,8 @@ radial column. Its entire remaining list lies on the open side.
 Thus it has no repeated vertex with the prefix and may be kept
 literally as the path suffix.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -83,9 +87,4 @@ lemma terminal {j : Fin w} {C : List V} (path : nodes C ⊆ (s.openSide t)ᶜ)
   exact U.leg_pin (by omega) s.size _ _ (Survey.stem_leg hi _ b) h
 
 end Approach
-#print axioms Survey.stem_leg
-#print axioms Survey.stem
-#print axioms Approach.usable
-#print axioms Approach.along
-#print axioms Approach.terminal
 end GNRS.Strip

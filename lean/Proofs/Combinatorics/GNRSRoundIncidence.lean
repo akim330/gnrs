@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundIndex
+module
+
+public import Proofs.Combinatorics.GNRSRoundIndex
 
 /-!
 # The side of an edge relative to a simple circuit
@@ -7,6 +9,8 @@ Read the label at either endpoint. Off the circuit the label is
 constant on connected sets. At a circuit vertex it is zero on the
 two boundary edges and is either 1 or -1 on all other edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,19 +82,6 @@ lemma sweep (h : (G.induce A).Connected) (sub : Disjoint A (nodes L))
     (e : G.Adj x y) (hy : y ∈ A) (hz : z ∈ A) : I.height z = I.color x y :=
   (I.along h sub hy hz).trans (I.contact e (Set.disjoint_left.mp sub hy))
 
-
-#print axioms color
-#print axioms symm
-#print axioms away
-#print axioms at_vertex
-#print axioms along
-#print axioms contact
-#print axioms border
-#print axioms regular
-#print axioms bank
-#print axioms bound
-#print axioms named
-#print axioms sweep
 
 end Indexing
 end GNRS.Round

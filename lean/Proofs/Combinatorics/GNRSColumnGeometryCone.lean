@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRadialLaw
+module
+
+public import Proofs.Combinatorics.GNRSRadialLaw
 
 /-!
 # Lifting forbidden minors through the inner ball
@@ -13,6 +15,8 @@ individual column copies gives disjoint pieces.
 We lift every connected induced branch using Mathlib's
 `SimpleGraph.induceHomOfLE` and `SimpleGraph.Reachable.map`.
 -/
+
+@[expose] public section
 
 namespace GNRS.Column
 open SimpleGraph Problem Trace
@@ -164,17 +168,6 @@ theorem no_two_three (h : TwoExcluded G) :
     · exact side i j
     · exact (side j i).symm
     · simp at e
-
-#print axioms Touches.symm
-#print axioms sub
-#print axioms inner_disjoint
-#print axioms disjoint
-#print axioms inner_touches
-#print axioms touches
-#print axioms reach
-#print axioms connected
-#print axioms no_four
-#print axioms no_two_three
 
 end Cone
 end GNRS.Column

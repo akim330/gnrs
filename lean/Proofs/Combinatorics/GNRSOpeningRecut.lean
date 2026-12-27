@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningAside
-import Proofs.Combinatorics.GNRSChannelRingWindow
+module
+
+public import Proofs.Combinatorics.GNRSOpeningAside
+public import Proofs.Combinatorics.GNRSChannelRingWindow
 
 /-!
 # The band of a planar strip, read from the outer gap
@@ -15,6 +17,8 @@ The proof reads the rim first from the second end of bar l. From there no
 two of the positions in question are separated by the cut, whether or not
 the outer gap contains the old cut x.o.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -131,9 +135,4 @@ theorem Extract.recut (x : Extract a h W K true k room)
     exact clock_rotate ((fx _).trans one).le (clock_before (gm ij) (gq j))
   intro j t
   exact clock_rotate ((vx t).trans (xg' t j).le) (clock_before (gy j t) (yq t))
-
-#print axioms Extract.recut
-#print axioms clock_before
-#print axioms window_mono
-#print axioms window_between
 end GNRS.Tiles

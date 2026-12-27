@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSwap
+module
+
+public import Proofs.Combinatorics.GNRSBendSwap
 
 /-!
 # A clique minor grasping a crossed grid
@@ -12,6 +14,8 @@ specified cells from distinct columns and distinct rows.
 This uses more columns than the sharp bound in the flat wall theorem.
 The dimensions here are explicit and depend only on the desired order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend.CrossGrid
 open SimpleGraph Grid.Route
@@ -72,9 +76,5 @@ theorem clique (A : CrossGrid G p w) (room : span p ≤ w) :
     Problem.Minor (completeGraph (Fin p)) G := by
   obtain ⟨B,c,d,e,_⟩ := A.grasp room
   exact ⟨B,c,d,fun i j ij => e i j ij.ne⟩
-
-#print axioms Front.contacts
-#print axioms grasp
-#print axioms clique
 
 end GNRS.Bend.CrossGrid

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSeal
+module
+
+public import Proofs.Combinatorics.GNRSDepthSeal
 
 /-!
 # A disk with a fresh pole
@@ -7,6 +9,8 @@ Complete the graph by its cyclic boundary edges and take the
 auxiliary graph with one pole. Keep the ambient labels for the
 old faces. Only the new fan has a vertex with the right label.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -84,21 +88,6 @@ theorem count : (capped L F).ncard = F.ncard + L.length := by
 
 theorem dart_count : (darts (capped L F)).ncard = (darts F).ncard + 3 * L.length := by
   rw [capped,(opening P).dart_count,rename_darts _ old_inj,List.length_map]
-
-#print axioms perimeter
-#print axioms contains
-#print axioms owner
-#print axioms graph
-#print axioms old
-#print axioms pole
-#print axioms label
-#print axioms inj
-#print axioms old_inj
-#print axioms capped
-#print axioms opening
-#print axioms faces
-#print axioms count
-#print axioms dart_count
 
 end Circle
 end GNRS.Depth

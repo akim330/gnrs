@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFanApex
-import Proofs.Combinatorics.GNRSFanTrim
+module
+
+public import Proofs.Combinatorics.GNRSFanApex
+public import Proofs.Combinatorics.GNRSFanTrim
 
 /-!
 # The two sides of a deleted apex in KTW Step 15
@@ -14,6 +16,8 @@ The direct case keeps just the apex on the near side. Otherwise the
 near side contains every neighbor of the apex and has a cut of order
 2k−1. In both cases the entire exit linkage avoids the near side.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -126,14 +130,4 @@ theorem step15_both {G' : SimpleGraph V} {Y' J' U' : Set V}
   obtain ⟨A,B,W,l⟩ := step15 hk left lp
   obtain ⟨A',B',W',r⟩ := step15 hk right rp
   exact ⟨A,B,W,A',B',W',l,r⟩
-
-#print axioms Branch
-#print axioms Side
-#print axioms Side.order
-#print axioms Side.reaches
-#print axioms Side.far
-#print axioms Side.to_exits
-#print axioms finish
-#print axioms step15
-#print axioms step15_both
 end GNRS.Fan

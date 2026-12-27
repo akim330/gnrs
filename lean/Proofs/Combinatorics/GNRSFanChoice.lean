@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFanBasic
-import Proofs.Combinatorics.GNRSGridMenger
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
+public import Proofs.Combinatorics.GNRSGridMenger
 
 /-!
 # Choosing the near side of a separation
@@ -10,6 +12,8 @@ within A. Among ties minimize the order. When comparing with an
 arbitrary larger first side, first discard its components missing X.
 This keeps all of A and can only decrease the proposed order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open Set SimpleGraph Disc
@@ -102,8 +106,4 @@ lemma Optimal.compare (h : Optimal G X Y k A B) (sep : Grid.Separation G C D)
     obtain ⟨x,hx,p⟩ := h.root v hv
     exact keep v ⟨x,hx,p.mono sub⟩
   exact (h.best C' D' c inc).2.trans le
-
-#print axioms reduce
-#print axioms choose_cut
-#print axioms Optimal.compare
 end GNRS.Fan

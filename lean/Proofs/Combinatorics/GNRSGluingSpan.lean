@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSGluingSeam
-import Proofs.Combinatorics.GNRSChannelRingLength
-import Proofs.Combinatorics.GNRSChannelRingAround
+module
+
+public import Proofs.Combinatorics.GNRSGluingSeam
+public import Proofs.Combinatorics.GNRSChannelRingLength
+public import Proofs.Combinatorics.GNRSChannelRingAround
 
 /-!
 # Sectors with named corners
@@ -10,6 +12,8 @@ Here the corners may be any vertices known to be equal to those. This
 avoids rewriting inside rows and paths when a sector is joined to a
 piece of a strip, whose corners are named by its bars.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles
@@ -71,8 +75,4 @@ theorem sector_tile_at (s : Span A z₁ u v w) (J : SimpleGraph V) (T : Set V) :
         (U.stop (b-1) i) P.reverse) :=
   tile_same J T (Depth.Surface.Same.symm (.inl (s.rotate (U.start a i) (U.start a j) (U.stop (b-1) i)
     (U.stop (b-1) j) P.reverse Q O.reverse)))
-
-#print axioms start_at
-#print axioms traversal_at
-#print axioms sector_tile_at
 end GNRS.Tiles

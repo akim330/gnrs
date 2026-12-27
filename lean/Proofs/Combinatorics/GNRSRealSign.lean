@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEdgeWalks
+module
+
+public import Proofs.Combinatorics.GNRSEdgeWalks
 
 /-!
 # The opposite height on the same network
@@ -9,6 +11,8 @@ The paths themselves stay fixed. We show that every admissible trace can
 be read at the new rates, retaining endpoints, length and the entire
 unsigned arclength functional.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -88,11 +92,5 @@ theorem neg_geodesic (hg : Geodesic N.Piece) : Geodesic N.neg.Piece := by
   obtain ⟨p, hp, ha, hb, hl⟩ := hg x y
   obtain ⟨q, hq, h₁, h₂, h₃, _⟩ := N.neg_trace hp
   exact ⟨q, hq, h₁.trans ha, h₂.trans hb, h₃.trans hl⟩
-
-#print axioms disjoint_down
-#print axioms neg
-#print axioms neg_lipschitz
-#print axioms neg_trace
-#print axioms neg_geodesic
 
 end GNRS.Trace.Network

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexSlots
-import Proofs.Combinatorics.GNRSPolygonExpand
+module
+
+public import Proofs.Combinatorics.GNRSVortexSlots
+public import Proofs.Combinatorics.GNRSPolygonExpand
 
 /-!
 # Old corner adjacencies survive on the new perimeter
@@ -10,6 +12,8 @@ and both of their spokes were omitted from the retained graph, the
 indices are consecutive in the new order. No correspondence of
 orientations is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -105,12 +109,5 @@ theorem corner_keep (hx : D.place R x = D.place R o) (hy : D.place R y = D.place
   obtain ⟨_, sj⟩ := change hy ey hj
   rw [← si, ← sj] at hne ⊢
   exact D.corner_adj pi eq hne
-
-#print axioms consecutive
-#print axioms corner_at
-#print axioms corner_adj
-#print axioms Corner.symm
-#print axioms old
-#print axioms corner_keep
 
 end GNRS.Vortex.FlagMap

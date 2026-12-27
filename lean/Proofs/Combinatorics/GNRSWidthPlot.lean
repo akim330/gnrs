@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthEstimate
+module
+
+public import Proofs.Combinatorics.GNRSWidthEstimate
 
 /-!
 # Subtree procedures as functions of the incoming list
@@ -9,6 +11,8 @@ restriction is needed on that map. At each launch we choose outside
 the image of the names which must survive, so unrelated reservation
 names may harmlessly coincide.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,20 +100,6 @@ def narrow (P : Plot K C T) (sub : B ⊆ P.face) : Plot K C T where
   face := B
   play Z f := (P.play Z f).narrow (X := B) (by rw [(P.ok Z f).face]; exact sub)
   ok Z f := ⟨(P.ok Z f).region,rfl,(P.ok Z f).ref⟩
-
-#print axioms Plot
-#print axioms Cert
-#print axioms Fixed
-#print axioms Soft
-#print axioms Earn
-#print axioms Need
-#print axioms start
-#print axioms start_cert
-#print axioms face_fixed
-#print axioms Fixed.soft
-#print axioms Soft.mem
-#print axioms Fixed.mem
-#print axioms narrow
 
 end Plot
 end GNRS.Width

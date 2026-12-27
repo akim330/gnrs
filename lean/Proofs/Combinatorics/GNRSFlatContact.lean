@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscTorso
+module
+
+public import Proofs.Combinatorics.GNRSDiscTorso
 
 /-!
 # Forcing distinct contacts of one discarded component
@@ -7,6 +9,8 @@ A connected set in the patch touches the component and meets K.
 Follow it to the first retained vertex to obtain a contact belonging
 to that very set. Four disjoint sets of this kind contradict Small.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set
@@ -50,9 +54,5 @@ theorem four_contacts [Finite V] (small : Small G H K) (hx : x ∈ H \ K)
     fun e => Set.disjoint_left.mp bc hv (e ▸ hy),
     fun e => Set.disjoint_left.mp bd hv (e ▸ hz),
     fun e => Set.disjoint_left.mp cd hy (e ▸ hz)⟩
-
-#print axioms part_contact
-#print axioms touch_contact
-#print axioms four_contacts
 
 end GNRS.Flat

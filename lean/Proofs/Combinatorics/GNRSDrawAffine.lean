@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDrawSum
-import Mathlib.Combinatorics.SimpleGraph.Basic
+module
+
+public import Proofs.Combinatorics.GNRSDrawSum
+public import Mathlib.Combinatorics.SimpleGraph.Basic
 
 /-!
 # Adding a controlled sum of perturbations to a height
@@ -11,6 +13,8 @@ bound on each summand and a common edge budget suffice for pointwise
 monotonicity. A lower bound at one index survives the independent sum,
 its positive rescaling and the addition of the prescribed height.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -75,10 +79,5 @@ theorem ascend (G : SimpleGraph V) (h : V → ℝ) (s : Finset ι)
     linarith only [hu]
   · intro i hi v z b hb
     exact S.affine_gain h χ hχ (hs.gain i hi hb)
-
-#print axioms affine_mean
-#print axioms affine_spread
-#print axioms affine_gain
-#print axioms ascend
 
 end GNRS.Draw

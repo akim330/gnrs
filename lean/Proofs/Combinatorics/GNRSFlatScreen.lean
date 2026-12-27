@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatPack
+module
+
+public import Proofs.Combinatorics.GNRSFlatPack
 
 /-!
 # Clearing unused windows with one vertex per packed path
@@ -8,6 +10,8 @@ window can be excluded for the exceptional incoming core and one for
 the window containing the chosen contact vertex. All remaining
 windows have clean buffers and no surviving jump from their core.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,8 +105,5 @@ theorem pack_or_screen (G : SimpleGraph V) (W : Windows T ι) (k : ℕ) :
   obtain ⟨Z,E,small,bound,out⟩ := best.screen
   have size := cap P ok
   exact .inr ⟨Z,E,by omega,by omega,out⟩
-
-#print axioms Best.screen
-#print axioms pack_or_screen
 
 end GNRS.Flat.Windows

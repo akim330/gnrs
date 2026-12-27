@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnChartSteps
-import Mathlib.MeasureTheory.Measure.Count
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.Topology.Order.IntermediateValue
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSteps
+public import Mathlib.MeasureTheory.Measure.Count
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.Topology.Order.IntermediateValue
 
 /-!
 # Exact label transport at a winning height branch
@@ -15,6 +17,8 @@ charts extend by projection on the *same* product space.
 The field in a height branch has already been multiplied by κ. We use a
 slope bound of 1/2, which includes the height shields of Appendix A.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -187,21 +191,5 @@ theorem record_test (C : Chart μ) (B : HeightBranch) (p : Ω × Bool) (t : ℝ)
   (B.rebase (C.sign p.1)).φ.symm_apply_lt
 
 end Chart
-
-#print axioms HeightBranch.mean
-#print axioms HeightBranch.increase
-#print axioms HeightBranch.strict
-#print axioms HeightBranch.lip
-#print axioms HeightBranch.onto
-#print axioms HeightBranch.rebase
-#print axioms Chart.fair_finite
-#print axioms Chart.fair_probability
-#print axioms Chart.fair_singleton
-#print axioms Chart.fresh
-#print axioms Chart.initial
-#print axioms Chart.extend
-#print axioms Chart.moved_interval
-#print axioms Chart.record
-#print axioms Chart.record_test
 
 end GNRS.Column

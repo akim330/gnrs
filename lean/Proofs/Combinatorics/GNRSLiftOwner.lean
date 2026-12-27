@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLiftClaim
+module
+
+public import Proofs.Combinatorics.GNRSLiftClaim
 
 /-!
 # Coherent assignment of deleted components
@@ -7,6 +9,8 @@ Make the choice once for the whole component and use exactly that
 choice at every interior vertex. A component with no relevant port
 may remain unassigned. Every assigned component touches its owner.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,15 +92,5 @@ lemma Model.link [Finite V] (M : Model F (torso G (D \ K)) K B)
   exact .inr ⟨C,c,(M.pick_one size free a).imp
     (fun b => sub.trans (lift_part b)) (fun b => sub.trans (lift_part b))⟩
 
-
-#print axioms Eligible
-#print axioms pick
-#print axioms picked
-#print axioms Model.pick_one
-#print axioms territory
-#print axioms Model.separate
-#print axioms part_eq
-#print axioms lift_part
-#print axioms Model.link
 
 end GNRS.Lift

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerAreas
+module
+
+public import Proofs.Combinatorics.GNRSSteinerAreas
 
 /-!
 # Simultaneous growth from an arbitrary seed set
@@ -8,6 +10,8 @@ and to enlarge older groups at a boundary. We use the intrinsic metric
 on the region together with the seeds. A common ordering breaks ties,
 so a shortest path to a chosen seed keeps that seed at every step.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,12 +125,5 @@ theorem Area.with_boundary (area : Area G S) (hs : S.Nonempty)
   · exact route x h
   obtain ⟨p, hp⟩ := route y hy
   exact ⟨_, hp.cons e (.inr hx)⟩
-
-#print axioms Intrinsic.tri
-#print axioms Intrinsic.symm
-#print axioms choose_nearest
-#print axioms Intrinsic.inherit
-#print axioms fill
-#print axioms Area.with_boundary
 
 end GNRS.Steiner

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSSurgeryState
-import Proofs.Combinatorics.GNRSGrowPlace
-import Proofs.Combinatorics.GNRSGrowJoin
-import Proofs.Combinatorics.GNRSGrowJump
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryState
+public import Proofs.Combinatorics.GNRSGrowPlace
+public import Proofs.Combinatorics.GNRSGrowJoin
+public import Proofs.Combinatorics.GNRSGrowJump
 
 /-!
 # The three patterns of the surgery induction
@@ -15,6 +17,8 @@ A nonempty crooked matching always contains a cross. Otherwise take a
 chord. Both of its sides contain marked sites, and a chord on one side
 has a smaller side with the same property. This cannot go on forever.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -120,18 +124,5 @@ theorem Thick.append {z : Fin n} (S : Successive F₁ z g κ) (hN : Crosscap N �
     Thick κ (g+1) (F₁ ∪ N) := ⟨z,S.append hN after⟩
 
 end Named
-
-#print axioms Nested.of_crossed
-#print axioms Crooked.nested_one
-#print axioms leaping_zero
-#print axioms thick_zero
-#print axioms nested_zero
-#print axioms Leaping.mono
-#print axioms Thick.mono
-#print axioms Leaping.small
-#print axioms Thick.small
-#print axioms Leaping.relabel
-#print axioms Thick.relabel
-#print axioms Thick.append
 
 end GNRS.Bend

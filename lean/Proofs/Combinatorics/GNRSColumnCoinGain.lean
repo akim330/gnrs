@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnMode
+module
+
+public import Proofs.Combinatorics.GNRSColumnMode
 
 /-!
 # Payment from a finite prescription
@@ -9,6 +11,8 @@ then be prescribed. The conditional chance of payment on the prescribed
 event is one because every table is successful, even in the presence
 of interpolation ties.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -62,10 +66,5 @@ theorem fixed_stay (old : D.links.Pays r (1/10^160) F (idle F) x y) :
   intro c _
   simp only [mode,↓reduceIte]
   exact fun _ => old
-
-#print axioms chance
-#print axioms chance_pos
-#print axioms fixed_gain
-#print axioms fixed_stay
 
 end GNRS.Column.Root.Contour.Stage

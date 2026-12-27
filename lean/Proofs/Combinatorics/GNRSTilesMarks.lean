@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesCoverage
-import Proofs.Combinatorics.GNRSStripIntact
+module
+
+public import Proofs.Combinatorics.GNRSTilesCoverage
+public import Proofs.Combinatorics.GNRSStripIntact
 
 /-!
 # Applying stable ladder cuts to an inserted strip
@@ -9,6 +11,8 @@ The bar reserves are exactly the surviving traces supplied by the
 strip selection theorem. The two bank orders follow from the
 selected window's labelling.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,12 +83,5 @@ theorem division [Finite V] (ai : a < i) (ij : i < j) (jb : j < b) :
   (e.ladder z intact).divide ai ij jb
 
 end Insert
-
-#print axioms Corners.box
-#print axioms Marks.trace
-#print axioms Label.top_order
-#print axioms Label.bottom_order
-#print axioms Insert.ladder
-#print axioms Insert.division
 
 end GNRS.Strip

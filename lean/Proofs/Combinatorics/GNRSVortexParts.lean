@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexAuxiliary
+module
+
+public import Proofs.Combinatorics.GNRSVortexAuxiliary
 
 /-!
 # Connectivity after replacing the vortices by spokes
@@ -9,6 +11,8 @@ For all edges internal to that vortex, the images of their endpoints
 are joined by at most two spokes. Thus connectivity is preserved even
 when the original base is disconnected.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -102,15 +106,6 @@ theorem tree [Fintype V] (gc : G.Connected) {l : V → V → ℝ} (hl : Lengths 
       (A.poles π).graph ≤ B ∧ B ≤ auxiliary F Y T π ∧ B.IsTree := by
   obtain ⟨A⟩ := Forest.exists_forest gc hl D.sub D.inside (D.nonempty gc) D.before
   exact ⟨A, A.spanning π (D.connected gc)⟩
-
-#print axioms project_base
-#print axioms nonempty
-#print axioms before
-#print axioms to_pole
-#print axioms project_edge
-#print axioms project_walk
-#print axioms connected
-#print axioms tree
 
 end Parts
 end GNRS.Vortex

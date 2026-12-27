@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatCut
-import Proofs.Combinatorics.GNRSFlatOuter
-import Proofs.Combinatorics.GNRSFlatQuadrants
+module
+
+public import Proofs.Combinatorics.GNRSFlatCut
+public import Proofs.Combinatorics.GNRSFlatOuter
+public import Proofs.Combinatorics.GNRSFlatQuadrants
 
 /-!
 # The core is strictly inside the cut disk
@@ -11,6 +13,8 @@ these layers would have a distinct retained neighbor in each one.
 This excludes both discarded exterior components and torso ports
 from the entire central rectangle.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Layout
 open SimpleGraph Disc Set
@@ -107,8 +111,5 @@ theorem protect (hx : x ∈ (L.layers M).zone 0 i) :
   apply four_contacts small (sub hu) (site 0 (by decide)) (site 1 (by decide))
     (site 2 (by decide)) (site 3 (by decide))
   all_goals exact strip_apart (by decide) (by decide)
-
-#print axioms strip_apart
-#print axioms protect
 
 end GNRS.Flat.Layout

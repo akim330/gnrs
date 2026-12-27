@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexCore
+module
+
+public import Proofs.Combinatorics.GNRSVortexCore
 
 /-!
 # Positions of surviving spokes
@@ -8,6 +10,8 @@ the flags at its pole end form one matching pair. Distinct surviving
 indices therefore have distinct slots, and each corner connecting two
 surviving indices gives a new perimeter edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -81,12 +85,6 @@ theorem carry (t : T) (ht : t ∉ A.tips U) (u : T) (hu : u ∉ A.tips U)
     (fun h => ht ((A.spoke_mem D pole base ho hj t).mp h))
     (fun h => hu ((A.spoke_mem D pole base ho hj u).mp h)) e.2
     (fun eq => e.ne (A.slot_inj D pole base ho hj hub t ht u hu eq))
-
-#print axioms FlagMap.separate
-#print axioms spoke_hub
-#print axioms spoke_mem
-#print axioms slot_inj
-#print axioms carry
 
 end Forest
 end GNRS.Vortex

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTrace
+module
+
+public import Proofs.Combinatorics.GNRSTrace
 
 /-!
 # Parametrizing concatenations of oriented segments
@@ -8,6 +10,8 @@ on its entire time interval. For a subinterval meeting both pieces of a
 concatenation, cut the first piece at its starting time and the second at
 its ending time. The intervening suffix and prefix meet at the join.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -180,16 +184,5 @@ theorem Valid.runs (hp : Valid E p) (h : ∀ p, E p → ∃ Q, Runs E p Q) :
     obtain ⟨_, hP⟩ := ihp
     obtain ⟨_, hQ⟩ := ihq
     exact runs_join hp hq he hP hQ
-
-#print axioms Data.join_assoc
-#print axioms Sub.append
-#print axioms Sub.prepend
-#print axioms join_cont
-#print axioms join_ds
-#print axioms join_split
-#print axioms join_sub
-#print axioms runs_join
-#print axioms runs_stop
-#print axioms Valid.runs
 
 end GNRS.Trace

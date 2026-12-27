@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPartingDeep
-import Proofs.Combinatorics.GNRSSurgeryShapeHalves
+module
+
+public import Proofs.Combinatorics.GNRSPartingDeep
+public import Proofs.Combinatorics.GNRSSurgeryShapeHalves
 
 /-!
 # One cell beside a separator
@@ -8,6 +10,8 @@ Let A be the side of the separator X which contains the outer part of
 ring j. The live part A of the common society is a protected cell. It
 uses the rows of the ring from row r+1 on and has the same bare rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,8 +86,5 @@ theorem cell {D₀ : Column.Rotation (tw.act j).P}
     exact Set.disjoint_left.mp ((tw.act j).core_free o (by omega)) m (far (low m))
   rw [t.near,t.ring]
   exact (tw.act j).first_rim (live.mono_right Set.subset_union_left) sub no hw (p.trans q)
-
-#print axioms Cell
-#print axioms cell
 end Twin
 end GNRS.Tiles

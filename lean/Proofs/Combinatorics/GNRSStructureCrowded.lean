@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSCylinderQuiet
-import Proofs.Combinatorics.GNRSFlatTheorem
-import Proofs.Combinatorics.GNRSGridTheorem
-import Proofs.Combinatorics.GNRSStructureGlobal
-import Proofs.Combinatorics.GNRSTilesInitial
+module
+
+public import Proofs.Combinatorics.GNRSCylinderQuiet
+public import Proofs.Combinatorics.GNRSFlatTheorem
+public import Proofs.Combinatorics.GNRSGridTheorem
+public import Proofs.Combinatorics.GNRSStructureGlobal
+public import Proofs.Combinatorics.GNRSTilesInitial
 
 /-!
 # The order of choices in the crowded case
@@ -13,6 +15,8 @@ work one can now work on the compressed graph, with arbitrarily
 many columns and a prescribed depth. No control hypothesis, minor
 model, or external demand set enters that case.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -65,8 +69,5 @@ theorem of_crowded {t a g p k N d : ℕ}
   apply of_crowded_biconnected (N := N) (d := d) (g := g) (p := p) cost big
   intro V _ G P Z K R D₀ n U size apex ex nest _ busy
   exact construct size apex ex nest busy
-
-#print axioms of_crowded_biconnected
-#print axioms of_crowded
 
 end GNRS.Structure

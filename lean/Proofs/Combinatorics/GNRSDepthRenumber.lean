@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthSystem
-import Proofs.Combinatorics.GNRSDepthSurgery
+module
+
+public import Proofs.Combinatorics.GNRSDepthSystem
+public import Proofs.Combinatorics.GNRSDepthSurgery
 
 /-!
 # Renumbering the cells after surgery
@@ -8,6 +10,8 @@ Replace a chosen subfamily U by n new holes. The other indices
 are carried without change. The exact new number is the old
 number minus the size of U plus n.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,18 +94,6 @@ theorem away (h : Surface.System G Z D cell vortex)
 theorem meet_active (h : Surface.System G Z D cell vortex) (m : T ⊆ cell i) :
     S ∩ T = nodes (L i) ∩ T := by
   rw [← h.meet i,Set.inter_assoc,Set.inter_eq_self_of_subset_right m]
-
-#print axioms index
-#print axioms revise
-#print axioms old
-#print axioms add
-#print axioms range_eq
-#print axioms selected
-#print axioms selected_one
-#print axioms selected_two
-#print axioms passive
-#print axioms away
-#print axioms meet_active
 
 end System
 end Surface

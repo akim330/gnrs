@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendAnnulus
+module
+
+public import Proofs.Combinatorics.GNRSBendAnnulus
 
 /-!
 # Grasping the original radial linkage and concentric cycles
@@ -8,6 +10,8 @@ crossed grid. At least one half of that list of cells lies entirely in
 one bank. Pulling this half back to the annulus gives p distinct radial
 paths and p distinct cycles with their full intersections in the branch.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open SimpleGraph Grid.Route
@@ -69,9 +73,6 @@ theorem seam_grasp (S : Seam M o f q) (wide : PairGrid.needed p ≤ q) :
 theorem nested_grasp (nested : Nested M q) (wide : PairGrid.needed p ≤ q) : A.Grasped := by
   obtain ⟨_,⟨s⟩⟩ := nested.seam
   exact A.seam_grasp s wide
-
-#print axioms seam_grasp
-#print axioms nested_grasp
 
 end Annulus
 end GNRS.Bend

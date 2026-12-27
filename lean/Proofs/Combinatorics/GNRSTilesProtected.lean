@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesSplitAt
+module
+
+public import Proofs.Combinatorics.GNRSTilesSplitAt
 
 /-!
 # A stable cut avoiding every unselected ladder bar
@@ -8,6 +10,8 @@ Each connected reserve reaches its own upper pin, which is on one
 of the open complementary arcs. Thus protecting arbitrarily many
 bars does not change the access condition after the cut.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,8 +73,6 @@ theorem protected_cut [Finite V] (li : l < i) (ir : i < r)
   obtain ⟨P,s,clear⟩ := GNRS.Strip.cut frames nw no sub guide start
   obtain ⟨M,rfl⟩ := path_form s.chord.first s.chord.last chord.ne
   exact ⟨M,s,fun t lt tr ne => clear.mono_right (keep t lt tr ne)⟩
-
-#print axioms protected_cut
 
 end Ladder
 end GNRS.Tiles

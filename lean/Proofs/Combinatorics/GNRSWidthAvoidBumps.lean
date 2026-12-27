@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidRun
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidRun
 
 /-!
 # Multiscale separator noise with real coefficients
@@ -9,6 +11,8 @@ in `Papers/gnrs-article.tex`. Allow arbitrary real coefficients here
 so the mesh can be fixed by the marker count. Only unit-interval
 coefficients occur in the actual samples.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,11 +107,5 @@ theorem coefficient (hτ : 0 < τ) (small : τ ≤ 1) (hp : 0 < p) (hp' : p ≤ 
     exact far.not_ge ((parts x y ((Fintype.equivFin X).injective eq).symm).trans
       (mul_le_mul_of_nonneg_left lo hτ.le))
   rw [slope,ite_eq_right ne]
-
-#print axioms scalar_eq
-#print axioms scalar_step
-#print axioms scalar_zero
-#print axioms scalar_free
-#print axioms coefficient
 
 end GNRS.Width.Avoid

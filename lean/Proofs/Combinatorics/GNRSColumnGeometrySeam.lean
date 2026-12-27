@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryWall
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryWall
 
 /-!
 # The local contribution at a separator
@@ -9,6 +11,8 @@ the remaining incidences, by conservation. In the joined graph keep
 the same initial position and concatenate the two interior blocks.
 The extra term is the determinant of the two flows into those blocks.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -171,17 +175,5 @@ lemma bundle_pair (r s : V → ℕ) (hc : Circulation G c) (hd : Circulation G d
   · exact fun i j hi hj => P.bundle_before r s (keep_ne hi).1 (keep_ne hj).1
 
 end Seam
-
-#print axioms Wall.unique_other
-#print axioms Wall.aligned
-#print axioms Wall.erase
-#print axioms Wall.project_trim
-#print axioms Wall.panel_pair
-#print axioms Seam.flip
-#print axioms Seam.next
-#print axioms Seam.bundle_inj
-#print axioms Seam.trim
-#print axioms Seam.bundle_before
-#print axioms Seam.bundle_pair
 
 end GNRS.Column

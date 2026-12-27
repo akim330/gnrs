@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthSingle
+module
+
+public import Proofs.Combinatorics.GNRSWidthSingle
 
 /-!
 # Testing both columns at launch
@@ -8,6 +10,8 @@ common-bag slot have the exact original integrals. The law on
 all columns may have changed. Transferring the gap therefore
 uses only the two integrals and the prescribed station trace.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -25,8 +29,6 @@ theorem Gap.transfer (h : Gap L (insert y B) x s) (trace : N.AgreeOn L B)
     exact h.apart _ (Set.mem_insert _ _)
   · rw [hx, trace.oneMass hv]
     exact h.apart _ (Set.mem_insert_of_mem _ hv)
-
-#print axioms Gap.transfer
 
 end GNRS.Width
 end
@@ -103,11 +105,6 @@ theorem pair (hx : P.Fixed i x) (hy : P.Fixed i y)
   intro u hit
   rw [sub_zero]
   exact O.pair_at Z f u hx hy pos small hit
-
-#print axioms pair_slot
-#print axioms pair_gap
-#print axioms pair_at
-#print axioms pair
 
 end Offer
 end Plot

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatLayers
+module
+
+public import Proofs.Combinatorics.GNRSFlatLayers
 
 /-!
 # Neighborhoods attached to a clean window
@@ -8,6 +10,8 @@ it. All external neighbors of the expanded set, apart from deleted
 vertices, are marks. The packing theorem confines these neighbors to
 the next buffer layer.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc
@@ -139,9 +143,6 @@ theorem Clean.step (h : A.Clean G Z i) (hl : l < d)
   by_contra outside
   have out := (h.guard l hl).exit hu e (Set.disjoint_left.mp free hv) outside
   exact bad v hv ⟨out.1,out.2.2⟩
-
-#print axioms Clean.apart
-#print axioms Clean.step
 
 end Layers
 end GNRS.Flat

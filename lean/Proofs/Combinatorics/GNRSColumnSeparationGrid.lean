@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationNoise
-import Proofs.Combinatorics.GNRSColumnSeparationCoins
-import Mathlib.Data.Int.Interval
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationNoise
+public import Proofs.Combinatorics.GNRSColumnSeparationCoins
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Finite random shifts for height bands and radial layers
@@ -12,6 +14,8 @@ modulo the grid size counts each bad offset at most once, including where
 the interval wraps around the end of a period. This gives the probability
 bounds used both for interior tests and for chart persistence.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation
@@ -155,13 +159,5 @@ theorem radial_bad (i j : I) (x y : ℝ) (hδ : 0 < δ) (hn : 10000 ≤ n) :
     · exact ⟨true,l⟩
     · exact ⟨false,r⟩
   · norm_num
-
-#print axioms boundary_count
-#print axioms boundary_mass
-#print axioms marginal
-#print axioms mass_mono
-#print axioms near_mass
-#print axioms height_bad
-#print axioms radial_bad
 
 end GNRS.Column.Separation

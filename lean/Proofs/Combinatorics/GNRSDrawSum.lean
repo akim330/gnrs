@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDrawAdd
+module
+
+public import Proofs.Combinatorics.GNRSDrawAdd
 
 /-!
 # Conditioning in finite independent sums
@@ -8,6 +10,8 @@ be indexed by arbitrary finite types. Iterate the two-variable product,
 retaining the ability to condition on all but one coordinate. The
 support assertion uses a single tuple of rows for all vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -91,11 +95,5 @@ theorem independent_sum (s : Finset α) (P : α → Draw V) : ∃ Q : Draw V, Ad
   | @insert i s hi ih =>
     obtain ⟨Q, hQ⟩ := ih
     exact ⟨_, hQ.insert hi⟩
-
-#print axioms row
-#print axioms Adds.same
-#print axioms Adds.bound
-#print axioms Adds.insert
-#print axioms independent_sum
 
 end GNRS.Draw

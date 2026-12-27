@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSEdgeExtend
-import Proofs.Combinatorics.GNRSArc
-import Proofs.Combinatorics.GNRSTraceSystem
-import Proofs.Combinatorics.GNRSTraceJoin
+module
+
+public import Proofs.Combinatorics.GNRSEdgeExtend
+public import Proofs.Combinatorics.GNRSArc
+public import Proofs.Combinatorics.GNRSTraceSystem
+public import Proofs.Combinatorics.GNRSTraceJoin
 
 /-!
 # From a finite graph to walks with partial edges
@@ -11,6 +13,8 @@ either directed copy of an edge. The reverse copy makes turns possible at
 every interior point. A finite graph walk has a realization whose length,
 weighted length and signed cost are exactly its three finite sums.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -146,15 +150,5 @@ theorem minimizing [Fintype V] (gc : G.Connected) (hg : Geodesic N.Piece)
   have hw : ∀ x, 0 < S.weight x := fun x => mul_pos (Real.exp_pos _) (Real.exp_pos _)
   rw [hc]
   exact (hp .nil).trans (N.cost_nonneg gc S.weight hw (no_negative gc hp) u.property hu₀)
-
-#print axioms piece_bounds
-#print axioms piece_runs
-#print axioms system
-#print axioms parametrized
-#print axioms full_cost
-#print axioms realize
-#print axioms no_negative
-#print axioms cost_nonneg
-#print axioms minimizing
 
 end GNRS.Trace.Network

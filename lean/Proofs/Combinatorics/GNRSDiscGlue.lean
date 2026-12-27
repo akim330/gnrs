@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscCover
+module
+
+public import Proofs.Combinatorics.GNRSDiscCover
 
 /-!
 # Gluing polygonal disks along their common path
@@ -8,6 +10,8 @@ overlap by the number of path vertices, which cancels against the two
 copies of the path in the rim lengths. We thereby obtain the disk
 Euler identity and the explicit polygonal embedding.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -68,10 +72,4 @@ theorem Cuts.patch (d : Cuts G S L) (long : 3 ≤ L.length) : ∃ F, Patch G S L
     obtain ⟨F,p⟩ := ih h.long
     obtain ⟨K,q⟩ := ik h.flip.long
     exact ⟨F ∪ K, (h.glue p q).rotate e.symm⟩
-
-#print axioms Patch.rotate
-#print axioms Slice.access
-#print axioms Slice.count
-#print axioms Slice.glue
-#print axioms Cuts.patch
 end GNRS.Disc

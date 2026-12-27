@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.SeparatorBounds
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Nat.Find
+module
+
+public import Proofs.Combinatorics.SeparatorBounds
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Nat.Find
 
 /-!
 # The reservation schedule of §8 of `Papers/gnrs-article.tex`
@@ -18,6 +20,8 @@ retirement proof, the last time any *younger old* reservation disappears
 determines a new launch adjacent to the old reservation. Only the number
 of old reservations, never the number of later proposals, enters the loss.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -127,7 +131,7 @@ theorem live_card (K : ℝ) (t : ℕ) (ht : t ≤ n) :
 
 /-- Every launch has a first removal time, counting all survivors at
 the final singleton as retiring there. -/
-private theorem terminates (K : ℝ) (i : ℕ) :
+theorem terminates (K : ℝ) (i : ℕ) :
     ∃ t : ℕ, i ≤ t ∧ (n ≤ t ∨ i ∉ R.old K (t+1)) :=
   ⟨max i n, le_max_left .., Or.inl (le_max_right ..)⟩
 
@@ -502,19 +506,5 @@ theorem retirement (hx : x ∈ R.P n) (hs : s ≤ n) :
     rwa [root,max_eq_left H.nonneg] at h
 
 end Tests
-
-#print axioms marked_card
-#print axioms keep_spec
-#print axioms old_card
-#print axioms live_card
-#print axioms launch_le
-#print axioms retire_le
-#print axioms mem_old
-#print axioms mem_live
-#print axioms retire_root
-#print axioms retire_unique
-#print axioms missed
-#print axioms old_congr
-#print axioms Tests.retirement
 end Route
 end GNRS.Assembly.Schedule

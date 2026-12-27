@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripCharge
+module
+
+public import Proofs.Combinatorics.GNRSStripCharge
 
 /-!
 # First contacts with a marked set
@@ -8,6 +10,8 @@ row that is free of deletions. The first marked vertex encountered
 on it must be in the second buffer of that window. Any more distant
 contact would violate the second jump test.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -83,9 +87,5 @@ lemma on_buffer (sub : C ⊆ S \ Z) (c : (G.induce C).Connected)
   refine ⟨y,near,B,fun _ m => (b m).1,r,h,k,?_⟩
   rintro w ⟨m,h⟩
   rwa [(b m).2 h]
-
-#print axioms on_buffer
 end Belt.Quiet
-#print axioms first_contact
-#print axioms first_exit
 end GNRS.Strip

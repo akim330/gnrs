@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSGluingArcs
-import Proofs.Combinatorics.GNRSChannelRingRetain
-import Proofs.Combinatorics.GNRSRoundFourMeeting
+module
+
+public import Proofs.Combinatorics.GNRSGluingArcs
+public import Proofs.Combinatorics.GNRSChannelRingRetain
+public import Proofs.Combinatorics.GNRSRoundFourMeeting
 
 /-!
 # Marked vertices on one wheel
@@ -10,6 +12,8 @@ on the rim. With uniqueness of arcs this compares the seams of a strip
 with the sides of the sectors of an annulus. The last lemmas compute
 where a sector meets the outer and the inner rim of its annulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles
@@ -129,11 +133,4 @@ theorem sector_inner (r : C.Cuts H a b c d U W X Y P Q)
     rw [Sheet.Cuts.nodes_quad]; exact .inl (.inr m)),r.lower m⟩
 
 end Sectors
-
-#print axioms marks
-#print axioms marks_three
-#print axioms Arc.between
-#print axioms Arc.through
-#print axioms sector_outer
-#print axioms sector_inner
 end GNRS.Tiles

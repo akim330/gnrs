@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelRingAppend
-import Proofs.Combinatorics.GNRSTilesRing
-import Proofs.Combinatorics.GNRSTilesTogether
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingAppend
+public import Proofs.Combinatorics.GNRSTilesRing
+public import Proofs.Combinatorics.GNRSTilesTogether
 
 /-!
 # Extending a tiled row with all its horizontal paths
@@ -10,6 +12,8 @@ for identifying the paths at a common seam. Keep the designated
 window through every extension. The new graph includes the
 original labels in both tiles and the edges of their boundaries.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List Depth Depth.Strip Flat
@@ -91,10 +95,6 @@ theorem close (D : Disc.Patch H T (four b X a L.reverse d Y c W.reverse) F)
   rw [Set.union_comm] at meet
   exact A.window.close J meet (left.imp_left fun h => Rails.adapt_right h _ _ _ _ _)
     (right.imp_right fun h => Rails.adapt_left h _ _ _ _ _)
-
-#print axioms single
-#print axioms extend
-#print axioms close
 
 end Tiled
 end GNRS.Tiles

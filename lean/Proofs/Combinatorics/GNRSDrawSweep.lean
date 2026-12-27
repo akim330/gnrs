@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDrawMixture
-import Proofs.Combinatorics.GNRSLocalRows
-import Proofs.Combinatorics.SampledExtension
+module
+
+public import Proofs.Combinatorics.GNRSDrawMixture
+public import Proofs.Combinatorics.GNRSLocalRows
+public import Proofs.Combinatorics.SampledExtension
 
 /-!
 # Sweeping random functions to cut laws
@@ -13,6 +15,8 @@ Orient its rows at a minimum. The one-mass at any vertex then equals
 its height above that minimum. Averaging the resulting cut laws yields
 the exact expected values of both differences simultaneously.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -79,11 +83,6 @@ theorem sweep :
   · intro v z
     rw [Sampling.cost_mixture, variation_eq]
     exact sum_congr rfl fun i _ => congrArg (fun d => P.w i * d) (hc i v z)
-
-#print axioms Law.orient_oneMass
-#print axioms Law.scalar_height
-#print axioms Law.mixture_oneMass
-#print axioms sweep
 
 end Draw
 end GNRS

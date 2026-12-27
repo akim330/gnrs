@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthDisk
-import Proofs.Combinatorics.GNRSDiscLinks
+module
+
+public import Proofs.Combinatorics.GNRSDepthDisk
+public import Proofs.Combinatorics.GNRSDiscLinks
 
 /-!
 # Restoring components after compression inside a cell
@@ -11,6 +13,8 @@ the last transition into its new flap to account for every old
 attachment. A flap wholly inside the deleted set instead uses the
 clique created by compression. The bound does not accumulate.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,11 +94,5 @@ theorem restore [Finite V] (sub : S ⊆ U) (le : q ≤ a + max 3 (2*(k-1)+1))
   exact ⟨fun _ hx _ hy => cl (s hx) (s hy),(ncard_le_ncard s).trans size⟩
 
 
-#print axioms edge
-#print axioms contacts
-#print axioms restore
-
 end Compression
-#print axioms Central
-#print axioms Compression
 end GNRS.Depth

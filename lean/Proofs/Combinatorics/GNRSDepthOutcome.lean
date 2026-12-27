@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthReorder
+module
+
+public import Proofs.Combinatorics.GNRSDepthReorder
 
 /-!
 # Quantitative outcomes of the strip operations
@@ -9,6 +11,8 @@ a twist or after a pair of strips forming a handle. Two surviving
 holes of connectivity below k cost fewer than k additional apices
 and increase the number of holes by one.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,13 +81,6 @@ theorem two_holes {B' : Surface T ({M,N} ∪ others L i) m}
   have qp := i.isLt
   rw [← Set.union_assoc,show q-1+2 = q+1 by omega] at result
   exact ⟨U,lt,result⟩
-
-#print axioms Stage
-#print axioms atHole
-#print axioms at_order
-#print axioms resume
-#print axioms one_hole
-#print axioms two_holes
 
 end System
 end Surface

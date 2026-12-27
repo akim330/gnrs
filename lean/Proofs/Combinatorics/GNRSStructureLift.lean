@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureLocal
+module
+
+public import Proofs.Combinatorics.GNRSStructureLocal
 
 /-!
 # Transporting a local piece back into the ambient graph
@@ -8,6 +10,8 @@ the subtype of the region. Its answer is transported along the
 inclusion. This is an induced graph throughout, so every flap in the
 ambient region pulls back to an actual component in the local input.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure
@@ -79,10 +83,5 @@ theorem LocalPiece.lift [Finite V] {B : Set W} {H : SimpleGraph W}
   · have sub : C ⊆ W := fun _ hx => (c.sub hx).1
     rw [Large.count,Set.image_preimage_eq_iff.mpr (by rw [Subtype.range_coe]; exact sub)] at few
     exact few
-
-#print axioms Admissible.image
-#print axioms Flap.preimage
-#print axioms Flap.rim_image
-#print axioms LocalPiece.lift
 
 end GNRS.Structure

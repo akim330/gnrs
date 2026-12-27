@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagPlane
+module
+
+public import Proofs.Combinatorics.GNRSFlagPlane
 
 /-!
 # Euler bounds local to the vertices of a test graph
@@ -9,6 +11,8 @@ to a single color. Every outside label still counts separately in the
 Euler bound. After subtracting the unchanged components we get the
 usual lower bound on the number of faces meeting the test graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -126,13 +130,5 @@ theorem faces (gc : G.Connected) :
   omega
 
 end Test
-
-#print axioms Test
-#print axioms Test.colors
-#print axioms Test.unchanged
-#print axioms Test.separate
-#print axioms Test.untouched
-#print axioms Test.count
-#print axioms Test.faces
 
 end GNRS.Vortex.FlagMap

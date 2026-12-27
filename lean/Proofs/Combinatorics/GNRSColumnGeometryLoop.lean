@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryLeafOrder
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryLeafOrder
 
 /-!
 # Fundamental cycles as pairs of column paths
@@ -8,6 +10,8 @@ tree along that arm. The flow has excess one at the root. Subtract
 the analogous flow on the paired arm. The terminal terms give the
 opposite incidences of one non-tree edge, forming a circulation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -113,11 +117,5 @@ theorem cycle_flow (ha : a ≠ R.mate a) : Circulation G (R.cycleFlow a) := by
   · intro x
     unfold cycleFlow
     rw [Finset.sum_sub_distrib,R.turn_balance,R.turn_balance,sub_self]
-
-#print axioms flow_step
-#print axioms turn_balance
-#print axioms turn_support
-#print axioms mate_ne
-#print axioms cycle_flow
 
 end GNRS.Column.Root

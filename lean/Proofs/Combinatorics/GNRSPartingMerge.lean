@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusCuts
-import Proofs.Combinatorics.GNRSChannelRingArc
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusCuts
+public import Proofs.Combinatorics.GNRSChannelRingArc
 
 /-!
 # Merging the blocks of a wheel around selected columns
@@ -10,6 +12,8 @@ runs of old blocks as there are selected columns. Each run contains the
 old block of its own column, so all contacts of the kept radial paths
 remain in the block with the correct index.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -113,11 +117,4 @@ end Wheel
 theorem Parts.around (hm : 0 < m) (f : Fin m → Fin n) (inc : StrictMono (Bend.clock o ∘ f)) :
     ∃ Q : Parts o m 0 n, ∀ i : Fin m, spin o (Q.pick i) = f i :=
   Parts.select hm f inc le_rfl fun i => ⟨Nat.zero_le _,offset_lt o (f i)⟩
-
-#print axioms spin_wrap
-#print axioms Wheel.merge
-#print axioms Wheel.merge_rim
-#print axioms Wheel.merge_nodes
-#print axioms Wheel.merge_block
-#print axioms Parts.around
 end GNRS.Flat

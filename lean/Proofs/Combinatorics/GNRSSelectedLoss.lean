@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSProbeTables
-import Proofs.Combinatorics.GNRSCutoffScales
+module
+
+public import Proofs.Combinatorics.GNRSProbeTables
+public import Proofs.Combinatorics.GNRSCutoffScales
 
 /-!
 # Signed loss for the actual selection rule
@@ -15,6 +17,8 @@ record bound. There is no further window, transfer, or count hypothesis.
 The instantiation of the abstract walks by a geometric graph and the
 padded partition theorem are separate inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing.Setup
@@ -112,11 +116,5 @@ theorem select_loss (hp : ∀ p, ∃ Q, G.Parametrized p Q)
   intro r hr
   obtain ⟨j, hj, rfl⟩ := Finset.mem_image.mp (show r ∈ U.image scale from hr)
   exact hb j hj
-
-#print axioms C₃_pos
-#print axioms tables
-#print axioms record_estimate
-#print axioms loss
-#print axioms select_loss
 
 end GNRS.Changing.Setup

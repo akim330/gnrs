@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerAreas
+module
+
+public import Proofs.Combinatorics.GNRSSteinerAreas
 
 /-!
 # Replacing a walk with a route through few clusters
@@ -10,6 +12,8 @@ single-cluster walk. The first and last visits from
 `GNRSSteinerWalk` allow us to count distinct marked names even when
 there are many intervening visits.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -131,12 +135,5 @@ theorem blocks (hl : Lengths G l) (ha : 0 < a) (hd : 0 < d)
     exact (((small _ _ q lq).append (edge ha c e (by linarith))).append rec').mono ha (by omega)
 
 end Route
-
-#print axioms Route.mono
-#print axioms Route.append
-#print axioms Route.edge
-#print axioms Route.enter
-#print axioms Route.charge
-#print axioms Route.blocks
 
 end GNRS.Steiner

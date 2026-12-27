@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteMarks
+module
+
+public import Proofs.Combinatorics.GNRSRouteMarks
 
 /-!
 # Initial hooks avoid each other
@@ -8,6 +10,8 @@ of a single chord might at first seem to require a special choice.
 In fact any contact would furnish a connection between the ports
 in the outer part, which the barrier argument already ruled out.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -55,10 +59,5 @@ lemma Packing.initialize (w : Packing G H f M U) (m : Crooked M) (s : Band G H I
     exact ((A i).via s (port i) (sub i) u).trans ((A j).via s (port j) sj v).symm
   exact (w.apart _ (mem i) _ (mem j) (Ne.symm eq)).mono (sub i) (sub j)
 
-
-#print axioms Arm.outer
-#print axioms Arm.via
-#print axioms Initial
-#print axioms Packing.initialize
 
 end GNRS.Route

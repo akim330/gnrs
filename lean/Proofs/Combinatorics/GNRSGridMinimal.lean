@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridTight
+module
+
+public import Proofs.Combinatorics.GNRSGridTight
 
 /-!
 # Edge-minimal spanning subgraphs retaining paths
@@ -8,6 +10,8 @@ the path survives. In particular an edge with an endpoint off that
 set can be deleted. Linkages lift to larger graphs with unchanged
 paths, so vertex-disjointness is preserved without a rerouting.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -47,11 +51,6 @@ lemma Linkage.mono (p : Linkage G S T k) (le : G ≤ H) : Linkage H S T k := by
     ⟨(path i).1,(path i).2.1,(path i).2.2.mapLe le⟩,?_⟩
   simpa only [Walk.support_mapLe_eq_support] using apart
 
-#print axioms edge_minimal
-#print axioms PathSet.mono
-#print axioms PathSet.delete
-#print axioms Linkage.mono
-
 /-- Keep the specified paths and the size of a linkage. On a minimal
 such graph, deletion of any edge outside the paths destroys the
 linkage. Menger then supplies a separator witnessing the failure. -/
@@ -68,6 +67,4 @@ lemma minimal_linkage [Fintype V] {t h : ℕ} {Q : Fin h → Set V}
   refine ⟨fun j => (keep j).delete (fun h => outside j h.1 h.2),men ?_⟩
   intro A B sep left right
   exact le_of_not_gt fun small => none ⟨A,B,sep,left,right,small⟩
-
-#print axioms minimal_linkage
 end GNRS.Grid

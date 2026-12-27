@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSJoiningChild
+module
+
+public import Proofs.Combinatorics.GNRSJoiningChild
 
 /-!
 # The pattern recorded beside the ring around the second strip
@@ -14,6 +16,8 @@ columns there.
 
 So the recorded pattern of these bars lies beside the new cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -282,12 +286,4 @@ theorem pattern {κ : ℕ} (le : κ ≤ ℓ) (cuts : a.Cuts D) (og : Oriented a.
     fun s => o.last_miss (t := o.x+2+s) _ (by omega) (by omega)
 
 end Tie
-
-#print axioms outer_arcs
-#print axioms Fork.in_mouth
-#print axioms Inside.trace
-#print axioms Tie.bar_miss
-#print axioms Tie.first_miss
-#print axioms Tie.last_miss
-#print axioms Tie.pattern
 end GNRS.Tiles

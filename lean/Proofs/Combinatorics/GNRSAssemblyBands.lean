@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyAnchors
-import Proofs.Combinatorics.GNRSCellBands
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyAnchors
+public import Proofs.Combinatorics.GNRSCellBands
 
 /-!
 # Direct estimates at intermediate distances
@@ -10,6 +12,8 @@ disjoint open bands. Apply the temporary law to distance to that set
 together with the anchors. The whole-set distance in the first
 temporary law already treats pairs whose depths differ much.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -75,9 +79,6 @@ lemma band_gap (ha : 0 < α) (ha' : α ≤ 1) (ht : 0 < τ) (ht' : τ ≤ 1)
 
 end
 
-#print axioms bandIndex_spec
-#print axioms band_gap
-
 /-- Product of the temporary gain, the good row probability, the
 guaranteed relative gap, and the probability of the correct parity. -/
 def bandFactor (k : ℕ) (α π τ : ℝ) := (π/4) * (gainFactor k * (α*τ/1024)) / 2
@@ -87,8 +88,6 @@ lemma bandFactor_pos (k : ℕ) (ha : 0 < α) (hp : 0 < π) (ht : 0 < τ) :
   unfold bandFactor
   have hg := gainFactor_pos k
   positivity
-
-#print axioms bandFactor_pos
 
 variable [Fintype V] {G : SimpleGraph V} {l : V → V → ℝ} {h : V → ℝ} {k n : ℕ}
 
@@ -146,6 +145,4 @@ theorem bands (T : Decomposition G n) (P : Pieces T k) (gc : G.Connected)
   apply le_trans _ (div_le_div_of_nonneg_right gain (by norm_num : (0:ℝ) ≤ 2))
   unfold bandFactor c
   exact le_of_eq (by ring)
-
-#print axioms bands
 end GNRS.Assembly.Slots

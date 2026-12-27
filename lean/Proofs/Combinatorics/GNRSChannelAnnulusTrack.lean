@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderColumn
-import Proofs.Combinatorics.GNRSChannelAnnulusAlong
+module
+
+public import Proofs.Combinatorics.GNRSCylinderColumn
+public import Proofs.Combinatorics.GNRSChannelAnnulusAlong
 
 /-!
 # A prescribed list along one channel column
@@ -10,6 +12,8 @@ Using half-open lists makes the order independent of where a
 column is split.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List
@@ -18,7 +22,7 @@ variable {V : Type*} {G : SimpleGraph V} {n d a b r : ℕ} (U : Channel G n d)
 
 /-- Select using only the list and the two endpoints. Thus changing
 the ambient graph cannot affect the selected list. -/
-private def slice (P : List V) (x y : V) : List V := by
+def slice (P : List V) (x y : V) : List V := by
   classical
   exact if h : ∃ Q, (∃ L, Q = x :: L) ∧ (∃ L, Q = L ++ [y]) ∧
     (Q <:+: P ∨ Q.reverse <:+: P) then h.choose else []
@@ -105,15 +109,5 @@ theorem leg_sub (ha : 1 ≤ a) (bd : b ≤ d) (i : Fin n) :
   rcases List.mem_append.mp hz with h|e
   · exact .inr (U.track_sub ha bd i h)
   exact .inl (List.mem_singleton.mp e)
-
-#print axioms run_line
-#print axioms run_block
-#print axioms run_sub
-#print axioms track_split
-#print axioms track_first
-#print axioms leg_split
-#print axioms leg_at
-#print axioms track_sub
-#print axioms leg_sub
 
 end GNRS.Flat.Channel

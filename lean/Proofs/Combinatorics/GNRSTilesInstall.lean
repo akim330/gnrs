@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesActive
+module
+
+public import Proofs.Combinatorics.GNRSTilesActive
 
 /-!
 # Installing a protected annulus
@@ -7,6 +9,8 @@ When a society and ring share exactly the near rim L, every edge
 of the union based in the ring away from L is a ring edge. Thus
 one can use the true union graph directly as the active graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -49,11 +53,6 @@ theorem narrow (clean : Disjoint K Z) (orig : P ≤ G)
   exact ⟨orig e,Set.disjoint_left.mp clean (B.ends e),
     Set.disjoint_left.mp clean (B.ends e.symm)⟩
 
-#print axioms ends
-#print axioms live
-#print axioms installed
-#print axioms narrow
-
 end Ring
 
 /-- Reopen M on the bare surface after assembling the new ring. -/
@@ -61,6 +60,4 @@ def Active.install (E : SimpleGraph V) (B : Ring P K L M) (conn : Biconnected P 
     (w : Crossing U K (nodes L) (nodes M)) (eq : C ∩ K = nodes L) (clean : Disjoint K Z) :
     Active (internal E C ⊔ P) (C ∪ K) Z M n d :=
   ⟨P,K,L,U,B,conn,w,Set.subset_union_right,B.live E C,B.installed E conn eq clean⟩
-
-#print axioms Active.install
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripEarlier
+module
+
+public import Proofs.Combinatorics.GNRSStripEarlier
 
 /-!
 # The two sources of restoration paths
@@ -8,6 +10,8 @@ Otherwise use the gap path certified by a vertex charged to the
 first strip. In both cases the two sides receive routes in the
 common host from a neighbor of the vertex to the gate rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -88,11 +92,6 @@ theorem step14 (dis : Disjoint K J) (le : E ≤ G)
   obtain ⟨z,P,p⟩ := h.restored dis left right early
   exact ⟨A,B,z,parts,p.apex,p.both le parts (fun _ a => b.gate.rim a)
     (fun _ a => b'.gate.rim a)⟩
-
-#print axioms allocation
-#print axioms witness
-#print axioms restored
-#print axioms step14
 end Division
 end ThreeCuts
 end GNRS.Flat

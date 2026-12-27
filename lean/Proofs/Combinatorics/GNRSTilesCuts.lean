@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesHalo
-import Proofs.Combinatorics.GNRSChannelRingSeparated
+module
+
+public import Proofs.Combinatorics.GNRSTilesHalo
+public import Proofs.Combinatorics.GNRSChannelRingSeparated
 
 /-!
 # All interior cuts of one channel, in a single rotation
@@ -9,6 +11,8 @@ so its opposite core contains the entire exposed face. Puncturing
 therefore recovers a ring on precisely that core, with all its
 ordinary adjacencies. The rotation is fixed before the row is chosen.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -63,10 +67,6 @@ theorem cuts (base : Casing G P Z K (nodes L)) :
   intro i hi id h
   obtain ⟨ring,b⟩ := w.core_ring B conn H face steps hi id h
   exact ⟨ring,b,fun _ _ sub ok => h.collar conn ring sub ok⟩
-
-#print axioms inside
-#print axioms core_ring
-#print axioms cuts
 
 end Tiles.Crossing
 end GNRS

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexRebuild
+module
+
+public import Proofs.Combinatorics.GNRSVortexRebuild
 
 /-!
 # From the combinatorial cut to a one-vortex sphere
@@ -8,6 +10,8 @@ the indicated order is clean, the repaired bags supply the exact
 sphere input of §11.2 of `Papers/gnrs-article.tex`. Uniform path
 and bag bounds are functions only of the original parameters.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -77,12 +81,6 @@ theorem uniform (ho : (A.poles C.π).graph ≤ B) (ht : B.IsTree)
   exact ⟨A.covered _ ((A.count_keep C.π B J ho ht).trans (le.trans (le_max_right _ _)))
       (Set.Subset.refl _),
     (C.cut_sphere A ho ht hj hub ex clean).mono (Nat.mul_le_mul_right w (Nat.succ_le_succ le))⟩
-
-#print axioms Sphere.mono
-#print axioms cut_sphere
-#print axioms pathBound_pos
-#print axioms count_le
-#print axioms uniform
 
 end Core
 end GNRS.Vortex

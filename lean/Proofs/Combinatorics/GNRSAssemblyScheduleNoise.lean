@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
 /-!
 # Slopes for the two separator tests
@@ -10,6 +12,8 @@ The launch-distance coefficient and the coefficient of this bump suffice
 for all comparisons in a gap test. Different comparisons may use different
 coefficients, but share the same padding event.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -221,14 +225,6 @@ theorem gap_slopes {K α π : ℝ} (hK : 1 ≤ K) (hα : 0 < α) (αsmall : α �
       hα.le αsmall lo high (diam i) (inside i hi)
     rw [amp.2 q far,sub_zero]
     exact (mul_le_mul_of_nonneg_left mon (by positivity)).trans amp.1
-
-#print axioms Schedule.clearance_ge
-#print axioms Schedule.clearance_zero
-#print axioms Schedule.bump_spec
-#print axioms Schedule.Route.launch_slope
-#print axioms Schedule.Route.dichotomy
-#print axioms route_hit
-#print axioms gap_slopes
 
 end Decomposition.Chain
 end GNRS.Assembly

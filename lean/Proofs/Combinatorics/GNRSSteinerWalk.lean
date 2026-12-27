@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Walk estimates for deterministic terminal contractions
@@ -14,6 +16,8 @@ We use Mathlib's `SimpleGraph.Walk.mem_support_iff_exists_append` and
 the support lemmas for concatenation. No choice of simple paths or of
 a consistent system of shortest paths is necessary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,10 +83,5 @@ theorem dist_support [Fintype V] (gc : G.Connected) (hl : Lengths G l)
   obtain ⟨q, r, rfl⟩ := Walk.mem_support_iff_exists_append.mp hz
   rw [Signed.cost_append]
   exact (hl.dist_le gc q).trans (le_add_of_nonneg_right (hl.cost_nonneg r))
-
-#print axioms first_exit
-#print axioms last_visit
-#print axioms split_budget
-#print axioms dist_support
 
 end GNRS.Steiner

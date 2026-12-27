@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthOrder
-import Proofs.Combinatorics.GNRSGridMenger
+module
+
+public import Proofs.Combinatorics.GNRSDepthOrder
+public import Proofs.Combinatorics.GNRSGridMenger
 
 /-!
 # From bounded transactions to an ordered vortex torso
@@ -11,6 +13,8 @@ gives at most `2 * (k-1) + 1` vertices per bag. A discarded
 component only meets one such bag, and its attachment may be
 completed to a clique there.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -35,13 +39,5 @@ theorem Bounded.sequence (h : Bounded G rim k) (hn : 0 < n) (hk : 0 < k) :
 and `Torso.mapped` for the order graph condition. -/
 theorem Bounded.torso (h : Bounded G rim k) (hn : 0 < n) (hk : 0 < k) :
     Nonempty (Torso G rim k) := decompose Grid.menger hn hk h
-
-#print axioms Bounded.sequence
-#print axioms Bounded.torso
-#print axioms Torso.component
-#print axioms Torso.separates
-#print axioms Torso.completion
-#print axioms Torso.occurs
-#print axioms Torso.mapped
 
 end GNRS.Depth

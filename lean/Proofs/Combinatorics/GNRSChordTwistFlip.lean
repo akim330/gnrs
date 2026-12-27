@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordTarget
+module
+
+public import Proofs.Combinatorics.GNRSChordTarget
 
 /-!
 # Reversing a cyclic interval of the rim
@@ -9,6 +11,8 @@ one fixed. For arbitrary permutations satisfying the flip interface,
 we also check preservation of the bank partition and reversal of
 strict order in the second interval, in both directions.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open Bend
@@ -115,14 +119,5 @@ lemma banks {P : Family n} (B : Banks P o c) :
   exact split_clock.mp (B p hpp a haa b hbb (fun e => ne (congrArg σ e)))
 
 end Flip
-
-#print axioms in_period
-#print axioms place
-#print axioms exists_flip
-#print axioms Flip.same_bank
-#print axioms Flip.fixed
-#print axioms Flip.stays
-#print axioms Flip.reverse
-#print axioms Flip.banks
 
 end GNRS.Chord

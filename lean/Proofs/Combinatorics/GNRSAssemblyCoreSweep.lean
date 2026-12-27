@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreOrder
-import Proofs.Combinatorics.GNRSAssemblyRefresh
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreOrder
+public import Proofs.Combinatorics.GNRSAssemblyRefresh
 
 /-!
 # Prescribed finite sweeps and pattern masses
@@ -9,6 +11,8 @@ its one-masses and the nesting of its rows. These characterize the
 pattern weights without needing a common threshold grid across laws.
 Use `Refresh.Grid.exists_grid` to realize each sweep on a finite type.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -122,10 +126,5 @@ lemma Sweep.gap [Fintype V] (hs : L.Sweep r u) {w : ℝ}
         (lo z (mem_filter.mpr ⟨nz,az⟩)) bx
   rw [ite_eq_right same]
   cases bx : L.bit i x <;> cases by' : L.bit i y <;> simp [bx,by',hw.le] at inc ⊢
-
-#print axioms exists_sweep
-#print axioms Sweep.cost
-#print axioms twice_patternMass_le
-#print axioms Sweep.gap
 
 end GNRS.Assembly.Law

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteGuide
+module
+
+public import Proofs.Combinatorics.GNRSRouteGuide
 
 /-!
 # A rerouting theorem with explicit layers and private paths
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSRouteGuide
 Use the first d spokes for the layer test. Keep all the remaining
 gates available for the rerouted matching.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -53,9 +57,5 @@ theorem rooted [Finite V] [NeZero m] (b : Band G u.graph I f)
   Route.rooted b u.gates s.layers s.shield big size h
 
 
-#print axioms layers
-#print axioms rooted
-
 end Screen
-#print axioms Screen
 end GNRS.Route

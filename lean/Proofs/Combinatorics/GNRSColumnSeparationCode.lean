@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationTrace
-import Proofs.Combinatorics.GNRSColumnSupport
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationTrace
+public import Proofs.Combinatorics.GNRSColumnSupport
 
 /-!
 # A numbered model for the two planar separation arguments
@@ -14,6 +16,8 @@ the opposite side, is a terminal tip. The proof below constructs the
 `Links.Barrier` used by the actual component refinement, in the rotated
 order of the old source.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -150,23 +154,5 @@ theorem skipped_barrier {x y : V} (sw : D.links.Switch i j t)
   · exact ⟨ht,.inl rfl⟩
   rw [R.top_mate] at ht
   exact ⟨ht,.inr (D.links.reverse_switch sw)⟩
-
-#print axioms Word.map
-#print axioms code_zero
-#print axioms code_le
-#print axioms code_lt
-#print axioms code_inj
-#print axioms preceding
-#print axioms decode_mono
-#print axioms decode_code
-#print axioms decode_zero
-#print axioms coded_symm
-#print axioms coded_any
-#print axioms coded_switch
-#print axioms coded_self
-#print axioms coded_order
-#print axioms coded_step
-#print axioms skipped_tip
-#print axioms skipped_barrier
 
 end GNRS.Column.Root.Contour

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDrawSigns
-import Proofs.Combinatorics.GNRSChopLaw
+module
+
+public import Proofs.Combinatorics.GNRSDrawSigns
+public import Proofs.Combinatorics.GNRSChopLaw
 
 /-!
 # Signed active pieces of a padded partition
@@ -13,6 +15,8 @@ diameter neighborhood of the centers. Every pair from a center to a
 vertex farther than that diameter has an absolute difference lower bound
 uniform over additive offsets.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -99,10 +103,5 @@ theorem metric_signs [Fintype V] {G : SimpleGraph V} {k : ℕ} {m : V → V → 
       ∀ x ∈ C, ∀ y, D < distance G m x y → P.Gain x y (prob k * (alpha k * D)) := by
   let : MetricSpace V := hm.metric gc
   exact padded_signs (realized_of_distance gc (hm.reduce_eq gc)) ex C hd
-
-#print axioms activeFamily
-#print axioms active_signs
-#print axioms padded_signs
-#print axioms metric_signs
 
 end GNRS.Draw

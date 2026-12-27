@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridRouteBand
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteBand
 
 /-!
 # Moving connected branches in a grid with two-way crossings
@@ -9,6 +11,8 @@ of central rows, both diagonals between successive columns. This file
 gives a one-column extension preserving connectedness and disjointness,
 and parallel shifts of any permutation of a row of separated branches.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open SimpleGraph Grid.Route
@@ -158,11 +162,6 @@ theorem Front.lower (F : A.Front c (row π b) B) (hb : b ≤ 2*p) (room : c+b �
     obtain ⟨D,last,sub⟩ := ih next (by omega) (by omega)
     rw [show c + (b+1) = c+1+b by omega]
     exact ⟨D,last,inc.trans sub⟩
-
-#print axioms Front.step
-#print axioms Front.shift
-#print axioms Front.raise
-#print axioms Front.lower
 
 end CrossGrid
 end GNRS.Bend

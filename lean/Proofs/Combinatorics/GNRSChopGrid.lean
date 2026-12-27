@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChopDiameter
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import Proofs.Combinatorics.GNRSChopDiameter
+public import Mathlib.Algebra.Order.Floor.Ring
 
 /-!
 # Two offsets for each distance chop
@@ -10,6 +12,8 @@ length at most `r/8` stays in its current component. We choose shifts
 for the proof of the padding probability only. The eventual partition
 law will sample all strings of shifts with equal weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -106,16 +110,5 @@ lemma piece_pad (hr : 0 < r) (v : V) :
     by linarith only [hi, D.upper q, hb, hl]⟩
 
 end Radial
-
-#print axioms grid_eq
-#print axioms grid_bounds
-#print axioms grid_same
-#print axioms grid_choice
-#print axioms Radial.band_mem
-#print axioms Radial.piece_mem
-#print axioms Radial.piece_conn
-#print axioms Radial.piece_sub
-#print axioms Radial.piece_eq
-#print axioms Radial.piece_pad
 
 end GNRS.Chop

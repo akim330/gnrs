@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexDivide
+module
+
+public import Proofs.Combinatorics.GNRSVortexDivide
 
 /-!
 # A loop cannot separate two links to one other component
@@ -10,6 +12,8 @@ This would violate the Euler bound for the three insertions using
 the labels of the original components, with just the two involved
 labels identified.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -84,10 +88,6 @@ theorem links_together (gc : G.Connected)
   have up := (D.insert_switch out).upper
   dsimp only [U, S] at cy ct
   omega
-
-#print axioms join_count
-#print axioms three_count
-#print axioms links_together
 
 end Plane
 end GNRS.Vortex.FlagMap

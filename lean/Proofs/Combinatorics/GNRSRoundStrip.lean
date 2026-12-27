@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundZone
-import Proofs.Combinatorics.GNRSTilesRing
+module
+
+public import Proofs.Combinatorics.GNRSRoundZone
+public import Proofs.Combinatorics.GNRSTilesRing
 
 /-!
 # The exact graph of the annulus
@@ -9,6 +11,8 @@ Edges with both endpoints on the inner circuit need not all lie
 on the same side. Only true steps of that circuit must be included
 regardless of their side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,13 +89,6 @@ theorem Split.tiles (s : C.Split H E F) :
   change _ ↔ (x,y) ∈ C.arrows \ H.arrows ∨ (y,x) ∈ C.arrows \ H.arrows
   rw [s.difference,Set.mem_union,Set.mem_union]
   tauto
-
-#print axioms strip
-#print axioms tile
-#print axioms tile_iff
-#print axioms strip_sub
-#print axioms strip_iff
-#print axioms Split.tiles
 
 end Sheet
 end GNRS.Round

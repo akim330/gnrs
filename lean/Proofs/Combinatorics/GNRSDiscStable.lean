@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscMinimal
+module
+
+public import Proofs.Combinatorics.GNRSDiscMinimal
 
 /-!
 # Stable induced paths
@@ -9,6 +11,8 @@ occur on the path, the component provides a bypass around the middle
 one, which is impossible. Robustness rules out such a small separation.
 Thus the minimum region consists of a single induced path.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -76,9 +80,4 @@ theorem stable [Finite V] (h : Robust G S R) (partition : R ⊆ insert a (insert
   intro x y z order e
   exact bypass p inside order (.inl e)
     (fixed (inside (order.subset (by simp))))
-
-#print axioms Chord.reverse
-#print axioms ends_required
-#print axioms mandatory
-#print axioms stable
 end GNRS.Disc

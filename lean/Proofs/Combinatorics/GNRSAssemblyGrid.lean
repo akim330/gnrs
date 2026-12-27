@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleNoise
-import Mathlib.Data.Fintype.Pi
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleNoise
+public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Simultaneous avoidance on a product of finite grids
@@ -12,6 +14,8 @@ coordinate, which may be different for every vertex. We use Mathlib's
 `Finset.card_biUnion_le` for the union bound. The strict failure
 inequality actually allows at most two grid points per fiber.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -65,8 +69,6 @@ theorem bad_grid {a b r : ℝ} (hk : 0 < k) (hr : 0 < r)
   simp only [mem_insert,mem_singleton]
   omega
 
-#print axioms bad_grid
-
 variable [Fintype I] [DecidableEq I]
 
 /-- Conditional on the other coordinates the comparison is affine,
@@ -93,8 +95,6 @@ theorem Steep.count {r : ℝ} {F : (I → Fin (8*k)) → ℝ} (h : Steep k r F)
   have bound := sum_le_sum (s := univ) (fun rest _ => count rest)
   rw [sum_const,card_univ,smul_eq_mul] at bound
   exact (Nat.mul_le_mul_left _ bound).trans_eq (by ring)
-
-#print axioms Steep.count
 
 /-- Simultaneous gap on a station. The failure fraction is at most
 `2*k / (8*k)`, so in particular at least half the grid succeeds. No
@@ -218,8 +218,4 @@ theorem average_refresh {Ω : Type*} [Fintype Ω] (p : Ω → ℝ)
       simp only [mul_add,mul_left_comm (p _) (2 * N : ℝ),sum_add_distrib,
         ← mul_sum,← sum_mul,total,one_mul]
       rfl
-
-#print axioms avoid_station
-#print axioms average_gap
-#print axioms average_refresh
 end GNRS.Assembly.Schedule

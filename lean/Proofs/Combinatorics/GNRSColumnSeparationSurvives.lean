@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnAction
-import Proofs.Combinatorics.GNRSColumnChartModel
-import Proofs.Combinatorics.GNRSColumnSeparationSeeds
+module
+
+public import Proofs.Combinatorics.GNRSColumnAction
+public import Proofs.Combinatorics.GNRSColumnChartModel
+public import Proofs.Combinatorics.GNRSColumnSeparationSeeds
 
 /-!
 # Surviving pairs in a fixed numerical frame
@@ -13,6 +15,8 @@ broad band, narrow height interval and the descents for the ordinary
 chart. The pertinent component, padding and group tests are made when
 the endpoint is assigned to a group.
 -/
+
+@[expose] public section
 
 noncomputable section
 -- Physical constants include powers of ten up to 160.
@@ -140,16 +144,5 @@ theorem Survives.reverse {A : D.Valid (1/10^70) r false (F 0)}
     exact H.partner
   · rw [H.pair.same_model A]
     exact H.down
-
-#print axioms Eligible.of_unpaid
-#print axioms Eligible.same
-#print axioms Eligible.reverse
-#print axioms Eligible.small
-#print axioms Eligible.height
-#print axioms Eligible.same_model
-#print axioms Eligible.cutoff
-#print axioms Eligible.main_cut
-#print axioms Eligible.secondary_cut
-#print axioms Survives.reverse
 
 end GNRS.Column.Root.Contour

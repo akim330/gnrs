@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesArcs
-import Proofs.Combinatorics.GNRSFlatTarget
+module
+
+public import Proofs.Combinatorics.GNRSTilesArcs
+public import Proofs.Combinatorics.GNRSFlatTarget
 
 /-!
 # No crossing after deleting a pole
@@ -9,6 +11,8 @@ with its pole. The other poles and all their spokes may remain.
 Separate corollaries give the same conclusion on the original
 vertex type.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,15 +93,5 @@ theorem Ring.upper (D : Ring G S L M) :
     Flat.NoCross (capped G (rims L M)) {Sum.inr 1}ᶜ
       (M.map (Sum.inl : V → V ⊕ Fin 2)).get :=
   indexed D.capped_circuits.2.nd (clear_capped D.planar 1 D.swap.circuit)
-
-#print axioms clear
-#print axioms indexed
-#print axioms mapped
-#print axioms clear_capped
-#print axioms on_original
-#print axioms Disk.no_cross
-#print axioms Ring.no_cross
-#print axioms Ring.lower
-#print axioms Ring.upper
 
 end GNRS.Tiles

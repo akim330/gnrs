@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTrace
-import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+module
+
+public import Proofs.Combinatorics.GNRSTrace
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 
 /-!
 # Signed cost on a parametrized edge
@@ -11,6 +13,8 @@ that cost against the same length parameter and split at arbitrary
 times, including the ends of the edge.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 namespace GNRS.Trace
@@ -21,7 +25,7 @@ variable {X : Type*} [MetricSpace X]
 
 /-- Integrating a continuous test along a contraction gives a linear
 functional because every pullback is integrable on each finite interval. -/
-private def arcIntegral (P : ℝ → X) (hP : LipschitzWith 1 P) (s t : ℝ) :
+def arcIntegral (P : ℝ → X) (hP : LipschitzWith 1 P) (s t : ℝ) :
     C(X, ℝ) →ₗ[ℝ] ℝ where
   toFun f := ∫ x in s..t, f (P x)
   map_add' f g := intervalIntegral.integral_add
@@ -134,11 +138,5 @@ theorem arc_runs (P : ℝ → X) (hP : LipschitzWith 1 P) (c s t : ℝ) (hst : s
     exact ⟨arc P hP c s (x + s), arc P hP c (x + s) t,
       hv _ _ le_rfl hxs hxt, hv _ _ hxs hxt le_rfl, rfl, rfl, add_sub_cancel_right x s,
       (arc_join P hP c s (x + s) t).symm⟩
-
-#print axioms arc_ds
-#print axioms arc_cost
-#print axioms arc_join
-#print axioms arc_bounds
-#print axioms arc_runs
 
 end GNRS.Trace

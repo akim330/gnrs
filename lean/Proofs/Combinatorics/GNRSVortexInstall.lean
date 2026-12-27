@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexMetric
+module
+
+public import Proofs.Combinatorics.GNRSVortexMetric
 
 /-!
 # Reinstalling the vortex without increasing terminal stretch
@@ -11,6 +13,8 @@ reinstalled graph. This controls the potential on every ambient walk,
 including walks alternating arbitrarily often between the two parts.
 The reverse inequality follows from ambient distances on all edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -112,12 +116,5 @@ theorem install
     ∃ f : V → Z, Reinstalled G Z F l B f := by
   choose f hf using source
   exact ⟨label f, D.reinstalled gc hl hf hb⟩
-
-#print axioms patch_edge
-#print axioms terminal_edge
-#print axioms potential
-#print axioms upper
-#print axioms reinstalled
-#print axioms install
 
 end GNRS.Vortex.Base

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
 
 /-!
 # Separating adhesions and the intrinsic metric of a piece
@@ -8,6 +10,8 @@ Mathlib's `Relation.ReflTransGen`. We locate every crossing of a tree
 edge in its adhesion, using only running intersection. This also applies
 when an edge between bag vertices is recorded in a different bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -101,14 +105,6 @@ theorem incident (T : Decomposition G n) (ne : i ≠ j) :
       exact ⟨a,na,.inr rfl,iff_of_true ha out⟩
   · have ni : i ≠ 0 := fun e => h (e.symm ▸ T.below_root j)
     exact ⟨i,ni,.inl rfl,iff_of_false h (not_not.mpr (.refl : T.Below i i))⟩
-
-#print axioms Below.le
-#print axioms below_root
-#print axioms input_iff
-#print axioms crossing
-#print axioms visits
-#print axioms split_distance
-#print axioms incident
 
 end Decomposition
 
@@ -251,11 +247,5 @@ theorem intrinsic (u v : T.bag i) :
   rw [distance_eq hq]
   exact along_walk (d := weight G l (T.bag i)) (fun _ => hl.dist_zero gc _)
     (fun _ _ _ => hl.triangle gc _ _ _) (fun _ _ _ => le_rfl) q
-
-#print axioms weights
-#print axioms inside
-#print axioms bag_nonempty
-#print axioms connected
-#print axioms intrinsic
 end Pieces
 end GNRS.Assembly

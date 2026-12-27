@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordBlocks
+module
+
+public import Proofs.Combinatorics.GNRSChordBlocks
 
 /-!
 # Rim sites in a block of four rungs
@@ -8,6 +10,8 @@ the next marks. Distant contacts are paired by closed intervals in
 the fixed clockwise order, independently of the orientation of the
 second bank.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend Grid.Route
@@ -34,11 +38,5 @@ lemma arc_right (o u v : Fin n) : v ∈ arc o u v :=
 lemma arc_comm (o u v : Fin n) : arc o u v = arc o v u := by
   unfold arc
   rw [min_comm, max_comm]
-
-#print axioms slot
-#print axioms arc
-#print axioms arc_left
-#print axioms arc_right
-#print axioms arc_comm
 
 end GNRS.Chord

@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Eroding a radial cut to fit a prescribed height
@@ -13,6 +15,8 @@ p and q are directed distances to that row's zero set, measured using H.
 The new directed distance s uses h. The graph and the variation estimate
 are inputs to the finite calculation below.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.HeightErosion
@@ -129,9 +133,3 @@ theorem total (w p q : I → ℝ) (r t s K : ℝ) (hw : ∀ i, 0 ≤ w i)
     _ = _ := by ring
 
 end GNRS.HeightErosion
-
-#print axioms GNRS.HeightErosion.bounds
-#print axioms GNRS.HeightErosion.survived
-#print axioms GNRS.HeightErosion.missing
-#print axioms GNRS.HeightErosion.loss
-#print axioms GNRS.HeightErosion.total

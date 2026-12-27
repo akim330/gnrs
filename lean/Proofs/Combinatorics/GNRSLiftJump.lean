@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSLiftBridge
-import Proofs.Combinatorics.GNRSLiftOne
+module
+
+public import Proofs.Combinatorics.GNRSLiftBridge
+public import Proofs.Combinatorics.GNRSLiftOne
 
 /-!
 # One more jump through the deleted region
@@ -11,6 +13,8 @@ new chord, whose far end lies among the columns of the first child. The
 parallel chords of the split separate it from all old sites, so the
 parent has a leap with k+1 jumps.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,8 +96,4 @@ theorem Parted.leap_second (q : Parted a p a₁ a₂ f₁ f₂ s₁ s₂ e l v x
     ⟨_,_,Finset.subset_union_left,Finset.subset_union_right,new⟩,?_⟩
   rw [← all]
   exact RU
-
-#print axioms leap_weaken
-#print axioms Flank.covered
-#print axioms Parted.leap_second
 end GNRS.Tiles

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDraw
-import Proofs.Combinatorics.GNRSMarkedCell
+module
+
+public import Proofs.Combinatorics.GNRSDraw
+public import Proofs.Combinatorics.GNRSMarkedCell
 
 /-!
 # The random function of a single cell
@@ -9,6 +11,8 @@ by zero outside the chosen cell. The empty cell is allowed. Any local
 requirements refer to vertices inside the cell, so in this case there
 are no lower bounds to satisfy.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -81,7 +85,5 @@ theorem single_cell {h : V → ℝ} {len m : V → V → ℝ} {T : Set V}
     obtain ⟨hx, hy, bx, by'⟩ := ends i hi
     rw [hv _ hx _ hy]
     exact hd i hi β hβ bx by'
-
-#print axioms single_cell
 
 end GNRS.Draw

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPortal
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPortal
 
 /-!
 # Components of a radial superlevel set
@@ -7,6 +9,8 @@ These components use words in the original graph, with the threshold
 imposed at every visited vertex. If the specified starting vertex is
 below the threshold its component is empty.
 -/
+
+@[expose] public section
 
 namespace GNRS.Column
 open SimpleGraph Separation.Packing
@@ -57,13 +61,6 @@ theorem eq (hj : j ∈ high H b t i) : high H b t i = high H b t j := by
 theorem mono (le : s ≤ t) (hj : j ∈ high H b t i) : j ∈ high H b s i :=
   ⟨le.trans hj.1, Relation.ReflTransGen.mono
     (fun _ _ e => ⟨le.trans e.1, e.2.1, le.trans e.2.2⟩) _ _ hj.2⟩
-
-#print axioms self
-#print axioms level
-#print axioms closed
-#print axioms connected
-#print axioms eq
-#print axioms mono
 
 end high
 end GNRS.Column

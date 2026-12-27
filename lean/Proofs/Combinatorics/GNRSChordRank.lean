@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordTarget
+module
+
+public import Proofs.Combinatorics.GNRSChordTarget
 
 /-!
 # Counting rungs that separate two sites
@@ -9,6 +11,8 @@ the reversed bank because the order of the rungs there is reversed
 in the transaction order as well. Thus the separation distance counts
 the difference of two nested initial segments.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chord.Rungs
@@ -108,16 +112,5 @@ theorem distance_eq (a b : Fin n) : R.distance a b = Nat.dist (R.rank a) (R.rank
       simp only [mem_filter, iff_comm (a := R.inside a i) (b := R.inside b i)]
     rw [sym, Nat.dist_comm]
     exact R.distance_le_case b a h
-
-#print axioms rank
-#print axioms rank_le
-#print axioms clock_bound
-#print axioms inside_left
-#print axioms flip_lt
-#print axioms inside_right
-#print axioms earlier
-#print axioms inside_iff
-#print axioms distance_le_case
-#print axioms distance_eq
 
 end GNRS.Chord.Rungs

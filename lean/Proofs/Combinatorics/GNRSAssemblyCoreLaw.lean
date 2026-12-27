@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreReplace
-import Proofs.Combinatorics.GNRSAssemblyDirect
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreReplace
+public import Proofs.Combinatorics.GNRSAssemblyDirect
 
 /-!
 # Constructing the local core law on the full tree
@@ -15,6 +17,8 @@ number of slots. It is independent of the tree, its depth, the graph,
 the weighting and the cutoff. The scalar construction itself is a
 separate premise of `local_law`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -94,10 +98,6 @@ theorem prepare (S : Setup V k) (P : Pieces T k)
   refine ⟨q, q.block.accepts q.scalar.bound (fun a x hx => q.scalar.vanish a x (sub i hx)) ?_⟩
   rw [eq]
   exact dom
-
-#print axioms edge_flat
-#print axioms adhesion_flat
-#print axioms prepare
 end State
 end
 
@@ -135,6 +135,4 @@ theorem local_law [Fintype V] (P : Pieces T k) (gc : G.Connected) (hl : Lengths 
   intro i x hx y hy pos short
   exact ((d i).block.fluctuation (d i).scalar ⟨x,hx⟩ ⟨y,hy⟩ pos short).trans
     ((keep i).2 x hx y hy)
-
-#print axioms local_law
 end GNRS.Assembly.Core

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometrySurviving
-import Proofs.Combinatorics.GNRSColumnChartPersistence
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometrySurviving
+public import Proofs.Combinatorics.GNRSColumnChartPersistence
 
 /-!
 # Actual kept batches for the secondary update
@@ -10,6 +12,8 @@ of interpolation variables and both additive offsets to every kept
 clip. The packing proof before thinning supplies persistence of the
 resulting winner law.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,12 +76,6 @@ lemma independent (m : ℕ) (b d : H.Kept S σ coins) (ne : b ≠ d) :
 def assigned : Region.SecondaryBatch B S (H.Kept S σ coins) (c.Inputs σ coins) m v :=
   c.batch σ coins hm (c.slots σ coins m) (c.independent σ coins m)
 
-
-#print axioms batch
-#print axioms batch_surviving
-#print axioms slots
-#print axioms independent
-#print axioms assigned
 
 end Component
 end GNRS.Column.Root.Contour.Secondary

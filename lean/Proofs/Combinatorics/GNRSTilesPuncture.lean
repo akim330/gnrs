@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesPoleFace
-import Proofs.Combinatorics.GNRSCylinderSheets
+module
+
+public import Proofs.Combinatorics.GNRSTilesPoleFace
+public import Proofs.Combinatorics.GNRSCylinderSheets
 
 /-!
 # Reopening a facial boundary in a planar sheet
@@ -8,6 +10,8 @@ The chosen inner face consists precisely of its rim vertices and
 the forward arrows of that rim. Removing the open face therefore
 loses no vertices and no ordinary graph edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -39,9 +43,6 @@ theorem puncture (conn : Biconnected P K) (sub : nodes M ⊆ C.face) :
   have eq : C.zone H = C.face := by simp [zone,face]
   have result := C.ring H conn sub (by rwa [face])
   rwa [C.puncture_edges H steps sep,eq] at result
-
-#print axioms puncture_edges
-#print axioms puncture
 end Round.Sheet
 
 end GNRS

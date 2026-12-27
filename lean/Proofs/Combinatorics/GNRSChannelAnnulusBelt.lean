@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusBars
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusBars
 
 /-!
 # A marked belt from one or two channels
@@ -9,6 +11,8 @@ use independent cuts. In both cases the folded order of the second
 bank may be reversed, the complete old rims are recovered by rotation,
 and the bar paths are the very lists supplied by the caller.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Disc Set Strip List
@@ -100,8 +104,5 @@ theorem Ready.two (h : C.Ready S a k) (h' : T.Ready S a' k) (room : 6*p+3 ≤ k)
     exact upper
   rw [y]
   exact lower
-
-#print axioms Ready.one
-#print axioms Ready.two
 
 end GNRS.Flat.Channel

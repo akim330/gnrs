@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGridAvoid
-import Proofs.Combinatorics.GNRSGridThin
+module
+
+public import Proofs.Combinatorics.GNRSGridAvoid
+public import Proofs.Combinatorics.GNRSGridThin
 
 /-!
 # Choosing mutually disjoint passages for a finite family of demands
@@ -11,6 +13,8 @@ bounded number of columns can hit many paths. Reserve one column
 outside the union of these exceptional sets. The remaining demands
 now have enough paths in the complement to repeat the construction.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph Finset
@@ -130,11 +134,4 @@ theorem disjoint_passages [Fintype I] (D : I → Prop)
   obtain ⟨U,pass,_,apart⟩ := serve men none (S := S) (T := T) s (card_le_univ s)
     (fun j hj => link j (mem_filter.mp hj).2)
   exact ⟨U,fun j dj => pass j (mem_filter.mpr ⟨mem_univ _,dj⟩),apart⟩
-
-#print axioms need
-#print axioms reserve
-#print axioms Served
-#print axioms restore
-#print axioms serve
-#print axioms disjoint_passages
 end GNRS.Grid

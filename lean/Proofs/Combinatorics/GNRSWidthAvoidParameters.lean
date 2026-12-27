@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidGrid
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidGrid
 
 /-!
 # A single grid for all stations
@@ -8,6 +10,8 @@ For a large integer `T` use tolerance `1/T²`, at most `3T+1` scales
 per anchor and at least `T²` grid points. The inequality `T ≤ 2^T`
 then suffices to cover both the moving and stationary scale ranges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,8 +92,5 @@ theorem Parameters.avoid (P : Parameters k m c Q ε) (hn : P.n₀ ≤ n) (hl : 0
     (Nat.cast_le.mpr size : (s.card:ℝ) ≤ _) (by positivity : 0 ≤ 4*P.δ/c + 1/((n:ℝ)+2))).trans
     (P.bound n hn)
   exact (sub_le_sub_left cost 1).trans (many n s hδ hc hl F expand good cover)
-
-#print axioms parameters
-#print axioms Parameters.avoid
 
 end GNRS.Width.Avoid

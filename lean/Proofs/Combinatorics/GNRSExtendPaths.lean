@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendBall
-import Proofs.Combinatorics.GNRSExtendMix
+module
+
+public import Proofs.Combinatorics.GNRSExtendBall
+public import Proofs.Combinatorics.GNRSExtendMix
 
 /-!
 # An ambient law on a union of shortest paths
@@ -10,6 +12,8 @@ their sum gives factor `1/(4s)` for every pair with at least one
 endpoint on one of the `s` paths. The stated terminal factor `1/(8s)`
 is an immediate consequence. Singleton paths are allowed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -95,11 +99,5 @@ theorem paths (hs : 0 < s) (hh : ∀ x y, |h x - h y| ≤ dist x y)
   exact one_div_le_one_div_of_le (by linarith only [hp]) (by linarith only [hp])
 
 end Metric
-
-#print axioms inf_lip
-#print axioms projection
-#print axioms one_path
-#print axioms paths_strong
-#print axioms paths
 
 end GNRS.Extend

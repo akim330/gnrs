@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripRestore
+module
+
+public import Proofs.Combinatorics.GNRSStripRestore
 
 /-!
 # Charging only deletions attached to the chosen window
@@ -8,6 +10,8 @@ actually delete only vertices touching the retained area. The
 compressed interiors, the strip, and its interior bar traces can
 remain literally unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -78,8 +82,4 @@ theorem Joined.charge [Finite V] (j : Joined s z m o b' f g rev)
   have := W.stop i
   exact ⟨Z,i,x,d,B,T,X,Y,F,small,flanked,
     ⟨(Finset.card_le_card (M.paid W Z i)).trans small,by change 0 < W.left i-1; omega,by change W.right i+1+1 < w; omega,l,h,g⟩,u⟩
-
-#print axioms Piece.charge
-#print axioms Charged
-#print axioms Joined.charge
 end GNRS.Strip

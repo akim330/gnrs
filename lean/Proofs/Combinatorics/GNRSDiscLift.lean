@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscTorso
+module
+
+public import Proofs.Combinatorics.GNRSDiscTorso
 
 /-!
 # Lifting disjoint connections across a compression
@@ -8,6 +10,8 @@ edges. Two disjoint paths still have disjoint supports, since a common
 expanded interior would give a connected piece with four attachments.
 This argument also works for branch sets with many boundary contacts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -100,13 +104,5 @@ theorem Clear.compress (h : Clear G D L) (inside : nodes L ⊆ D) :
       Clear (torso G (D \ S)) S L := by
   obtain ⟨S, r, s, small, robust⟩ := Disc.compress G inside
   exact ⟨S, r, s, small, robust, fun _ _ _ _ order p => h order (p.lift s small)⟩
-
-#print axioms mem_nodes
-#print axioms expand_sub
-#print axioms expand_body
-#print axioms expand_connected
-#print axioms Small.separate
-#print axioms Pair.lift
-#print axioms Clear.compress
 
 end GNRS.Disc

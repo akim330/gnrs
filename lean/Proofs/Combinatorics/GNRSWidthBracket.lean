@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPropagation
+module
+
+public import Proofs.Combinatorics.GNRSWidthPropagation
 
 /-!
 # Common brackets for every closed ball
@@ -8,6 +10,8 @@ bracket every true bit on a ball. Their levels differ by at most
 `202 M R`. The scale is at most twice the largest attained radius,
 so `500 M` suffices for the variation bound.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,11 +123,5 @@ theorem bracket (x : V) (hr : 0 ≤ r) :
       exact ⟨id, id⟩
     · rw [sub_self]
       exact mul_nonneg (upper_pos _).le hr
-
-#print axioms upper_pos
-#print axioms Brackets
-#print axioms Guarded.incident
-#print axioms at_scale
-#print axioms bracket
 
 end GNRS.Width.Display

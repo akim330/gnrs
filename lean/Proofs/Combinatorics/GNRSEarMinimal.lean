@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarCompress
+module
+
+public import Proofs.Combinatorics.GNRSEarCompress
 
 /-!
 # A smallest graph retaining a crooked transaction and the buffer paths
@@ -9,6 +11,8 @@ edge set still admitting a crooked transaction of the given size.
 Deleting the unprotected edges internal to a discarded segment then
 gives a strict reduction whenever the segment leaves its first buffer.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -89,14 +93,4 @@ lemma Critical.leaves (h : Critical G S f k T) (b : Buffers G T)
   obtain ⟨j,hu,hv⟩ := (kept e).2 du dv
   have eq : i = j := by_contra fun n => Set.disjoint_left.mp (apart i j n) tu hu
   exact eq ▸ hv
-
-#print axioms Route.graph
-#print axioms Routes.graph
-#print axioms Crooked.graph
-#print axioms Crooked.critical
-#print axioms prune_le
-#print axioms buffer_edge
-#print axioms buffer_connected
-#print axioms prune_connected
-#print axioms Critical.leaves
 end GNRS.Ear

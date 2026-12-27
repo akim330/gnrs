@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSGluingMarks
-import Proofs.Combinatorics.GNRSTilesTurn
-import Proofs.Combinatorics.GNRSRoundPatch
-import Proofs.Combinatorics.GNRSTilesBridge
+module
+
+public import Proofs.Combinatorics.GNRSGluingMarks
+public import Proofs.Combinatorics.GNRSTilesTurn
+public import Proofs.Combinatorics.GNRSRoundPatch
+public import Proofs.Combinatorics.GNRSTilesBridge
 
 /-!
 # Extending a strip across an annulus
@@ -13,6 +15,8 @@ circuit. The two ends are treated separately, so they may lie on two
 different annuli. The two theorems at the end extend both ends at once,
 for a planar strip and for a crosscap.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles
@@ -108,11 +112,4 @@ theorem extend_twisted (r : C.Cuts E a b c d U W X Y P Q) (two : Biconnected G S
   simpa using h
 
 end Extend
-
-#print axioms Arc.split_two
-#print axioms Arc.split_known
-#print axioms sector_row
-#print axioms sector_meet
-#print axioms extend_planar
-#print axioms extend_twisted
 end GNRS.Tiles

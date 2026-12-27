@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendES
+module
+
+public import Proofs.Combinatorics.GNRSBendES
 
 /-!
 # From opposite arcs of a planar row to a handle
@@ -8,6 +10,8 @@ Steps 5 and 10. Keeping actual marked points on both sides of a row
 allows the next set of paths to be chosen using the same rim. The outer
 arc is allowed to run across the original starting cut.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -199,9 +203,5 @@ theorem Transaction.buffered (h : Transaction M) (hm : Matching M)
   · exact .inl cap
   obtain ⟨B,d,_,inside,outside⟩ := A.middle (m := m) (l := m) down (by omega)
   exact .inr ⟨o,B,d,inside,outside⟩
-
-#print axioms Row.crosscap_or_handle
-#print axioms Row.middle
-#print axioms Transaction.buffered
 
 end GNRS.Bend

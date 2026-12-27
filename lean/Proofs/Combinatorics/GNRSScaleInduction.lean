@@ -1,9 +1,11 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Topology.ContinuousMap.Algebra
-import Mathlib.Data.Finset.Max
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Exp
+public import Mathlib.Topology.ContinuousMap.Algebra
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Loss of length for a walk minimizing signed cost
@@ -27,6 +29,8 @@ The last section gives (16) and (17). For (17) the full list consists of
 the scales strictly below the available mark R. Only the cumulative bound
 in (4) is needed, with an integer m satisfying M < 2^m and λ(H_* + m) ≤ 1/4.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing
@@ -638,16 +642,6 @@ theorem marked_directed {C H : ℝ} (hH : 0 < H) (hC : 2 * C ≤ H)
   have h := G.marked_cost S hH hC hsmall hrec hp hx hg 2 (by norm_num) hω
   rw [G.ω_one] at h
   linarith only [h]
-
-#print axioms Scales.marked_density
-#print axioms minimizes_subwalk
-#print axioms local_distance
-#print axioms prefix_loss
-#print axioms finer_loss
-#print axioms total_loss
-#print axioms original_distance
-#print axioms marked_length
-#print axioms marked_directed
 
 end Walks
 end GNRS.Changing

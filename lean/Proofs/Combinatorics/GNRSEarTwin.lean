@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarPanel
+module
+
+public import Proofs.Combinatorics.GNRSEarPanel
 
 /-!
 # Trimming a cross and using it as an end panel
@@ -8,6 +10,8 @@ only contacts with the entire original rim are their endpoints.
 Orient both paths from the second half of the four positions to
 the first half, making the first bank cut at the third position.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -109,14 +113,4 @@ def panel (sub : p.tracks ⊆ Z) (ord : Subcycle [p.a,p.b,p.c,p.d,t] L) :
     exact ⟨p.c,sub (.inl p.first.right),q.turn.front⟩
 
 end Twin
-
-#print axioms Twin
-#print axioms Thread.localize
-#print axioms twin
-#print axioms Twin.tracks
-#print axioms Twin.sub
-#print axioms Twin.point
-#print axioms Twin.position
-#print axioms Twin.rim
-#print axioms Twin.panel
 end GNRS.Ear

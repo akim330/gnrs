@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSLiftTail
-import Proofs.Combinatorics.GNRSSurgeryState
-import Proofs.Combinatorics.GNRSJoiningOrder
+module
+
+public import Proofs.Combinatorics.GNRSLiftTail
+public import Proofs.Combinatorics.GNRSSurgeryState
+public import Proofs.Combinatorics.GNRSJoiningOrder
 
 /-!
 # Prolonging a strip between two rings
@@ -13,6 +15,8 @@ family of routes on the gates of that row.
 Two families of routes are routes together when their reserves are
 disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -163,11 +167,5 @@ theorem Active.prolong (a : Active E T Z M n d) {D : Column.Rotation a.P}
     simpa only [C,stY] using this
   rw [show C i = _ from other i h₀ h₁]
   exact Set.disjoint_singleton_right.mpr fun m => Set.disjoint_left.mp (off t) m (gate i)
-
-#print axioms together_left
-#print axioms together_right
-#print axioms routes_together
-#print axioms paired_inj
-#print axioms Active.prolong
 
 end GNRS.Tiles

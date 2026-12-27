@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSGridRouteCut
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import Mathlib.Data.Finset.Sort
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteCut
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Ordering columns at a critical edge
@@ -12,6 +14,8 @@ side. Consequently all its contacts with each row have the same
 position relative to that row's cut as the first visit has relative
 to the distinguished cut.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical Sym2
@@ -111,11 +115,6 @@ theorem profile [Fintype V] (R : Rows G t) {S T : Set V}
   intro j off a ha qa i b hb qb
   rw [← eq,which i b hb (Set.disjoint_left.mp off qb),which u a ha (Set.disjoint_left.mp off qa)]
   exact Q.constant_side sep free off ⟨_,qb⟩ ⟨_,qa⟩
-
-#print axioms Columns
-#print axioms first_contacts
-#print axioms constant_side
-#print axioms profile
 
 end Columns
 end GNRS.Grid.Route

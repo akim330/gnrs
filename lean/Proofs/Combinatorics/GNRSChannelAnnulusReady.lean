@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusTile
-import Proofs.Combinatorics.GNRSChannelAnnulusWing
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusTile
+public import Proofs.Combinatorics.GNRSChannelAnnulusWing
 
 /-!
 # Obtaining a wing from the reserved channel rows
@@ -9,6 +11,8 @@ only the chosen incoming paths and the deeper wheels are used, all
 outside the society. The selected pins are precisely the ends of the
 paths arriving from row a−1.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set Strip List
@@ -88,11 +92,6 @@ theorem contains_block {i} (hi : i < w) :
   have eq := arc_split (fun t => (C.wheel a).block (spin o t))
     (Q.inside hi).1 (Q.inside hi).2
   exact ⟨_,_,eq.symm⟩
-
-#print axioms wing
-#print axioms rim
-#print axioms wings_apart
-#print axioms contains_block
 
 end Parts
 end GNRS.Flat

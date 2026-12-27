@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordRim
+module
+
+public import Proofs.Combinatorics.GNRSChordRim
 
 /-!
 # Direct and paired jumps in a ladder
@@ -9,6 +11,8 @@ their far endpoints can be joined by a closed interval. These
 intervals must be disjoint and avoid the two active bank intervals.
 The far endpoints may occur in either order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend Grid.Route
@@ -46,8 +50,5 @@ theorem remote_bridges (u v : ℕ → Fin n)
   dis i j hi hj ne := rim_disjoint A (apart i j hi hj ne)
   off i j r hi hj hr :=
     ⟨rim_off A S.X hj hr (off i hi).1, rim_off A S.Y hj hr (off i hi).2⟩
-
-#print axioms direct_bridges
-#print axioms remote_bridges
 
 end GNRS.Chord

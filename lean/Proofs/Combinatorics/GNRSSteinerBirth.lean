@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerClique
+module
+
+public import Proofs.Combinatorics.GNRSSteinerClique
 
 /-!
 # Creating a group in a region with a fully visible bag
@@ -7,6 +9,8 @@ The new rank equals the previous number of unassigned vertices. All
 older ranks are strictly larger. Thus a walk avoiding older groups and
 reaching the new group was entirely unassigned just before this edit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -176,16 +180,5 @@ theorem Zone.birth [Fintype V] (Z : Zone G s S B) (H : Buffered G l h d s)
   have N : Birth s s' S A B c :=
     ⟨E, E.decreases ne, fun _ h => (names _ h).1, fun _ h => (names _ h).2⟩
   exact ⟨s', N.buffered hd Z H width area vis fill ts packed, N.less⟩
-
-#print axioms Birth.positive_count
-#print axioms Birth.mem
-#print axioms Birth.low
-#print axioms Birth.touching
-#print axioms Birth.linked
-#print axioms Birth.frame
-#print axioms Birth.pack
-#print axioms Birth.reserve
-#print axioms Birth.buffered
-#print axioms Zone.birth
 
 end GNRS.Steiner

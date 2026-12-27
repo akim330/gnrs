@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRoute
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRoute
 
 /-!
 # Distance on column representatives
@@ -9,6 +11,8 @@ identifying points at distance zero. All graph vertex distances
 are attained by `Links.vertex_isometry`. We use Mathlib's
 `csInf_le`, `le_csInf` and `IsLeast.csInf_eq` for the infima.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Links
@@ -60,7 +64,7 @@ theorem metric_triangle (p q r : R.Index × ℝ) : L.metric p r ≤ L.metric p q
 
 /-- Vertical segments are geodesics. -/
 theorem line_metric (c : R.Index) (s t : ℝ) : L.metric (c,s) (c,t) = |t-s| :=
-  le_antisymm (L.metric_le (.line c s t)) (L.height_le _ _)
+  le_antisymm (L.metric_le (.line c s t)) (L.height_le (c,s) (c,t))
 
 theorem metric_self (p : R.Index × ℝ) : L.metric p p = 0 := by
   obtain ⟨c, t⟩ := p
@@ -72,17 +76,5 @@ theorem switch_metric (sw : L.Switch i j t) : L.metric (i,t) (j,t) = 0 :=
 theorem vertex_metric (x y : V) :
     L.metric (.inl x, distance G l o x) (.inl y, distance G l o y) = distance G l x y :=
   (L.vertex_isometry x y).csInf_eq
-
-#print axioms metric_le
-#print axioms connected
-#print axioms le_metric
-#print axioms height_le
-#print axioms metric_nonneg
-#print axioms metric_symm
-#print axioms metric_triangle
-#print axioms line_metric
-#print axioms metric_self
-#print axioms switch_metric
-#print axioms vertex_metric
 
 end GNRS.Column.Root.Links

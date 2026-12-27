@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRoot
-import Mathlib.Data.Fintype.Order
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRoot
+public import Mathlib.Data.Fintype.Order
 
 /-!
 # Distance potentials on all heights of a rooted column
@@ -15,6 +17,8 @@ This argument includes both unbounded tails, and it uses no drawing
 or assumptions on the graph beyond those of `Root`. Mathlib's
 `Finite.ciInf_le` and `le_ciInf` handle the finite minima.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -132,16 +136,5 @@ theorem at_vertex (v : V) :
   change R.potential q (.inl v) (R.top (.inl v)) = _
   rw [R.at_top]
   simp [tipValue, armLength, top, base, mate]
-
-#print axioms tipValue_mate
-#print axioms to_base
-#print axioms potential_le_mark
-#print axioms potential_le_ancestor
-#print axioms vertical
-#print axioms at_top
-#print axioms tip_switch
-#print axioms prefix_le
-#print axioms prefix_switch
-#print axioms at_vertex
 
 end GNRS.Column.Root

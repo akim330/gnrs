@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthSelection
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Proofs.Combinatorics.GNRSWidthSelection
+public import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Simultaneous choice of the slot and interval counts
@@ -9,6 +11,8 @@ parameter `4d` for both selection and comparison. The record
 bound is polynomial in `d` and the residual budget is linear in
 `d`. Mathlib's exponential limit therefore pays both uniformly.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical Topology
@@ -89,10 +93,5 @@ theorem sizes (k m reserve : ℕ) {M : ℝ} (hM : 1 ≤ M) (φ : ℝ) :
     have mul := mul_le_mul_of_nonneg_left le cpos
     unfold C at mul hc
     linarith only [mul, hc]
-
-#print axioms level_growth
-#print axioms record_growth
-#print axioms dominate
-#print axioms sizes
 
 end GNRS.Width

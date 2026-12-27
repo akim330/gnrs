@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexDual
+module
+
+public import Proofs.Combinatorics.GNRSVortexDual
 
 /-!
 # One allowed crossing merges exactly two face classes
@@ -9,6 +11,8 @@ with the old quotient after removing one of its elements. This
 supplies the exact decrease used to count cotree edges in
 `sub:cut` of `Papers/gnrs-article.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,12 +94,5 @@ theorem dual_join_count [Finite I] (hn : ¬D.dual S i (D.b i)) :
     Nat.card (D.faces (insert (D.edge i) S)) + 1 = Nat.card (D.faces S) := by
   rw [Nat.card_congr (Equiv.ofBijective _ (D.merged_bijective hn))]
   exact (Set.ncard_sdiff_singleton_add_one (Set.mem_univ _)).trans (Set.ncard_univ _)
-
-#print axioms name_same
-#print axioms name_step
-#print axioms name_ne
-#print axioms dual_of_name
-#print axioms merged_bijective
-#print axioms dual_join_count
 
 end GNRS.Vortex.FlagMap

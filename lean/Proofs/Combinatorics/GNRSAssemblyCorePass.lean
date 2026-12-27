@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreLift
-import Proofs.Combinatorics.SampledExtension
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreLift
+public import Proofs.Combinatorics.SampledExtension
 
 /-!
 # Lifting before averaging on a tree of pieces
@@ -15,6 +17,8 @@ trace separately under every upper law at the child, then average. The
 fluctuations of the individual one-masses therefore survive as a lower
 bound on the cost. Finally glue the exact marginals on the entire tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -171,12 +175,5 @@ theorem pass [Fintype V] {l : V → V → ℝ} (gc : G.Connected) (hl : Problem.
     exact ((d i).property.2 x y).trans_eq ((keep i).cost hx hy).symm
 
 end Decomposition
-
-#print axioms Law.gap_le_cost
-#print axioms Law.integral_mixture
-#print axioms Proposal.average_realizes
-#print axioms Proposal.fluctuate
-#print axioms Decomposition.chooseAlong
-#print axioms Decomposition.pass
 
 end GNRS.Assembly

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripDeparture
+module
+
+public import Proofs.Combinatorics.GNRSStripDeparture
 
 /-!
 # Private reserves from a linkage of two sets of gates
@@ -9,6 +11,8 @@ it needs only the first radial segments in the larger graph.
 No disjointness of the original paths from earlier wheels is
 assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -34,9 +38,6 @@ lemma other (l : Halo G Z K R D₀ L) (dis : Disjoint J K) : J ⊆ l.society :=
 lemma joint (l : Halo G Z K R D₀ L) (j : Halo G Z J S D₁ L') (dis : Disjoint K J) :
     l.Local (l.rest ⊓ j.rest) ∧ j.Local (l.rest ⊓ j.rest) :=
   ⟨l.local_inf j dis,inf_comm j.rest l.rest ▸ j.local_inf l dis.symm⟩
-
-#print axioms other
-#print axioms joint
 end Halo
 
 namespace Oriented
@@ -87,8 +88,5 @@ theorem from_linkage (u : Nest G Z K R D₀ U) (v : Oriented U a l)
       (t.departs s ha' ad').mono_left inter_subset_right⟩) ?_⟩
   exact fun _ _ => dis.mono ((U.departure_band (by omega) _).trans p)
     ((T.departure_band (by omega) _).trans q)
-
-#print axioms from_linkage
 end Oriented
-#print axioms Nest.band_subset
 end GNRS.Flat

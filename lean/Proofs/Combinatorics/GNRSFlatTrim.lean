@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatMesh
-import Proofs.Combinatorics.GNRSGridTarget
-import Proofs.Combinatorics.GNRSDiscLine
+module
+
+public import Proofs.Combinatorics.GNRSFlatMesh
+public import Proofs.Combinatorics.GNRSGridTarget
+public import Proofs.Combinatorics.GNRSDiscLine
 
 /-!
 # Trimming a square minor
@@ -11,6 +13,8 @@ edges to a common vertex by simple paths. This keeps the grid and
 makes the four-path bound in Mesh.cover independent of the branch
 size and the degrees in the host graph.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -111,7 +115,5 @@ theorem trim (N : Grid.Model G n) : ∃ M : Mesh G n n, M.Refines N := by
   change cell x.val y.val ⊆ N.branch _
   rw [val x.isLt y.isLt]
   exact sub _
-
-#print axioms trim
 
 end GNRS.Flat.Mesh

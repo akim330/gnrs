@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripSector
-import Proofs.Combinatorics.GNRSChannelAnnulusArm
+module
+
+public import Proofs.Combinatorics.GNRSStripSector
+public import Proofs.Combinatorics.GNRSChannelAnnulusArm
 
 /-!
 # Horizontal arcs and their two incident radial paths
@@ -9,6 +11,8 @@ the active rim. All its contacts with the intermediate wheel are
 accounted for. A complementary arc can be followed to any column
 outside the angular span, then along that column back to its pin.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -126,14 +130,4 @@ lemma escape (p : Shelf U t o i j L Y) (outside : k ∉ spread o i j)
     (Via.along (s.spoke at' tc k) dis leg.start leg.finish)
 
 end Survey
-#print axioms Shelf
-#print axioms spanPath
-#print axioms Survey.shelf
-#print axioms Survey.spoke
-#print axioms Survey.foot
-#print axioms Survey.arch
-#print axioms Survey.spare
-#print axioms Survey.arch_conn
-#print axioms Survey.fence
-#print axioms Survey.escape
 end GNRS.Strip

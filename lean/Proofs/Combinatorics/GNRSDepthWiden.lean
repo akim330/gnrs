@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPatch
+module
+
+public import Proofs.Combinatorics.GNRSDepthPatch
 
 /-!
 # Connecting a trimmed vortex
@@ -8,6 +10,8 @@ occurrence interval either stays unchanged or gains its immediate
 predecessor. Completing these enlarged bags makes all vertices of
 the retained vortex reachable from the first site.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -102,19 +106,6 @@ def connectedBags [Finite V] (hk : 0 < k) : Torso G rim (k+1) where
     exact ⟨i,U.original _ xi,U.original _ yi⟩
   same := U.same
   attach _ _ hx hy e := U.original _ (U.attach hx hy e)
-
-#print axioms nextSite
-#print axioms next_eq
-#print axioms next_ge
-#print axioms next_le
-#print axioms expanded
-#print axioms original
-#print axioms expanded_small
-#print axioms expanded_sub
-#print axioms shift
-#print axioms expanded_interval
-#print axioms expanded_adhesion
-#print axioms connectedBags
 
 end Torso
 end GNRS.Depth

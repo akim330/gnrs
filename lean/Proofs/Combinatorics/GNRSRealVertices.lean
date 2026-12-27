@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEdgeWalks
+module
+
+public import Proofs.Combinatorics.GNRSEdgeWalks
 
 /-!
 # Recovering vertex distances from geodesic networks
@@ -13,6 +15,8 @@ This also forces the vertex graph to be preconnected, by considering
 arbitrarily large constants on one connected component. We will apply
 both conclusions after introducing finite subdivisions.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -113,11 +117,5 @@ theorem vertex_minimum [Fintype V] (hg : Geodesic N.Piece) (v w : V) :
       fun x y e => hp x (.cons e (p y))
     have h₀ : P w ≤ 0 := hp w .nil
     exact (N.vertex_bound hg P hP v w).trans (add_le_of_nonpos_right h₀)
-
-#print axioms potential_trace
-#print axioms unit_signed
-#print axioms vertex_bound
-#print axioms preconnected
-#print axioms vertex_minimum
 
 end GNRS.Trace.Network

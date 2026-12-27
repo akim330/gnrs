@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSLiftInside
-import Proofs.Combinatorics.GNRSLiftNormal
-import Proofs.Combinatorics.GNRSGrowState
+module
+
+public import Proofs.Combinatorics.GNRSLiftInside
+public import Proofs.Combinatorics.GNRSLiftNormal
+public import Proofs.Combinatorics.GNRSGrowState
 
 /-!
 # A recorded surface pattern and nested crosses in two children
@@ -13,6 +15,8 @@ If one child has a cross and the other has u nested crosses, rotate the
 latter in the same way and push both out. The parallel chords only fix
 the order of the two children. The parent has u+1 nested crosses.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,9 +113,4 @@ theorem Parted.nested_second {a : Active E T Z M n d} {p : Press (internal E T) 
     routes_union R₁ R₂ fun q hq t ht => ?_⟩
   · exact lt_irrefl _ (order z z hz hz')
   exact h.apart_covered hℓ (by omega) (cov₁ q hq) (cov₂ t ht)
-
-#print axioms marked_range
-#print axioms Recorded.descend
-#print axioms Parted.apart_covered
-#print axioms Parted.nested_second
 end GNRS.Tiles

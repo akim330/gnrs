@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthSew
-import Proofs.Combinatorics.GNRSEarRendition
+module
+
+public import Proofs.Combinatorics.GNRSDepthSew
+public import Proofs.Combinatorics.GNRSEarRendition
 
 /-!
 # The two banks of a cut ear
@@ -8,6 +10,8 @@ An ambient patch meets the society on the old rim. Adding the
 ear to that patch leaves exactly the revised rim in common with
 the surviving society. Every original edge lives on one bank.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,13 +92,6 @@ theorem new_meet : (K ∪ (nodes P ∪ D)) ∩ (nodes P ∪ E) = nodes (P ++ O) 
   rintro (p|o)
   · exact ⟨.inr (.inl p),.inl p⟩
   exact ⟨.inl (old.superset (by simp [o])).1,.inr (h.right o)⟩
-
-#print axioms disk_sub
-#print axioms banks
-#print axioms on_side
-#print axioms interval
-#print axioms old_meet
-#print axioms new_meet
 
 end Peel
 end GNRS.Ear

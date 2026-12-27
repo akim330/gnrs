@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthDensity
+module
+
+public import Proofs.Combinatorics.GNRSWidthDensity
 
 /-!
 # Comparison of old and new station lists
@@ -9,6 +11,8 @@ sum the density estimates over the ordered anchor pairs and old
 slots. Even if the same negative slot were used more than once,
 the budget below absorbs that multiplicity.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,10 +107,5 @@ theorem station_comparison (S : Station D H R A B π k m M β)
   rw [sum_const, nsmul_eq_mul]
   have paid := mul_le_mul_of_nonneg_right budget (integral_nonneg (pool s new) res)
   simpa only [mul_assoc, one_mul] using paid
-
-#print axioms integral_charges
-#print axioms integral_nonneg
-#print axioms sweep_comparison
-#print axioms station_comparison
 
 end GNRS.Width

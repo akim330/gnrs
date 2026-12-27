@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthReplacement
+module
+
+public import Proofs.Combinatorics.GNRSDepthReplacement
 
 /-!
 # Global preservation of the cell system
@@ -8,6 +10,8 @@ region. Every selected vertex stays active or becomes exceptional.
 Consequently the residual flaps are unchanged, and each of their
 nonexceptional rims is a subset of its old rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,11 +105,6 @@ theorem transport [Finite V] :
   exact ⟨smaller.trans (sub.trans Set.subset_union_left),
     (Set.ncard_le_ncard smaller).trans size,
     fun _ m _ r ne => w.kept _ _ (cl (smaller m) (smaller r) ne)⟩
-
-#print axioms old_region
-#print axioms no_growth
-#print axioms all_region
-#print axioms transport
 
 end Replacement
 end System

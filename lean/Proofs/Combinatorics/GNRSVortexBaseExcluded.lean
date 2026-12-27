@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlagMinor
-import Proofs.Combinatorics.GNRSVortexGamma
-import Proofs.Combinatorics.GNRSSteinerScattering
+module
+
+public import Proofs.Combinatorics.GNRSFlagMinor
+public import Proofs.Combinatorics.GNRSVortexGamma
+public import Proofs.Combinatorics.GNRSSteinerScattering
 
 /-!
 # The residual base of the pruned map excludes both obstructions
@@ -10,6 +12,8 @@ in the complement. The ambient vertex type of the base also has
 the surviving interior vertices of the vortices. These are isolated
 in the base, so use an arbitrary location for them.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -56,8 +60,6 @@ theorem gamma_excluded (ho : (A.poles π).graph ≤ B) (hb : B ≤ auxiliary F Y
     obtain ⟨i,ei,ej⟩ := D.onto _ _ ((auxiliary_ordinary ⟨x.val,e.2.1⟩ ⟨y.val,e.2.2⟩).mpr e.1)
     exact ⟨i,plane.based (ei.trans (ordinary x e.2.1).symm),
       plane.based (ej.trans (ordinary y e.2.2).symm)⟩
-
-#print axioms gamma_excluded
 
 end Forest
 end GNRS.Vortex

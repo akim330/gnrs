@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGridRouteTuple
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteTuple
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Vertical routes inside a single column of a path array
@@ -12,6 +14,8 @@ given row are contained in a connected segment reserved for this
 column. When realizing one edge of the grid, stop just before entering
 the destination segment so the resulting branch sets are disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Grid.Route
@@ -197,19 +201,6 @@ theorem route {f : Fin n → Fin r} (good : Good B.graph f)
   intro v hv mem
   have h := (hp k (one _ ⟨v,hv,sub' mem⟩)).resolve_left ne
   exact Set.disjoint_left.mp dis mem (h ▸ hv)
-
-#print axioms Touch
-#print axioms Touch.symm
-#print axioms Touch.mono
-#print axioms point
-#print axioms stop
-#print axioms clip
-#print axioms Band
-#print axioms graph
-#print axioms scan
-#print axioms connected
-#print axioms lift
-#print axioms route
 
 end Band
 end GNRS.Grid.Route

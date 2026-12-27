@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatProtect
-import Proofs.Combinatorics.GNRSFlatScreened
-import Proofs.Combinatorics.GNRSDiscEmbedding
+module
+
+public import Proofs.Combinatorics.GNRSFlatProtect
+public import Proofs.Combinatorics.GNRSFlatScreened
+public import Proofs.Combinatorics.GNRSDiscEmbedding
 
 /-!
 # Extracting the disk containing the central rectangle
@@ -11,6 +13,8 @@ torso and the four-contact obstruction then yield a disk. All of the
 central rectangle is strictly interior, while the entire outer ring
 lies outside the disk.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Layout
 open SimpleGraph Disc Set
@@ -39,8 +43,5 @@ theorem interior (L : Layout w h p s N) (M : Mesh G w h) (large : count p ≤ N)
   obtain ⟨Z,i,f,h,clean,C,nc⟩ := L.screened M large avoid
   obtain ⟨D,m,g,disk,core,out⟩ := C.disk clean nc
   exact ⟨Z,D,i,m,g,h,disk,clean,core,out⟩
-
-#print axioms Corners.disk
-#print axioms interior
 
 end GNRS.Flat.Layout

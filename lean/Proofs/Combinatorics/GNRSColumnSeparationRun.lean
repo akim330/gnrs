@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnSeparationMovement
-import Proofs.Combinatorics.GNRSColumnChartPersistence
-import Proofs.Combinatorics.GNRSColumnTiles
-import Proofs.Combinatorics.GNRSColumnJoint
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationMovement
+public import Proofs.Combinatorics.GNRSColumnChartPersistence
+public import Proofs.Combinatorics.GNRSColumnTiles
+public import Proofs.Combinatorics.GNRSColumnJoint
 
 /-!
 # The simultaneous main run for one tiling and one cell-coin table
@@ -12,6 +14,8 @@ kept cells. A vertex uses the same entry in the combined award as in
 the local batch, so the activation and suppression tests do not need
 to constrain any of the noise coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -128,18 +132,6 @@ theorem pays (E : D.Eligible F r x y) (hx : (point R x).2 ∈ T.band k)
     exact H.moved draw k hx E.left pad flat no on
   rw [field]
   exact H.untouched draw k other off
-
-#print axioms data
-#print axioms finite
-#print axioms slots
-#print axioms batch
-#print axioms award
-#print axioms persistence
-#print axioms signal
-#print axioms location
-#print axioms moved
-#print axioms untouched
-#print axioms pays
 
 end MainRun
 end GNRS.Column.Root.Contour

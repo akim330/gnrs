@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnRegion
-import Proofs.Combinatorics.GNRSColumnBandBall
+module
+
+public import Proofs.Combinatorics.GNRSColumnRegion
+public import Proofs.Combinatorics.GNRSColumnBandBall
 
 /-!
 # Portal choices for all the superlevel components of a band
@@ -8,6 +10,8 @@ Use two slots per node. At depth zero, use the source in both slots.
 At later depths the choice depends only on the threshold and connected
 set, so changing the representative column preserves a shared prefix.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,11 +133,4 @@ theorem entrance (x y : S.Point) (p : D.links.Travel I x.col x.ht y.col y.ht r)
   obtain ⟨k,cover⟩ := (S.valid h hi pos).2 z hz
   obtain ⟨c,q,hc⟩ := cover d hd
   exact ⟨k, ((q.join path).bounds S.B).trans (by linarith only [hc,hw])⟩
-
-#print axioms valid
-#print axioms level
-#print axioms here_of_low
-#print axioms approach
-#print axioms parent
-#print axioms entrance
 end GNRS.Column.Root.Contour.Region

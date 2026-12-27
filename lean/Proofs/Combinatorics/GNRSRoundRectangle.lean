@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundPatch
+module
+
+public import Proofs.Combinatorics.GNRSRoundPatch
 
 /-!
 # Signed boundaries of rectangles between two circuits
@@ -8,6 +10,8 @@ boundaries. The top and bottom circuits appear with opposite signs.
 This calculation uses lists, so it preserves subdivisions of any
 of the four sides.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -61,10 +65,5 @@ lemma loop_band (top : L ~r two a U b W) (bottom : O ~r two c A d B)
   simp only [Pi.add_apply,loop_two (top.nodup_iff.mp s),loop_two (bottom.nodup_iff.mp t),
     loop_four l,loop_four r,chain_flip]
   ring
-
-#print axioms chain_split
-#print axioms chain_flip
-#print axioms loop_four
-#print axioms loop_band
 
 end GNRS.Round

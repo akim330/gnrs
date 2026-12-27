@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSGluingSpan
-import Proofs.Combinatorics.GNRSGluingCollar
-import Proofs.Combinatorics.GNRSChannelRingClip
-import Proofs.Combinatorics.GNRSChannelRingDisjoint
+module
+
+public import Proofs.Combinatorics.GNRSGluingSpan
+public import Proofs.Combinatorics.GNRSGluingCollar
+public import Proofs.Combinatorics.GNRSChannelRingClip
+public import Proofs.Combinatorics.GNRSChannelRingDisjoint
 
 /-!
 # The end of a column in its sector
@@ -11,6 +13,8 @@ row, stays in one sector of the annulus and is connected there. A
 concentric path which turns back along columns before row q misses the
 disk beyond row q.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat.Channel
@@ -135,7 +139,4 @@ theorem Arch.clear (h : U.Arch o a r x y L) (v : Oriented U q l) (ha : 1 ≤ a) 
     (U.track_sub ha (by omega) y m) c
 
 end Arch
-
-#print axioms full_keep
-#print axioms Arch.clear
 end GNRS.Flat.Channel

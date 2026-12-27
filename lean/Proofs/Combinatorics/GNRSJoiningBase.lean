@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSJoiningShrink
+module
+
+public import Proofs.Combinatorics.GNRSJoiningShrink
 
 /-!
 # Compressing one cell twice
@@ -7,6 +9,8 @@ A cell which has already been compressed is compressed again. The lifts of
 the two steps compose. The whole system is compressed with it, and a
 central piece of the last graph still gives one of the first graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -54,8 +58,4 @@ theorem Base.again (b : Base t G S Z A cell net i W K H)
   simp only [update_idem,Set.union_assoc] at sys faith supp back no clean
   refine ⟨_,clean,sys,faith,supp,no,b.back.trans back ?_⟩
   exact Set.union_subset_union_right Z Set.subset_union_left
-
-#print axioms internal_pressed
-#print axioms Shrink.twice
-#print axioms Base.again
 end GNRS.Tiles

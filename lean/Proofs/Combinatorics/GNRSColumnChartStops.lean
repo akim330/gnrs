@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartGlue
-import Proofs.Combinatorics.GNRSColumnChartSecondary
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartGlue
+public import Proofs.Combinatorics.GNRSColumnChartSecondary
 
 /-!
 # Actual vertical and switch boundaries of both clipping domains
@@ -9,6 +11,8 @@ the band. A secondary seed domain may leave the line earlier, at an
 exact level of distance to its seed set. We stop at that level or the
 band endpoint, whichever is needed for the one-sided estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,13 +96,4 @@ lemma ramp_scaled (hk : 0 < κ) (low c δ : ℝ) {x y t : ℝ} (h : |y-x| ≤ t)
   have le := (le_div_iff₀' hk).mp (ramp_lip hk r low c x y)
   rw [abs_sub_comm y x] at h
   exact le.trans (by linarith only [h,abs_nonneg (x-y)])
-
-#print axioms band_exit
-#print axioms Seeds.vertical_gap
-#print axioms SecondaryClip.stop
-#print axioms SecondaryClip.switch_domain
-#print axioms MainClip.switch_frontier
-#print axioms min_scaled
-#print axioms short_scaled
-#print axioms ramp_scaled
 end GNRS.Column.Root.Contour.Region

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscPath
+module
+
+public import Proofs.Combinatorics.GNRSDiscPath
 
 /-!
 # Compression at a boundary with no cross
@@ -9,6 +11,8 @@ attachment to a clique in the torso. Minimality directly gives robustness,
 without choosing a sequence of elementary reductions. The next file lifts
 two disjoint connections from this torso to the original graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -118,13 +122,4 @@ theorem compress (G : SimpleGraph V) (h : R ⊆ D) :
   obtain ⟨x, hx⟩ := ne
   exact (not_lt.mpr (best _ next)) (ncard_lt_ncard
     ⟨sdiff_subset, fun back => (back (sub hx).1).2 hx⟩)
-
-#print axioms Body.symm
-#print axioms Link.symm
-#print axioms Link.mono
-#print axioms torso_edge
-#print axioms part_exit
-#print axioms ports_after
-#print axioms Small.remove
-#print axioms compress
 end GNRS.Disc

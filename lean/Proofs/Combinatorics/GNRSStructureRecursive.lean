@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureSplit
+module
+
+public import Proofs.Combinatorics.GNRSStructureSplit
 
 /-!
 # From local centers to a decomposition of the whole graph
@@ -9,6 +11,8 @@ set then has full size and is well-linked. Child instances always use
 the original graph induced on the smaller vertex set. The fill edges
 are kept out of those subsequent minor and separator tests.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,10 +76,5 @@ theorem global_tree (conn : G.Connected) (hk : 0 < k)
     (G.induceUnivIso.connected_iff).mpr conn
   obtain ⟨S,_⟩ := grow hk small solve gc (Set.empty_subset _) (by simp)
   exact ⟨S⟩
-
-#print axioms Large
-#print axioms enlarge
-#print axioms grow
-#print axioms global_tree
 
 end GNRS.Structure

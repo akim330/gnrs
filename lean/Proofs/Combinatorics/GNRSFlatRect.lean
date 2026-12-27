@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatMesh
+module
+
+public import Proofs.Combinatorics.GNRSFlatMesh
 
 /-!
 # Rectangles in a grid of connected cells
@@ -7,6 +9,8 @@ An inclusive coordinate rectangle is interpreted as the union of
 its branch sets. This convention covers single cells and horizontal
 or vertical segments without separate endpoint cases.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -72,8 +76,5 @@ theorem rect_conn (lr : l ≤ r) (rw : r < w) (tb : t ≤ b) (bh : b < h) :
   apply Via.gather (first ha)
   rintro v ⟨x,y,lx,xr,ty,yb,m⟩
   exact down x y lx xr ty yb v m
-
-#print axioms rect_conn
-#print axioms rect_dis
 
 end GNRS.Flat.Mesh

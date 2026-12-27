@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthRounding
+module
+
+public import Proofs.Combinatorics.GNRSWidthRounding
 
 /-!
 # Two frozen columns at a launch
@@ -11,6 +13,8 @@ one bucket length apart, each with probability at least `g` divided
 by that length. The estimate works for every additive offset
 and handles equal or distinct original station intervals together.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,12 +110,6 @@ theorem pair [Fintype V] (gap : Gap L (insert y X) x g)
   let F := fun z => |t + ((copy L X z).oneMass x - (copy L X z).oneMass y)|
   change g ≤ (Trial.independent (draw L X)).E F
   exact Trial.independent_le (draw L X) k F (fun z => vary k z large hg.le t)
-
-#print axioms Trial.independent_le
-#print axioms update_mass
-#print axioms conditional
-#print axioms vary
-#print axioms pair
 
 end Bucket
 end GNRS.Width

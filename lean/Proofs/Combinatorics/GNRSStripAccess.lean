@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripPads
+module
+
+public import Proofs.Combinatorics.GNRSStripPads
 
 /-!
 # Access to the two outer grids through the marked cells
@@ -8,6 +10,8 @@ second-buffer marks in the society. Ordinary rail cells lie on
 the active rim and the spare bars use the two extreme columns
 outside the domain. Thus every rail cell avoids its interior.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -126,16 +130,4 @@ theorem corridor (U : Blocks w q) (i : Fin q) (Z : Set V) :
   exact ⟨m.access (U.space i) off left right pass (fun _ h => .inl h.1)⟩
 
 end Marks
-#print axioms Marks.pad_off
-#print axioms Marks.access
-#print axioms Blocks.base
-#print axioms Blocks.count
-#print axioms Blocks.first
-#print axioms Blocks.last
-#print axioms Blocks.space
-#print axioms Belt.spare
-#print axioms Marks.edgeList
-#print axioms Marks.gates
-#print axioms Marks.edge_eq
-#print axioms Marks.corridor
 end GNRS.Strip

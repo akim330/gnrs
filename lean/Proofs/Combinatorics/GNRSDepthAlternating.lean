@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthStrands
+module
+
+public import Proofs.Combinatorics.GNRSDepthStrands
 
 /-!
 # Two complementary edge families on the active holes
@@ -7,6 +9,8 @@ Only the separation of these families is needed to compute
 the exposed sides after attaching a strip. The order of the two
 paths in a family and their individual orientations do not matter.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,17 +105,6 @@ theorem rectangle (nd : (four a U b M c O r N).Nodup) :
   intro x y h k
   simp only [pair,Along] at h k
   apply part.apart (x := x) (y := y) <;> tauto
-
-#print axioms pair
-#print axioms swap_pair
-#print axioms reverse_left
-#print axioms reverse_right
-#print axioms Alternates
-#print axioms Alternates.flip
-#print axioms separate
-#print axioms cycle
-#print axioms positions
-#print axioms rectangle
 
 end Strip
 end GNRS.Depth

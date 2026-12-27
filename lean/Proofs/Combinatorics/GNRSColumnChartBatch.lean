@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnChartRead
-import Proofs.Combinatorics.GNRSColumnChartSecondaryLaw
-import Proofs.Combinatorics.GNRSColumnGeometrySupport
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRead
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryLaw
+public import Proofs.Combinatorics.GNRSColumnGeometrySupport
 
 /-!
 # Simultaneous proposals in one band component
@@ -11,6 +13,8 @@ required neighborhood. There is no constraint between distant groups
 on the chart that they use. The two updates compare values in their
 own raw orientation, then return to the old threshold coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -37,10 +41,6 @@ lemma ordinary_direction (h : M.base.isOrdered = false) (σ : Bool) :
 
 lemma ordinary_comparison (h : M.base.isOrdered = false) (σ : Bool) :
     M.comparison σ = M.raw := by funext x; simp [comparison,sense,h,withSign]
-
-#print axioms physical_comparison
-#print axioms ordinary_direction
-#print axioms ordinary_comparison
 end Model
 
 namespace Region

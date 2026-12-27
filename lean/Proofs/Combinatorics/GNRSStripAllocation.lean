@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripDivision
+module
+
+public import Proofs.Combinatorics.GNRSStripDivision
 
 /-!
 # Allocating both collars after the gate cut
@@ -9,6 +11,8 @@ No edge of the original host can then run between the two sides,
 because an edge leaving either disk must already occur in both
 societies.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -49,14 +53,7 @@ lemma connected (p : (E.induce X).Connected) (sub : X ⊆ Zᶜ)
 lemma path (h : x ∈ A) (p : Via E Zᶜ x y) : Via E A x y := by
   obtain ⟨U,sub,c,m,n⟩ := p
   exact ⟨U,a.connected c sub ⟨x,m,h⟩,c,m,n⟩
-
-#print axioms symm
-#print axioms alive
-#print axioms step
-#print axioms connected
-#print axioms path
 end Allocation
-#print axioms Allocation
 end GNRS.Strip
 
 namespace GNRS.Flat.Halo
@@ -122,10 +119,4 @@ theorem allocate (cut : Grid.Separation (l.rest ⊓ j.rest) A B)
   have f := j.outside_edge (Set.disjoint_left.mp (l.away j dis) m) adj ax ay
   exact cut.apart x (l.placed j left m (l.before e))
     y (j.placed l right n (j.before f.symm)) ⟨e,f⟩
-
-#print axioms wing
-#print axioms placed
-#print axioms away
-#print axioms raw
-#print axioms allocate
 end GNRS.Flat.Halo

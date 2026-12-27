@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSPartingDeep
+module
+
+public import Proofs.Combinatorics.GNRSPartingDeep
 
 /-!
 # A new ring made from the rows of the parent
@@ -16,6 +18,8 @@ the ring that avoids the earlier rows. Such a set cannot pass the cut.
 The last row, the bare rim and a path between them form a set of this
 kind, so the condition can be met by adding pieces attached to them.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -143,10 +147,4 @@ theorem Inside.of_ring {a' : Active E' T' Z' M' m δ} {f : Fin m → Fin n}
     (fun i hi => blocks i hi.le) fun j =>
       let ⟨A,conn,all,last,off⟩ := far j
       ⟨A,conn,all,last,fun i _ => off i⟩
-
-#print axioms Active.private_core
-#print axioms Active.outer_part
-#print axioms Active.tail_core
-#print axioms Inside.of_outer
-#print axioms Inside.of_ring
 end GNRS.Tiles

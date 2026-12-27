@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarGuard
+module
+
+public import Proofs.Combinatorics.GNRSEarGuard
 
 /-!
 # A cross-free end of the ladder gives a safe local graph
@@ -9,6 +11,8 @@ opposite interval outside the sector. With k+2 outer guards, any set
 meeting only guards hit by three vertices avoids at least k-1 guards.
 A single exit would produce a crooked transaction of order at least k.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -108,11 +112,4 @@ theorem fence [Finite V] (h : Sector G S L (B ++ w.core ++ A) O D)
   exact ⟨_,(r.path i).left,.inl (r.left i)⟩
 
 end Sector
-
-#print axioms Sector
-#print axioms Sector.rim_eq
-#print axioms Sector.near
-#print axioms Sector.far
-#print axioms Sector.safe
-#print axioms Sector.fence
 end GNRS.Ear

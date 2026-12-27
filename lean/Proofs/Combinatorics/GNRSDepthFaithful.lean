@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthActual
+module
+
+public import Proofs.Combinatorics.GNRSDepthActual
 
 /-!
 # Genuine cell edges in the compressed graph
@@ -8,6 +10,8 @@ uses genuine nonexceptional edges of the old cell. Its vertices
 were all discarded from the global system as well. Thus the
 same piece certifies the edge in the actual ambient torso.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -57,9 +61,6 @@ theorem actual_faithful : Faithful H₂ Z K (reduced cell K E) := by
     exact ⟨⟨Disc.torso_edge _ f,u,v⟩,l,r⟩
   obtain ⟨a,g,l,r⟩ := h.discarded t ok sub b hx hy
   exact ⟨⟨⟨e.1,.inr ⟨C,a,g⟩⟩,u,v⟩,l,r⟩
-
-#print axioms discarded
-#print axioms actual_faithful
 
 end System
 end Surface

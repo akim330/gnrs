@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartRecord
-import Proofs.Combinatorics.GNRSColumnChartSecondary
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRecord
+public import Proofs.Combinatorics.GNRSColumnChartSecondary
 
 /-!
 # Reading interpolation and height winners as chart records
@@ -11,6 +13,8 @@ into the offset. Its two possible distance signs and the orientation of
 the comparison determine the new orientation. This also handles the
 negative interpolation in the shallow secondary branch.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,13 +119,4 @@ lemma Realized.lower {tag : Branch R → W} {read : Branch R → Record D}
   split
   · exact hp
   · exact hq
-
-#print axioms Slots.tag
-#print axioms SecondarySlots.tag
-#print axioms branches_finite
-#print axioms branches_mem
-#print axioms cone_allowed
-#print axioms cone_value
-#print axioms height_value
-#print axioms Realized.lower
 end GNRS.Column.Root.Contour.Region

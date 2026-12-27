@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryContour
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryContour
 
 /-!
 # Intrinsic band distances and their strict sublevels
@@ -14,6 +16,8 @@ Use only the endpoint heights for the vertical test, since the band is
 an interval (and the proof also works for the resulting abstract step
 relation for any set I).
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Links
@@ -123,17 +127,5 @@ theorem sublevel {b : ℝ} (ht : t ∈ I) (low : D.capped I a h B i t < b) (cap 
   rcases er with rfl | path
   · exact (cap.not_gt hr).elim
   · exact Travel.sublevel path ht (by simpa using hr) B
-
-#print axioms Travel.height
-#print axioms Travel.route
-#print axioms Travel.bounds
-#print axioms capped_le
-#print axioms le_capped
-#print axioms capped_height
-#print axioms source_min
-#print axioms capped_switch
-#print axioms capped_lip
-#print axioms Travel.sublevel
-#print axioms sublevel
 
 end GNRS.Column.Root.Links

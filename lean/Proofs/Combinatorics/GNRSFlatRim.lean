@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatSpokes
+module
+
+public import Proofs.Combinatorics.GNRSFlatSpokes
 
 /-!
 # Concentric rectangular perimeters
@@ -8,6 +10,8 @@ column, in column order. A branch extends rightwards up to the next
 chosen column. The final branch goes all the way around the other
 three sides, stopping just before the first column.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Spokes
 open SimpleGraph Disc Set
@@ -132,10 +136,5 @@ theorem down (i k j : Fin n) (eq : i.val+1 = k.val) :
   have e := M.ver (x := A.col j) (y := A.t i) (by omega) (by omega)
   rw [step] at e
   exact e.mono (A.center _ _) (A.center _ _)
-
-#print axioms center
-#print axioms wrap
-#print axioms across
-#print axioms down
 
 end GNRS.Flat.Spokes

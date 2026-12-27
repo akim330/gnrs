@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPlain
+module
+
+public import Proofs.Combinatorics.GNRSDepthPlain
 
 /-!
 # A cellular witness for isolated vertices
@@ -9,6 +11,8 @@ side changes and corner changes. This supplies a connected witness
 also for the smallest host where turning an existing vertex into
 a pole would leave no spoke.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,16 +94,6 @@ theorem euler_eq : Nat.card (Fin 2) + Nat.card (drawing.faces ∅) + 0 =
   have one : Nat.card (drawing.faces ∅) = 1 :=
     drawing.single (drawing.all_faces connected_top (fun i => drawing.dual_c i))
   rw [one,edge_count,Nat.card_fin]
-
-#print axioms across
-#print axioms flip
-#print axioms endpt
-#print axioms along
-#print axioms side
-#print axioms link
-#print axioms drawing
-#print axioms edge_count
-#print axioms euler_eq
 
 end Single
 end Plain

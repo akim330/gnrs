@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscStable
+module
+
+public import Proofs.Combinatorics.GNRSDiscStable
 
 /-!
 # Trimming a cross down to links
@@ -9,6 +11,8 @@ across the arcs determined by the two other terminals. This provides a
 link with no extra rim contacts. Repeating for the second set is justified
 by the fact that the first set's new terminals still alternate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -89,9 +93,4 @@ lemma choose_link (order : [a,b,c,d] <+ L) (nd : L.Nodup)
   · exact .inr (List.sublist_append_of_sublist_right
       (((List.singleton_sublist.mpr hz).append
         ((List.singleton_sublist.mpr xr).cons_cons _)).cons_cons _))
-
-#print axioms Link.step
-#print axioms transition
-#print axioms arcs
-#print axioms choose_link
 end GNRS.Disc

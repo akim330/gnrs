@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripFrontier
+module
+
+public import Proofs.Combinatorics.GNRSStripFrontier
 
 /-!
 # A barrier at one bank traps a bracketed terminal
@@ -8,6 +10,8 @@ one bank. Starting between those ends, every avoiding path stays
 in the planar region of that bank. Indeed an exit would extend
 along the frontier to the unused position z and give a cross.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -79,13 +83,4 @@ theorem bars (conn : (X.induce C).Connected) (off : Disjoint C I)
   exact Set.disjoint_left.mp f.away (f.enclose conn off u v o p).1 h
 
 end Frontier
-
-#print axioms BlocksPair
-#print axioms BlocksPair.symm
-#print axioms Frontier.trapped
-#print axioms Frontier.apart
-#print axioms Frontier.planar
-#print axioms Frontier.pair
-#print axioms Frontier.enclose
-#print axioms Frontier.bars
 end GNRS.Strip

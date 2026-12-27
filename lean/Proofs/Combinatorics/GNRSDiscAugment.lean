@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscTripod
+module
+
+public import Proofs.Combinatorics.GNRSDiscTripod
 
 /-!
 # Expanding the centers of a rooted tripod
@@ -10,6 +12,8 @@ by the corresponding center. Thus the union has at most three external
 neighbors, contradicting robustness. This replaces an augmenting
 disjoint paths argument by a finite choice of branch sets.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -148,11 +152,4 @@ theorem impossible (p : Tripod G S (nodes L) A B C) (clear : Clear G S L)
   exact not_lt.mpr (q.few f) (robust _ sub (inhabited q.ca).inl)
 
 end Tripod
-
-#print axioms Tripod.absorb
-#print axioms Tripod.absorb_forbidden
-#print axioms Tripod.contact
-#print axioms Tripod.used
-#print axioms Tripod.few
-#print axioms Tripod.impossible
 end GNRS.Disc

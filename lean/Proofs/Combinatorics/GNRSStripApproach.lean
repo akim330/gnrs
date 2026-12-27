@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripShelf
-import Proofs.Combinatorics.GNRSChannelAnnulusRow
+module
+
+public import Proofs.Combinatorics.GNRSStripShelf
+public import Proofs.Combinatorics.GNRSChannelAnnulusRow
 
 /-!
 # One bank of a channel transaction
@@ -9,6 +11,8 @@ the planar side. An approach records just how the transaction
 meets them. This common formulation treats the second bank on
 the same wheel and the case of two separate wheels alike.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -117,22 +121,4 @@ lemma off (lo : a < t) (hi : t < c) :
     (p.restrict ⟨.inl ⟨t,lo,by omega,m⟩,h⟩)
 
 end Approach
-#print axioms Blocks.near
-#print axioms Blocks.far
-#print axioms Blocks.near_lt
-#print axioms Blocks.order
-#print axioms Blocks.low
-#print axioms Blocks.high
-#print axioms Blocks.limits
-#print axioms Blocks.count_min
-#print axioms Blocks.six
-#print axioms Marks.face
-#print axioms heldPart
-#print axioms Approach
-#print axioms Marks.face_sub
-#print axioms Marks.face_area
-#print axioms Approach.unique
-#print axioms Approach.disjoint
-#print axioms Approach.here
-#print axioms Approach.off
 end GNRS.Strip

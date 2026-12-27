@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatLayout
-import Proofs.Combinatorics.GNRSFlatSwitch
-import Proofs.Combinatorics.GNRSFlatTarget
+module
+
+public import Proofs.Combinatorics.GNRSFlatLayout
+public import Proofs.Combinatorics.GNRSFlatSwitch
+public import Proofs.Combinatorics.GNRSFlatTarget
 
 /-!
 # Testing four corners of a clean window
@@ -9,6 +11,8 @@ For the cross test choose the actual vertices through which vertical
 grid edges enter the window. A cross can then be connected to the
 rail bands directly, without using the rest of either corner cell.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Layout
 open SimpleGraph Disc
@@ -139,10 +143,5 @@ theorem Corners.switch (C : L.Corners M i f) (positive : 0 < w)
   exact no ⟨⟨_,_,_,_,span,span,P,Q,cp,cq,dis,⟨a,ha,_,pj,e⟩,⟨b,hb,_,qk,g⟩,
     ⟨_,qm,d,hd,hd'⟩,⟨_,pl,c,hc,hc'⟩,free (by dsimp [frame]; omega) (by dsimp [frame]; omega),
     free (by dsimp [frame]; omega) (by dsimp [frame]; omega)⟩,rfl,rfl,rfl,rfl,sub⟩
-
-#print axioms choose_corners
-#print axioms Corners.inj
-#print axioms Corners.in_patch
-#print axioms Corners.switch
 
 end GNRS.Flat.Layout

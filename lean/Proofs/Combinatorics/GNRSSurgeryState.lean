@@ -1,9 +1,11 @@
-import Proofs.Combinatorics.GNRSTilesActiveSlide
-import Proofs.Combinatorics.GNRSTilesReinstall
-import Proofs.Combinatorics.GNRSCylinderHost
-import Proofs.Combinatorics.GNRSCylinderLeap
-import Proofs.Combinatorics.GNRSCylinderMatching
-import Proofs.Combinatorics.GNRSSurgeryShapePress
+module
+
+public import Proofs.Combinatorics.GNRSTilesActiveSlide
+public import Proofs.Combinatorics.GNRSTilesReinstall
+public import Proofs.Combinatorics.GNRSCylinderHost
+public import Proofs.Combinatorics.GNRSCylinderLeap
+public import Proofs.Combinatorics.GNRSCylinderMatching
+public import Proofs.Combinatorics.GNRSSurgeryShapePress
 
 /-!
 # Patterns in an active society, and one surgery step
@@ -18,6 +20,8 @@ by one or two cells with a smaller triple.
 This file contains definitions only. The target of the surgery files
 is `Stepping` in `GNRSSurgeryTarget`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

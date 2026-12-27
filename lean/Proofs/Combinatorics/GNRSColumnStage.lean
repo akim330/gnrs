@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnTileLaw
-import Proofs.Combinatorics.GNRSColumnChartIncrement
+module
+
+public import Proofs.Combinatorics.GNRSColumnTileLaw
+public import Proofs.Combinatorics.GNRSColumnChartIncrement
 
 /-!
 # Legal choices at a single scale
@@ -9,6 +11,8 @@ are 10⁻⁷⁰ and 10⁻¹⁰⁶ respectively. Corrections are permitted only i
 the second plane. A stage chooses the common floor for auxiliary caps
 before drawing bands, signs, coins or interpolation tables.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -153,21 +157,6 @@ theorem increment_together (Z : D.Stage F r s M n) (σ : Bool)
   intro i y hy
   rw [increment_same]
   exact old i y hy
-
-#print axioms Draw.every_map
-#print axioms Draw.every_bind
-#print axioms prepared_start
-#print axioms Stage.exists_stage
-#print axioms Stage.smaller
-#print axioms Stage.unchanged
-#print axioms Stage.advanced
-#print axioms Stage.broad
-#print axioms Stage.narrow
-#print axioms Stage.main_legal
-#print axioms Stage.secondary_legal
-#print axioms main_together
-#print axioms secondary_together
-#print axioms increment_together
 
 end Root.Contour
 end GNRS.Column

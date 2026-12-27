@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRoundFourMeeting
-import Proofs.Combinatorics.GNRSChannelRingSpan
-import Proofs.Combinatorics.GNRSCylinderDirection
+module
+
+public import Proofs.Combinatorics.GNRSRoundFourMeeting
+public import Proofs.Combinatorics.GNRSChannelRingSpan
+public import Proofs.Combinatorics.GNRSCylinderDirection
 
 /-!
 # The sector decomposition on four selected columns
@@ -10,6 +12,8 @@ The annulus is cut using a single choice of path in each column.
 In particular the strips between consecutive cuts have the same
 path lists along their shared sides.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Flat
@@ -43,8 +47,6 @@ theorem marked_four (W : Wheel P n) (ij : offset z₀ i < offset z₀ j)
     simpa [two,e] using (List.isRotated_append (l := a₀ :: A) (l' := b₀ :: (T ++ d₀ :: R)))
   obtain ⟨B,C,u⟩ := List.append_of_mem (mem_nodes.mp (W.between_inner z₀ jk kl t s g r))
   exact ⟨A,B,C,R,by rw [e,u] at f; simpa [two,four] using f⟩
-
-#print axioms marked_four
 
 end Wheel
 namespace Oriented
@@ -89,8 +91,6 @@ theorem quadrants (ha : 2 ≤ a) (ab : a < b) (bd : b < d)
     (dis (ij.trans (jk.trans kt))).symm.mono (sub.trans r) (sub.trans w),
     (dis (ij.trans jk)).mono (sub.trans w) (sub.trans m),
     (dis (jk.trans kt)).mono (sub.trans q) (sub.trans r)⟩
-
-#print axioms quadrants
 
 end Oriented
 end GNRS.Flat

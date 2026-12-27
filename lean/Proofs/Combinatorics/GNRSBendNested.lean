@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendES
+module
+
+public import Proofs.Combinatorics.GNRSBendES
 
 /-!
 # Extracting nested crosses or a handle from separated pairs
@@ -13,6 +15,8 @@ spaced subsequence gives nested crosses.
 In particular, neither a bound on the length of the overlaps nor a
 dichotomy between short and long witnesses is needed here.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -185,10 +189,5 @@ theorem Nested.mono (h : Nested M q) (sub : M ⊆ N) : Nested N q := by
   obtain ⟨o,A,ord⟩ := h
   exact ⟨o,⟨A.a,A.b,A.c,A.d,fun i => sub (A.ac i),fun i => sub (A.bd i),
     A.ab,A.cd,A.gap,A.banks⟩,ord⟩
-
-#print axioms Row.ordered_subrow
-#print axioms CrossPairs.handle_of_overlap
-#print axioms CrossPairs.handle_or_nested
-#print axioms CrossPairs.extract
 
 end GNRS.Bend

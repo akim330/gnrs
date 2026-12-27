@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendClique
+module
+
+public import Proofs.Combinatorics.GNRSBendClique
 
 /-!
 # Two ordinary grids joined by a matching of adjacent crossed pairs
@@ -8,6 +10,8 @@ Keep four successive columns in each group. One pair of crossed edges
 supplies the vertical seam edge within a group. The next pair straddles
 the boundary of two groups and supplies both required diagonals.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open SimpleGraph Grid.Route
@@ -38,7 +42,7 @@ theorem sub (lo : 4*c+1 ≤ t) (hi : t ≤ 4*c+4) :
     A.cell t r ⊆ A.group c r := fun _ h => ⟨t,lo,hi,h⟩
 
 /-- Glue cells in one horizontal segment, stopping at column d. -/
-private theorem segment (cd : c ≤ d) (hd : d < 2*q) (hr : r ≤ 4*p+1) :
+theorem segment (cd : c ≤ d) (hd : d < 2*q) (hr : r ≤ 4*p+1) :
     (G.induce {v | ∃ t, c ≤ t ∧ t ≤ d ∧ v ∈ A.cell t r}).Connected := by
   induction d, cd using Nat.le_induction with
   | base =>
@@ -97,9 +101,6 @@ include A in
 theorem clique (wide : needed p ≤ q) :
     Problem.Minor (completeGraph (Fin p)) G :=
   (A.grid (w := CrossGrid.span p) wide).clique le_rfl
-
-#print axioms grid
-#print axioms clique
 
 end PairGrid
 end GNRS.Bend

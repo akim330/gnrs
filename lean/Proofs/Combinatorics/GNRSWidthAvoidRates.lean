@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidEngine
-import Proofs.Combinatorics.GNRSWidthAvoidSeparator
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidEngine
+public import Proofs.Combinatorics.GNRSWidthAvoidSeparator
 
 /-!
 # Retirement constants for the separator law
@@ -10,6 +12,8 @@ column in the retirement station. Charge its displacement once before
 normalization by the slot count, and once using the upper estimate for
 the averaged law. Both are controlled by a single maximum.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Width.Avoid
@@ -62,12 +66,5 @@ theorem gap_bound (hn : 0 < N) (hd : 0 < δ) (nn : 0 ≤ d)
     (le_max_right 1 (4*(N:ℝ)*(upper k + 2) / (prob (k+1)*δ))) (nn.trans b))
   rw [div_mul_eq_mul_div, le_div_iff₀ (mul_pos (prob_pos _) hd)]
   linarith only [(div_le_iff₀ pos).mp lo, mul_le_mul_of_nonneg_left zm pos.le,c]
-
-#print axioms initial_pos
-#print axioms upper_one
-#print axioms threshold_one
-#print axioms gapLoss_one
-#print axioms initial_bound
-#print axioms gap_bound
 
 end GNRS.Width.Avoid

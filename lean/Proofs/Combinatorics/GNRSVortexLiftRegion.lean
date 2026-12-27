@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexCutSphere
+module
+
+public import Proofs.Combinatorics.GNRSVortexCutSphere
 
 /-!
 # Lifting connected regions of the surviving base
@@ -8,6 +10,8 @@ vertex consists entirely of ordinary vertices. Lift such a region
 to the auxiliary graph. Its image is connected, avoids the retained
 vertices and respects disjointness from a second lifted region.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Survives
@@ -64,11 +68,5 @@ lemma avoids [Fintype V] {l : V → V → ℝ} (A : Forest G F Y T l) (S : Finse
   apply Set.disjoint_left.mpr
   rintro _ h ⟨x, _, rfl⟩
   exact x.val.property h
-
-#print axioms lifted_mem
-#print axioms all_base
-#print axioms connected
-#print axioms separate
-#print axioms avoids
 
 end GNRS.Vortex.Survives

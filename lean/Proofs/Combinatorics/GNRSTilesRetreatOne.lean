@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRetreatSystem
+module
+
+public import Proofs.Combinatorics.GNRSTilesRetreatSystem
 
 /-!
 # Returning a single collar
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSTilesRetreatSystem
 At one index the general update reduces to two ordinary function
 updates. These equalities allow direct reuse of the slide output.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,11 +76,6 @@ theorem single (sys : Surface.System G Z B cell net) (ok : Faithful G Z cell net
   rw [one_cells] at v
   rw [update_self] at w
   exact ⟨s,u,v,w⟩
-
-#print axioms one_cells
-#print axioms one_graph
-#print axioms singleton
-#print axioms single
 
 end Retreat
 end GNRS.Tiles

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSCappingInside
-import Proofs.Combinatorics.GNRSGluingRoutesForms
-import Proofs.Combinatorics.GNRSJoiningOrder
-import Proofs.Combinatorics.GNRSOpeningEdges
+module
+
+public import Proofs.Combinatorics.GNRSCappingInside
+public import Proofs.Combinatorics.GNRSGluingRoutesForms
+public import Proofs.Combinatorics.GNRSJoiningOrder
+public import Proofs.Combinatorics.GNRSOpeningEdges
 
 /-!
 # The pattern beside the new cell of a crosscap
@@ -12,6 +14,8 @@ columns to row e. They form a crosscap. Its marks lie on both sides of
 the block of columns used by the new channel. We cut the circle just
 before this block, so that all marks come after it.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -143,8 +147,4 @@ theorem pattern (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented a.U b g)
   exact ⟨N,B,v',mat,.inl ⟨x.o,R,sorted⟩,inc,first,routes,miss⟩
 
 end Crown
-
-#print axioms Extract.strip_clean
-#print axioms Crown.added_clean
-#print axioms Crown.pattern
 end GNRS.Tiles

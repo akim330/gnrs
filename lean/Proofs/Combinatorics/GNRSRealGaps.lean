@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealNetwork
+module
+
+public import Proofs.Combinatorics.GNRSRealNetwork
 
 /-!
 # The consecutive marked points of a geometric graph
@@ -12,6 +14,8 @@ identifies the lower vertex of the original edge, and likewise for the
 upper end. Intersecting open intervals must have the same endpoints,
 since an endpoint strictly inside another gap would be a forbidden mark.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -188,23 +192,5 @@ def subdivision (S : Finset T.Point) : SimpleGraph S where
   symm := ⟨fun _ _ h => h.symm⟩
   loopless := ⟨fun _ h => by
     rcases h with h | h <;> obtain ⟨a⟩ := h <;> exact lt_irrefl _ a.rising⟩
-
-#print axioms Gap.lower_src
-#print axioms Gap.upper_dst
-#print axioms Gap.height_src
-#print axioms Gap.height_dst
-#print axioms Gap.unique
-#print axioms Gap.rising
-#print axioms Gap.length_eq
-#print axioms Gap.tight
-#print axioms Gap.run_eq
-#print axioms Gap.start
-#print axioms Gap.finish
-#print axioms Gap.lip
-#print axioms Gap.slope
-#print axioms Gap.inside
-#print axioms Gap.interior
-#print axioms Gap.disjoint
-#print axioms subdivision
 
 end GNRS.Trace.Tight

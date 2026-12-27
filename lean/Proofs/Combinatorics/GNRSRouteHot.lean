@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRouteTrim
-import Proofs.Combinatorics.GNRSBendPlanar
+module
+
+public import Proofs.Combinatorics.GNRSRouteTrim
+public import Proofs.Combinatorics.GNRSBendPlanar
 
 /-!
 # Every chord of a crooked transaction reaches the inner region
@@ -9,6 +11,8 @@ annular barrier, so no other chord crosses it, and at least one
 of the arcs it cuts off contains no endpoint of a chord forced to
 reach I. A smallest such arc would give a peripheral chord.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,13 +96,5 @@ theorem Packing.hot (w : Packing G H f M U) (m : Crooked M) (s : Band G H I f) :
   exact (s.block mid back C c d (endpts a ha) (endpts b hb)).2
     ⟨side q hq h x hx,side t ht k y hy⟩
 
-
-#print axioms via_sub
-#print axioms Carries.connect
-#print axioms Hot
-#print axioms Hot.cross
-#print axioms Hot.access
-#print axioms Packing.uncrossed
-#print axioms Packing.hot
 
 end GNRS.Route

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderNest
+module
+
+public import Proofs.Combinatorics.GNRSCylinderNest
 
 /-!
 # The simultaneous collar and its lift to the original graph
@@ -8,6 +10,8 @@ Subsequent work can therefore choose its depth after looking at
 the exterior. All the marked intersections survive restoration
 of the old pieces with at most three attachments.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,8 +71,5 @@ theorem Disk.protected_nest (b : Disk G Z D f G) (c : Cylinder D f N)
   intro _ j
   have x := ((U.wheel r).line j).start
   exact ⟨c.row r,.inr ⟨_,(u _ x).1,(U.wheel r).sub _ x⟩⟩
-
-#print axioms Drum.rebase
-#print axioms Disk.protected_nest
 
 end GNRS.Flat

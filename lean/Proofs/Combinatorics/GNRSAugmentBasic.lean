@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscPath
+module
+
+public import Proofs.Combinatorics.GNRSDiscPath
 
 /-!
 # Disjoint terminal paths for leap augmentation
@@ -12,6 +14,8 @@ so we can preserve the class of each major endpoint separately.
 
 See Kawarabayashi, Thomas and Wollan, arXiv:2010.12397, `secSpaths.tex`.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Set
@@ -86,10 +90,5 @@ lemma restrict {K : Type*} (e : K ↪ J) : Arms G X Y (A ∘ e) (s ∘ e) :=
     fun _ _ ne => R.disjoint (e.injective.ne ne)⟩
 
 end Arms
-
-#print axioms Pairs.terminal
-#print axioms Arms.terminal
-#print axioms Arms.injective
-#print axioms Arms.restrict
 
 end GNRS.Augment

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentArmsLine
-import Proofs.Combinatorics.GNRSAugmentRerouteSplice
+module
+
+public import Proofs.Combinatorics.GNRSAugmentArmsLine
+public import Proofs.Combinatorics.GNRSAugmentRerouteSplice
 
 /-!
 # The first rerouting in leap augmentation
@@ -12,6 +14,8 @@ then read this fresh segment backwards up to its first terminal. Splice
 there, preserving the arm's target. The removed segment left this
 reserve and therefore had positive cost. The new segment is free.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Set Disc
@@ -82,9 +86,6 @@ lemma improve (P : Pairs G X Q a b) (qS : ∀ i, Q i ⊆ S)
   rcases inside hx with old | new
   · exact Set.disjoint_left.mp (apart ne) old hm
   · exact Set.disjoint_left.mp fresh (occupied m hm) new
-
-#print axioms segment
-#print axioms improve
 end ArmLine
 
 namespace Arms
@@ -114,9 +115,6 @@ theorem reroute [Fintype J] (R : Arms G X Y A s) (P : Pairs G X Q a b)
   choose y hy using R.hit
   obtain ⟨B,t,arms,sub,_,cover⟩ := R.reroute_to P qS aS (y := y) hy
   exact ⟨B,t,arms,sub,cover⟩
-
-#print axioms reroute_to
-#print axioms reroute
 
 end Arms
 end GNRS.Augment

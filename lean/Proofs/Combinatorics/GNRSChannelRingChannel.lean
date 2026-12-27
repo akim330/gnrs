@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingClose
-import Proofs.Combinatorics.GNRSChannelAnnulusBase
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingClose
+public import Proofs.Combinatorics.GNRSChannelAnnulusBase
 
 /-!
 # A channel around a ring of tiles
@@ -9,6 +11,8 @@ so that attaching the remaining tiles cannot meet their interiors.
 The new wheels keep every selected block in full, using the last
 one for the return around the ring.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Rails
 open SimpleGraph Set Disc List Flat
@@ -81,8 +85,5 @@ theorem Window.close (meet : S ∩ T = L ∪ R)
     rw [eq r (by omega)] at t
     exact t.imp (fun p => A.sub r (by omega) p) (fun p => B.sub r (by omega) p)
   exact .inl (W.interior r (by omega) i m).1
-
-#print axioms Window
-#print axioms Window.close
 
 end GNRS.Tiles.Rails

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyMetric
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyMetric
 
 /-!
 # Clique models in an arbitrary tree decomposition
@@ -9,6 +11,8 @@ their first occurrences using Mathlib's extrema on finite sets. The
 walk crossing lemma proves that this particular bag works, with no
 connectedness of the ambient graph or nonempty adhesion condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Decomposition
@@ -89,11 +93,5 @@ theorem excludes [Finite V] (small : ∀ i, (T.bag i).ncard ≤ w) :
   have h := Nat.card_le_card_of_injective _ inj
   rw [Nat.card_fin, Nat.card_coe_set_eq] at h
   exact (Nat.not_succ_le_self _) (h.trans (small k))
-
-#print axioms first_hit
-#print axioms hits_both
-#print axioms below_first
-#print axioms common_hit
-#print axioms excludes
 
 end GNRS.Assembly.Decomposition

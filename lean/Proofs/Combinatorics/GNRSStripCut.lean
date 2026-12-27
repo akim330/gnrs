@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripLift
-import Proofs.Combinatorics.GNRSDepthStrands
+module
+
+public import Proofs.Combinatorics.GNRSStripLift
+public import Proofs.Combinatorics.GNRSDepthStrands
 
 /-!
 # Stable cuts preserving private connections
@@ -10,6 +12,8 @@ route to an ordinary terminal inside B. Hence the resulting path
 still gives a stable split when the extra terminals are forgotten.
 Track how these routes restrict after keeping the right side.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -84,12 +88,4 @@ lemma drop_old (s : Slice G K a c W O P) : Disjoint (nodes W) (retain G K P O) :
   refine gone s (fun x h => s.frame.inside ?_) ?_ (fun x h => ⟨x,h,Via.refl _ h⟩)
   · exact List.mem_cons_of_mem _ (List.mem_append_left _ h)
   exact Set.disjoint_left.mpr (fun _ u v => (s.path u).2 (.inl v))
-
-#print axioms retain
-#print axioms cut
-#print axioms right_closed
-#print axioms stays
-#print axioms survives
-#print axioms gone
-#print axioms drop_old
 end GNRS.Strip

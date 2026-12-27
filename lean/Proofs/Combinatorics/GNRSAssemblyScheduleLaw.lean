@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleSamples
-import Proofs.Combinatorics.GNRSAssemblyPartitions
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleSamples
+public import Proofs.Combinatorics.GNRSAssemblyPartitions
 
 /-!
 # The separator law on the entire tree of pieces
@@ -11,6 +13,8 @@ station. The second uses one padded part at a scale determined by
 the endpoint's distance from the launch. Both comparisons read an
 actual frozen slot of the same prepared tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -108,9 +112,6 @@ theorem separator (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
   obtain ⟨Ω,fin,w,label,pos,one,parts,padded⟩ := partitions pad J B.eta_pos
   obtain ⟨E,Δ,fit,diam,samples⟩ := B.sample D P gc hl ho hh agree J w pos one label
   exact ⟨E,fit,B.on_routes D P gc hl ho J w one label E Δ fit diam cover parts padded samples⟩
-
-#print axioms on_routes
-#print axioms separator
 end Parameters
 
 /-- The separator estimate of §8, uniform in depth, bag size and graph
@@ -128,6 +129,4 @@ theorem separator_law (k : ℕ) {α π : ℝ} (ha : 0 < α) (ha' : α ≤ 1/8) (
   obtain ⟨o,ho⟩ := P.bag_nonempty gc 0
   obtain ⟨E,fit,tests⟩ := B.separator P gc hl ho pad hh
   exact ⟨E,fit,B.rates.separates P gc hl tests⟩
-
-#print axioms separator_law
 end GNRS.Assembly.Schedule

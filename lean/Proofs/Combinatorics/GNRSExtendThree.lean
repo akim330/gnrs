@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendRanges
-import Proofs.Combinatorics.GNRSExtendPaths
+module
+
+public import Proofs.Combinatorics.GNRSExtendRanges
+public import Proofs.Combinatorics.GNRSExtendPaths
 
 /-!
 # Combining the three ranges of localization
@@ -10,6 +12,8 @@ move and the terminal lower bound supplies the remaining distance.
 The three laws can then be averaged because they agree on the
 prescribed one-mass differences.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -104,10 +108,5 @@ theorem thirds (A B C : Law V)
     linarith only [ua x y, ub x y, uc x y]
   · intro x y
     rw [Law.scale_cost, Law.plus_cost, Law.plus_cost, one_div, inv_mul_eq_div]
-
-#print axioms terminal_range
-#print axioms first_two
-#print axioms three
-#print axioms thirds
 
 end GNRS.Extend

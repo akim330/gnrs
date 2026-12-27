@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerCharge
+module
+
+public import Proofs.Combinatorics.GNRSSteinerCharge
 
 /-!
 # Scattering input and data for terminal assignments
@@ -12,6 +14,8 @@ belong to `U` avoids any convention for distances across components.
 Weak diameters in the whole host suffice. No upper bound on an
 individual replacement edge beyond the cost of the walk is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -159,18 +163,5 @@ structure Ready (G : SimpleGraph V) (l : V → V → ℝ) (K : Set V) (r : V →
   far : ∀ x ∈ U, d ≤ r x
   scale : ∀ x ∉ U, distance G l x (f x) ≤ P.L * d / P.q
   radius : ∀ x ∉ U, distance G l x (f x) ≤ P.L * r x
-
-#print axioms exists_nearest
-#print axioms Nearest.nonneg
-#print axioms Nearest.pos
-#print axioms Nearest.lip
-#print axioms Parameters.feasible
-#print axioms Parameters.q_big
-#print axioms Parameters.q_pos
-#print axioms Parameters.L_nonneg
-#print axioms Parameters.E_nonneg
-#print axioms Parameters.F_nonneg
-#print axioms Parameters.C_nonneg
-#print axioms Parameters.stretch_ge
 
 end GNRS.Steiner

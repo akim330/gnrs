@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthConservation
+module
+
+public import Proofs.Combinatorics.GNRSWidthConservation
 
 /-!
 # Refresh one slot while holding all others fixed
@@ -9,6 +11,8 @@ survives every refresh, including one in the frozen slot itself.
 Repeated one-slot operations give the independently sampled slots
 of a station.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -127,18 +131,5 @@ theorem fresh_conserves [Fintype I] (P : Trial (I → Law V)) (X : Set V) (i : I
   unfold total
   rw [Trial.sum (fresh X i (P.val j)) univ (fun k C => (C k).oneMass x)]
   exact sum_congr rfl fun k _ => fresh_one X i (P.val j) k x
-
-#print axioms Trial.mul_right
-#print axioms put_here
-#print axioms put_else
-#print axioms Ignores.put
-#print axioms Ignores.fresh
-#print axioms fresh_preserves
-#print axioms fresh_all
-#print axioms fresh_one
-#print axioms fresh_trace
-#print axioms fresh_rising
-#print axioms fresh_chain
-#print axioms fresh_conserves
 
 end GNRS.Width

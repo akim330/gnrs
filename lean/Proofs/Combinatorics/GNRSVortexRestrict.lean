@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexOrder
-import Proofs.Combinatorics.GNRSMinorComponent
+module
+
+public import Proofs.Combinatorics.GNRSVortexOrder
+public import Proofs.Combinatorics.GNRSMinorComponent
 
 /-!
 # Restricting an ordered vortex
@@ -10,6 +12,8 @@ old occurrence sets, and the order obstruction is inherited by
 lifting disjoint connected sets back to the original graph. This
 lets us handle disconnected hosts without any completion of a vortex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -65,9 +69,5 @@ theorem excludes_all {r : ℕ} (base : ¬ Minor (⊤ : SimpleGraph (Fin r)) F) :
   exact fun hm => base (hm.injective_map Subtype.val Subtype.val_injective (fun _ _ e => e))
 
 end Ordered
-
-#print axioms Clean.induce
-#print axioms Ordered.induce
-#print axioms Ordered.excludes_all
 
 end GNRS.Vortex

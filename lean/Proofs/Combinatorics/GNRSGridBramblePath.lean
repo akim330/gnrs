@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridBrambleMajority
+module
+
+public import Proofs.Combinatorics.GNRSGridBrambleMajority
 
 /-!
 # A simple path meeting every member of the bramble
@@ -7,6 +9,8 @@ To meet one more member, trim the current path until its start is the
 unique contact with some old member. A path inside that member can then
 reach the new one without repeating any vertex.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid.Bramble
 open SimpleGraph
@@ -87,12 +91,5 @@ lemma transversal {F : Set (Set V)} (hF : F ⊆ majority G X) (hne : F.Nonempty)
     · obtain ⟨_, ⟨x, y, p, hp, rfl⟩, hit⟩ := ih hF' h
       obtain ⟨a, q, hq, hhit⟩ := extend hF' h hT p hp hit
       exact ⟨vertices q, ⟨a, y, q, hq, rfl⟩, hhit⟩
-
-#print axioms vertices
-#print axioms vertices_nil
-#print axioms vertices_cons
-#print axioms trim
-#print axioms extend
-#print axioms transversal
 
 end GNRS.Grid.Bramble

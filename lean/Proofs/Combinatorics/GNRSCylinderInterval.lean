@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderIntersection
+module
+
+public import Proofs.Combinatorics.GNRSCylinderIntersection
 
 /-!
 # Preserving the whole channel between two interior levels
@@ -7,6 +9,8 @@ The closed annulus is a planar part of the exterior graph. The
 channel uses actual edges on both boundary circuits and in every
 block along the radial paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,9 +102,6 @@ lemma annulus_available (ha : 1 ≤ a) (ab : a < b) (bd : b ≤ d) :
   · have j := loc y g.right (fun y0 => t.ne (x0.trans y0.symm))
     exact (lift j.1 j.2 t.symm z.symm).symm
   exact lift (loc x g.left x0).1 (loc x g.left x0).2 t z
-
-#print axioms annulus_casing
-#print axioms annulus_available
 
 end Oriented
 end GNRS.Flat

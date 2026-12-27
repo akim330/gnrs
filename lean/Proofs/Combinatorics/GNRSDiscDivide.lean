@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscTrim
+module
+
+public import Proofs.Combinatorics.GNRSDiscTrim
 
 /-!
 # Two arms along a path
@@ -7,6 +9,8 @@ For two marked vertices we can route them out to the two old ends.
 For three marked vertices, delete the middle vertex. The two pieces
 remaining are disjoint terminal arms touching the deleted point.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -63,7 +67,4 @@ lemma Line.three (p : Line G a c P) (h : [x,y,z] <+ P) :
   · exact fun w hw => ⟨List.mem_append.mpr (.inr (List.mem_cons.mpr (.inr hw))),
       fun e => off' ((show w = y from e) ▸ hw)⟩
   · exact Set.disjoint_left.mpr fun _ v w => p.nd.disjoint v (List.mem_cons.mpr (.inr w))
-
-#print axioms Line.pair
-#print axioms Line.three
 end GNRS.Disc

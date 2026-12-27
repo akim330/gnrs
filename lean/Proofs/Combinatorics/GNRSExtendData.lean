@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendCorrect
+module
+
+public import Proofs.Combinatorics.GNRSExtendCorrect
 
 /-!
 # Inputs and targets for directed extension
@@ -10,6 +12,8 @@ to terminal subsets. The ambient target for `lem:extend` and
 `lem:loc` keeps the height and upper bound everywhere, with its
 lower bound required only for pairs of terminals.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -48,11 +52,5 @@ def WidthLaw (d : V → V → ℝ) (h : V → ℝ) (a c U : ℝ) : Prop :=
 def Width (G : SimpleGraph V) (a c U : ℝ) : Prop :=
   G.Connected ∧ ∀ l, Lengths G l → ∀ h : V → ℝ,
     (∀ x y, |h x - h y| ≤ distance G l x y) → WidthLaw (distance G l) h a c U
-
-#print axioms Ambient
-#print axioms Variation
-#print axioms Ordered
-#print axioms WidthLaw
-#print axioms Width
 
 end GNRS.Extend

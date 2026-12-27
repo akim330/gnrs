@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningNarrow
-import Proofs.Combinatorics.GNRSCappingEdges
+module
+
+public import Proofs.Combinatorics.GNRSJoiningNarrow
+public import Proofs.Combinatorics.GNRSCappingEdges
 
 /-!
 # Edges of a second strip
@@ -8,6 +10,8 @@ Every edge in the drawing of a framed second strip lies on one of the two
 wheels or belongs to the compressed graph between the rings. In particular
 all vertices of the strip lie in the common cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,10 +97,5 @@ theorem patch_live {σ : b.Second b' k w₀} (fr : σ.Framed) (conn : Biconnecte
     · exact ⟨_,b'.active.sheet_edge conn' e⟩
     obtain ⟨z,e⟩ := torso_out e
     exact ⟨z,e.1.1.1⟩
-
-#print axioms side_step
-#print axioms torso_out
-#print axioms box_edge
-#print axioms patch_live
 end ThreeCuts.Second
 end GNRS.Flat

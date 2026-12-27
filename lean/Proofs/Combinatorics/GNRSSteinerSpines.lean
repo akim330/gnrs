@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSteinerFill
-import Mathlib.Data.Int.Interval
+module
+
+public import Proofs.Combinatorics.GNRSSteinerFill
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Packing centers chosen on a few geodesics
@@ -9,6 +11,8 @@ The union of those paths will connect the witnesses to the old groups.
 A walk of controlled cost between two centers puts their heights in a
 controlled number of intervals, even if it leaves the paths completely.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -122,12 +126,5 @@ theorem packed_of_codes (hl : Lengths G l) (D : Intrinsic G l S)
   obtain ⟨i, e⟩ := code y hy
   refine mem_biUnion.mpr ⟨i, mem_univ _, mem_image.mpr ⟨slot d (D.d o y), ?_, e⟩⟩
   exact mem_Icc.mpr ⟨sub_le_iff_le_add.mpr l', r⟩
-
-#print axioms Intrinsic.prefix
-#print axioms Intrinsic.on_spine
-#print axioms slot_bounds
-#print axioms slot_close
-#print axioms slot_shift
-#print axioms packed_of_codes
 
 end GNRS.Steiner

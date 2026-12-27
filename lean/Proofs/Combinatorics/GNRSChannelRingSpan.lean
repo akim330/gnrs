@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingBetween
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingBetween
 
 /-!
 # Choosing four marked corners between the two spare columns
@@ -9,6 +11,8 @@ marked site, taking both excess ends into the upper side.
 The two vertical seams and the lower side are unchanged lists
 of the original wheel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Set Disc List Depth.Strip
@@ -87,14 +91,6 @@ theorem tail : C ~r two w s.after q
     (List.isRotated_append (l := p :: (s.before ++ z :: (s.left ++ u :: (s.lower ++ v :: s.right))))
       (l' := w :: (s.after ++ q :: B)))
 
-#print axioms rotate
-#print axioms upper_nodes
-#print axioms head
-#print axioms west
-#print axioms base
-#print axioms east
-#print axioms tail
-
 end Span
 
 namespace Wheel
@@ -120,7 +116,5 @@ theorem span (ig : offset o i < offset o g) (gh : offset o g < offset o h)
   obtain ⟨M,N,b,a⟩ := W.take_mark o hk (by omega : offset o k < offset o j) hu hq hv s
   obtain ⟨X,Y,d,_⟩ := W.take_mark o kt tj hv hq hw a
   exact ⟨⟨L,P,M,X,Y,by rw [e,f,b,d]⟩⟩
-
-#print axioms span
 end Wheel
 end GNRS.Flat

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnDirected
-import Proofs.Combinatorics.GNRSColumnChartMass
+module
+
+public import Proofs.Combinatorics.GNRSColumnDirected
+public import Proofs.Combinatorics.GNRSColumnChartMass
 
 /-!
 # The law of one execution of one system
@@ -11,6 +13,8 @@ signed change of unrefined activity. Each loss is bounded by one arm
 of the edge. A walk now telescopes the signed differences and bounds
 the cost by its length. No drawing or separation hypothesis is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -120,12 +124,6 @@ theorem controlled (gc : G.Connected) (hl : Lengths G l) :
     obtain ⟨p, hp⟩ := hl.shortest gc x y
     rw [distance_eq hp]
     exact along_walk A.law.cost_self A.law.triangle (fun _ _ e => (R.edge gc hl e).2) p
-
-#print axioms loss_edge
-#print axioms arm
-#print axioms edge
-#print axioms height_walk
-#print axioms controlled
 
 end Recorded
 end System

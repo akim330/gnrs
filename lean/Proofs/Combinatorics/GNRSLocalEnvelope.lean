@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDirected
-import Proofs.Combinatorics.GNRSRealPoints
+module
+
+public import Proofs.Combinatorics.GNRSDirected
+public import Proofs.Combinatorics.GNRSRealPoints
 
 /-!
 # The upper envelope for the local law
@@ -12,6 +14,8 @@ divided by three. A shortest walk for the *original* lengths bounds its
 drop by the height defect with a third of the distance to spare. Thus
 the endpoint form of (17) suffices for the envelope comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -120,14 +124,6 @@ theorem envelope_inc (e : G.Adj v w) (up : A.h v < A.h w) :
     unfold cone
     linarith only [directed_triangle A.connected A.hm A.h (A.x i) w v,
       directed_dist_back A.connected A.hm e up]
-
-#print axioms lengths
-#print axioms cone_le
-#print axioms rise_le
-#print axioms drop_le
-#print axioms envelope_le
-#print axioms center_le
-#print axioms envelope_inc
 
 end Patch
 end GNRS.Trace

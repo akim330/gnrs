@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAssemblyCellCenter
-import Proofs.Combinatorics.GNRSAssemblyCellDraw
-import Proofs.Combinatorics.GNRSAssemblyCoreLaw
-import Proofs.Combinatorics.GNRSDrawMixture
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCellCenter
+public import Proofs.Combinatorics.GNRSAssemblyCellDraw
+public import Proofs.Combinatorics.GNRSAssemblyCoreLaw
+public import Proofs.Combinatorics.GNRSDrawMixture
 
 /-!
 # The local core law from componentwise prescribed heights and padding
@@ -13,6 +15,8 @@ is uniform in the cells. A given pair only needs the successful rows
 for its lower bound, but the law being averaged is common to all
 pairs. The resulting scalar feeds the recursive proposal construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -119,11 +123,6 @@ theorem mix_cells {Ω : Type} [Fintype Ω] (w : Ω → ℝ)
       exact mul_le_mul_of_nonneg_left
         (cell_gain (P i) (L i) (one i) hd ha (mark i j) a b hx hy heavy tiny) (nn i)
     · exact fun i _ _ => mul_nonneg (nn i) ((X i).spread_nonneg _ _ _)
-
-#print axioms joint_bits
-#print axioms weight_bounds
-#print axioms scalarFactor_pos
-#print axioms mix_cells
 end
 
 variable [Fintype V] {G : SimpleGraph V} {l : V → V → ℝ} {n k b : ℕ}
@@ -198,8 +197,4 @@ theorem from_cores (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
   intro _ a u hu
   refine scalar P gc hl pad ha ha' hb diam a (good a) (ne a) ?_ hu
   exact fun z hz => inc a (Or.inr ⟨z,hz,rfl⟩)
-
-#print axioms scalar
-#print axioms localFactor_pos
-#print axioms from_cores
 end GNRS.Assembly.Core

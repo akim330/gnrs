@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingRails
-import Proofs.Combinatorics.GNRSChannelRingWheel
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRails
+public import Proofs.Combinatorics.GNRSChannelRingWheel
 
 /-!
 # Closing a tile row around a prescribed family of blocks
@@ -8,6 +10,8 @@ Use the first path in full and omit the two endpoints from the
 returning path. The two families need only meet on their specified
 seams. A tight family at each seam pins down the identification.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List Flat Round
@@ -89,10 +93,5 @@ theorem disjoint (hr : r ≤ d) (hs : s ≤ d) (ne : r ≠ s) :
   · exact ne (A.touch B meet l r' hs hr n m).1.symm
   exact Set.disjoint_left.mp (B.apart r hr s hs ne) m n
 
-#print axioms touch
-#print axioms disjoint
-
 end Rails
-
-#print axioms close_paths
 end GNRS.Tiles

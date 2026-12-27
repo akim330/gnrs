@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripLabel
+module
+
+public import Proofs.Combinatorics.GNRSStripLabel
 
 /-!
 # Positioning four guard columns at each end
@@ -7,6 +9,8 @@ The two cut columns may be chosen freely in the middle after
 leaving four central columns at each end. The two additional
 first-buffer columns carry the marks bracketed by the guards.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -96,18 +100,4 @@ lemma guard_off (z : Position U i a b) (s : Bool) (j : Fin 4) :
     (by split <;> omega)).mono_left (m.sub t)
 
 end Marks
-
-#print axioms Position
-#print axioms Blocks.post
-#print axioms Position.limits
-#print axioms Position.lefts
-#print axioms Position.rights
-#print axioms Position.post_bound
-#print axioms Position.post_ne
-#print axioms Position.label
-#print axioms Belt.in_marked
-#print axioms Marks.guards
-#print axioms Marks.guard_bound
-#print axioms Marks.guard_separate
-#print axioms Marks.guard_off
 end GNRS.Strip

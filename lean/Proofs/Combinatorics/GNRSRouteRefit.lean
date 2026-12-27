@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteShift
+module
+
+public import Proofs.Combinatorics.GNRSRouteShift
 
 /-!
 # The same middles after changing the arms
@@ -7,6 +9,8 @@ Restore each chord with the union of its old middle and the new arms
 of its labels. This preserves the exact downward closure. In particular
 a minimum packing stays minimum throughout the rerouting operation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -102,15 +106,5 @@ theorem tight (A : Initial H f M U r) (w : Tight G H f M U)
   rw [new_size Q m,lower_eq Q m]
   exact w.least
 
-
-#print axioms refit
-#print axioms restored
-#print axioms contact
-#print axioms unique
-#print axioms assigned
-#print axioms assigned_eq
-#print axioms repack
-#print axioms lower_eq
-#print axioms tight
 
 end GNRS.Route.Initial

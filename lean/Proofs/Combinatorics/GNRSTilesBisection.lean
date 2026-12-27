@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesHalves
+module
+
+public import Proofs.Combinatorics.GNRSTilesHalves
 
 /-!
 # One cut preserving the two resulting ladders
@@ -7,6 +9,8 @@ No induced edge of the original disk escapes the two halves.
 Each flank lies on only its designated side. The two new perimeters
 traverse the cut in opposite orders, suitable for oriented gluing.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -64,9 +68,5 @@ theorem Ladder.bisect [Finite V] (R : Ladder G S d l r pin bar) (li : l < i) (ir
   · rw [rotated_nodes Z.rotation]
     exact cut_inside s
   simpa only [GNRS.Strip.retain,nodes_reverse] using GNRS.Strip.drop_old s.flip
-
-#print axioms Bisection
-#print axioms cut_inside
-#print axioms Ladder.bisect
 
 end GNRS.Tiles

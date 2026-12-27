@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundAnnulus
+module
+
+public import Proofs.Combinatorics.GNRSRoundAnnulus
 
 /-!
 # Four regions in an annulus
@@ -7,6 +9,8 @@ A signed boundary identity, with one common direction, suffices
 to test coverage. A backwards dart of the outer rim fixes the
 additive constant because no sector uses that dart.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Round
@@ -67,11 +71,6 @@ lemma Split.deep_sub {C : Sheet D S L} {H : Sheet D S O}
   have := F.dichotomy u e
   have := C.dichotomy u e
   omega
-
-#print axioms Four
-#print axioms backward_zero
-#print axioms four_of_loops
-#print axioms Split.deep_sub
 
 end Sheet
 end GNRS.Round

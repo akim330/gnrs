@@ -1,11 +1,13 @@
-import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Topology.Order.Lattice
-import Mathlib.Topology.Algebra.Ring.Real
-import Mathlib.Topology.Instances.Real.Lemmas
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Topology.Order.IntermediateValue
+public import Mathlib.Topology.Order.Lattice
+public import Mathlib.Topology.Algebra.Ring.Real
+public import Mathlib.Topology.Instances.Real.Lemmas
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Signed costs on a graph with a prescribed height
@@ -24,6 +26,8 @@ simple pieces at a visit, and `SimpleGraph.Path.instFintype` supplies the
 finite set for minimization. The signed objective and the argument about
 its zero-cost returns are local to this file.
 -/
+
+@[expose] public section
 
 noncomputable section
 open SimpleGraph
@@ -292,14 +296,5 @@ theorem signedPotential [Fintype V] (gc : G.Connected)
   rw [signed, ite_eq_left hor] at hu
   rw [signed, ite_eq_right (not_lt.mpr hor.le), ← hs v w e] at hd
   exact ⟨by linarith [hpos v w e], by linarith, by linarith⟩
-
-#print axioms GNRS.Signed.reduce_cost
-#print axioms GNRS.Signed.closed_nonneg
-#print axioms GNRS.Signed.has_min
-#print axioms GNRS.Signed.remove_error
-#print axioms GNRS.Signed.signed_cost_lower
-#print axioms GNRS.Signed.positive_returns
-#print axioms GNRS.Signed.min_potential
-#print axioms GNRS.Signed.signedPotential
 
 end GNRS.Signed

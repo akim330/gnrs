@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripRooted
+module
+
+public import Proofs.Combinatorics.GNRSStripRooted
 
 /-!
 # A crooked pair has alternating ends
@@ -7,6 +9,8 @@ Each side of a chord must contain an endpoint of a different chord.
 At order two both endpoints so obtained belong to the remaining chord.
 We take the first of the four endpoints in linear order as the start.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -64,8 +68,4 @@ theorem two (inj : Function.Injective g) (h : Ear.Crooked G J g 2) :
   · exact ⟨_,_,_,_,u,v,w,crossed.shift⟩
   · exact ⟨_,_,_,_,u,v,w,crossed.shift.shift⟩
   exact ⟨_,_,_,_,u,v,w,crossed.shift.shift.shift⟩
-
-#print axioms Alternating
-#print axioms Alternating.shift
-#print axioms two
 end GNRS.Strip

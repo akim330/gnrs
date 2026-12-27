@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthJoint
+module
+
+public import Proofs.Combinatorics.GNRSDepthJoint
 
 /-!
 # Gluing two meshes and counting the change of genus
@@ -8,6 +10,8 @@ vertices and directed sides. For example, a disk attached along
 a union of r disjoint paths adds r minus one. The orientations of
 their traversals do not enter this calculation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,14 +97,6 @@ theorem band [Finite V] {r : ℕ} (disk : e = 1)
     (paths : (arrows P ∩ arrows Q).ncard + 2*r = 2*(S ∩ T).ncard)
     (eq : n+1 = d+r) : Mesh (S ∪ T) (glue P Q) n :=
   h.join M N (by omega)
-
-#print axioms left
-#print axioms right
-#print axioms cross
-#print axioms link
-#print axioms connected
-#print axioms join
-#print axioms band
 
 end Joint
 end GNRS.Depth

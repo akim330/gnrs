@@ -1,5 +1,7 @@
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Fin.Basic
+module
+
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Data.Fin.Basic
 
 /-!
 # Endpoints of crooked transactions on a cyclic rim
@@ -18,6 +20,8 @@ the deletion bound and also identifies the possible failures of single
 endpoint rerouting. All arguments below use just the circular order, so
 the hypotheses about disjoint routes can be checked separately.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -373,8 +377,6 @@ theorem Crooked.erase (h : Crooked M) (h5 : 5 ≤ M.card) :
     · exact out (.inl e)
     exact out (.inr (.inl e))
   exact out (.inr (.inr (coverT p hp x hx u v B ht)))
-
-#print axioms Crooked.erase
 end Deletion
 
 end GNRS.Bend

@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSTilesRing
-import Proofs.Combinatorics.GNRSDepthCapping
-import Proofs.Combinatorics.GNRSCylinderSphere
-import Proofs.Combinatorics.GNRSRealSuppression
-import Proofs.Combinatorics.GNRSColumnGeometryPlanar
+module
+
+public import Proofs.Combinatorics.GNRSTilesRing
+public import Proofs.Combinatorics.GNRSDepthCapping
+public import Proofs.Combinatorics.GNRSCylinderSphere
+public import Proofs.Combinatorics.GNRSRealSuppression
+public import Proofs.Combinatorics.GNRSColumnGeometryPlanar
 
 /-!
 # Planarity with all boundary poles retained
@@ -12,6 +14,8 @@ labels outside the support need no special positions. Subdivisions
 introduced by the gluing are omitted by taking only the edges
 between the specified original labels and the poles.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,9 +91,5 @@ theorem uncapped {R : Fin q → List V} (h : Trace.TwoExcluded (capped G R)) :
   constructor
   · exact fun m => h.1 (m.injective_map Sum.inl Sum.inl_injective (fun _ _ e => e))
   exact fun m => h.2 (m.injective_map Sum.inl Sum.inl_injective (fun _ _ e => e))
-
-#print axioms capped
-#print axioms planar_labels
-#print axioms uncapped
 
 end GNRS.Tiles

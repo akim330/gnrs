@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyApices
-import Proofs.Combinatorics.GNRSStructure
-import Proofs.Combinatorics.GNRSCliqueTree
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyApices
+public import Proofs.Combinatorics.GNRSStructure
+public import Proofs.Combinatorics.GNRSCliqueTree
 
 /-!
 # Uniform clique bounds for sums of nearly cellular pieces
@@ -10,6 +12,8 @@ The height and width estimates are unnecessary for these clique
 bounds. This gives the converse implication on classes needed to
 check the strength of the unweighted structure input.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -71,11 +75,5 @@ theorem Cellular.excludes {P : Pieces T k} (c : P.Cellular a g p w) :
   exact Minor.add_apices hZ h.excludes
 
 end Assembly.Pieces
-
-#print axioms Vortex.rank_pos
-#print axioms Vortex.Core.excludes
-#print axioms Vortex.Completed.excludes
-#print axioms Assembly.Pieces.Cellular
-#print axioms Assembly.Pieces.Cellular.excludes
 
 end GNRS

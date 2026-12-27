@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartRound
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRound
 
 /-!
 # Kept main cells on the entire column space
@@ -7,6 +9,8 @@ One sampled batch gives a finite set of fresh identifiers, each with
 a determined spatial model or height script. The support lies strictly
 between the two height boundaries, even when the input table has ties.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,15 +86,5 @@ lemma sign (σ : Bool) (x : R.Index × ℝ) :
 
 def valid (le : s ≤ r) : Valid D κ s false ((M.award hk a).new A) :=
   (M.round hk a).valid le
-
-#print axioms Valid.plain
-#print axioms round
-#print axioms agrees
-#print axioms award
-#print axioms allowed
-#print axioms inside
-#print axioms support
-#print axioms sign
-#print axioms valid
 end Region.MainBatch
 end GNRS.Column.Root.Contour

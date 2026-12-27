@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGluingSeam
+module
+
+public import Proofs.Combinatorics.GNRSGluingSeam
 
 /-!
 # The rim cut both by a strip and by an annulus
@@ -10,6 +12,8 @@ list the rim once with all these points. The formulas for the four gaps
 of the annulus follow. For a crosscap V is the lower side of the strip
 read backwards.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles
@@ -69,9 +73,4 @@ theorem half_rim (nd : R.Nodup) (rot : R ~r L) (order : R ~r two a U b A)
   have e := Arc.of_wrap (R := R) (p := t) (q := s) (I := a :: (U₀ ++ p :: D₁))
     (X := B₀ ++ q :: (U₂ ++ b :: A)) (J := S) (by simpa [two] using order)
   simpa using e
-
-#print axioms Arc.of_append
-#print axioms Arc.of_wrap
-#print axioms quarters
-#print axioms half_rim
 end GNRS.Tiles

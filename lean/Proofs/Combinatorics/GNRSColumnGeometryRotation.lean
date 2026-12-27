@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRadialLaw
+module
+
+public import Proofs.Combinatorics.GNRSRadialLaw
 
 /-!
 # A rotation criterion for the rooted contour
@@ -14,6 +16,8 @@ no topological assumptions. The factor of two in the intersection
 of alternating paths is intentional. In particular the argument does
 not divide by two or choose an orientation for each undirected edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -153,22 +157,5 @@ lemma first (f : V → V) (v w : V) :
   Spin.shift_first _ _ _
 
 end Rotation
-
-#print axioms Spin.sign_self
-#print axioms Spin.sign_lt
-#print axioms Spin.sign_gt
-#print axioms Spin.sign_swap
-#print axioms Spin.sub_left
-#print axioms Spin.sub_right
-#print axioms Spin.sum_pulse
-#print axioms Spin.pair_pulse
-#print axioms Spin.congr
-#print axioms Spin.bound
-#print axioms Spin.shift_same
-#print axioms Spin.shift_first
-#print axioms Spin.sign_shift
-#print axioms Spin.pair_shift
-#print axioms Rotation.shift
-#print axioms Rotation.first
 
 end GNRS.Column

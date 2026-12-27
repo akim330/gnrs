@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSMinorSize
-import Proofs.Combinatorics.GNRSRealSuppression
-import Mathlib.Data.Set.Card
+module
+
+public import Proofs.Combinatorics.GNRSMinorSize
+public import Proofs.Combinatorics.GNRSRealSuppression
+public import Mathlib.Data.Set.Card
 
 /-!
 # Clique models under deletion of exceptional vertices
@@ -10,6 +12,8 @@ assembly need the same two facts about retaining branches. Keep the
 proofs independent of all geometric and metric inputs. The original
 declaration names are preserved for the three applications.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -35,8 +39,6 @@ theorem remaining (hc : ∀ i, (G.induce (B i)).Connected)
     have nx : i.val ≠ j.val := fun e => ne (Subtype.ext e)
     exact Set.disjoint_left.mp (hd _ _ nx) x.property (eq.symm ▸ y.property)
   · exact fun _ _ _ _ e _ => e
-
-#print axioms remaining
 end Geodesic
 
 variable {V : Type*} [Fintype V] {G : SimpleGraph V} {r a : ℕ}
@@ -66,6 +68,4 @@ theorem Problem.Minor.add_apices {Z : Set V} (hZ : Z.ncard ≤ a)
   have sum := S.card_add_card_compl
   rw [Fintype.card_fin] at sum
   omega
-
-#print axioms Problem.Minor.add_apices
 end GNRS

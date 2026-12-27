@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSchedule
-import Proofs.Combinatorics.GNRSColumnTree
+module
+
+public import Proofs.Combinatorics.GNRSColumnSchedule
+public import Proofs.Combinatorics.GNRSColumnTree
 
 /-!
 # From local estimates to the planar radial law
@@ -14,6 +16,8 @@ witness these estimates.
 The construction of these random updates from the two excluded
 minors is proved in `GNRSColumnPlanarRadial`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,9 +105,6 @@ theorem trial (h : E.Estimates p b C ρ η) (hC : 0 ≤ C) (hr : 0 < ρ)
     unfold Batch.both
     exact single_le_sum (fun t _ => ((E.batch gap).output i a t).system.law.nonneg x y)
       (mem_univ s)
-
-#print axioms batch
-#print axioms trial
 end Experiment
 end Root.Links
 open Root.Links
@@ -154,9 +155,5 @@ theorem radialLaw_six_of_local (localData : LocalConstruction.{u}) :
 theorem planarRadial_of_local (localData : LocalConstruction.{u}) : PlanarRadial.{u} := by
   obtain ⟨β,positive,cap,laws⟩ := radialLaw_six_of_local localData
   exact ⟨β,6,positive,cap,by norm_num,laws⟩
-
-#print axioms LocalConstruction
-#print axioms radialLaw_six_of_local
-#print axioms planarRadial_of_local
 
 end GNRS.Column

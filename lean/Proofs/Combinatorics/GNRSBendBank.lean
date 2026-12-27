@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendES
-import Proofs.Combinatorics.GNRSGridRouteBand
+module
+
+public import Proofs.Combinatorics.GNRSBendES
+public import Proofs.Combinatorics.GNRSGridRouteBand
 
 /-!
 # Contracting intervals of an annulus
@@ -11,6 +13,8 @@ boundary may be a subdivided path, in which case its interior has first
 been absorbed into one endpoint cell. Each side of a nested pattern
 can be read in either order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open SimpleGraph Grid.Route
@@ -225,11 +229,6 @@ theorem strip_separate {g : Bool} (X : Bank o f q) (Y : Bank o g q)
   obtain ⟨m,hm,bm⟩ := right
   have xy := lt_of_le_of_lt al (lt_of_lt_of_le (sep l m hl hm) bm)
   exact Set.disjoint_left.mp (A.dis hr hs (.inl (fun e => xy.ne (congrArg (clock o) e)))) h k
-
-#print axioms strip_conn
-#print axioms strip_dis
-#print axioms strip_horiz
-#print axioms strip_separate
 
 end Annulus
 end GNRS.Bend

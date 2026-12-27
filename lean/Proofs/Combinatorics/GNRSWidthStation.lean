@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendData
-import Mathlib.Data.Int.Interval
+module
+
+public import Proofs.Combinatorics.GNRSExtendData
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Geometry of a recording station
@@ -10,6 +12,8 @@ The marker scales are dyadic. True points have scale zero. The metric
 `D` and the unperturbed levels `H` on the extended set are separate
 data since the levels on the pendant leaves need not be Lipschitz.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,10 +79,5 @@ theorem perturbed (hM : 0 ≤ M) (hL : 0 ≤ L) (tiny : L ≤ 1)
   · linarith only [abs_add_le (H p - H (π p)) (F p - F (π p)), hi, err, pos]
 
 end Station
-
-#print axioms Station
-#print axioms Station.pos
-#print axioms Station.nonneg
-#print axioms Station.perturbed
 
 end GNRS.Width

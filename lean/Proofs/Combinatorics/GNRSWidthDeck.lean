@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSWidthSetup
-import Proofs.Combinatorics.GNRSWidthUpward
-import Proofs.Combinatorics.GNRSWidthAvoidField
-import Proofs.Combinatorics.GNRSAssemblyList
+module
+
+public import Proofs.Combinatorics.GNRSWidthSetup
+public import Proofs.Combinatorics.GNRSWidthUpward
+public import Proofs.Combinatorics.GNRSWidthAvoidField
+public import Proofs.Combinatorics.GNRSAssemblyList
 
 /-!
 # The evolving list of fields and a common sweep cutoff
@@ -11,6 +13,8 @@ and all unperturbed levels. The list invariant from assembly
 then gives a common cutoff with room for the gap tests under
 every possible update history.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,18 +122,6 @@ theorem cert {x y : V} (hx : x ∈ B) (hy : y ∈ B)
     (rise : γ * dist x y ≤ H y - H x) : (x,y) ∈ (Z.stage B).cert := by
   refine ⟨hx, hy, Stage.initial_rising Z.sweep (fun i => Z.bounds.2.2 i x y) ?_⟩
   exact (mul_le_mul_of_nonneg_right C.small dist_nonneg).trans rise
-
-#print axioms Room
-#print axioms room
-#print axioms Deck
-#print axioms bounds
-#print axioms level_field
-#print axioms level_bound
-#print axioms scalar
-#print axioms sweep
-#print axioms agrees
-#print axioms stage
-#print axioms cert
 
 end Deck
 end GNRS.Width

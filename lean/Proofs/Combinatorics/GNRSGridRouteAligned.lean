@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridRouteBlocks
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteBlocks
 
 /-!
 # A grid minor from an aligned array
@@ -10,6 +12,8 @@ avoid the other selected rows. Thus a grid branch is a horizontal block
 together with just its own outgoing detour. This is the contraction
 argument of Lemma 8 in Diestel, Gorbunov, Jensen and Thomassen.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Grid.Route
@@ -163,14 +167,5 @@ theorem Aligned.model (A : Aligned G r d) (hn : 0 < n) (hr : n * n ≤ r)
     (hd : r ^ n * (n * n) ≤ d) : Nonempty (Model G n) := by
   obtain ⟨P⟩ := A.plan hn hr hd
   exact P.model
-
-#print axioms Aligned
-#print axioms Plan
-#print axioms Aligned.slot
-#print axioms Aligned.plan
-#print axioms Plan.locate
-#print axioms Plan.extend
-#print axioms Plan.model
-#print axioms Aligned.model
 
 end GNRS.Grid.Route

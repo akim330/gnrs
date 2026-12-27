@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSOpeningBridge
+module
+
+public import Proofs.Combinatorics.GNRSOpeningBridge
 
 /-!
 # The common society of the two rings
@@ -9,6 +11,8 @@ So the union with both rings is one graph on one vertex set, and either
 ring is protected in it. Every edge of the compressed cell is drawn on
 the new surface or belongs to this graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -198,10 +202,4 @@ theorem all_edges (u : a.Cuts D)
 
 end Rings
 end Crest
-
-#print axioms Crest.rem_out
-#print axioms Crest.rem_in
-#print axioms Crest.outActive
-#print axioms Crest.inActive
-#print axioms Crest.all_edges
 end GNRS.Tiles

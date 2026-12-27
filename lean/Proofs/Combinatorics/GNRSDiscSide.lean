@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscDivide
-import Proofs.Combinatorics.GNRSDiscAugment
+module
+
+public import Proofs.Combinatorics.GNRSDiscDivide
+public import Proofs.Combinatorics.GNRSDiscAugment
 
 /-!
 # Lifting crosses with at most two new ends
@@ -8,6 +10,8 @@ On one side of a splitting chord P, write D for the vertices outside
 the chord, O for the open old arc, and L for the original rim. Any
 two ends on the chord can be extended along disjoint pieces of it.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -91,12 +95,4 @@ lemma no_two (o : [x,y] <+ P) (arc : [z,t] <+ O) (sa : A ⊆ D) (sb : B ⊆ D)
       Set.disjoint_union_right.mpr ⟨h.off.symm.mono sa p.right,sep⟩⟩
 
 end Side
-
-#print axioms Side.off
-#print axioms Side.nd
-#print axioms Side.sub
-#print axioms Side.interior
-#print axioms Side.no_zero
-#print axioms Side.no_one
-#print axioms Side.no_two
 end GNRS.Disc

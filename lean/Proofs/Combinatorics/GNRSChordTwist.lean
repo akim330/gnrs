@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChordTwistFlip
-import Proofs.Combinatorics.GNRSChordOrdinary
-import Proofs.Combinatorics.GNRSChordRank
+module
+
+public import Proofs.Combinatorics.GNRSChordTwistFlip
+public import Proofs.Combinatorics.GNRSChordOrdinary
+public import Proofs.Combinatorics.GNRSChordRank
 
 /-!
 # From twisted leap families to an ordered leap
@@ -13,6 +15,8 @@ at every rung, so the separation distances and the major endpoint
 choices are preserved.
 -/
 
+@[expose] public section
+
 namespace GNRS.Chord
 open Bend
 
@@ -22,7 +26,7 @@ namespace Flip
 
 /-- Pull a two-element chord back to the original family. Injectivity
 of the map on finite subsets also handles any unselected chords. -/
-private lemma pull_chord {a b : Fin n}
+lemma pull_chord {a b : Fin n}
     (h : ({a,b} : Bend.Chord n) ∈ M.image fun p => p.image σ) :
     ({σ.symm a,σ.symm b} : Bend.Chord n) ∈ M := by
   obtain ⟨p,hp,eq⟩ := Finset.mem_image.mp h
@@ -94,13 +98,6 @@ def jumps (J : Jumps R k l) : Jumps (pull R F) k l where
   jump i := (J.jump i).trans_eq (distance R F _ _).symm
   separate i j ne := (J.separate i j ne).trans_eq (distance R F _ _).symm
 
-#print axioms pull_chord
-#print axioms pull
-#print axioms inside
-#print axioms distance
-#print axioms free
-#print axioms jumps
-
 end Flip
 
 /-- Convert a twisted leap on two specified subfamilies to the
@@ -112,6 +109,4 @@ theorem of_twisted (hp : P ⊆ M) (hq : Q ⊆ M) (leap : Bend.TwistedLeap P Q k 
     (Finset.image_subset_image hp) (Finset.image_subset_image hq) ordinary (Flip.banks flip banks)
   have F : BankFlip o R.cut σ := cut.symm ▸ flip
   exact ⟨o,w,Flip.pull R F,⟨Flip.jumps R F J⟩⟩
-
-#print axioms of_twisted
 end GNRS.Chord

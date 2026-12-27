@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundCircuit
+module
+
+public import Proofs.Combinatorics.GNRSRoundCircuit
 
 /-!
 # Integer labels on both sides of a polygon
@@ -10,6 +12,8 @@ Normalize the primitive to vanish on the polygon. It is now
 constant on every component off the polygon, with exactly the
 sign prescribed by every attachment.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,10 +93,5 @@ lemma indexable (D : Rotation G) : Nonempty (Indexing D L) := by
 def labeling (C : Circuit G L) (D : Rotation G) : Indexing D L := (C.indexable D).some
 
 
-#print axioms comparison
-#print axioms indexable
-#print axioms labeling
-
 end Circuit
-#print axioms Indexing
 end GNRS.Round

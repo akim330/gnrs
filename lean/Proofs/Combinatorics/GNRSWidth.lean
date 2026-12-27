@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWidthSeparator
-import Proofs.Combinatorics.GNRSWidthAvoidProgram
-import Proofs.Combinatorics.GNRSWidthAvoidUniform
+module
+
+public import Proofs.Combinatorics.GNRSWidthSeparator
+public import Proofs.Combinatorics.GNRSWidthAvoidProgram
+public import Proofs.Combinatorics.GNRSWidthAvoidUniform
 
 /-!
 # The uniform bounded treewidth theorem
@@ -10,6 +12,8 @@ two reservation budgets suffices because the schedules use two
 different laws. Choose the common list size and amplitude before
 seeing the graph, its metric, the decomposition and its height.
 -/
+
+@[expose] public section
 
 namespace GNRS.Width
 open Assembly
@@ -26,8 +30,6 @@ theorem engines : Engines.{u} := by
   intro V _ G n D l h P _
   exact ⟨P.pair_engine C (le_max_left _ _),P.separator_engine C (le_max_right _ _)⟩
 
-#print axioms engines
-
 end GNRS.Width
 
 namespace GNRS.Extend
@@ -38,7 +40,5 @@ universe u
 every positive weighting and every prescribed contraction on
 every connected graph with bags of bounded cardinality. -/
 theorem widthTheorem : WidthTheorem.{u} := Width.Engines.width Width.engines
-
-#print axioms widthTheorem
 
 end GNRS.Extend

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundIncidence
-import Proofs.Combinatorics.GNRSDiscGlue
+module
+
+public import Proofs.Combinatorics.GNRSRoundIncidence
+public import Proofs.Combinatorics.GNRSDiscGlue
 
 /-!
 # Counting the directed edges on either side of a circuit
@@ -10,6 +12,8 @@ elsewhere. The integral formula below gives twice this count.
 It can be added across a cut even when there are extra chords
 between vertices of the cutting path.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -122,23 +126,6 @@ theorem arrow_iff : Arrow C.graph C.face L x y ↔
   have g := C.of_count s e h
   exact ⟨C.interior s g,C.interior t g.symm,.inl g,
     fun j => by have := C.backward j; omega⟩
-
-#print axioms face
-#print axioms graph
-#print axioms count
-#print axioms rim
-#print axioms boundary
-#print axioms forward
-#print axioms backward
-#print axioms level
-#print axioms regular
-#print axioms interior
-#print axioms off_edge
-#print axioms not_border
-#print axioms dichotomy
-#print axioms both
-#print axioms of_count
-#print axioms arrow_iff
 
 end Sheet
 end GNRS.Round

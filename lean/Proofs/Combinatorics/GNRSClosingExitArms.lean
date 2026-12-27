@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSClosingExitNear
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitNear
 
 /-!
 # From the parent's gates to the exits
@@ -9,6 +11,8 @@ until just before the connecting set J of the two near sides. The last
 vertex is the exit. It may be a dropped vertex. The gate itself is never
 an exit, because the search starts one step after it.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -203,11 +207,4 @@ theorem branch (ed : e ≤ d) (hr : 1 ≤ r) (room : ∀ j, r < v.deep j) (j : F
   exact Set.disjoint_left.mp (a.U.column_rim ed s) m (a.U.stop_rim (by omega) ed b)
 
 end Fans
-
-#print axioms approach
-#print axioms linkage_sets
-#print axioms Rooms.land_apart
-#print axioms Rooms.land_rungs
-#print axioms Fans.column_far
-#print axioms Fans.branch
 end GNRS.Tiles

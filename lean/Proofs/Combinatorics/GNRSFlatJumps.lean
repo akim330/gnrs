@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatSkip
+module
+
+public import Proofs.Combinatorics.GNRSFlatSkip
 
 /-!
 # Coordinates of disjoint jumps
@@ -7,6 +9,8 @@ Keep the mesh coordinates of the two ends of every jump. The first
 columns are well separated. The second columns and rows may repeat,
 including arbitrarily many ends in one mesh cell.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -109,9 +113,6 @@ def direct (F : Frame w h p) (i : α)
     subst z
     have := M.unique cw rh uw vh mem (J.finish i)
     split <;> omega
-
-#print axioms Aligned.jumps
-#print axioms direct
 
 end Jumps
 end GNRS.Flat.Mesh

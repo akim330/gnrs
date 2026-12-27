@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscFaces
+module
+
+public import Proofs.Combinatorics.GNRSDiscFaces
 
 /-!
 # Which edges are shared along the split
@@ -7,6 +9,8 @@ An edge having both ends on the splitting path is a step of the path.
 An old boundary step on either open arc has at least one vertex in
 the corresponding bank, even when the arc has just one vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -93,16 +97,4 @@ lemma old_left (s : Step (a :: (W ++ [c])) x y) :
   (s.middle h.first).imp (fun k => h.left_sub k) (fun k => h.left_sub k)
 
 end Slice
-
-#print axioms Chord.forward
-#print axioms Chord.edge
-#print axioms Line.incident
-#print axioms Step.middle
-#print axioms Slice.ne
-#print axioms Slice.long
-#print axioms Slice.old_long
-#print axioms Slice.next
-#print axioms Slice.next_old
-#print axioms Slice.old_right
-#print axioms Slice.old_left
 end GNRS.Disc

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSeed
+module
+
+public import Proofs.Combinatorics.GNRSEarSeed
 
 /-!
 # One cross-free end suffices
@@ -7,6 +9,8 @@ At a specified end of the planar ladder, use the innermost two
 paths to select a nonempty arc, 2k+2 paths for rerouting, and k+2
 paths to protect the disk. Together these give a safe peel.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -36,7 +40,4 @@ theorem Sector.step [Finite V] (h : Sector G S L (B ++ A) O D)
     fun _ v => ⟨bars (sr v),Set.disjoint_left.mp sep v⟩
   exact f.step (c.seed f old (sub.trans outside) (fun i => (near i).trans outside))
     hk (by rw [Fintype.card_fin])
-
-#print axioms width
-#print axioms Sector.step
 end GNRS.Ear

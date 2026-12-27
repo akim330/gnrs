@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartRun
-import Proofs.Combinatorics.GNRSColumnSeparationClip
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartRun
+public import Proofs.Combinatorics.GNRSColumnSeparationClip
 
 /-!
 # Local displacement and eligibility at one scale
@@ -12,6 +14,8 @@ number of proposals. The main cells in `GNRSColumnSeparationActive`
 and the secondary groups in `GNRSColumnGeometryGroups` supply the
 proposals used in the final construction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -200,15 +204,5 @@ theorem Update.ofLocal (hs : 0 < s) (tri : ∀ x y z, d x z ≤ d x y + d y z)
   slope := paths
   record ω v := (records v).exact ω
   boundary v := (moves v).boundary hs tri
-
-#print axioms trapezoid_bounds
-#print axioms trapezoid_support
-#print axioms abs_withSign
-#print axioms ordered_bound
-#print axioms clip_bound
-#print axioms LocalMove.amplitude
-#print axioms LocalMove.boundary
-#print axioms Recording.exact
-#print axioms Update.ofLocal
 
 end GNRS.Column

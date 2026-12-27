@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChopModel
+module
+
+public import Proofs.Combinatorics.GNRSChopModel
 
 /-!
 # Diameter after chopping
@@ -7,6 +9,8 @@ A path with short edges crossing a wide interval of ambient distances
 from a point supplies as many separated marks as needed in the clique
 argument. No lower bound on edge lengths enters the diameter estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -71,10 +75,5 @@ theorem Steps.diameter (p : Steps G r n U W) (short : Short G r) (hr : 0 < r)
   have acc : Access G U U r := fun _ hv => ⟨_, hv, 0, hr.le, .stay hv⟩
   obtain ⟨M⟩ := p.make_model short hr wide acc m hm apart
   exact ex M.minor
-
-#print axioms Trip.mark
-#print axioms factor_ge
-#print axioms marks
-#print axioms Steps.diameter
 
 end GNRS.Chop

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscSeam
+module
+
+public import Proofs.Combinatorics.GNRSDiscSeam
 
 /-!
 # Matching directed edges along an induced path
@@ -8,6 +10,8 @@ Every new rim step is an original graph edge. The two sides use
 opposite directions of the splitting path, and therefore their
 interior darts are disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -106,15 +110,4 @@ lemma which (sx : x ∈ S) (sy : y ∈ S) (e : G.Adj x y) :
   · exact .inr ⟨.inr hx,closed hx (by rwa [h.all]) e⟩
 
 end Slice
-
-#print axioms Arrow.rotate
-#print axioms Frame.arrow
-#print axioms region_reverse
-#print axioms Slice.arc_rotation
-#print axioms Slice.inter
-#print axioms Slice.region_union
-#print axioms Slice.outside_left
-#print axioms Slice.lift
-#print axioms Slice.distinct
-#print axioms Slice.which
 end GNRS.Disc

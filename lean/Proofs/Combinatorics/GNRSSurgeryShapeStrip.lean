@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSSurgeryTarget
-import Proofs.Combinatorics.GNRSTilesStrip
-import Proofs.Combinatorics.GNRSStripFinal
-import Proofs.Combinatorics.GNRSStripGaps
-import Proofs.Combinatorics.GNRSChannelRingReserve
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryTarget
+public import Proofs.Combinatorics.GNRSTilesStrip
+public import Proofs.Combinatorics.GNRSStripFinal
+public import Proofs.Combinatorics.GNRSStripGaps
+public import Proofs.Combinatorics.GNRSChannelRingReserve
 
 /-!
 # The first strip of a surgery
@@ -20,6 +22,8 @@ strip must contain a cross.
 
 This file contains definitions only.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

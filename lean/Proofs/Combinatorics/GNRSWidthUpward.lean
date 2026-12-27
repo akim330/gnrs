@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthStage
+module
+
+public import Proofs.Combinatorics.GNRSWidthStage
 
 /-!
 # The upward operations for prepared descendants
@@ -8,6 +10,8 @@ traces, so it applies before choosing either random assignment.
 Similarly the lift condition involves only the two prescribed
 lists, independently of all prior refreshes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,14 +119,6 @@ def lift (h : S.CanLift s A) : Stage I V m where
   rising := by
     intro x y hp i j
     exact replace_rising (h.compare_all j) (fun k => S.rising x y hp k j) i
-
-#print axioms Meets
-#print axioms Meets.ready
-#print axioms append
-#print axioms CanLift
-#print axioms CanLift.compare_all
-#print axioms CanLift.trace
-#print axioms lift
 
 end Stage
 end GNRS.Width

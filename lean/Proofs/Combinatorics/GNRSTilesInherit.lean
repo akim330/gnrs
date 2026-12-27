@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesProtected
+module
+
+public import Proofs.Combinatorics.GNRSTilesProtected
 
 /-!
 # Inheritance of unselected bars
@@ -7,6 +9,8 @@ A cut keeps a contiguous run of the old bars in either child.
 Only membership of their pin positions has to be checked anew.
 Order follows by restricting a sublist of a simple list.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -56,10 +60,6 @@ theorem restrict {e : Corners V} (lo : l ≤ i) (hi : j ≤ r)
   intro x y ix xy yj
   exact Ear.pair_restrict R.lower_nd bot (low _ (ix.trans xy) yj) (low _ ix (xy.trans yj))
     (R.desc _ _ (lo.trans_lt ix) xy (yj.trans_le hi))
-
-#print axioms upper_nd
-#print axioms lower_nd
-#print axioms restrict
 
 end Ladder
 end GNRS.Tiles

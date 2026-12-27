@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Radial paths and active components on the original graph
@@ -16,6 +18,8 @@ walk at any given vertex. The weighted distance and the existence
 of minimizers are from `GNRSProblem`. No planarity assumption is
 needed for the arguments here.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -85,10 +89,5 @@ theorem component_from_root (gc : G.Connected) (hl : Lengths G l) (o : V)
   · intro z _
     exact steep o z (by rw [hl.dist_zero gc]; linarith only [hl.dist_nonneg gc o z])
   · simp [hl.dist_zero gc]
-
-#print axioms component_along
-#print axioms slack_on_shortest
-#print axioms component_of_small_slack
-#print axioms component_from_root
 
 end GNRS.Column

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStructureLinked
-import Proofs.Combinatorics.GNRSStructure
+module
+
+public import Proofs.Combinatorics.GNRSStructureLinked
+public import Proofs.Combinatorics.GNRSStructure
 
 /-!
 # Preserving the cellular hypothesis when enlarging a center
@@ -10,6 +12,8 @@ vertices and completing all edges incident to them only increases
 the allowed number of exceptional vertices. This permits adding the
 incoming clique after finding the actual cellular portion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -89,14 +93,6 @@ lemma Admissible.piece [Finite V] (h : Admissible a g p w B H) :
   let f : ↥(Yᶜ) → ↥(B \ Z) := fun x => ⟨x.val,x.val.property,x.property⟩
   exact ok.subgraph f (fun _ _ e => Subtype.ext (Subtype.ext (congrArg (fun u : ↥(B \ Z) => u.val) e)))
     (fun _ _ e => e)
-
-#print axioms Vortex.Completed.subgraph
-#print axioms Admissible
-#print axioms trivial_bag
-#print axioms fill
-#print axioms fill_clique
-#print axioms Admissible.add
-#print axioms Admissible.piece
 
 end Structure
 end GNRS

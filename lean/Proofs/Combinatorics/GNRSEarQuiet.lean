@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarTransfer
+module
+
+public import Proofs.Combinatorics.GNRSEarTransfer
 
 /-!
 # An interval protected by a planar region
@@ -10,6 +12,8 @@ open interval. Thus a crooked transaction has no path inside it
 between two points of the initial interval. A minimal such path would
 be peripheral.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -100,11 +104,4 @@ theorem Quiet.avoid [Finite V] [Fintype I] (q : Quiet G S f t Z)
   obtain ⟨x,rfl⟩ := rim hx
   obtain ⟨l,u⟩ := inside x hx
   exact q.no_marks r c (sub i) (b i) (region i) bound left right unused x l u (r.mark.mpr h)
-
-#print axioms Quiet
-#print axioms Enclosed
-#print axioms enclosed
-#print axioms Quiet.no_path
-#print axioms Quiet.no_marks
-#print axioms Quiet.avoid
 end GNRS.Ear

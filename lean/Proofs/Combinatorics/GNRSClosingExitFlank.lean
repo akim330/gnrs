@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSClosingExitArms
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitArms
 
 /-!
 # The two flanks and the crossover
@@ -11,6 +13,8 @@ stays in Q.
 
 Any two exits on opposite sides are joined by J and two edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -122,6 +126,4 @@ theorem side (ed : e ≤ d) (hr : 1 ≤ r) (room : ∀ j, r < v.deep j) (j : Fin
   exact private_apart a.U (by omega) ed fun eq => distinct ne ((v.place j).injective eq)
 
 end Fans
-
-#print axioms Fans.side
 end GNRS.Tiles

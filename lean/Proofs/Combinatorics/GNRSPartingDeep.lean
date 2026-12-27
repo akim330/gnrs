@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSPartingInside
+module
+
+public import Proofs.Combinatorics.GNRSPartingInside
 
 /-!
 # Cutting one row farther out
@@ -10,6 +12,8 @@ of the first cut, whatever the two rotations are. A path which ends on
 row r can be continued to row r+1 and stopped where it first meets the
 new core.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,11 +90,5 @@ theorem first_rim (live : Disjoint C Z) (sub : C ⊆ T) {y u : V}
   have dead : x ∉ Z := Set.disjoint_left.mp live (sa hx)
   have edge := a.casing.full core.1 (h.near core).2 dead ⟨e.symm,sub (sa hw),sub (sa hx)⟩
   exact no ⟨x,prev.finish.2 (h.core_step core off edge),prev⟩
-
-#print axioms core_free
-#print axioms core_mono
-#print axioms ring_via
-#print axioms one_row
-#print axioms first_rim
 end Active
 end GNRS.Tiles

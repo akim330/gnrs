@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexData
+module
+
+public import Proofs.Combinatorics.GNRSVortexData
 
 /-!
 # Joining the connected fibers of distinct base components
@@ -9,6 +11,8 @@ pass to names in the full terminal set. Each fiber then lifts with
 the very same vertices and edges. This supplies the base minor and
 the adjacency inclusion for the metric argument of `lem:sphere`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -90,13 +94,5 @@ lemma Base.adj (D : Base G Z F) (q : Labels F Z) (C : F.ConnectedComponent)
   obtain ⟨hne, u, v, hu, hv, he⟩ := e
   exact ⟨(name_injective C Z).ne hne, u.val, v.val, (label_at q C u).trans (congrArg name hu),
     (label_at q C v).trans (congrArg name hv), D.sub he⟩
-
-#print axioms patch_at
-#print axioms label_at
-#print axioms OnComponents.fixes
-#print axioms OnComponents.path
-#print axioms OnComponents.labeled
-#print axioms OnComponents.minor
-#print axioms Base.adj
 
 end GNRS.Vortex

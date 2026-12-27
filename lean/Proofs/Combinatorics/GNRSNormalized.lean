@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFullRefinement
-import Proofs.Combinatorics.GNRSTightReduction
+module
+
+public import Proofs.Combinatorics.GNRSFullRefinement
+public import Proofs.Combinatorics.GNRSTightReduction
 
 /-!
 # The uniform lower factor for normalized tight graphs
@@ -10,6 +12,8 @@ distinct vertices at once. This file constructs all the inputs of
 radial walk criterion `SuffixInput`. The resulting factor depends only
 on the excluded clique order and the two constants in that criterion.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,12 +111,6 @@ theorem normalized (hk : 4 ≤ k) (hc : 0 < c) :
   · subst z
     simp
   · exact hl (v,z) (mem_filter.mpr ⟨mem_univ _,hz⟩)
-
-#print axioms levels_for
-#print axioms Stage.pick
-#print axioms lower_pos
-#print axioms law_on
-#print axioms normalized
 
 end Parameters
 end GNRS.Changing

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartSecondaryBatch
-import Proofs.Combinatorics.GNRSColumnChartStops
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryBatch
+public import Proofs.Combinatorics.GNRSColumnChartStops
 
 /-!
 # Legality of simultaneous secondary clipping
@@ -9,6 +11,8 @@ chart. In an ordinary chart the ordered support protects places where
 the old field drops too much. Both branches are read along the same
 old path. The height shield handles endpoints of the new band.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,7 +91,4 @@ include hr tiny in
 theorem edit [Fintype B] : Plane.Edit D.links.metric Prod.snd r F
     ((M.award hk a).new A) ((M.award hk a).signal F κ) :=
   (M.tests hk a hr tiny).edit hk tiny hr
-
-#print axioms tests
-#print axioms edit
 end GNRS.Column.Root.Contour.Region.SecondaryBatch

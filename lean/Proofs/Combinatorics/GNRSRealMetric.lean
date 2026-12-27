@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRealPoints
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Proofs.Combinatorics.GNRSRealPoints
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
 # Shortest routes in the geometric graph
@@ -17,6 +19,8 @@ bounds the change of this function. Each formula is also attained by a
 finite route. This proves all the metric laws, including separation at
 arbitrary interior points, before integrating anything along the edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -229,25 +233,5 @@ lemma edge_dist (e : G.Adj v w) (up : T.h v < T.h w) {s t : ℝ}
   apply le_antisymm (T.distance_le (.step e up hs ht))
   have h := (T.distance_route (T.edge e up s) (T.edge e up t)).height_le
   rwa [T.edge_height e up hs, T.edge_height e up ht, add_sub_add_left_eq_sub] at h
-
-#print axioms coordinate_some
-#print axioms attained
-#print axioms vd_le
-#print axioms vd_route
-#print axioms vd_self
-#print axioms vd_edge
-#print axioms vd_next
-#print axioms toVertex_next
-#print axioms toVertex_route
-#print axioms onEdge_left
-#print axioms onEdge_right
-#print axioms onEdge_lip
-#print axioms distance_self
-#print axioms distance_edge
-#print axioms distance_route
-#print axioms distance_change
-#print axioms distance_le
-#print axioms metric
-#print axioms edge_dist
 
 end GNRS.Trace.Tight

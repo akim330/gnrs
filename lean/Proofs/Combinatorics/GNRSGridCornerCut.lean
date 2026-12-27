@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridTarget
+module
+
+public import Proofs.Combinatorics.GNRSGridTarget
 
 /-!
 # The cut witnessed by an essential edge
@@ -9,6 +11,8 @@ between their open sides in the original graph. Each unmarked endpoint
 has another neighbor on its own open side, or it could be moved across
 the cut without changing any relevant count.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid.Corner
 open SimpleGraph
@@ -111,12 +115,5 @@ lemma Cut.neighbor [Fintype V] (c : Cut G X L R x y) (linked : WellLinked G X)
   · have sub : X ∩ R ⊆ X ∩ insert x R := fun z hz ↦
       ⟨hz.1, Set.mem_insert_of_mem _ hz.2⟩
     exact (not_le.mpr c.largeRight) ((Set.ncard_le_ncard sub).trans h)
-
-#print axioms Cut
-#print axioms Cut.flip
-#print axioms cut_of_delete
-#print axioms move_inter
-#print axioms move
-#print axioms Cut.neighbor
 
 end GNRS.Grid.Corner

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderBypass
+module
+
+public import Proofs.Combinatorics.GNRSCylinderBypass
 
 /-!
 # Jordan separation forces genuine nesting in a cylindrical grid
@@ -9,6 +11,8 @@ and 3 through the next. These two paths are disjoint, including
 their portions inside the middle row. Propagate the resulting
 opposite signs to every earlier and every later row by adjacency.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,11 +97,6 @@ theorem nested (I : Indexing D₀ W.rim) (hr : 0 < r) (hd : r+1 < d) :
   | succ t lt ih =>
     exact w.next_side (by omega) td (by omega) (by omega) (.inl rfl) (ih (by omega))
 
-
-#print axioms sign
-#print axioms different
-#print axioms next_side
-#print axioms nested
 
 end Traces
 end Drum

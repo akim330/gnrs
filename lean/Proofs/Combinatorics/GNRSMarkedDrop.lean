@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSMarkedLaw
-import Proofs.Combinatorics.GNRSMarkingDrop
+module
+
+public import Proofs.Combinatorics.GNRSMarkedLaw
+public import Proofs.Combinatorics.GNRSMarkingDrop
 
 /-!
 # Directed and symmetric bounds for marked bits
@@ -10,6 +12,8 @@ independent of the conclusion `eq:hits` about disagreements. Each
 ordered drop is a sum of two exclusive masses, according to the reference
 bit. In the negative experiment the order of these two columns reverses.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -148,18 +152,6 @@ theorem hit {T : Set V} (hR : 0 < R) (radius : ∀ x ∈ T, L.cost x p ≤ 2 * R
   intro x hx y hy
   obtain ⟨h₁, h₂⟩ := marked_two L R p hR (radius x hx) (radius y hy)
   exact ⟨h₁, h₂, (marked_drop L R p hR (radius x hx) (radius y hy)).2⟩
-
-#print axioms Law.drop_add
-#print axioms Law.drop_flip
-#print axioms Law.drop_scale
-#print axioms Law.drop_plus
-#print axioms event_two
-#print axioms split_drop
-#print axioms sample_drop
-#print axioms marked_drop
-#print axioms marked_two
-#print axioms marked_preserve
-#print axioms hit
 
 end Marking
 end GNRS

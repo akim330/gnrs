@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSLiftTail
-import Proofs.Combinatorics.GNRSSurgeryState
-import Proofs.Combinatorics.GNRSChannelRingReserve
-import Proofs.Combinatorics.GNRSChannelAnnulusAssign
+module
+
+public import Proofs.Combinatorics.GNRSLiftTail
+public import Proofs.Combinatorics.GNRSSurgeryState
+public import Proofs.Combinatorics.GNRSChannelRingReserve
+public import Proofs.Combinatorics.GNRSChannelAnnulusAssign
 
 /-!
 # Moving a whole transaction to a later row
@@ -14,6 +16,8 @@ transaction when a strip is taken from only some of its paths.
 The second part orders the paths. A large crooked transaction contains a
 long monotone row of either type, with unused columns in both gaps.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,9 +83,5 @@ theorem _root_.GNRS.Bend.Crooked.long_row {N : Family n} (h : Crooked N)
   rcases cuts.es h.toMatching (by omega) (by omega) large with ⟨A,up,_⟩ | ⟨A,down,_⟩
   · exact ⟨false,o,A.reserve le_rfl,A.reserve_up le_rfl up,A.reserve_room le_rfl⟩
   exact ⟨true,o,A.reserve le_rfl,A.reserve_down le_rfl down,A.reserve_room le_rfl⟩
-
-#print axioms Active.arm_core
-#print axioms Active.later
-#print axioms GNRS.Bend.Crooked.long_row
 
 end GNRS.Tiles

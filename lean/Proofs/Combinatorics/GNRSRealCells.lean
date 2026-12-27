@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEdgeWalks
+module
+
+public import Proofs.Combinatorics.GNRSEdgeWalks
 
 /-!
 # Closed edges and connectivity of the visited vertices
@@ -14,6 +16,8 @@ to whether a member meets the reachable vertices, then apply Mathlib's
 geometric-to-graph connectivity step used for the exterior in §8 and
 for converting a time witness in §2 of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -158,16 +162,5 @@ theorem induced_reachable [Finite V] (hg : Geodesic N.Piece) {C : Set X}
   obtain ⟨v, rfl⟩ := N.cell_meet hA hB (fun e => hmiss (e ▸ hhit)) h₁ h₂
   obtain ⟨w, hw, hr⟩ := hhit
   exact hmiss ⟨⟨v, hu v hx⟩, h₂, hr.trans (N.cell_reachable hA hw h₁)⟩
-
-#print axioms cells_finite
-#print axioms cell_closed
-#print axioms step_covered
-#print axioms trace_covered
-#print axioms cells_cover
-#print axioms cell_interior
-#print axioms cell_meet
-#print axioms cell_endpoints
-#print axioms cell_reachable
-#print axioms induced_reachable
 
 end GNRS.Trace.Network

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDrawCells
-import Proofs.Combinatorics.GNRSCellWeight
+module
+
+public import Proofs.Combinatorics.GNRSDrawCells
+public import Proofs.Combinatorics.GNRSCellWeight
 
 /-!
 # Independent signs of capped distances
@@ -12,6 +14,8 @@ use the capped interior distance for its amplitude. A pair leaving a
 piece retains at least the full interior weight at its first vertex in
 expected absolute difference, even after adding an arbitrary offset.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -101,10 +105,5 @@ theorem signs (P : Family V ι) :
     apply hQ.gain j (mem_univ _)
     have h := signed_gain (g j) v z
     simpa only [g, ite_eq_left hv, ite_eq_right hz, sub_zero, abs_of_nonneg (P.nonneg v)] using h
-
-#print axioms signed
-#print axioms signed_mean
-#print axioms signed_gain
-#print axioms signs
 
 end GNRS.Draw

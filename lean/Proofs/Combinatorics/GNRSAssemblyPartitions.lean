@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyPadded
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyPadded
 
 /-!
 # One choice of padded partitions at finitely many scales
@@ -8,6 +10,8 @@ partitions before any cell bits or launch coefficients. Only finitely
 many dyadic scales occur for a given host. The event of padding a
 whole ball lifts to this product with exactly its original mass.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -42,6 +46,4 @@ theorem partitions {V : Type*} [Fintype V] {d : V → V → ℝ} {α π η : ℝ
   · intro i hi y near
     simp only [label,dite_eq_left hz]
     exact ball _ (mem_filter.mp hi).2 _ near
-
-#print axioms partitions
 end GNRS.Assembly.Schedule

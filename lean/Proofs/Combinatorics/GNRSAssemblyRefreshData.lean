@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyAuxiliary
-import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyAuxiliary
+public import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
 
 /-!
 # Specification of the prepared separator law
@@ -10,6 +12,8 @@ to index their incoming stations. The root table already includes its
 singleton update. A terminal singleton only tests its own vertex, so
 the last original bag supplies that bit.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -43,7 +47,4 @@ def Carries (T : Decomposition G n) (M : ℝ) (h : V → ℝ)
     let f := plus h (F ((T.chain i).node t)) p
     ∃ b ∈ insert (-M) (insert M (((T.input ((T.chain i).node t)).toFinite.toFinset).image f)),
       |f z - b| ≤ 2 * m * L.cost y z
-
-#print axioms Prepared
-#print axioms Carries
 end GNRS.Assembly.Slots

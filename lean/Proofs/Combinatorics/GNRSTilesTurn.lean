@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesJoin
+module
+
+public import Proofs.Combinatorics.GNRSTilesJoin
 
 /-!
 # Reading a tile from another side
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSTilesJoin
 The graph and support stay unchanged. Only the starting corner
 and the reading direction of the circumference move.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -43,12 +47,6 @@ theorem reflect (s : Row G S a U b W c O r L) :
 from e to f and an old arc read backwards from b to a. -/
 theorem turn_sector (s : Row G S e W f I.reverse b U.reverse a J.reverse) :
     Row G S a U b I f W.reverse e J := by simpa using s.turn
-
-#print axioms quarter
-#print axioms back
-#print axioms turn
-#print axioms reflect
-#print axioms turn_sector
 
 end Row
 end GNRS.Tiles

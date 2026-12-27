@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidNames
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidNames
 
 /-!
 # Following two columns to their joint launch
@@ -8,6 +10,8 @@ refresh. During reverse assembly both columns pass unchanged to each
 parent throughout the active run. At its first input use the local
 two-column comparison. A temporary comparison takes no parent steps.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -74,9 +78,5 @@ theorem follow {B : Fin (n+1) → Set X}
     have keep := ((rule i).old e live fresh).trans ((glue i ne).holds e)
     rw [eq] at test ⊢
     exact ih _ (T.earlier i ne) prev (keep.fixed hx) (keep.fixed hy) test
-
-#print axioms Action
-#print axioms act
-#print axioms follow
 
 end GNRS.Width.Avoid

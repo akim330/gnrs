@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparation
-import Mathlib.Data.Finset.Lattice.Fold
-import Mathlib.Data.Fintype.Prod
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparation
+public import Mathlib.Data.Finset.Lattice.Fold
+public import Mathlib.Data.Fintype.Prod
 
 /-!
 # Finite schedules for the planar column construction
@@ -11,6 +13,8 @@ ends so all schedules have the same length. Adding scales is harmless
 because the estimates of `lower` are uniform in that length. We recover
 its geometric bounds from one-step estimates in the actual scale units.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation
@@ -130,14 +134,5 @@ theorem trial_of_scales {Ω : Type*} [Fintype Ω] {w c : Ω → ℝ}
     intro k hk
     rw [mul_assoc (3 * M), ← radius_sub base i j (k + 1) hk]
     exact damage k hk
-
-#print axioms radius_pos
-#print axioms radius_add
-#print axioms radius_sub
-#print axioms exponent_spec
-#print axioms schedules
-#print axioms mesh
-#print axioms small_ball
-#print axioms trial_of_scales
 
 end GNRS.Column.Separation

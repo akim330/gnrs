@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWidthIndependent
-import Proofs.Combinatorics.GNRSWidthAvoidMoving
-import Proofs.Combinatorics.GNRSWidthRounding
+module
+
+public import Proofs.Combinatorics.GNRSWidthIndependent
+public import Proofs.Combinatorics.GNRSWidthAvoidMoving
+public import Proofs.Combinatorics.GNRSWidthRounding
 
 /-!
 # Event estimates and conversion to threshold gaps
@@ -10,6 +12,8 @@ partition first, then fresh coefficients. A probability conditional on a
 good partition can be used without normalizing or dividing by a random
 mass. Near and far tests share the same partition event.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,15 +97,6 @@ theorem chance_refresh {I : Type} [Fintype I] (Q : I → Trial α)
   rw [chance, refresh Q i]
   exact (independent Q).le cond
 
-#print axioms chance_nonneg
-#print axioms chance_mono
-#print axioms chance_one
-#print axioms chance_both
-#print axioms chance_map
-#print axioms chance_bind
-#print axioms chance_cond
-#print axioms chance_refresh
-
 end Trial
 
 variable {X : Type*} {D : X → X → ℝ} {B : Set X} {g : X → ℝ}
@@ -140,9 +135,5 @@ theorem Clears.gap (h : Clears f B (f y) (f x) s) (sw : L.Sweep r f)
     · exact h.2 z hz
   simpa only [sw.oneMass, sub_self, abs_zero, sub_zero] using
     (both.target sw room).gap x
-
-#print axioms Free.bound
-#print axioms Clear.target
-#print axioms Clears.gap
 
 end GNRS.Width

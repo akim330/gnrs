@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripGates
-import Proofs.Combinatorics.GNRSStripBand
+module
+
+public import Proofs.Combinatorics.GNRSStripGates
+public import Proofs.Combinatorics.GNRSStripBand
 
 /-!
 # Realizing the two-bank collar
@@ -9,6 +11,8 @@ horizontal layers. Use the inside end of the first edge on each
 spoke as the unique inward neighbor at its designated gate. No
 other gate edge is needed by the separator argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,9 +105,4 @@ theorem make_collar [Finite V] (t : Ports (A ++ B) g) (nd : (A ++ B).Nodup)
   refine cover ⟨dx,?_⟩
   rw [nodes_append]
   exact fun h => h.elim (Set.disjoint_left.mp l hx) (Set.disjoint_left.mp r hx)
-
-#print axioms Rungs
-#print axioms Rungs.merge
-#print axioms Rungs.layers
-#print axioms make_collar
 end GNRS.Strip

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatStrips
-import Proofs.Combinatorics.GNRSFlatSort
-import Mathlib.Combinatorics.Pigeonhole
+module
+
+public import Proofs.Combinatorics.GNRSFlatStrips
+public import Proofs.Combinatorics.GNRSFlatSort
+public import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Joining remote ends
@@ -9,6 +11,8 @@ Successive selections sort the endpoints by row and then column.
 The exceptional case, in which both coordinates are constant, is why
 the mesh cells have been trimmed to unions of four simple paths.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh.Jumps
 open SimpleGraph Disc
@@ -134,8 +138,5 @@ theorem reserve {l r t d : ℕ} (rw : r < w) (dh : d < h)
   have e₂ : J.v (f (g i)) = J.v (f (g j)) := same _ _
   rw [← e₁,← e₂]
   exact J.finish _
-
-#print axioms one_cell
-#print axioms reserve
 
 end GNRS.Flat.Mesh.Jumps

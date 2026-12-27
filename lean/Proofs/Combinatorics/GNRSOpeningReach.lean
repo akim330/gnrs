@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSOpeningCell
-import Proofs.Combinatorics.GNRSOpeningReachColumn
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSOpeningCell
+public import Proofs.Combinatorics.GNRSOpeningReachColumn
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # The columns off the band reach the two new openings
@@ -12,6 +14,8 @@ arc, those between its two banks on the inner arc. The outer arc passes
 the cut v₀. We therefore start reading the outer circuit at the gate of
 v₀. Then on both circuits the gates are met in the order of the clock.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -242,11 +246,4 @@ theorem reach (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented a.U b g)
     (here hp) (here hq)).trans (sublist_append_left ..)
 
 end Crest
-
-#print axioms Crest.read_in
-#print axioms Crest.read_out
-#print axioms Crest.beyond_row
-#print axioms Crest.back_out
-#print axioms Crest.back_in
-#print axioms Crest.reach
 end GNRS.Tiles

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRealMarginal
-import Proofs.Combinatorics.CliqueAssembly
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Proofs.Combinatorics.GNRSRealMarginal
+public import Proofs.Combinatorics.CliqueAssembly
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Frozen thresholds on a branch of an assembly
@@ -12,6 +14,8 @@ carry their lengths. Every redraw is uniform in *length*, including when
 the same level occurs at several vertices. The estimate has no dependence
 on the length of the list of stations.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -394,26 +398,5 @@ theorem frozen_law (g : Grid) (P : Finset ℝ) (L : List (Finset ℝ))
       · exact μ.pos i
 
 end Law
-
-#print axioms mass_pos
-#print axioms draw_nonneg
-#print axioms draw_support
-#print axioms draw_sum
-#print axioms transport
-#print axioms Grid.realizes_low
-#print axioms Grid.realizes_high
-#print axioms Grid.exists_grid
-#print axioms Grid.average_congr
-#print axioms Grid.average_sum
-#print axioms Grid.average_le
-#print axioms Grid.le_average
-#print axioms Grid.average_antitone
-#print axioms Grid.backwards_sum
-#print axioms Grid.backwards_antitone
-#print axioms Grid.backwards_mem
-#print axioms Grid.prediction
-#print axioms frozen_threshold
-#print axioms conditional_error
-#print axioms frozen_law
 
 end GNRS.Assembly.Refresh

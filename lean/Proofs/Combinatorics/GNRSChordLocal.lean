@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChordClique
-import Proofs.Combinatorics.GNRSChordSlots
+module
+
+public import Proofs.Combinatorics.GNRSChordClique
+public import Proofs.Combinatorics.GNRSChordSlots
 
 /-!
 # Successive leap intervals yield a clique minor
@@ -9,6 +11,8 @@ the common rank order. The two rungs assigned to each position
 give a block of four rungs per jump. Its two slots are joined by
 the original chord, regardless of the banks of the endpoints.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend
@@ -72,6 +76,4 @@ theorem ordered_direct (A : Annulus G M h) (R : Rungs M o f w)
     rw [ite_eq_right (show right.val % 2 ≠ 0 by dsimp [right]; omega),eq,
       show 2*right.val = 4*i+2 by dsimp [right]; omega] at hit
     exact hit
-
-#print axioms ordered_direct
 end GNRS.Chord

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesBridge
+module
+
+public import Proofs.Combinatorics.GNRSTilesBridge
 
 /-!
 # Surgery with a composite disk on a bare surface
@@ -7,6 +9,8 @@ The exchange of banks depends only on the boundary orders.
 The incoming disk may have interior subdivisions left over
 from either rectangular sector or from an earlier strip.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -64,10 +68,6 @@ theorem open_join (s : Surface S ({two a U b M,two c O r N} ∪ F) d)
   have ok := join_simple sep w.nd left right w.inside meet
   exact ⟨ok,sew_disk s w ((join_order sep w.nd ok).sew (Banks.mk_four w.nd)
     meet off w.inside) rfl⟩
-
-#print axioms open_flat
-#print axioms open_half
-#print axioms open_join
 
 end Surface
 end GNRS.Depth

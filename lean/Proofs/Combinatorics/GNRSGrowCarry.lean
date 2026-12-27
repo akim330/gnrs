@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGrowRelabel
+module
+
+public import Proofs.Combinatorics.GNRSGrowRelabel
 
 /-!
 # Relabelling rows, crosses and surface patterns
@@ -10,6 +12,8 @@ versions keep track of the cut. In the others the cut of the pattern is
 unrelated to the one from which τ rides, and `Rides.recut` supplies a
 suitable new one.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -106,14 +110,6 @@ theorem successive (h : Rides F τ u v) (hs : ∃ o, Nonempty (Successive F o t 
   obtain ⟨o,hs⟩ := hs
   obtain ⟨w,hw⟩ := h.recut o
   exact ⟨w,hw.successive_at hs⟩
-
-#print axioms Row.relabel_family
-#print axioms crosscap
-#print axioms handle
-#print axioms nested_at
-#print axioms nested
-#print axioms successive_at
-#print axioms successive
 
 end Rides
 end GNRS.Bend

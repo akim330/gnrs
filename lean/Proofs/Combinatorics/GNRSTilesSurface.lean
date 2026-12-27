@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesCap
+module
+
+public import Proofs.Combinatorics.GNRSTilesCap
 
 /-!
 # From zero genus and listed rims to planarity of the pole graph
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSTilesCap
 Each pole is adjacent precisely to its own perimeter in the graph
 under consideration. The embedding may contain extra vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,11 +100,5 @@ theorem Ring.planar (D : Ring G S L M) : Trace.TwoExcluded (capped G (rims L M))
     split <;> simp
   obtain ⟨A,h⟩ := D.model
   exact planar_surface (A.reindex eq) D.perimeters (by decide) (fun x y => (h x y).mpr)
-
-#print axioms planar_surface
-#print axioms Disk.planar
-#print axioms rims
-#print axioms Ring.perimeters
-#print axioms Ring.planar
 
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCrowned
+module
+
+public import Proofs.Combinatorics.GNRSDepthCrowned
 
 /-!
 # A capped cellular embedding with all the requested orders
@@ -7,6 +9,8 @@ After all holes have been filled there is a flag map of the
 auxiliary graph. The old order at each pole includes the required
 linear order, measured on the original positions of its hole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,12 +77,6 @@ def cap (h : Perimeters L) {m : ℕ} (poles : q ≤ max 1 p) (genus : g ≤ m) :
   let _ := A.finite
   let _ := D.whole.mesh.finite
   exact (D.rings h).cap D.whole.tiles (D.aligned h) poles genus D.whole.euler
-
-#print axioms Capping
-#print axioms capping
-#print axioms rings
-#print axioms aligned
-#print axioms cap
 
 end Capping
 end Surface

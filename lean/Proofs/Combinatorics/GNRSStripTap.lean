@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteRooted
+module
+
+public import Proofs.Combinatorics.GNRSRouteRooted
 
 /-!
 # A rerouting obstruction for one cross
@@ -9,6 +11,8 @@ two distinct other chords as brackets, but just one remains. This
 avoids the deletion step needed for bigger transactions, and gives
 the separator needed to root a local strip cross at prescribed gates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,9 +92,4 @@ theorem cross_separator (w : Tight G H f M U) (two : M.card = 2)
     omega
   obtain ⟨N,W,h,k,_,_,_,_,_,_,_,_,a,_,_,avoid⟩ := w.expose s (by omega) strong
   exact no_spare h (k.trans two) a avoid subset_union_left
-
-#print axioms substitute
-#print axioms no_trim
-#print axioms no_spare
-#print axioms cross_separator
 end GNRS.Strip

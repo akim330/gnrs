@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSProbeLaw
-import Proofs.Combinatorics.GNRSSelectedCenters
-import Proofs.Combinatorics.GNRSWalkGeometry
+module
+
+public import Proofs.Combinatorics.GNRSProbeLaw
+public import Proofs.Combinatorics.GNRSSelectedCenters
+public import Proofs.Combinatorics.GNRSWalkGeometry
 
 /-!
 # One probe law for demand selection and walk records
@@ -11,6 +13,8 @@ probabilities. Given an oriented window, `joint_event_bound` singles out
 a subset of outcomes and one part per outcome. The record probability
 already counts each such outcome whenever this particular part works.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.ProbeLaw
@@ -84,10 +88,5 @@ theorem joint_batch {Q : ℝ → X} {o : X} {e : ℝ → ℝ} {H : X → ℝ} {L
   intro z hz
   rw [← (hgood z hz).1]
   rfl
-
-#print axioms experiment
-#print axioms experiment_total
-#print axioms experiment_parts_finite
-#print axioms joint_batch
 
 end GNRS.ProbeLaw

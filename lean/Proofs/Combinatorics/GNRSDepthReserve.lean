@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPromote
+module
+
+public import Proofs.Combinatorics.GNRSDepthPromote
 
 /-!
 # A private supply of subdivision vertices
@@ -8,6 +10,8 @@ vertices are named by the ordered edges that caused a conflict.
 Once one direction has been subdivided, the opposite request has
 no work left to do. All old open sides preserve their exact labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,15 +85,6 @@ theorem skip (gone : ¬Side B (original x) (original y)) : Reserved S P d (inser
       exact fun h => gone (R.mesh.reverse h)
     simp [neg,e]
   simp [R.sides,e]
-
-#print axioms original
-#print axioms original_inj
-#print axioms Selected
-#print axioms selected_insert
-#print axioms Reserved
-#print axioms start
-#print axioms original_border
-#print axioms skip
 
 end Reserved
 end GNRS.Depth

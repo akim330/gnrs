@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesInstall
+module
+
+public import Proofs.Combinatorics.GNRSTilesInstall
 
 /-!
 # Interior cuts in the actual cell graph
@@ -8,6 +10,8 @@ inside the active society even when the old rim has incident edges
 of the bare surface. Every excluded biclique bound passes unchanged
 to this graph, so all halo and channel obstructions remain available.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -62,13 +66,5 @@ theorem collar (u : a.Cuts D) (hi : 0 < i) (id : i < d) (ok : Narrow G E T Z) :
   h.collar a.robust (u.layer i hi id h).1 a.sub
     (fun x hx y hy e => ⟨⟨e,hx,hy⟩,(ok x hx y hy e).2⟩)
 
-#print axioms Cuts
-#print axioms cuts
-#print axioms rest_le
-#print axioms excludes
-#print axioms available
-#print axioms collar
-
 end Active
-#print axioms internal_no
 end GNRS.Tiles

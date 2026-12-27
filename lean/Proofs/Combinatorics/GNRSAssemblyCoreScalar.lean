@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDraw
-import Mathlib.Combinatorics.SimpleGraph.Basic
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Proofs.Combinatorics.GNRSDraw
+public import Mathlib.Combinatorics.SimpleGraph.Basic
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # A centered scalar on one core
@@ -11,6 +13,8 @@ The external metric is the final graph metric. The edge predicate uses
 the restored piece graph. Only the centered perturbation `Y` must vanish
 on the anchors. Both flatness and variation are tested before any lifting.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -74,11 +78,4 @@ lemma factor_pos (k : ℕ) {η : ℝ} (hη : 0 < η) : 0 < factor k η := by
   have := size_pos k
   unfold factor
   positivity
-
-#print axioms Scalar
-#print axioms size_pos
-#print axioms slope_pos
-#print axioms delta_pos
-#print axioms delta_le
-#print axioms factor_pos
 end GNRS.Assembly.Core

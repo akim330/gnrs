@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDrawBudget
-import Proofs.Combinatorics.GNRSDrawMixture
+module
+
+public import Proofs.Combinatorics.GNRSDrawBudget
+public import Proofs.Combinatorics.GNRSDrawMixture
 
 /-!
 # Covering the demands omitted by selection
@@ -13,6 +15,8 @@ difference. Sum the bounds and divide by the deterministic upper bound
 on their number. Averaging this inequality over the finite shift law
 avoids making any random choice depend on the demand.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -104,9 +108,5 @@ theorem cover {V ι : Type*} (G : SimpleGraph V) (h : V → ℝ)
       (fun t => (P t).spread (x i) (y i) b) hw
       (fun t _ => (P t).spread_nonneg _ _ _) hK hB hc (hd i hi) (count i hi)
       (mass i hi) (fun t ht a ha => hg t ht i hi a ha b)
-
-#print axioms factor_pos
-#print axioms cover_average
-#print axioms cover
 
 end GNRS.Draw

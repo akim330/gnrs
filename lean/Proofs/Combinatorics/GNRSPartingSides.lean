@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPartingCell
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSPartingCell
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # Deleting a separator between two rings
@@ -13,6 +15,8 @@ vertex deleted earlier is used.
 
 This proves the stage `Parting` of the surgery.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -35,8 +39,6 @@ theorem paid (h : b.Division b' f g D) {T₂ : Set V} (sub : K ⊆ T₂)
   exact propagate (P := fun v => v ∈ T₂) path.conn path.start
     (sub (b.gate.rim first).1) (fun u _ v _ e _ => ends u v e.1.1.1)
     (eq.superset (Set.mem_singleton z)).1
-
-#print axioms paid
 end GNRS.Flat.ThreeCuts.Division
 
 namespace GNRS.Tiles
@@ -145,10 +147,6 @@ theorem halves {n₂ d₂ : ℕ} (dv : b.Division b' x y X) (many : n₂ ≤ n�
         (not_not.mpr k)) ho ps⟩,
       ⟨t,pt.start,et,v.entry t o' (fun k => (b'.gate.society_iff.mp ht.2).resolve_left
         (not_not.mpr k)) ho' pt⟩⟩⟩
-
-#print axioms society_via
-#print axioms attached
-#print axioms halves
 end Twin
 
 /-- S6. A separator of the two gate rows is deleted. -/
@@ -157,6 +155,4 @@ theorem parting (t ℓ s : ℕ) : Parting.{u} t ℓ s := by
   refine ⟨n₂,r+d₂+3,?_⟩
   intro V _ G H S Z W K q m f cell net A i n d c e N M a D h g tw D₀ D₁ b b' x y X hN hM _ dv
   exact Twin.halves dv hN hM
-
-#print axioms parting
 end GNRS.Tiles

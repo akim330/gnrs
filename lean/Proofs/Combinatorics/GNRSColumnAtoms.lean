@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnClosedBall
+module
+
+public import Proofs.Combinatorics.GNRSColumnClosedBall
 
 /-!
 # A global source and sign for each interpolation name
@@ -8,6 +10,8 @@ atom was selected. Use one representative of that component to define
 the intercept at the source. Prefix equality makes the result valid
 on every descendant and across all later reuses of the same atom.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,11 +97,4 @@ theorem source_here (thin : Thin A) (hm : 0 < m) (a : Table A m)
     (increasing A (picked (chain A hm a x.col) (depth A x.col) x).1).trans (below A _)
   exact S.here_of_low ((S.level here le (thin.dichotomy _) d.2.1).2.trans_le
     ((add_le_add_left le _).trans (S.cap here).le))
-
-#print axioms finite_names
-#print axioms sign_cases
-#print axioms atom_agree
-#print axioms cone
-#print axioms formula
-#print axioms source_here
 end GNRS.Column.Root.Contour.Region

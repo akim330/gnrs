@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleArrival
-import Proofs.Combinatorics.GNRSAssemblyRefreshData
-import Proofs.Combinatorics.GNRSAssemblyTemporary
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleArrival
+public import Proofs.Combinatorics.GNRSAssemblyRefreshData
+public import Proofs.Combinatorics.GNRSAssemblyTemporary
 
 /-!
 # Preparing the separator slots before the threshold draw
@@ -11,6 +13,8 @@ the path. Keeping only the new difference would lose the information that
 its first slot has a known slope when the fresh grid variable changes.
 The chosen pair below depends on the incoming table and station only.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -158,13 +162,6 @@ theorem Eligible.update [PseudoMetricSpace V] (hp : s.Eligible h X old p)
         show (s.center p x - u x - s.center p x) - (s.center p y - u y - s.center p y) =
           -(u x - u y) by ring,abs_neg]
       exact lip x y
-
-#print axioms left
-#print axioms right
-#print axioms off
-#print axioms exists_pair
-#print axioms Eligible.traces
-#print axioms Eligible.update
 end State
 
 /-- An online rule for choosing the next pair. The arrivals are fixed by
@@ -276,10 +273,5 @@ theorem prepared (ha : 0 ≤ a) (hA : 0 ≤ A)
     exact move
 
 end
-#print axioms exists_plan
-#print axioms level_eq
-#print axioms parent
-#print axioms incoming_eq
-#print axioms prepared
 end Plan
 end GNRS.Assembly.Schedule

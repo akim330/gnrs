@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProbeParts
+module
+
+public import Proofs.Combinatorics.GNRSProbeParts
 
 /-!
 # The centered draw for each retained experiment
@@ -10,6 +12,8 @@ simultaneous law in each further cell. The probe draw is averaged out
 last. The bounds for increasing edges and for the support hold for every
 individual outcome. The input of the radial walk theorem is explicit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -139,10 +143,6 @@ theorem draw :
       exact mul_le_mul_of_nonneg_left (hp s i (mem_filter.mpr ⟨hi,hm,hy⟩) u) (E.nonneg s hs)
     · rw [mul_zero]
       exact mul_nonneg (E.nonneg s hs) ((P s).spread_nonneg _ _ _)
-
-#print axioms local_cells
-#print axioms draw_on
-#print axioms draw
 
 end Tests
 end GNRS.Changing.Picked

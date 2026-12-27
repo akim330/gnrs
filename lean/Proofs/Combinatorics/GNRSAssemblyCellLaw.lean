@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyReweight
-import Proofs.Combinatorics.GNRSExtendJoint
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyReweight
+public import Proofs.Combinatorics.GNRSExtendJoint
 
 /-!
 # Reweighted cell bits for the GNRS assembly theorem
@@ -10,6 +12,8 @@ single component. Carry that component along the walk while adding
 the new edge bounds. This gives the radius needed for `Marking.hit`
 without assuming that distances on an induced core are ambient ones.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -84,8 +88,6 @@ private lemma short_walk (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
   exact (far z hzZ).not_ge (h.trans ((le_add_of_nonneg_right
     ((P.weights gc hl b).cost_nonneg r)).trans (le.trans near)))
 
-#print axioms drop_le_zero
-
 /-- The estimates are needed only on a cell's intersection with this
 bag. The partition, scalar, and law all live on the ambient space. -/
 theorem cell_bits (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
@@ -151,6 +153,4 @@ theorem cell_bits (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
   apply max_le _ steep
   change |u x.val - u y.val| ≤ _
   rw [abs_sub_comm,abs_of_nonneg pos]
-
-#print axioms cell_bits
 end GNRS.Assembly.Core

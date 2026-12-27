@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerSkeleton
+module
+
+public import Proofs.Combinatorics.GNRSSteinerSkeleton
 
 /-!
 # Local invariants for a buffered construction
@@ -20,6 +22,8 @@ bag only newer groups are allowed to expand, and they can spend this
 unit. Thus the bound on the radius does not depend on the number of
 rounds.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -148,12 +152,5 @@ theorem Zone.touch (Z : Zone G s S B) (F : Frame G h s) (hi : i ∈ B) (hj : j �
   obtain ⟨o, ho⟩ := Z.ne
   rw [← Z.bag _ ho] at hi hj
   exact F.clique _ (Z.sub ho) _ hi _ hj hn
-
-#print axioms Zone.inside
-#print axioms Frame.zone
-#print axioms Zone.age
-#print axioms Zone.width
-#print axioms Zone.edge
-#print axioms Zone.touch
 
 end GNRS.Steiner

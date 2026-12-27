@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.CliqueAssembly
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Tactic.FieldSimp
+module
+
+public import Proofs.Combinatorics.CliqueAssembly
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Tactic.FieldSimp
 
 /-!
 # Real coordinates and radial interpolation of cut laws
@@ -11,6 +13,8 @@ vectors, not a convex combination of distances with varying weights.
 Here we implement it by finite scalar coordinates and convert back
 to honest cuts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -158,9 +162,3 @@ theorem radial [Finite V] (L : Law V) (a : V) (w : V → ℝ) (hw : ∀ x, 0 ≤
         rw [abs_mul, abs_mul, abs_of_nonneg (hw x)]
 
 end GNRS.Assembly.Law
-
-#print axioms GNRS.Assembly.Law.nonneg
-#print axioms GNRS.Assembly.Law.one_cost
-#print axioms GNRS.Assembly.Law.scalar
-#print axioms GNRS.Assembly.Law.coordinates
-#print axioms GNRS.Assembly.Law.radial

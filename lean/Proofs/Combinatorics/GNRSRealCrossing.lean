@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealCells
+module
+
+public import Proofs.Combinatorics.GNRSRealCells
 
 /-!
 # Reading a single crossing of a network edge
@@ -10,6 +12,8 @@ to travel the remaining length. The argument uses Mathlib's
 `closure_Ioo`, `isPreconnected_closed_iff` and `intermediate_value_Icc`.
 In particular it allows arbitrarily many interior reversals.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -137,13 +141,5 @@ theorem crossing_times (hg : Geodesic N.Piece) (hN : LipschitzWith 1 N.h)
   have hl := hp.dist_le_mul r hr t ⟨hst.le, le_rfl⟩
   rwa [← hqr, ht, N.finish_dist hN e hz, NNReal.coe_one, one_mul, Real.dist_eq,
     abs_sub_comm, abs_of_nonneg (sub_nonneg.mpr hr.2)] at hl
-
-#print axioms path_dist
-#print axioms start_dist
-#print axioms finish_dist
-#print axioms single_cell
-#print axioms crossing_cell
-#print axioms crossing_edge
-#print axioms crossing_times
 
 end GNRS.Trace.Network

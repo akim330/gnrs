@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatRect
-import Proofs.Combinatorics.GNRSFlatHull
+module
+
+public import Proofs.Combinatorics.GNRSFlatRect
+public import Proofs.Combinatorics.GNRSFlatHull
 
 /-!
 # Eight layers of aligned square windows
@@ -10,6 +12,8 @@ layers to force every flap with at most three contacts to stay away
 from the central square. The horizontal spacing and the vertical
 padding are the ones used in the packing argument.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph
@@ -193,10 +197,6 @@ theorem aligned (hk : k < 8) :
   have := L.south hk
   by_contra bad
   exact out (M.sub_rect (by omega) (by omega) (by omega) (by omega) other)
-
-#print axioms exists_size
-#print axioms layers
-#print axioms aligned
 
 end Layout
 end GNRS.Flat

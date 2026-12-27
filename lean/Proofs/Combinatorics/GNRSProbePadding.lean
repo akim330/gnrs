@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSProbeCount
-import Proofs.Combinatorics.GNRSLocalPicked
+module
+
+public import Proofs.Combinatorics.GNRSProbeCount
+public import Proofs.Combinatorics.GNRSLocalPicked
 
 /-!
 # Padding an available demand in the translated lattice
@@ -13,6 +15,8 @@ distance. The sum of the variations of all larger-scale cutoffs is
 bounded by a geometric series even for a sparse level set. A retained
 hit consequently puts the entire short ball in the active region.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -138,13 +142,5 @@ theorem ball_active (hJ : 100000 * D.A ≤ D.J * D.b)
   apply A.stable_active hm
   linarith only [A.expand N gc hg hd av hw, A.room av hd hJ,
     mul_nonneg (zero_le_one.trans D.wide) hd.le]
-
-#print axioms active_count
-#print axioms tail_bound
-#print axioms stable_row
-#print axioms stable_active
-#print axioms room
-#print axioms expand
-#print axioms ball_active
 
 end GNRS.Changing.Picked

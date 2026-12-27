@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingLayout
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingLayout
 
 /-!
 # Following the upper side through spare columns
@@ -8,6 +10,8 @@ on the first wheel. The disjointness proof uses strict column
 inequalities for those two intervals and the two stems, and
 strict depth for the long arc on the far wheel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan.Layout
 open SimpleGraph Set Disc List Depth.Strip
@@ -65,9 +69,5 @@ theorem high (ab : a+d < b) (bd : b ≤ D)
   obtain ⟨v,_,r,h⟩ := (U.wheel a).between_outer o f.ig (U.first _ (by omega) i) (f.site g)
     (s.head outer) m
   exact .inr ⟨v,.inl (r.trans_lt f.gx),.inr ⟨a,le_rfl,by omega,.inl h⟩⟩
-
-#print axioms top_nodes
-#print axioms top_contact
-#print axioms high
 
 end GNRS.Flat.Channel.Fan.Layout

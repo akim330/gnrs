@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesPoleSplit
-import Proofs.Combinatorics.GNRSRoundSheet
+module
+
+public import Proofs.Combinatorics.GNRSTilesPoleSplit
+public import Proofs.Combinatorics.GNRSRoundSheet
 
 /-!
 # Constructing the rotated rim
@@ -10,6 +12,8 @@ constant because all spokes end at the same pole. The move puts the
 rim incidences first, with the opposite comparison. Every other
 edge at the rim now has a single prescribed orientation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,12 +80,6 @@ theorem First.turn (p : Next L a x) (s : Next L x b) (off : ¬Border L x y) :
   have t : y ∉ row L x := off
   simp only [rotation,Round.side,backwards _ _ l r,h.old a₀ I p s,
     sign_lt (earlier _ _ l t),sign_lt (earlier _ _ r t),sub_self,add_zero]
-
-#print axioms First.rotation
-#print axioms circuit
-#print axioms First.old
-#print axioms First.unit
-#print axioms First.turn
 
 end Pole
 end GNRS.Tiles

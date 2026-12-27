@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSystemCentral
+module
+
+public import Proofs.Combinatorics.GNRSDepthSystemCentral
 
 /-!
 # The local structure theorem without large crooked transactions
@@ -8,6 +10,8 @@ Apply the cylindrical rendition theorem to the entire exterior.
 Both sides may require separate three-attachment compressions.
 Every original boundary vertex survives in the resulting center.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,12 +101,5 @@ theorem quiet_disk [Fintype V] {X : Set V} {m r : ℕ} {M : Grid.Model H m}
     show 16*k+20 = 2*(8*k+10-1)+2 by omega]
   exact h.local_piece linked track (hit.mono subset_union_left) (by omega) size
 
-
-#print axioms Boundary.initial
-#print axioms Boundary.system
-#print axioms on_list
-#print axioms quiet_center
-#print axioms Central.local_piece
-#print axioms quiet_disk
 
 end GNRS.Depth

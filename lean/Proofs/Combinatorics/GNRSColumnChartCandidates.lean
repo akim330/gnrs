@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnChartCompetition
-import Proofs.Combinatorics.GNRSColumnChartRun
-import Proofs.Combinatorics.GNRSColumnAtoms
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartCompetition
+public import Proofs.Combinatorics.GNRSColumnChartRun
+public import Proofs.Combinatorics.GNRSColumnAtoms
 
 /-!
 # Local candidate lists for actual interpolations in a shared table
@@ -11,6 +13,8 @@ the ball, simultaneously for every table. Off the embedded coordinates
 the formula is unchanged. Inside them we verify both the individual
 perturbation and the later atom estimate for each pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,13 +119,6 @@ lemma signed_own [PseudoMetricSpace X] {A : Data X} (G : Grid A K m n)
   split
   · exact le_trans (by linarith only) (neg_le_abs _)
   · exact le_trans (by linarith only) (le_abs_self _)
-
-#print axioms Listed.lower
-#print axioms Listed.higher
-#print axioms shifted_list
-#print axioms off_embed
-#print axioms signed_pair
-#print axioms signed_own
 end Competition
 
 namespace Root.Contour.Region
@@ -202,7 +199,5 @@ theorem signed_list (thin : Thin A) (hm : 0 < m) (slot : Key A ↪ I) (view : X 
   · intro i j ne
     exact signed_pair slot (U.comparison (used i) (used j)
       (fun h => ne (Subtype.ext h)) (view x)) wide mesh c σ
-
-#print axioms signed_list
 end Root.Contour.Region
 end GNRS.Column

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPartingSelect
-import Proofs.Combinatorics.GNRSTilesActiveCuts
+module
+
+public import Proofs.Combinatorics.GNRSPartingSelect
+public import Proofs.Combinatorics.GNRSTilesActiveCuts
 
 /-!
 # The ring outside one row of a protected ring
@@ -10,6 +12,8 @@ Rows r to r+q of the old channel only use edges of this part. The new
 channel may also omit columns. It still crosses the new ring, since the
 old connection from the last row to the bare rim avoids row r.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -169,10 +173,4 @@ theorem outer_crossing (b : a.Cuts D) (o : Oriented a.U r h) (hr : 1 ≤ r) (hq 
   exact off i hi
 
 end Active
-
-#print axioms Halo.sheet_use
-#print axioms Oriented.sheet_available
-#print axioms Halo.stay_core
-#print axioms Active.outer_bridge
-#print axioms Active.outer_crossing
 end GNRS.Tiles

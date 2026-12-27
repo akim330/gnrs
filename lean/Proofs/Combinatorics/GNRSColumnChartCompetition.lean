@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnSeparationNoise
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Data.Fintype.Sum
-import Mathlib.Data.Fintype.Option
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationNoise
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Data.Fintype.Sum
+public import Mathlib.Data.Fintype.Option
 
 /-!
 # Comparing independently perturbed clipping branches
@@ -16,6 +18,8 @@ the noise of an ancestor. The inherited chart needs no fresh coordinate.
 The point type X may be the whole closed ball, with arbitrarily many
 column representatives. The bound involves only the number of candidates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -206,14 +210,4 @@ theorem comparison (A : ∀ b, ListData x q η t (support b) (input b))
     exact h
 
 end Family
-
-#print axioms Own.sub
-#print axioms Own.const
-#print axioms ListData.cross
-#print axioms ListData.combine
-#print axioms lower_val
-#print axioms higher_val
-#print axioms ListData.lower
-#print axioms ListData.higher
-#print axioms comparison
 end GNRS.Column.Competition

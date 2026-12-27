@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripScreen
+module
+
+public import Proofs.Combinatorics.GNRSStripScreen
 
 /-!
 # A quiet window with attachment witnesses
@@ -7,6 +9,8 @@ Reserve six more discarded windows per deleted vertex. This
 costs only an additive term in the number of required windows.
 The same quantitative strip width and bars per window suffice.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -60,9 +64,4 @@ theorem Belt.witnesses (M : Belt G S p w h k) (W : Blocks w q)
     (fun i h => survives i (fun t => h (Finset.mem_union_left _ (Finset.mem_union_left _ t))))
   simp only [Finset.mem_union,not_or] at out
   exact ⟨Z,i,small,fresh i out.1.2,flank i out.2 quiet⟩
-
-#print axioms windows
-#print axioms guardedWidth
-#print axioms guarded
-#print axioms Belt.witnesses
 end GNRS.Strip

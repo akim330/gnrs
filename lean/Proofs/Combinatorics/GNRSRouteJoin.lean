@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRouteSpine
-import Proofs.Combinatorics.GNRSBendReroute
-import Proofs.Combinatorics.GNRSEarSegments
+module
+
+public import Proofs.Combinatorics.GNRSRouteSpine
+public import Proofs.Combinatorics.GNRSBendReroute
+public import Proofs.Combinatorics.GNRSEarSegments
 
 /-!
 # Replacing a port using one spare route
@@ -9,6 +11,8 @@ Join an old leg and a spare route by a segment of the old middle.
 The opposite contact lies beyond the kept segment because the old
 leg to it avoids the spare route.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,11 +72,6 @@ theorem fails (g : Tap H f M U p u z L)
     sm (g.away w.toPacking l inc)
   exact w.obstruction hp big added good (.inl (hit_card hp g.unused a))
 
-
-#print axioms GNRS.Route.join
-#print axioms carry
-#print axioms away
-#print axioms fails
 
 end Tap
 end GNRS.Route

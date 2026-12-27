@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnHistory
+module
+
+public import Proofs.Combinatorics.GNRSColumnHistory
 
 /-!
 # The adaptive scale law
@@ -10,6 +12,8 @@ At every other step they are linear inequalities on the continuation
 law. Thus the procedure never conditions a choice on the designated
 pair.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -188,16 +192,6 @@ theorem experiment (hb : 0 ≤ b) (base : ℤ) (N : ℕ) :
   · intro i x y j hj lo hi
     refine ((good i).success x y j (by omega) lo hi).trans ?_
     exact mass_mono (A i).pos fun a h => ((A i).out a).hit hb hj h
-
-#print axioms Draw.prob_congr
-#print axioms Draw.prob_first
-#print axioms Story.extend
-#print axioms Story.first
-#print axioms Story.bounds_extend
-#print axioms initial_pos
-#print axioms spacing
-#print axioms histories
-#print axioms experiment
 
 end Policy
 end Root.Links

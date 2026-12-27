@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtendNear
-import Proofs.Combinatorics.GNRSExtendCells
-import Proofs.Combinatorics.GNRSExtendMiddle
+module
+
+public import Proofs.Combinatorics.GNRSExtendNear
+public import Proofs.Combinatorics.GNRSExtendCells
+public import Proofs.Combinatorics.GNRSExtendMiddle
 
 /-!
 # Averaging the two families of padded cells
@@ -11,6 +13,8 @@ Each central vertex has a favorable parity and partition word. For a
 short pair that cell contains both endpoints. For the intermediate
 range the cell in the second family omits the other endpoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -108,11 +112,5 @@ theorem intermediate_range (ht' : 0 < τ) (hu' : τ ≤ 1) (he : 0 < η) :
     linarith only [mul_le_mul_of_nonneg_left gain ha.le, hw]
   rw [mul_assoc]
   exact (mul_le_mul_of_nonneg_left (h₃.trans (hl b i x hi y hy)) hp.le).trans (lo b x y)
-
-#print axioms SmallLaw
-#print axioms outFactor_pos
-#print axioms scale_lip
-#print axioms short_range
-#print axioms intermediate_range
 
 end GNRS.Extend

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthCrossing
-import Proofs.Combinatorics.GNRSWidthRestriction
+module
+
+public import Proofs.Combinatorics.GNRSWidthCrossing
+public import Proofs.Combinatorics.GNRSWidthRestriction
 
 /-!
 # The final law of a random assignment
@@ -10,6 +12,8 @@ become cost lower bounds divided by the number of slots. The
 marginal and implication invariants suffice for all upper and
 order requirements on the true graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,16 +91,6 @@ theorem law_height [Nonempty I] {H : V → ℝ} {T : ℝ}
   rw [law_one, law_one, mean, mean, inv_mul_cancel_left₀ pos.ne',
     inv_mul_cancel_left₀ pos.ne', add_sub_add_left_eq_sub]
 
-#print axioms average_integral
-#print axioms average_one
-#print axioms average_cost
-#print axioms average_rising
-#print axioms law_one
-#print axioms law_rising
-#print axioms law_cost
-#print axioms law_lower
-#print axioms law_height
-
 end Trial
 end GNRS.Width
 
@@ -120,7 +114,5 @@ theorem compatible (mean : ∀ x, Q.E (fun B => Width.total B x) = Fintype.card 
   refine ⟨Trial.law_height mean, ?_⟩
   intro t ht j p hp q hq le
   exact Trial.law_rising (fun i => rise i p q j hp hq le) t ht
-
-#print axioms compatible
 
 end GNRS.Width.Display

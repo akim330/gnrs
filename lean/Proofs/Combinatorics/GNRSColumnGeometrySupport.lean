@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartModel
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartModel
 
 /-!
 # Secondary comparison fields and their ordered supports
@@ -7,6 +9,8 @@ For an ordinary cone use its own source and the group's common target.
 The minorant is defined on the entire original band, which can contain
 several components of the current narrow band.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour
@@ -83,13 +87,6 @@ lemma support_slope (w : R.Index × ℝ) (p : D.links.Travel M.band x.1 x.2 y.1 
   have h := arc.travel p
   rw [eq y,eq x,← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ)<4)] at h
   linarith only [h]
-
-#print axioms comparison_diff
-#print axioms comparison_slope
-#print axioms support_le
-#print axioms support_eq
-#print axioms support_arc
-#print axioms support_slope
 
 end Model
 end GNRS.Column.Root.Contour

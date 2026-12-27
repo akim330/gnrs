@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscArrows
+module
+
+public import Proofs.Combinatorics.GNRSDiscArrows
 
 /-!
 # The two subdisks use every required dart
@@ -7,6 +9,8 @@ An edge of one side is used in the prescribed direction unless it
 reverses a boundary step. If that step is on the cutting path, the
 opposite side uses the required direction instead.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc.Slice
@@ -74,11 +78,4 @@ lemma share (p : Patch G (region G S P O) (P ++ O) F)
       .inr ((q.uses _ _).mpr (h.left_dart (h.flip.next.mpr (.inl r.reverse))))⟩
   · exact ⟨w,.inr ((p.uses _ _).mpr (h.right_dart (h.next.mpr (.inl r)))),
       .inl ((q.uses _ _).mpr (h.left_dart (h.flip.next.mpr (.inl r.reverse))))⟩
-
-#print axioms right_dart
-#print axioms left_dart
-#print axioms descend
-#print axioms arrows
-#print axioms different
-#print axioms share
 end GNRS.Disc.Slice

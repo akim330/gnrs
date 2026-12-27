@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidPair
-import Proofs.Combinatorics.GNRSAssemblyScheduleArrival
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidPair
+public import Proofs.Combinatorics.GNRSAssemblyScheduleArrival
 
 /-!
 # Separator schedule interface
@@ -9,6 +11,8 @@ is conditional on all earlier preparations. The tested point `p` may
 differ from the actual column `z` at retirement. One subtraction pays
 for the movement. All tests use the same averaged law.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Width.Display
@@ -35,7 +39,5 @@ def SeparatorEngine (α : ℝ) (N : ℕ) : Prop :=
         (∀ h0, Prepared P.D P.H h0 α → ρ ≤ (Q (C.node a)).chance
           (Pass h0 α (P.record (T.launchSet o (C.node t))) (.inl p) r)) →
         (ρ*(r/2) - distance G l p z) / (N:ℝ) ≤ L.cost (.inl z) (.inl y)
-
-#print axioms SeparatorEngine
 
 end GNRS.Width.Display

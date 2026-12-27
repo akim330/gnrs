@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRow
+module
+
+public import Proofs.Combinatorics.GNRSTilesRow
 
 /-!
 # Closing the row to form an annulus
@@ -8,6 +10,8 @@ two-interval attachment in one hole, so genus remains zero.
 The resulting two lists record the actual lower and upper sides
 in their original orientations.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -74,12 +78,5 @@ theorem Row.close [Finite V] (R : Row G S a U b W c O d L)
     change B.Edge x y ↔ _
     exact (visible x y).trans (or_congr (edges x y) (sides D))
   exact h.swap.reorder restore restore
-
-#print axioms Ring
-#print axioms Ring.swap
-#print axioms Ring.reorder
-#print axioms Ring.boundary
-#print axioms Ring.inside
-#print axioms Row.close
 
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderMatching
+module
+
+public import Proofs.Combinatorics.GNRSCylinderMatching
 
 /-!
 # Compatibility of two cuts of the compressed disk
@@ -8,6 +10,8 @@ a statement about every label, including vertices outside the
 grid. For any exception the two signs would persist along a path
 to the old perimeter, where they are impossible.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,23 +110,5 @@ lemma earlier (ha : 1 ≤ a) (ab : a < b) (bd : b ≤ d) :
   have m := o.strict u v ha ab bd inside
   exact (l.society_iff.mp hx).elim (fun a => a m.1) m.2
 
-#print axioms strict
-#print axioms envelope_sub
-#print axioms earlier
-
 end Oriented
-#print axioms Halo.closed_end
-#print axioms Halo.core_step
-#print axioms Halo.nested
-#print axioms Halo.society
-#print axioms Halo.society_iff
-#print axioms Halo.in_society
-#print axioms Halo.before
-#print axioms Halo.outside_edge
-#print axioms Halo.includes
-#print axioms Halo.envelope
-#print axioms Halo.admitted
-#print axioms Halo.local_edge
-#print axioms Halo.open_edge
-#print axioms Halo.le
 end GNRS.Flat

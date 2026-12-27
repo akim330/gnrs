@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthReserve
+module
+
+public import Proofs.Combinatorics.GNRSDepthReserve
 
 /-!
 # Splitting every conflicting internal edge at once
@@ -7,6 +9,8 @@ Iterate over a finite set of requested ordered pairs. The two
 directions of one edge may both be requested. Unused midpoint
 names stay outside the mesh, so the next split is always legal.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -60,9 +64,6 @@ theorem all (M : Mesh S P d) (A : Set (V × V))
     by_cases e : Side B (original x) (original y)
     · exact ⟨_,_,r.add free (off _ (.inl rfl)) e⟩
     exact ⟨_,_,r.skip e⟩
-
-#print axioms add
-#print axioms all
 
 end Reserved
 end GNRS.Depth

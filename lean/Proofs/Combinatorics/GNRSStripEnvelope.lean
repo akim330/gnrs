@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripNest
-import Proofs.Combinatorics.GNRSCylinderEnvelope
+module
+
+public import Proofs.Combinatorics.GNRSStripNest
+public import Proofs.Combinatorics.GNRSCylinderEnvelope
 
 /-!
 # The shifted channel in the search graph
@@ -8,6 +10,8 @@ The actual part of a channel between the two cuts suffices for
 the planar collar. Its edges may live in an arbitrary graph which
 on society vertices uses only edges of the remainder.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -48,9 +52,5 @@ theorem envelope_survey (s : Nest G Z K R D₀ U) (h : Halo G Z K R D₀ L)
     (ha : 1 ≤ a) (ac : a+8 ≤ c) (cq : c ≤ q) :
     Nonempty (Survey b.channel l.society K a c) :=
   v.shifted_survey s b ha ac cq (fun _ _ x y e => l.local_edge h e x y)
-
-#print axioms band_society
-#print axioms shifted_survey
-#print axioms envelope_survey
 end Oriented
 end GNRS.Flat

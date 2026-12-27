@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLiftFlap
+module
+
+public import Proofs.Combinatorics.GNRSDepthLiftFlap
 
 /-!
 # A labeled surface with cells in the original graph
@@ -8,6 +10,8 @@ vertices. The drawing itself may contain extra vertices used to
 resolve repeated chords. Small components need at most three
 non-apex neighbors, already forming a clique on the surface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,14 +71,6 @@ theorem pull_cells (D : Surface S R d) (U : Fin q → Set V) :
 theorem pull_all (D : Surface S R d) (U : Fin q → Set V) (Z : Set V) :
     D.incl ⁻¹' (unionCells D.base (D.cells U) ∪ D.incl '' Z) = unionCells S U ∪ Z := by
   rw [Set.preimage_union,D.pull_cells,Set.preimage_image_eq _ D.incl.injective]
-
-#print axioms original
-#print axioms incl
-#print axioms preimage
-#print axioms Habitat
-#print axioms cells
-#print axioms pull_cells
-#print axioms pull_all
 
 end Surface
 end GNRS.Depth

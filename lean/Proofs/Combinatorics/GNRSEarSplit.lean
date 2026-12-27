@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarLadder
+module
+
+public import Proofs.Combinatorics.GNRSEarLadder
 
 /-!
 # Cutting a ladder at a specified bar
@@ -7,6 +9,8 @@ Split the first bank just before the selected left endpoint and
 the second bank just after the selected right endpoint. The paths
 on either side form ladders on the corresponding pairs of arcs.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -102,11 +106,4 @@ theorem cut (s : Ladder G S R A B (m+n)) (na : A.Nodup) (nb : B.Nodup) (hn : 0 <
   exact Set.disjoint_left.mp (s.apart _ _ ((before i).trans_le (later j)).ne) u v
 
 end Ladder
-
-#print axioms pair_excludes
-#print axioms pair_restrict
-#print axioms before_split
-#print axioms after_split
-#print axioms Ladder.restrict
-#print axioms Ladder.cut
 end GNRS.Ear

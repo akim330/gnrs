@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthClosed
+module
+
+public import Proofs.Combinatorics.GNRSDepthClosed
 
 /-!
 # Label changes for families of faces
@@ -7,6 +9,8 @@ Map polygon labels by an injection, for example to introduce a
 new vertex for a fan. Incidences, corner connectivity and both
 cardinality terms in the disk identity are preserved.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,12 +96,5 @@ theorem rename_darts (F : Set (List A)) (inj : Function.Injective η) :
     rintro ⟨⟨x,y⟩,h,e⟩
     exact ⟨x,y,h,(Prod.mk.inj e).1,(Prod.mk.inj e).2⟩
   rw [eq,Set.ncard_image_of_injective _ (inj.prodMap inj)]
-
-#print axioms map_chain
-#print axioms map_uses
-#print axioms map_inc
-#print axioms rename_faces
-#print axioms rename_count
-#print axioms rename_darts
 
 end GNRS.Depth

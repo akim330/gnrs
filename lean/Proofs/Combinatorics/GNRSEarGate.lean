@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarArcs
+module
+
+public import Proofs.Combinatorics.GNRSEarArcs
 
 /-!
 # A local disk behind a protecting set
@@ -8,6 +10,8 @@ from Z go to F. Every vertex in F can reach the complementary arc Y
 within F. This is enough to choose a stable splitting path that stays
 inside Z and avoids the spanning buffers.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -113,11 +117,4 @@ theorem choose [Finite V] [Nonempty I] (seed : Seed G w Z X T) :
     (Via.along (g.carry (seed.near i) (seed.buffers i)) sub ti ty)⟩
 
 end Gate
-
-#print axioms Gate
-#print axioms Seed
-#print axioms Gate.carry
-#print axioms Gate.stay
-#print axioms Gate.outer
-#print axioms Gate.choose
 end GNRS.Ear

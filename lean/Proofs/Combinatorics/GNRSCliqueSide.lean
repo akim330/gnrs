@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealSuppression
+module
+
+public import Proofs.Combinatorics.GNRSRealSuppression
 
 /-!
 # Complete minors across a separation
@@ -10,6 +12,8 @@ Any new adjacency between distinct images uses a clique edge. This
 also handles deletions of some or all of the joining edges in §12
 of `Papers/gnrs-article.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Problem
@@ -100,11 +104,5 @@ theorem EdgeCover.clique_side {r : ℕ} (s : EdgeCover G L R) (hr : 2 ≤ r)
     obtain ⟨j, hj⟩ := exists_ne i
     exact (meet j hj.symm).1
   exact (meet j he).2
-
-#print axioms EdgeCover.swap
-#print axioms EdgeCover.first_meeting
-#print axioms EdgeCover.represent
-#print axioms EdgeCover.model
-#print axioms EdgeCover.clique_side
 
 end GNRS.Problem

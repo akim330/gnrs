@@ -1,4 +1,7 @@
-import Proofs.Combinatorics.GNRSBend
+module
+
+public import Mathlib.Data.Finset.Basic
+public import Proofs.Combinatorics.GNRSBend
 
 /-!
 # Noncrossing subfamilies and the sides of a crooked transaction
@@ -14,6 +17,8 @@ If no cold chord is crossed, a cold chord must contain a hot endpoint
 on each side. Indeed, an inner cold chord always gives a strictly
 shorter open arc to search.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -114,9 +119,6 @@ theorem planar_or_crooked (hm : Matching M) (tr : Transaction M)
       omega
     exact .inr ⟨N,Finset.Subset.trans Nsub sub,Ncard,good⟩
 
-#print axioms Crooked.thin
-#print axioms planar_or_crooked
-
 section Hot
 
 /-- Number of unit rim steps in the clockwise arc. For equal positions
@@ -187,9 +189,6 @@ theorem Crooked.all_hot (h : Crooked M)
     exact f q hq hot x hx axb
   obtain ⟨q,hq,hot,x,hx,bxa⟩ := h.hot_inside uncrossed hp cold hb ha ne.symm
   exact f q hq hot x hx bxa
-
-#print axioms Crooked.hot_inside
-#print axioms Crooked.all_hot
 
 end Hot
 end GNRS.Bend

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnMass
-import Proofs.Combinatorics.GNRSColumnGeometry
-import Proofs.Combinatorics.GNRSColumnChart
+module
+
+public import Proofs.Combinatorics.GNRSColumnMass
+public import Proofs.Combinatorics.GNRSColumnGeometry
+public import Proofs.Combinatorics.GNRSColumnChart
 
 /-!
 # The directed estimate for one column system
@@ -11,6 +13,8 @@ For adjacent active vertices the two ascending edge arms meet at an
 active tip, so these vertices belong to one component. In the unrefined
 system the same implication is automatic.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.System
@@ -80,9 +84,5 @@ theorem directed (gc : G.Connected) (hl : Lengths G l) (o : V)
     (adj : A.Linked G) (comp : A.Compared (distance G l) (distance G l o)) :
     DirectedVariation A.law (distance G l) (distance G l o) Set.univ 6 :=
   A.variation _ _ _ (by norm_num) (A.loss_bound gc hl o adj comp)
-
-#print axioms ascends
-#print axioms loss_bound
-#print axioms directed
 
 end GNRS.Column.System

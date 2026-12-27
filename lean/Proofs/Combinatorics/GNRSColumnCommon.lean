@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnLayers
+module
+
+public import Proofs.Combinatorics.GNRSColumnLayers
 
 /-!
 # A common ancestor formula on the entire ball of short band paths
@@ -10,6 +12,8 @@ superlevel component. On the next layer the equality collar gives
 the same formula and name. These statements are simultaneous for
 all assignments of the finite table.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -132,14 +136,4 @@ theorem switch (thin : Thin A) (here : S.Here x.col) (hy : y ∈ ball x 0)
   dsimp only at px py
   rw [vx,vy,px,py,v,p]
   exact ⟨rfl,rfl⟩
-
-#print axioms center
-#print axioms reachable
-#print axioms between
-#print axioms in_node
-#print axioms least
-#print axioms consecutive
-#print axioms previous
-#print axioms common
-#print axioms switch
 end GNRS.Column.Root.Contour.Region

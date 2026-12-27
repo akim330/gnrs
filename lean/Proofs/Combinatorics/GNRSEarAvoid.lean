@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSwitch
+module
+
+public import Proofs.Combinatorics.GNRSEarSwitch
 
 /-!
 # Rerouting away from one buffer
@@ -8,6 +10,8 @@ pairwise disjoint connected buffers, each reaching the rim, two
 contain no such point. If the transaction has been chosen in a
 minimal graph, one of those two is untouched by every path.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -65,7 +69,4 @@ theorem Crooked.avoid [Finite V] [Fintype I] (h : Crooked G S f k) (hk : 4 ≤ k
   obtain ⟨_,_,_,_,hit⟩ := u.hit inj (c i) free (start i) (meet i)
   obtain ⟨_,_,_,_,hit'⟩ := u.hit inj (c j) other (start j) (meet j)
   exact state.no_two hk ij hit hit'
-
-#print axioms two_available
-#print axioms Crooked.avoid
 end GNRS.Ear

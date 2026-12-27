@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteRing
+module
+
+public import Proofs.Combinatorics.GNRSRouteRing
 
 /-!
 # Preservation of cyclic order through arbitrary augmentations
@@ -7,6 +9,8 @@ Cyclic order is a ternary relation. It is enough to check a move
 of the middle port of a triple and then rotate the indices. A
 reversal would require two untouched ports on opposite sides.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -63,10 +67,5 @@ theorem moves_order (b : Band G H I f) (t : Tails G I Y r)
   | refl => exact h
   | tail _ s ih => exact slide_order b t s i j k ih
 
-
-#print axioms middle
-#print axioms middle_slide
-#print axioms slide_order
-#print axioms moves_order
 
 end GNRS.Route.Rack

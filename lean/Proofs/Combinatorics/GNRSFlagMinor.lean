@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlagObstruction
-import Proofs.Combinatorics.GNRSRadialLaw
+module
+
+public import Proofs.Combinatorics.GNRSFlagObstruction
+public import Proofs.Combinatorics.GNRSRadialLaw
 
 /-!
 # Ordinary minors in a planar complement
@@ -13,6 +15,8 @@ location for each branch, and its label distinguishes it from all
 other branches. This proves the two minor exclusions required by
 the planar height theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -117,10 +121,5 @@ theorem excluded (gc : G.Connected) : Trace.TwoExcluded Q := by
     exact D.no_bipartite S gc a
 
 end Located
-
-#print axioms Located.active
-#print axioms Located.constant
-#print axioms Located.minor
-#print axioms Located.excluded
 
 end GNRS.Vortex.FlagMap

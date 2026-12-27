@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripSwap
+module
+
+public import Proofs.Combinatorics.GNRSStripSwap
 
 /-!
 # Simultaneous swapped links
@@ -7,6 +9,8 @@ Expose the two ends of each crossing as columns in the upper grid.
 Take the corresponding columns in the lower grid in their own
 increasing order. The links join columns 2i and 2i+1 in reverse order.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -147,14 +151,4 @@ def links : Links G D A w q where
     exact (S.swap _).fourth
 
 end Sequence
-
-#print axioms Links
-#print axioms Sequence
-#print axioms Sequence.col
-#print axioms Sequence.thread
-#print axioms Sequence.limits
-#print axioms Sequence.inc
-#print axioms Sequence.subset
-#print axioms Sequence.disjoint
-#print axioms Sequence.links
 end GNRS.Strip

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnGeometryArcOrder
-import Proofs.Combinatorics.GNRSColumnGeometryCross
-import Proofs.Combinatorics.GNRSColumnGeometryFold
-import Proofs.Combinatorics.GNRSColumnRootedMinor
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryArcOrder
+public import Proofs.Combinatorics.GNRSColumnGeometryCross
+public import Proofs.Combinatorics.GNRSColumnGeometryFold
+public import Proofs.Combinatorics.GNRSColumnRootedMinor
 
 /-!
 # Separating the marks at a contracted edge
@@ -13,6 +15,8 @@ In their absence the four-terminal minor gives a forbidden K₃,₃.
 Three shared neighbors would instead give K₅. The resulting arc
 order controls even the two copies of a shared incidence.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -113,10 +117,5 @@ theorem arranged (sup : Supported G S) (ex : TwoExcluded G) (xy : G.Adj x y)
     change Spin.shift (E.rank i) (t i) x ≤ Spin.shift (E.rank i) (t i) j
     rw [show t i = E.rank i x from ite_eq_right ne]
     exact shift_first _ _ _
-
-#print axioms mark_left
-#print axioms mark_right
-#print axioms marked
-#print axioms arranged
 
 end GNRS.Column.Fold

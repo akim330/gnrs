@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRow
+module
+
+public import Proofs.Combinatorics.GNRSTilesRow
 
 /-!
 # Reflecting an entire tile
@@ -8,6 +10,8 @@ are transposed and the corners appearing in each vertex link run
 backwards. Thus the Euler count and link connectivity are unchanged.
 The graph with all boundary edges included is identical.
 -/
+
+@[expose] public section
 
 namespace GNRS.Disc
 open SimpleGraph Set List Relation
@@ -74,12 +78,6 @@ theorem Patch.reorder (h : Patch G S L F) (same : Depth.Surface.Same L M) :
   · exact ⟨_,h.rotate t⟩
   exact ⟨_,h.reflect.rotate t⟩
 
-#print axioms reverse_uses
-#print axioms Joins.reflect
-#print axioms Faces.reflect
-#print axioms Patch.reflect
-#print axioms Patch.reorder
-
 end GNRS.Disc
 
 namespace GNRS.Tiles
@@ -89,6 +87,4 @@ theorem tile_same {V : Type*} (G : SimpleGraph V) (S : Set V) {L M : List V}
     (same : Depth.Surface.Same L M) : tile G S L = tile G S M := by
   ext x y
   exact or_congr Iff.rfl (and_congr Iff.rfl ⟨same.side,same.symm.side⟩)
-
-#print axioms tile_same
 end GNRS.Tiles

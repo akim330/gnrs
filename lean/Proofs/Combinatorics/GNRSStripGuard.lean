@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripLocal
-import Proofs.Combinatorics.GNRSStripFind
+module
+
+public import Proofs.Combinatorics.GNRSStripLocal
+public import Proofs.Combinatorics.GNRSStripFind
 
 /-!
 # Four guards at each end confine the protected region
@@ -9,6 +11,8 @@ three specified vertices misses an entire guard at each end. If it
 reaches the outer column there, the column can extend it to an old
 terminal bracketed by that guard. This would give a cross.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -73,9 +77,4 @@ theorem Guard.misses [Finite V] (g : Guard G D d B F)
   exact cannot_exit (clear.rotated rotation) t
     ⟨_,_,g.bars _,union_subset sub (g.fringe s),g.conn _,together,
       Set.disjoint_union_right.mpr ⟨off,g.dis s i⟩,ba,bb,.inr fx,.inl ay⟩ (keep h)
-
-#print axioms Corners.tip
-#print axioms Corners.rotate_tip
-#print axioms Guard
-#print axioms Guard.misses
 end GNRS.Strip

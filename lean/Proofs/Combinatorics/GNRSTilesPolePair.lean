@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesPoleFlow
+module
+
+public import Proofs.Combinatorics.GNRSTilesPoleFlow
 
 /-!
 # Removing each spoke from an ordinary row
@@ -7,6 +9,8 @@ Cut the cyclic order at its spoke. All supported ordinary positions
 now come after that spoke. Expanding the balanced row shows that its
 two mixed sums cancel, leaving just the ordinary comparison sum.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,12 +72,6 @@ theorem First.all (h : First D) (u : Partial G L c) (v : Partial G L d) :
   rw [Fintype.sum_option] at eq
   simp_rw [h.ordinary u v] at eq
   omega
-
-#print axioms First
-#print axioms first
-#print axioms rank
-#print axioms First.ordinary
-#print axioms First.all
 
 end Pole
 end GNRS.Tiles

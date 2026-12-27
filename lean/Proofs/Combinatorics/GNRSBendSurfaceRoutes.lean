@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceLanes
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceLanes
 
 /-!
 # Connected, disjoint routes in the host graph
@@ -7,6 +9,8 @@ Realize each trace by taking the union of all its cells. For a
 moving branch the chord connects its two bends. For disjointness
 we need only the coordinate statement already proved.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -102,11 +106,6 @@ theorem disjoint (hi : i < p) (hj : j < p) (ne : i ≠ j) (hk : k ≤ p) (depth 
     rintro rfl
     exact ne (J.unique b a)
   exact .inl eq
-
-#print axioms incoming
-#print axioms outgoing
-#print axioms connected
-#print axioms disjoint
 
 end Jump
 end Surface

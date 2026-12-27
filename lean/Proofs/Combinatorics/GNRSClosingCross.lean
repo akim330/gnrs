@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSClosingCrossRoot
-import Proofs.Combinatorics.GNRSClosingCrossChord
-import Proofs.Combinatorics.GNRSClosingExitRooms
-import Proofs.Combinatorics.GNRSPartingInside
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSClosingCrossRoot
+public import Proofs.Combinatorics.GNRSClosingCrossChord
+public import Proofs.Combinatorics.GNRSClosingExitRooms
+public import Proofs.Combinatorics.GNRSPartingInside
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # Both cells contain a cross if nothing was deleted
@@ -17,6 +19,8 @@ crooked matchings two routes cross on each side. Their extended traces
 form a cross at the bare rim of the cell, and the cell is not free of
 crosses.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -289,16 +293,4 @@ theorem Halves.crosses {t s s' c₀ e₀ : ℕ} {G H : SimpleGraph V} {cell : Fi
     (hn : 6 ≤ n₂) (hd : 9 ≤ d₂) (hs : s'+7 ≤ d₂) (j : Fin 2) :
     ¬ (v.act j).Free s' (Nested · 1) :=
   v.rooms.crosses set none hn hd hs j
-
-#print axioms four_sublist
-#print axioms clear_same
-#print axioms Shrink.trace
-#print axioms Twin.common_edge
-#print axioms Twin.carrier
-#print axioms Twin.column_common
-#print axioms Twin.carrier_conn
-#print axioms Twin.carrier_apart
-#print axioms Rooms.stay_cell
-#print axioms Rooms.crosses
-#print axioms Halves.crosses
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSClosingExitFan
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitFan
 
 /-!
 # The cut and its arms
@@ -8,6 +10,8 @@ of Step 15. They lie inside row r-1, so the near side N of the cut is
 separated from row r by a whole wheel. After the k vertices X of the
 cut are deleted, no edge of the cell leaves N \ X.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -235,7 +239,4 @@ theorem exits (live : ∀ ⦃x y⦄, (internal E C).Adj x y → x ∉ Z) (hk : 1
   exact dis i j ne _ m m'
 
 end Active
-
-#print axioms Active.search_layers
-#print axioms Active.exits
 end GNRS.Tiles

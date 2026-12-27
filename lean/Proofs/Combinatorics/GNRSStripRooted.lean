@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripTap
-import Proofs.Combinatorics.GNRSEarTwin
+module
+
+public import Proofs.Combinatorics.GNRSStripTap
+public import Proofs.Combinatorics.GNRSEarTwin
 
 /-!
 # Rooting a strip cross at the gates
@@ -8,6 +10,8 @@ Two separate sets of six layers, one along each bank of a strip,
 suffice to push the entire middle of each path inside the collar.
 No connection between the two banks within a layer is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,12 +72,4 @@ lemma of_cross (nd : L.Nodup) (bad : ¬ Clear G S L) : Ear.Crooked G S L.get 2 :
 theorem root_cross [Finite V] [NeZero m] (c : Collar G H I J L.get g)
     (bad : ¬ Clear G S L) : Ear.Crooked G (J ∪ Set.range g) g 2 :=
   rooted c (of_cross c.band.inj.nodup bad)
-
-#print axioms Shield
-#print axioms two_banks
-#print axioms one_band
-#print axioms Collar
-#print axioms rooted
-#print axioms of_cross
-#print axioms root_cross
 end GNRS.Strip

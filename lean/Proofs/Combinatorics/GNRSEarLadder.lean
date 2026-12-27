@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarPlanar
+module
+
+public import Proofs.Combinatorics.GNRSEarPlanar
 
 /-!
 # A nested ladder of private paths
@@ -9,6 +11,8 @@ The ambient rim is retained separately as a set, since every path is
 required to avoid all unassigned rim points, also after taking a
 subladder.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -110,15 +114,4 @@ lemma mirror_tracks : s.mirror.tracks = s.tracks := by
   exact s.mirror.support i.rev (by simpa [mirror] using u)
 
 end Ladder
-
-#print axioms Ladder
-#print axioms on_take
-#print axioms on_drop
-#print axioms ladder
-#print axioms Ladder.mirror
-#print axioms Ladder.tracks
-#print axioms Ladder.support
-#print axioms Ladder.tracks_sub
-#print axioms Ladder.tracks_rim
-#print axioms Ladder.mirror_tracks
 end GNRS.Ear

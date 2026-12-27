@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarTwin
+module
+
+public import Proofs.Combinatorics.GNRSEarTwin
 
 /-!
 # The two end societies of a long planar transaction
@@ -8,6 +10,8 @@ complementary arc of the original rim. Each discarded vertex still
 has a connection to that arc outside the end society. The two local
 domains may overlap away from their boundary components.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -106,13 +110,4 @@ theorem district (nd : L.Nodup) (rim : nodes L ⊆ S) (robust : Robust G S (node
       (e.tracks_rim ⟨hx,right o⟩).symm
     exact Set.disjoint_left.mp disjoint t o
   exact Set.disjoint_left.mp apart hx u
-
-#print axioms District
-#print axioms District.sector
-#print axioms District.same
-#print axioms District.choose
-#print axioms opposite
-#print axioms middle_order
-#print axioms last_point
-#print axioms district
 end GNRS.Ear

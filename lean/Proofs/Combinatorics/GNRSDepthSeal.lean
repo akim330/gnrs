@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthFanCount
+module
+
+public import Proofs.Combinatorics.GNRSDepthFanCount
 
 /-!
 # Gluing a fan to an oriented boundary
@@ -8,6 +10,8 @@ in its forward direction alone, and the pole has no incident
 edge in the old drawing. No assumption on the other boundaries
 or the genus of the existing drawing enters here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,14 +72,6 @@ theorem count (h : Faces F) : (F ∪ fan p L).ncard = F.ncard + L.length := by
 
 theorem dart_count : (darts (F ∪ fan p L)).ncard = (darts F).ncard + 3 * L.length := by
   rw [darts_union,Set.ncard_union_eq D.separate,Fan.dart_count D.nd D.long D.off]
-
-#print axioms Opening
-#print axioms off
-#print axioms separate
-#print axioms share
-#print axioms faces
-#print axioms count
-#print axioms dart_count
 
 end Opening
 end GNRS.Depth

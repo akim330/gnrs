@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWidthAvoidCommon
-import Proofs.Combinatorics.GNRSWidthAvoidTests
-import Proofs.Combinatorics.GNRSWidthAvoidCombine
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidCommon
+public import Proofs.Combinatorics.GNRSWidthAvoidTests
+public import Proofs.Combinatorics.GNRSWidthAvoidCombine
 
 /-!
 # Uniform width constants from the two finite schedules
@@ -12,6 +14,8 @@ This file combines the geometry of `sub:widthsep` and `sub:widthbag`
 in `Papers/gnrs-article.tex`. The remaining inputs here are the two
 finite schedule interfaces on the display.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Width.Display
@@ -41,7 +45,5 @@ theorem combined (k : ℕ) (a α : ℝ) (N : ℕ)
   obtain ⟨o,ho⟩ := W.bag_nonempty P.gc 0
   obtain ⟨E,good,all⟩ := P.tests W ho sep ha small hn cfgL cfg
   exact P.mix hc.le (zero_le_one.trans hC) fit good direct (P.edges all)
-
-#print axioms combined
 
 end GNRS.Width.Display

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnAncestors
-import Proofs.Combinatorics.GNRSColumnSeparationNoise
-import Mathlib.Order.Interval.Finset.Nat
+module
+
+public import Proofs.Combinatorics.GNRSColumnAncestors
+public import Proofs.Combinatorics.GNRSColumnSeparationNoise
+public import Mathlib.Order.Interval.Finset.Nat
 
 /-!
 # Finite grid stability of the recursive interpolation formulas
@@ -12,6 +14,8 @@ For distinct names, changing the later slot leaves both base values
 and the other slot fixed. This proves the required fresh-coordinate
 estimate directly for the recursive formulas.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -189,16 +193,5 @@ def canonical (A : Data X) (p : ℕ → Bool → X) (n : ℕ) (hm : 0 < m) :
   step := A.q / m
   pos := div_pos A.qpos (by exact_mod_cast hm)
   width := div_mul_cancel₀ _ (by exact_mod_cast hm.ne')
-
-#print axioms earlier
-#print axioms intercept
-#print axioms other
-#print axioms later
-#print axioms comparison
-#print axioms size
-#print axioms mem_iff
-#print axioms stable
-#print axioms stable_of_geometry
-#print axioms canonical
 end Grid
 end GNRS.Column.Interpolation

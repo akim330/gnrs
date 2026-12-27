@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscFlat
-import Proofs.Combinatorics.GNRSDiscGlue
+module
+
+public import Proofs.Combinatorics.GNRSDiscFlat
+public import Proofs.Combinatorics.GNRSDiscGlue
 
 /-!
 # Polygonal disk embeddings from the two disjoint paths theorem
@@ -9,6 +11,8 @@ polygonal patch. At smaller perimeters the recursive certificate
 GNRS.Flat.NoCross.cuts still applies. Compression is unnecessary when
 every nonempty off-rim set has four or more neighbors.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -38,8 +42,4 @@ theorem Flat.NoCross.patch (h : Flat.NoCross G D f) (inj : Function.Injective f)
       ∃ F, Patch (torso G (D \ K)) K (List.ofFn f) F := by
   obtain ⟨K,r,s,small,d⟩ := h.cuts inj inside
   exact ⟨K,r,s,small,d.patch (by simpa using long)⟩
-
-#print axioms Disc.Frame.patch
-#print axioms Flat.NoCross.embedded
-#print axioms Flat.NoCross.patch
 end GNRS

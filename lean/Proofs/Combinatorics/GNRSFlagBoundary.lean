@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexFlags
+module
+
+public import Proofs.Combinatorics.GNRSVortexFlags
 
 /-!
 # Boundary components at an arbitrary set of edges
@@ -13,6 +15,8 @@ The two matchings define a quotient in exactly the same way as
 the faces in `GNRSVortexFlags`. All vertices of the ambient graph
 in the application have an incident edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -104,19 +108,5 @@ lemma place_empty : D.place ∅ i = D.place ∅ j ↔ D.tail i = D.tail j := by
     unfold Around
     rw [D.mate_out (Set.notMem_empty _)]
   rw [h]
-
-#print axioms mate_in
-#print axioms mate_out
-#print axioms edge_mate
-#print axioms mate_mate
-#print axioms mate_ne
-#print axioms place_onto
-#print axioms place_eq
-#print axioms place_mate
-#print axioms place_c
-#print axioms place_a
-#print axioms place_b
-#print axioms place_constant
-#print axioms place_empty
 
 end GNRS.Vortex.FlagMap

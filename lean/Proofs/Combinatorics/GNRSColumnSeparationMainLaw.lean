@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationJoint
-import Proofs.Combinatorics.GNRSColumnStage
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationJoint
+public import Proofs.Combinatorics.GNRSColumnStage
 
 /-!
 # Main choice conditional on the tiling offsets
@@ -9,6 +11,8 @@ is a legal change for the chosen next scale. On a pair failing a
 descent test, prescribing the two distinct coins already gives a
 successful outcome for every possible interpolation table.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,12 +96,5 @@ theorem main_success (k : (Z.broad h).Levels) (E : D.Eligible F r x y)
   rw [Draw.prob_map]
   exact (Draw.prob_all _ (fun a =>
     (Z.mainRun h j c).pays a k E hx pad flat other no on off rfl)).ge
-
-#print axioms mainRun
-#print axioms mainTables
-#print axioms mainLaw
-#print axioms main_valid
-#print axioms main_bound
-#print axioms main_success
 
 end GNRS.Column.Root.Contour.Stage

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexCore
-import Proofs.Combinatorics.GNRSVortexSphere
+module
+
+public import Proofs.Combinatorics.GNRSVortexCore
+public import Proofs.Combinatorics.GNRSVortexSphere
 
 /-!
 # Isolated vortex vertices after the cut
@@ -10,6 +12,8 @@ Such vertices may be added to the region in `Vortex.Clean` because
 every one of the four vertices of an alternating obstruction would
 have an incident base edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -62,10 +66,5 @@ lemma remaining_clean {pos : ↥(Zᶜ) → Fin (n+1)}
     (h : Clean ((internal F Y).induce Zᶜ) {x | x.val ∈ T} pos) :
     Clean ((internal F Y).induce Zᶜ) (region Y T Z) pos :=
   h.isolated (fun _ hx _ e => incident hx e)
-
-#print axioms Clean.isolated
-#print axioms incident
-#print axioms Parts.remainder
-#print axioms remaining_clean
 
 end GNRS.Vortex

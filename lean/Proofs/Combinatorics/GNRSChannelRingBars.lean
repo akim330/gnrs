@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSChannelRingAppend
-import Proofs.Combinatorics.GNRSChannelRingLadder
-import Proofs.Combinatorics.GNRSChannelRingReflect
-import Proofs.Combinatorics.GNRSChannelRingShores
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingAppend
+public import Proofs.Combinatorics.GNRSChannelRingLadder
+public import Proofs.Combinatorics.GNRSChannelRingReflect
+public import Proofs.Combinatorics.GNRSChannelRingShores
 
 /-!
 # Attaching a strip tile in either orientation
@@ -10,6 +12,8 @@ The used paths lie in interior bars, so they meet neither flank
 of the strip. After a quarter turn, those flanks become the lower
 and upper horizontal sides of the row.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Ladder
 open SimpleGraph Set Disc List Depth.Strip
@@ -100,9 +104,4 @@ theorem backward [Finite V] (h : Ladder G S c l r pin bar) (p : ℕ → ℕ)
   intro i hi
   simp only [Rails.flip,nodes_reverse]
   exact u i hi
-
-#print axioms turn
-#print axioms free
-#print axioms forward
-#print axioms backward
 end GNRS.Tiles.Ladder

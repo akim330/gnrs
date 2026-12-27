@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningState
-import Proofs.Combinatorics.GNRSJoiningNarrow
+module
+
+public import Proofs.Combinatorics.GNRSJoiningState
+public import Proofs.Combinatorics.GNRSJoiningNarrow
 
 /-!
 # Choosing the second strip and the ring around it
@@ -10,6 +12,8 @@ the strip are chosen near its ends, with κ bars strictly between the two
 spare ones. The columns of the strip lie in one half of the first ring,
 so the other half contains w consecutive free columns for the new ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -156,8 +160,4 @@ theorem Twin.tie (t w κ δ : ℕ) (hw : 4 ≤ w) (some : 0 < δ) :
     start := start, stop := stop, mid := mid
     later := fun v hv t vt tr => (rows v hv).1 t vt (by omega)
     block := fun v hv => (rows v hv).2 },by dsimp only; omega⟩
-
-#print axioms Twin.common_no
-#print axioms free_window
-#print axioms Twin.tie
 end GNRS.Tiles

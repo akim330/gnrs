@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridPassage
+module
+
+public import Proofs.Combinatorics.GNRSGridPassage
 
 /-!
 # Passages between disjoint paths
@@ -9,6 +11,8 @@ erasing a nonempty prefix, and every early visit to the ending set
 would permit erasing a nonempty suffix. Remove the endpoints too.
 When the sets do not touch, at least one vertex remains.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -78,6 +82,4 @@ lemma Passage.interior {P : ι → Set V} {i j : ι}
     · exact ny (right z hq (lj ▸ hl))
     exact Set.disjoint_left.mp (avoid l li lj) (keep hz) hl
   · simp only [Walk.support_reverse,List.mem_reverse]
-
-#print axioms Passage.interior
 end GNRS.Grid

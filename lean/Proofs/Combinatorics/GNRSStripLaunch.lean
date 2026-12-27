@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusExtend
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusExtend
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Adding the first radial step to an unrestricted linkage
@@ -9,6 +11,8 @@ terminal wheel. Start the two new protected bands one row later.
 A separate extension in each selected column reaches the new
 root and meets the linkage only at its own original gate.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat.Channel
@@ -68,9 +72,4 @@ theorem add (a : Launch G S D E u x F) (b : Launch G S D E v y R)
     ⟨⟨apart i j,(b.isolated (flip old) ne.symm).symm⟩,b.apart i j ne⟩⟩
 
 end Launch
-
-#print axioms Launch
-#print axioms Launch.isolated
-#print axioms Launch.flip
-#print axioms Launch.add
 end GNRS.Flat.Channel

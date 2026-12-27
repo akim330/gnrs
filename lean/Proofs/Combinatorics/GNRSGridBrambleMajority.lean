@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # A bramble from well-linked vertices
@@ -8,6 +10,8 @@ They pairwise intersect. After deleting any sufficiently small set, one of
 the surviving components still has a majority. Indeed, if all components
 were small, every union of them would be small by well-linkedness.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid.Bramble
 open SimpleGraph
@@ -157,18 +161,5 @@ lemma survives (hX : WellLinked G X) (hD : 3 * D.ncard + 2 ≤ X.ncard) :
   have hu : (X ∩ U).ncard ≤ D.ncard := (many Set.univ).2
   have := (Set.ncard_le_ncard cov).trans (Set.ncard_union_le _ _)
   omega
-
-#print axioms Inside
-#print axioms majority
-#print axioms ClosedOff
-#print axioms region
-#print axioms region_disjoint
-#print axioms region_closed
-#print axioms region_support
-#print axioms region_inside
-#print axioms meet
-#print axioms small
-#print axioms small_union
-#print axioms survives
 
 end GNRS.Grid.Bramble

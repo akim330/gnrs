@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripAcross
+module
+
+public import Proofs.Combinatorics.GNRSStripAcross
 
 /-!
 # A divider has no vertex anywhere inside the two protected cuts
@@ -7,6 +9,8 @@ Each removed vertex is on a restoration path, so belongs to the
 common society. Since both rims were protected, the whole cut
 lies outside both closed cores and avoids the old exceptional set.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -54,10 +58,5 @@ lemma far_both (left : l.Local H) (right : j.Local H)
   obtain ⟨a,c⟩ := Set.disjoint_union_right.mp (left.far div sub)
   have b := (right.far div.symm sub').mono_right Set.subset_union_left
   exact Set.disjoint_union_right.mpr ⟨Set.disjoint_union_right.mpr ⟨a,b⟩,c⟩
-
-#print axioms Divider.seen
-#print axioms Local.far
-#print axioms Divider.symm
-#print axioms far_both
 end Halo
 end GNRS.Flat

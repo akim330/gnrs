@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDepthCap
-import Proofs.Combinatorics.GNRSDepthCenter
-import Proofs.Combinatorics.GNRSDiscEmbedding
+module
+
+public import Proofs.Combinatorics.GNRSDepthCap
+public import Proofs.Combinatorics.GNRSDepthCenter
+public import Proofs.Combinatorics.GNRSDiscEmbedding
 
 /-!
 # The graph outside a disk or an assembled region
@@ -10,6 +12,8 @@ disk stays assigned to the disk. Other edges between ports remain
 available to the exterior. The boundary hypothesis supplies exactly
 what is needed to apply this rule also to an assembled region.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -74,14 +78,6 @@ theorem interior
   have out : x ∉ exterior D f := fun e => off (.inl (.inr ⟨0,e⟩))
   exact ⟨⟨by_contra (fun m => out (.inl m)),fun m => off (.inl (.inl m))⟩,
     fun m => out (.inr m),fun m => off (.inr m)⟩
-
-#print axioms outside
-#print axioms exterior
-#print axioms Boundary
-#print axioms on_exterior
-#print axioms belongs
-#print axioms edges
-#print axioms interior
 
 end Boundary
 end GNRS.Depth

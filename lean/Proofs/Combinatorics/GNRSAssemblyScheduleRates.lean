@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleMargin
-import Proofs.Combinatorics.GNRSAssemblyTests
-import Proofs.Combinatorics.GNRSAssemblyUniform
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleMargin
+public import Proofs.Combinatorics.GNRSAssemblyTests
+public import Proofs.Combinatorics.GNRSAssemblyUniform
 
 /-!
 # Uniform parameters for the separator construction
@@ -11,6 +13,8 @@ station size and the padding constants. Capping the padding probability
 at one permits choosing `Rates` even before there is a host on which to
 test the probability hypothesis.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -117,19 +121,5 @@ def rates : Rates where
   gap := 6 / (weight B.m B.L * min π 1 * gapSlope k α B.η)
   launch_pos := B.launch_pos
   gap_ge := B.gap_ge
-
-#print axioms choose
-#print axioms count
-#print axioms list_pos
-#print axioms launch_pos
-#print axioms threshold
-#print axioms eta_pos
-#print axioms eta_le
-#print axioms slope_pos
-#print axioms slope_le
-#print axioms gap_ge
-#print axioms launch_margin
-#print axioms gap_margin
-#print axioms rates
 end Parameters
 end GNRS.Assembly.Schedule

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripCut
+module
+
+public import Proofs.Combinatorics.GNRSStripCut
 
 /-!
 # Reading a strip boundary at the two cuts
@@ -8,6 +10,8 @@ r,c the lower ones in the same left-to-right order. Read the lower
 bank backwards when forming the local disk. The open intervals W
 and N are discarded. X and Y will be the new side paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -97,23 +101,4 @@ lemma second_old (t : x ∈ nodes d.N ∪ nodes (d.secondArc P)) (np : x ∉ P) 
   exact t.imp_right (fun v => v.imp_left Or.inl)
 
 end Corners
-#print axioms Corners
-#print axioms terminal_off
-#print axioms Corners.rim
-#print axioms Corners.seams
-#print axioms Corners.fronts
-#print axioms Corners.patch
-#print axioms Corners.firstArc
-#print axioms Corners.secondArc
-#print axioms Corners.middle
-#print axioms Corners.final
-#print axioms Corners.first_rotation
-#print axioms Corners.second_rotation
-#print axioms Corners.final_rotation
-#print axioms Corners.rim_nodes
-#print axioms Corners.patch_nodes
-#print axioms Corners.old_order
-#print axioms Corners.first_r
-#print axioms Corners.first_n
-#print axioms Corners.second_old
 end GNRS.Strip

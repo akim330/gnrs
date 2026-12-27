@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBadWindows
+module
+
+public import Proofs.Combinatorics.GNRSBadWindows
 
 /-!
 # A common slope on a good window
@@ -11,6 +13,8 @@ inequality `dist_le_range_sum_of_dist_le` adds these changes. For each
 offset, `Nat.findGreatest` picks the last tested radius containing it,
 including offsets smaller than the innermost radius.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -131,7 +135,5 @@ theorem Good.exists_slope (good : Good F K j n γ t) (h : OnWalk F L) (hγ : 0 <
       apply mul_le_mul_of_nonneg_right _ hD
       have hkδ : 0 ≤ (k : ℝ) * δ := by positivity
       linarith only [htotal, hγ, hkδ]
-
-#print axioms Good.exists_slope
 
 end GNRS.Windows

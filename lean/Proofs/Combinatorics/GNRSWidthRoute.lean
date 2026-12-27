@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthLocate
+module
+
+public import Proofs.Combinatorics.GNRSWidthLocate
 
 /-!
 # A test along the full reservation path
@@ -9,6 +11,8 @@ resulting conditional estimate to the original launch and integrate
 the launch coefficients. The comparison branch may enter during
 this second movement, or later on the way to the root.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,10 +82,6 @@ theorem root_test (atime : a ≤ t) (tv : t ≤ v) (named : ∀ u ≤ v, time (n
   apply earn_root ok (c := node a) hy
   apply (tickets (node a)).collect _ lip pos small chance
   rwa [named a (atime.trans tv)]
-
-#print axioms return_soft
-#print axioms return_need
-#print axioms root_test
 
 end Branch
 end GNRS.Width

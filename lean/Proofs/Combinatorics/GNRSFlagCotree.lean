@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlagSwitch
-import Proofs.Combinatorics.GNRSVortexJoinList
+module
+
+public import Proofs.Combinatorics.GNRSFlagSwitch
+public import Proofs.Combinatorics.GNRSVortexJoinList
 
 /-!
 # The single boundary of a tree and a cotree complement
@@ -8,6 +10,8 @@ At every cotree step the crossed edge was between distinct dual
 classes. The exact switch lemma proves that the boundary count
 drops too. At the end there is only one boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,11 +83,5 @@ theorem single_boundary [Nonempty I] {L : List I}
   rw [Set.empty_union, Set.sdiff_empty, D.boundary_full, sel, Set.sdiff_sdiff_cancel_left sub] at h
   rw [sel] at k
   omega
-
-#print axioms boundary_full
-#print axioms same_face
-#print axioms drop_of_join
-#print axioms joins_count
-#print axioms single_boundary
 
 end GNRS.Vortex.FlagMap

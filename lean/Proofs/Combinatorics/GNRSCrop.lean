@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealMarginal
-import Proofs.Combinatorics.GNRSRecordBlocks
+module
+
+public import Proofs.Combinatorics.GNRSRealMarginal
+public import Proofs.Combinatorics.GNRSRecordBlocks
 
 /-!
 # Keeping the middle three quarters of available intervals
@@ -13,6 +15,8 @@ At a demand, restriction to scales above its lower threshold leaves
 the interval starts unchanged. The lattice ranks on this restricted
 list bound the number of active available scales in every outcome.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -126,12 +130,5 @@ theorem available_card {u H : ℝ} (hh : 0 ≤ H)
   rw [card_image_of_injOn hinj, card_range] at h
   have hle : (B.card : ℝ) ≤ ⌊H + 1⌋₊ + (1 : ℝ) := by exact_mod_cast h
   linarith only [hle, Nat.floor_le (by linarith only [hh] : 0 ≤ H + 1)]
-
-#print axioms stable
-#print axioms middle_hit
-#print axioms middle_difference
-#print axioms middle_law
-#print axioms start_filter
-#print axioms available_card
 
 end GNRS.Shifts

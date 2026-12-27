@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureTree
+module
+
+public import Proofs.Combinatorics.GNRSStructureTree
 
 /-!
 # Attaching a rooted decomposition
@@ -9,6 +11,8 @@ placed immediately after the last left index. For a vertex joining
 two bags on different sides, its occurrence at the right root
 lets the right-hand running intersection condition apply.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure.Tree
@@ -127,11 +131,5 @@ def attach (h : Seam S T) : Tree G (W ∪ Y) k Good where
 
 @[simp] lemma attach_root (h : Seam S T) : (attach h).bag 0 = S.bag 0 := ite_eq_left S.pos
 @[simp] lemma attach_graph (h : Seam S T) : (attach h).graph 0 = S.graph 0 := ite_eq_left S.pos
-
-#print axioms Seam
-#print axioms roots
-#print axioms attach
-#print axioms attach_root
-#print axioms attach_graph
 
 end GNRS.Structure.Tree

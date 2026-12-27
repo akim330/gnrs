@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendES
-import Mathlib.Data.Nat.Dist
+module
+
+public import Proofs.Combinatorics.GNRSBendES
+public import Mathlib.Data.Nat.Dist
 
 /-!
 # Order remote contacts on one bank
@@ -9,6 +11,8 @@ in either direction, of the *positions* of the remote sites. Their
 ranks need not be distinct. Thus even arbitrarily many remote ends
 in one gap of the base transaction cause no loss of disjointness.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open Bend Finset
@@ -70,11 +74,4 @@ lemma clearance {x y : ℕ} (xy : x ≤ y) (gap : 2 ≤ Nat.dist x y) : x + 2 �
 lemma ranks_ne {x y : ℕ} (gap : 2 ≤ Nat.dist x y) : x ≠ y := by
   rintro rfl
   simp at gap
-
-#print axioms half
-#print axioms remoteBound
-#print axioms remoteBound_pos
-#print axioms ordered
-#print axioms clearance
-#print axioms ranks_ne
 end GNRS.Chord

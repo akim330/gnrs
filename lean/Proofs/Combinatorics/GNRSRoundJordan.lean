@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundClose
-import Proofs.Combinatorics.GNRSEarOrder
+module
+
+public import Proofs.Combinatorics.GNRSRoundClose
+public import Proofs.Combinatorics.GNRSEarOrder
 
 /-!
 # A combinatorial Jordan theorem for flat rotations
@@ -11,6 +13,8 @@ side inherits the old sign. At a, exchanging the old predecessor
 with the return edge reverses the sign. Thus the opposite open
 arc cannot be reached from b without hitting the new circuit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,12 +92,6 @@ theorem no_cross (nz : σ ≠ 0) : Flat.NoCross (I.bank σ) S L.get := by
   exact I.clear C nz ((Ear.four_indices C.nd).mpr ⟨ij,jk,kl⟩)
     ⟨A,B,sa,sb,ca,cb,d,ai,ak,bj,bl⟩
 
-
-#print axioms opposite
-#print axioms inherited
-#print axioms no_link
-#print axioms clear
-#print axioms no_cross
 
 end Indexing
 end GNRS.Round

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningBridge
-import Proofs.Combinatorics.GNRSOpeningReachOrder
+module
+
+public import Proofs.Combinatorics.GNRSOpeningBridge
+public import Proofs.Combinatorics.GNRSOpeningReachOrder
 
 /-!
 # The columns over the two gaps
@@ -11,6 +13,8 @@ two sectors which prolong the strip meet the sector of the gap only in
 its radial sides. So the column avoids the whole new surface, except
 for its last gate on row b. The outer gap is treated in the same way.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -202,12 +206,4 @@ theorem column_out {q q' p : Fin n}
 
 end Sectors
 end Crest
-
-#print axioms Active.column_core
-#print axioms column_block
-#print axioms four_gaps
-#print axioms Crest.pins_rim
-#print axioms Crest.column_middle
-#print axioms Crest.column_into
-#print axioms Crest.column_out
 end GNRS.Tiles

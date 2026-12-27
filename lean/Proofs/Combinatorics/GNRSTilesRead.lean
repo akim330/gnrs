@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesIndexed
+module
+
+public import Proofs.Combinatorics.GNRSTilesIndexed
 
 /-!
 # Reading the two holes left by the first cut
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSTilesIndexed
 The indexing equivalence recovers both the orders on the newly
 installed holes and their disjointness from all passive rims.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -54,10 +58,5 @@ omit o
 
 theorem read_pair (o : Perimeters (both L Z)) : Separate L Z :=
   o.distinct (i := 0) (j := 1) (by decide)
-
-#print axioms distinct
-#print axioms chosen
-#print axioms passive
-#print axioms read_pair
 end Perimeters
 end GNRS.Depth

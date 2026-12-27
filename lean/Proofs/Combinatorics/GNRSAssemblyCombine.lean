@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyMetric
-import Proofs.Combinatorics.GNRSAssemblyScheduleActive
-import Proofs.Combinatorics.RadialEdge
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyMetric
+public import Proofs.Combinatorics.GNRSAssemblyScheduleActive
+public import Proofs.Combinatorics.RadialEdge
 
 /-!
 # Combining the common-bag and separator estimates
@@ -10,6 +12,8 @@ ancestor can be taken for *any* two chosen occurrences. Its immediate
 children on the two branches supply the two separating adhesions.
 Each endpoint moves at most once, irrespective of the depth.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -155,11 +159,4 @@ theorem combine [Fintype V] (gc : G.Connected) (hl : Lengths G l)
   exact average_three hr hp he (Decomposition.via_bag gc hl (by positivity)
     (zero_le_one.trans hC) upper
     (T.common_cost (geodesic_distance hl gc) hγ.le tiny margin hr.upper direct frozen) sep)
-
-#print axioms Decomposition.common_ancestor
-#print axioms Decomposition.representatives
-#print axioms Decomposition.via_bag
-#print axioms factor_range
-#print axioms average_three
-#print axioms combine
 end GNRS.Assembly

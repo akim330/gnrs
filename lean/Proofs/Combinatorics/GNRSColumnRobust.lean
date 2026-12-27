@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRadialLaw
+module
+
+public import Proofs.Combinatorics.GNRSRadialLaw
 
 /-!
 # Deleting vertices in a fixed ambient graph
@@ -8,6 +10,8 @@ cut has two nonempty sides and no edge joining them. A side witnessing
 failure of preconnectedness can be chosen to avoid a prescribed vertex.
 This formulation will let us compare cuts before and after contractions.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -85,10 +89,4 @@ lemma Robust.preconnected (h : Robust G S k) (hk : 0 < k) :
     (G.induce S).Preconnected := by
   have eq : S \ ∅ = S := by ext; simp
   exact congrArg (fun U => (G.induce U).Preconnected) eq ▸ h ∅ (by simpa using hk)
-
-#print axioms edge_exits
-#print axioms CutSide.disconnected
-#print axioms cut_avoiding
-#print axioms CutSide.touches
-#print axioms Robust.preconnected
 end GNRS.Column

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexAuxiliary
-import Proofs.Combinatorics.GNRSVortexCover
+module
+
+public import Proofs.Combinatorics.GNRSVortexAuxiliary
+public import Proofs.Combinatorics.GNRSVortexCover
 
 /-!
 # Counting the selected pole paths
@@ -11,6 +13,8 @@ construction. The former contribute exactly one edge fewer than
 there are poles. Each edge contributes at most two paths. Repeated
 endpoints are harmless.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,14 +101,5 @@ theorem cut_covered (ho : (A.poles π).graph ≤ B) (ht : B.IsTree) :
 lemma cut_count (ho : (A.poles π).graph ≤ B) (ht : B.IsTree) :
     (A.cut (A.keep π B J) ∩ T).ncard ≤ 2 * (Nat.card P - 1 + J.ncard) :=
   (A.count_terminals _).trans (A.count_keep π B J ho ht)
-
-#print axioms mem_keep
-#print axioms pole_bijective
-#print axioms count_poles
-#print axioms count_added
-#print axioms count_ends
-#print axioms count_keep
-#print axioms cut_covered
-#print axioms cut_count
 
 end GNRS.Vortex.Forest

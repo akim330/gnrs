@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesCanonical
+module
+
+public import Proofs.Combinatorics.GNRSTilesCanonical
 
 /-!
 # The disk-splitting conclusion at the selected strip
@@ -9,6 +11,8 @@ choices are unchanged. All three supports, the seam paths,
 bank interiors and preservation of every intermediate reserve
 are recorded by the division itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -38,7 +42,5 @@ theorem Insert.tiles [Finite V] (old : Insert G S R Z d A T X Y F)
   obtain ⟨E⟩ := old.division z intact ai ij jb
   obtain ⟨F₀,F₁,F₂,p,q,s⟩ := E.patches
   exact ⟨E,F₀,F₁,F₂,p,q,s,E.label z,E.insert old q,E.protected_middle,E.meet old.meet⟩
-
-#print axioms Insert.tiles
 
 end GNRS.Strip

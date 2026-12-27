@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartSecondaryDraw
-import Proofs.Combinatorics.GNRSColumnGeometrySuccess
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryDraw
+public import Proofs.Combinatorics.GNRSColumnGeometrySuccess
 
 /-!
 # A finite secondary prescription valid for every interpolation draw
@@ -9,6 +11,8 @@ coin keeps the designated group. Prescribing the remaining incident
 coins at the partner to be off suffices, including when the designated
 group itself belongs to the incident list.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -54,8 +58,6 @@ theorem prescribed (E : D.Eligible F r x y)
     exact of_decide_eq_true kept
   exact (run c).pays draw k sub E w accepted hy flat on off field
 
-#print axioms prescribed
-
 end SecondaryRun
 
 namespace Stage
@@ -80,8 +82,6 @@ theorem secondary_success (k : (Z.narrow h).Levels)
   refine ⟨S,v,size.trans (by decide),fun c hc => ?_⟩
   apply Draw.every_map
   exact fun a => works c hc a _ rfl
-
-#print axioms secondary_success
 
 end Stage
 end GNRS.Column.Root.Contour

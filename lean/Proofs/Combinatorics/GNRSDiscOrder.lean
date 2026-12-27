@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscLift
+module
+
+public import Proofs.Combinatorics.GNRSDiscLift
 
 /-!
 # Cyclic order of the prescribed vertices
@@ -7,6 +9,8 @@ The four-terminal test on a linear listing is invariant under rotation
 and reversal. The ordered selection lemmas are used both to locate a
 chord and to test three terminal arms of a tripod.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -98,18 +102,4 @@ lemma ordered_four (sub : A ⊆ nodes L) (size : 3 < A.ncard) :
   | a :: b :: c :: d :: X =>
     refine ⟨a,b,c,d, (show [a,b,c,d] <+ a :: b :: c :: d :: X by simp).trans s, ?_⟩
     simp [← e]
-
-#print axioms nodes_nil
-#print axioms nodes_cons
-#print axioms nodes_append
-#print axioms nodes_reverse
-#print axioms pair_or
-#print axioms split_four
-#print axioms Pair.rotate
-#print axioms Pair.reverse
-#print axioms Clear.reverse
-#print axioms Clear.rotate
-#print axioms select_nodes
-#print axioms ordered_three
-#print axioms ordered_four
 end GNRS.Disc

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Avoiding the paths heavily used by other linkages
@@ -9,6 +11,8 @@ If every assignment fails, record a witness triple and an index in
 a list of length `b+1`. This frees the third coordinate for arbitrary
 data and gives an injection forbidden by the cardinality bound.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open Finset Function
@@ -67,8 +71,4 @@ theorem free_choice (I : Type*) [Fintype I] (F : Fin a → Fin a → Finset (Fin
     intro i k eq
     exact of_not_not fun ne => avoids i i k ne ne (mem_insert.mpr (Or.inl eq.symm))
   exact ⟨⟨f,inj⟩,fun i j k ik jk hk => avoids i j k ik jk (mem_insert_of_mem hk)⟩
-
-#print axioms enumerate
-#print axioms room
-#print axioms free_choice
 end GNRS.Grid

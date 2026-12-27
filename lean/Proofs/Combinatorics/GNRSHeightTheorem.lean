@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTheorem
-import Proofs.Combinatorics.GNRSHereditary
+module
+
+public import Proofs.Combinatorics.GNRSTheorem
+public import Proofs.Combinatorics.GNRSHereditary
 
 /-!
 # Prescribed heights for every excluded minor
@@ -13,6 +15,8 @@ For every finite graph H one factor c, with 0 < c ≤ 1, works for all
 finite graphs G without an H minor. A disconnected G is treated one
 component at a time, each with its own shortest path metric.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -61,10 +65,4 @@ theorem prescribed_heights {W : Type v} [Fintype W] (H : SimpleGraph W) :
   obtain ⟨c,hc,le,h⟩ := uniform_height.{u} (Fintype.card W)
   refine ⟨c,hc,le,fun V _ G no C => ?_⟩
   exact h _ _ C.connected_toSimpleGraph fun m => no (minor_of_induce (minor_of_clique m))
-
-#print axioms stepping
-#print axioms structure_theorem
-#print axioms uniform_height
-#print axioms minor_of_induce
-#print axioms prescribed_heights
 end GNRS

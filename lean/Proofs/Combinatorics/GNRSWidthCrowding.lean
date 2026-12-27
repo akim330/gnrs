@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthGroup
-import Proofs.Combinatorics.GNRSWidthAvoidCount
+module
+
+public import Proofs.Combinatorics.GNRSWidthGroup
+public import Proofs.Combinatorics.GNRSWidthAvoidCount
 
 /-!
 # Counting possible witnesses for a fixed paying row
@@ -11,6 +13,8 @@ at least `η D` and replace all smaller ones by their common anchor
 in the upper estimate. This uses one more counting center and
 enlarges each old interval by a factor depending only on the cover.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,11 +105,5 @@ theorem band_bound (sweep : Threshold L B u) (hM : 0 < M) (hr : 0 < ρ) (v : V) 
     linarith only [mul_pos hM hr, hr]
   apply (sweep.between order (fun _ _ h => h)).trans
   exact le_of_eq (by ring)
-
-#print axioms Field
-#print axioms candidate_width
-#print axioms candidate_count
-#print axioms locate
-#print axioms band_bound
 
 end GNRS.Width

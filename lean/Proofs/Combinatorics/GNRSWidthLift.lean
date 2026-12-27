@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthShare
+module
+
+public import Proofs.Combinatorics.GNRSWidthShare
 
 /-!
 # The deterministic selected-slot lift
@@ -9,6 +11,8 @@ equality of every *other* returned slot is therefore pointwise, even
 before taking conditional expectations. The total of the column
 integrals is preserved for each fixed realization.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -102,16 +106,5 @@ theorem replace_total [Fintype I] (h : (pool s A).Below (pool s B) X) (x : V) :
     replace_selected h x]
   exact congrArg (· + ∑ i ∈ s, (B i).oneMass x)
     (sum_congr rfl fun i hi => by rw [untouched (mem_sdiff.mp hi).2])
-
-#print axioms extension_spec
-#print axioms untouched
-#print axioms replace_congr
-#print axioms replace_frozen
-#print axioms incoming_below
-#print axioms replace_trace
-#print axioms replace_below
-#print axioms replace_rising
-#print axioms replace_selected
-#print axioms replace_total
 
 end GNRS.Width

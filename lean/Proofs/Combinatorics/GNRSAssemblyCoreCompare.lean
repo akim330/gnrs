@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreSweep
-import Proofs.Combinatorics.GNRSAssemblyCorePass
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreSweep
+public import Proofs.Combinatorics.GNRSAssemblyCorePass
 
 /-!
 # Short-list comparison on an adhesion
@@ -17,6 +19,8 @@ adjoining the requisite copies of the mean sweep. All laws below use
 the same cutoff. The conclusion is multiplied through by the number
 of signed slots to keep the statement free of denominators.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -252,11 +256,5 @@ theorem compare_exists [Fintype V] [PseudoMetricSpace V] {k : ℕ}
   choose N hn using fun i => exists_sweep (u - e i) hr
     (fun x => abs_le.mp ((abs_sub _ _).trans (both i x)))
   exact ⟨e,B,P,N,he,hb,hp,hn,cover B P N hb hp hn⟩
-
-#print axioms patternMass_nonneg
-#print axioms pairSum_integral
-#print axioms padMean_integral
-#print axioms compare_sweeps
-#print axioms compare_exists
 
 end GNRS.Assembly.Law

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripSelect
-import Proofs.Combinatorics.GNRSFlatPacked
+module
+
+public import Proofs.Combinatorics.GNRSStripSelect
+public import Proofs.Combinatorics.GNRSFlatPacked
 
 /-!
 # A quiet strip window in a clique-minor-free graph
@@ -9,6 +11,8 @@ actual minors of the given host. A single deletion set of size at
 most twice the jump threshold therefore clears a whole window of
 the requested width, including any private reserve for its collar.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip.Belt
@@ -51,10 +55,4 @@ lemma core_cell (a : U.left i ≤ x) (b : x ≤ U.right i) :
   have := U.stop i
   have dn := M.below
   exact fun _ m => ⟨x,by omega,k,by omega,m,a,b,by omega,by omega⟩
-
-#print axioms find
-#print axioms dom_mark
-#print axioms cells
-#print axioms dom_cell
-#print axioms core_cell
 end GNRS.Strip.Belt

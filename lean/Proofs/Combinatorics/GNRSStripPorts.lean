@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripAccess
+module
+
+public import Proofs.Combinatorics.GNRSStripAccess
 
 /-!
 # The gate order is the order on the active perimeter
@@ -7,6 +9,8 @@ The pin sequence is strictly increasing in the list of local
 vertices, including arbitrary extra vertices of their blocks.
 Its index map therefore reflects the cyclic ternary order.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -75,11 +79,4 @@ lemma gate_old (U : Blocks w q) (i : Fin q) (j : Fin (2*U.count i)) :
   ((m.mem_rim (U.space i).le).mp (m.gate_mem (U.space i) j)).1
 
 end Marks
-
-#print axioms Ports
-#print axioms Ports.inj
-#print axioms Ports.order
-#print axioms Marks.gate_pair
-#print axioms Marks.ports
-#print axioms Marks.gate_old
 end GNRS.Strip

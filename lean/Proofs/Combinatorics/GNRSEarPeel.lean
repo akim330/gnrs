@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarBanks
+module
+
+public import Proofs.Combinatorics.GNRSEarBanks
 
 /-!
 # Cutting the disk out of the ambient graph
@@ -8,6 +10,8 @@ pieces. The oriented faces supplied by the disk theorem therefore
 serve unchanged in the original graph. The other side supplies the
 local no-cross condition for the newly exposed path.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -89,9 +93,4 @@ lemma shelter [Finite V] (outer : w.band w.O ≠ []) :
   exact ⟨y,hy,q.mono (fun _ t => ⟨.inr (s.wall t),fun m => (s.guard t).2 m.1⟩)⟩
 
 end Selected
-
-#print axioms agree_patch
-#print axioms Selected.peel
-#print axioms Selected.patch
-#print axioms Selected.shelter
 end GNRS.Ear

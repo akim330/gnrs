@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripBracket
+module
+
+public import Proofs.Combinatorics.GNRSStripBracket
 
 /-!
 # Private reserves for all horizontal arcs
@@ -8,6 +10,8 @@ between its two extreme bars. Distinct windows have disjoint
 sectors. Thus each deletion spoils at most one reserve, including
 when several banks use the same wheel.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -54,11 +58,4 @@ lemma spread_dis (h : ∀ i j, Bend.clock o (f i) < Bend.clock o (g j))
   simp only [spread,mem_ofPred_eq]
   intro
   omega
-
-#print axioms hold
-#print axioms hold_sub
-#print axioms held
-#print axioms hold_dis
-#print axioms hold_inside
-#print axioms spread_dis
 end GNRS.Strip

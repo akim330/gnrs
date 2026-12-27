@@ -1,5 +1,7 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Rise of the local probe on an oriented GNRS window
@@ -17,6 +19,8 @@ height of any cone. We use Mathlib's `Metric.infDist_le_dist_of_mem` and
 `Metric.le_infDist`, exhibiting a member of the part even if the center
 is in an edge interior. The estimates do not need finiteness or planarity.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -199,13 +203,5 @@ theorem exterior (p : Parameters a γ ε C₀ ℓ R) (W : Window P R)
   have he := mul_le_mul_of_nonneg_right (p.error_small.trans p.tilt_le) hR
   linarith only [herr, hsep, hroot, he, mul_nonneg hc hD0, last_dist p W hs,
     hs.1, p.short_le, hR]
-
-#print axioms probe_contraction
-#print axioms height_contraction
-#print axioms near_probe
-#print axioms far_probe
-#print axioms rise
-#print axioms padded
-#print axioms exterior
 
 end GNRS.ProbeRise

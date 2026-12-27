@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingRecut
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRecut
 
 /-!
 # The two sector layouts of an actual ordered row
@@ -8,6 +10,8 @@ paired across the two gaps. In the reversed case the late
 banks form one gap and the early banks form the other. The
 four spare cut positions are distinct in both cases.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open SimpleGraph Bend Set
@@ -85,15 +89,5 @@ theorem single_inc (inc : StrictMono (clock o ∘ f)) :
 theorem single_dec (dec : StrictAnti (clock o ∘ f)) :
     Banks U (s.early f).spare a d (s.early f) (s.late f) :=
   across_origin U pa room (s.early_decreasing dec) (s.late_decreasing dec) (dec s.spares)
-
-#print axioms increasing
-#print axioms decreasing
-#print axioms single_inc
-#print axioms single_dec
 end Selection
-
-#print axioms between_banks
-#print axioms across_origin
-#print axioms Opposite.order
-#print axioms Opposite.dis
 end GNRS.Flat.Channel.Fan

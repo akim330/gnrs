@@ -1,5 +1,7 @@
-import Mathlib.Topology.MetricSpace.HausdorffDistance
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Distance weights for disjoint families of cells
@@ -10,6 +12,8 @@ empty cells and a cell equal to the entire space. In the latter case
 we use the cap throughout, since Mathlib's infimum distance to an empty
 set is zero. No covering hypothesis is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,17 +107,6 @@ lemma inner (hx : 0 < P.weight x) :
   · obtain ⟨i, hi⟩ := h
     exact ⟨i, hi, fun _ hy => Classical.byContradiction fun h => hy.not_ge (P.across hi h)⟩
   · exact (hx.ne' (P.outside (not_exists.mp h))).elim
-
-#print axioms inside
-#print axioms outside
-#print axioms nonneg
-#print axioms le_size
-#print axioms across
-#print axioms padded
-#print axioms step
-#print axioms lip
-#print axioms disj
-#print axioms inner
 
 end Family
 end GNRS.Cells

@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSAugmentFree
-import Proofs.Combinatorics.GNRSAugmentInput
-import Proofs.Combinatorics.GNRSAugmentJoin
-import Proofs.Combinatorics.GNRSAugmentOutput
-import Proofs.Combinatorics.GNRSAugmentTarget
+module
+
+public import Proofs.Combinatorics.GNRSAugmentFree
+public import Proofs.Combinatorics.GNRSAugmentInput
+public import Proofs.Combinatorics.GNRSAugmentJoin
+public import Proofs.Combinatorics.GNRSAugmentOutput
+public import Proofs.Combinatorics.GNRSAugmentTarget
 
 /-!
 # KTW leap augmentation
@@ -16,6 +18,8 @@ of finite paths and delete members of finite families.
 * `augmentleap_in` keeps all the new paths in a prescribed set.
 * `leapAugmentation` gives the finite-host interface.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Finset
@@ -102,10 +106,4 @@ theorem augmentleap (hk : 1 ≤ k) (hl : 1 ≤ l) (inj : Function.Injective f)
 theorem leapAugmentation : LeapAugmentation.{u} := by
   intro V _ G S Z n k l f P Q U
   exact augmentleap_in
-
-#print axioms kept
-#print axioms augmentleap_arms
-#print axioms augmentleap_in
-#print axioms augmentleap
-#print axioms leapAugmentation
 end GNRS.Augment

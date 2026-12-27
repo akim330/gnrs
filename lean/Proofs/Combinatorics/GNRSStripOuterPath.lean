@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripStem
+module
+
+public import Proofs.Combinatorics.GNRSStripStem
 
 /-!
 # A simple radial path from a charged attachment
@@ -8,6 +10,8 @@ added. It meets the old rim only at its original pin. Its final
 portion, after leaving the cut wheel, is the actual radial path
 in the channel.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -82,9 +86,4 @@ lemma suffix (p : OuterPath U c m W Z i t x) {r : ℕ} (room : t+r < c) :
   exact (List.suffix_append ..).trans p'
 
 end OuterPath
-
-#print axioms OuterPath
-#print axioms Approach.finish
-#print axioms Approach.outer
-#print axioms OuterPath.suffix
 end GNRS.Strip

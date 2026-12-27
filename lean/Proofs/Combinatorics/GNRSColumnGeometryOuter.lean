@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryContour
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryContour
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Noncrossing link graphs exclude the three-connector obstruction
@@ -15,6 +17,8 @@ We use Mathlib's `SimpleGraph.connected_induce_union` to join touching
 branches, and `SimpleGraph.reachable_iff_reflTransGen` to find a first
 exit in a connected set. No topological embedding theorem is assumed.
 -/
+
+@[expose] public section
 
 namespace GNRS.Column
 open SimpleGraph Problem Separation.Packing
@@ -137,14 +141,6 @@ theorem no_two_three : ¬ Minor (completeBipartiteGraph (Fin 2) (Fin 3)) G := by
   · exact E.no_three e Sum.inr Sum.inr_injective (by simp) (by simp)
   · exact E.no_three e Sum.inr Sum.inr_injective (by simp) (by simp)
 
-#print axioms exit
-#print axioms barrier
-#print axioms no_alternating
-#print axioms minor
-#print axioms opposite_of_lt
-#print axioms no_three
-#print axioms no_two_three
-
 end OuterOrder
 
 namespace Root.Contour
@@ -172,10 +168,6 @@ def order (I : Set ℝ) : OuterOrder (D.bandGraph I) where
 theorem band_excluded (I : Set ℝ) :
     ¬ Minor (completeBipartiteGraph (Fin 2) (Fin 3)) (D.bandGraph I) :=
   (D.order I).no_two_three
-
-#print axioms bandGraph
-#print axioms order
-#print axioms band_excluded
 
 end Root.Contour
 end GNRS.Column

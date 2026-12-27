@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthResolve
+module
+
+public import Proofs.Combinatorics.GNRSDepthResolve
 
 /-!
 # Gluing without restrictions on repeated chords
@@ -9,6 +11,8 @@ every other shared edge realizes this gluing in a larger ambient
 type, preserves all actual adjacencies on old labels, and gives
 an exact description of the remaining boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,15 +103,6 @@ theorem attach [Finite V] (h : Seam S T P Q)
   rw [R.overlap_eq,R.inter,Set.ncard_image_of_injective _ (original_inj.prodMap original_inj),
     Set.ncard_image_of_injective _ original_inj]
   exact count
-
-#print axioms overlap
-#print axioms Seam
-#print axioms endpoints
-#print axioms joint
-#print axioms overlap_eq
-#print axioms difference
-#print axioms open_eq
-#print axioms attach
 
 end Resolved
 end GNRS.Depth

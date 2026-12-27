@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentRerouteSplice
-import Proofs.Combinatorics.GNRSAugmentBasic
+module
+
+public import Proofs.Combinatorics.GNRSAugmentRerouteSplice
+public import Proofs.Combinatorics.GNRSAugmentBasic
 
 /-!
 # Preserving the color of a major endpoint
@@ -10,6 +12,8 @@ major endpoint, keep the old minor endpoint. For any other color
 keep the old major endpoint. The distinguished color of the path
 therefore remains unchanged in both cases.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -104,11 +108,6 @@ theorem Track.improve {tag : C} {S : Set V} (t : Track G X color tag S)
     exact (reverse A T).trans_lt lt
   obtain ⟨T,q,ends,small,lt⟩ := replace_end R t.line t.ends fresh hz tail inside free
   exact ⟨⟨_,_,T,q,ends,small.trans sub,t.fixed,Ne.symm eq⟩,small,lt⟩
-
-#print axioms ends_of
-#print axioms initial
-#print axioms replace_end
-#print axioms Track.improve
 
 end Reroute
 end GNRS.Augment

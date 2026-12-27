@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRotateRoutes
-import Proofs.Combinatorics.GNRSSurgeryState
+module
+
+public import Proofs.Combinatorics.GNRSRotateRoutes
+public import Proofs.Combinatorics.GNRSSurgeryState
 
 /-!
 # Rotating a pattern inside an active cell
@@ -11,6 +13,8 @@ The cell needs at least 2m columns. The same rotation and the same cuts
 of the cell are used, and the new reserves are contained in the old ones
 together with the band between the two rows.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,10 +93,5 @@ theorem Routed.rotate {Q Q' : Family n → Prop} (h : a.Routed r Q) (wide : 2*m 
   obtain ⟨few,τ,t,q'⟩ := turn F mat q
   obtain ⟨l',o',B',mat',p',_⟩ := rotate_routes c o p mat few wide hr long rd t
   exact ⟨D,c,l',o',_,B',mat',q',p'⟩
-
-#print axioms region_band
-#print axioms band_region
-#print axioms rotate_routes
-#print axioms Routed.rotate
 
 end GNRS.Tiles.Active

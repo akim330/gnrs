@@ -1,10 +1,12 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.Fintype.EquivFin
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Basic.Real.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.Fintype.EquivFin
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # Finite random scalar functions
@@ -16,6 +18,8 @@ This strengthened form persists when another independent random function
 is added. Sample spaces live in `Type`, as in `GNRS.Assembly.Law`. For
 a larger finite index type use `Draw.reindex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -116,19 +120,6 @@ theorem reindex {ι : Type*} [Fintype ι] (w : ι → ℝ) (hw : ∀ i, 0 ≤ w 
   exact ⟨P, fun v => e.sum_comp (fun i => w i * f i v),
     fun v z t => e.sum_comp (fun i => w i * |t + (f i v - f i z)|),
     fun i => ⟨e i, rfl⟩⟩
-
-#print axioms variation_eq
-#print axioms spread_nonneg
-#print axioms gain_zero
-#print axioms Gain.mono
-#print axioms Gain.variation
-#print axioms mean_bound
-#print axioms mean_zero
-#print axioms variation_le
-#print axioms variation_zero
-#print axioms fixed_mean
-#print axioms fixed_spread
-#print axioms reindex
 
 end Draw
 end GNRS

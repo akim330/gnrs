@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthStitch
+module
+
+public import Proofs.Combinatorics.GNRSDepthStitch
 
 /-!
 # Incidences of a disk as an unoriented mesh
@@ -8,6 +10,8 @@ face. A nonboundary edge has two incident faces, one in each
 direction. A boundary side is exposed. Forgetting orientations
 preserves all these incidences and the original links.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,17 +97,6 @@ theorem border : Exposed (polygons F) x y ↔ Border L x y := by
     · exact .inl (interior D e (i := i) h)
     exact .inr (interior D (symmetric e) (i := i) h)
   exact fun h => h.elim (exposed D) (fun e => symmetric (exposed D e))
-
-#print axioms polygons
-#print axioms incidence
-#print axioms incident
-#print axioms pair
-#print axioms symmetric
-#print axioms touches
-#print axioms actual
-#print axioms exposed
-#print axioms interior
-#print axioms border
 
 end Polygons
 end GNRS.Depth

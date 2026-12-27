@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnRotate
+module
+
+public import Proofs.Combinatorics.GNRSColumnRotate
 
 /-!
 # Ordered supports of point distances
@@ -11,6 +13,8 @@ height lower bound is attained. Compatibility at a switch uses
 `Contour.collision`. The result holds for any finite nonnegative cap,
 so taking it to be the target distance gives exact contact there.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour
@@ -116,20 +120,5 @@ theorem contact (least : IsLeast {r | D.links.Travel I a h b t r} B) :
     D.support I a b h B b t = B := by
   rw [D.at_target]
   exact le_antisymm (D.links.capped_le ..) (le_capped le_rfl fun _ h => least.2 h)
-
-#print axioms own
-#print axioms support_le
-#print axioms le_support
-#print axioms dominated
-#print axioms bottom
-#print axioms at_source
-#print axioms at_target
-#print axioms ordered
-#print axioms shift
-#print axioms vertical
-#print axioms switch_le
-#print axioms compatible
-#print axioms support_path
-#print axioms contact
 
 end GNRS.Column.Root.Contour

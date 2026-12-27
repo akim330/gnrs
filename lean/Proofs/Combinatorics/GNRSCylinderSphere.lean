@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDepthCap
-import Proofs.Combinatorics.GNRSVortexBaseExcluded
-import Proofs.Combinatorics.GNRSColumnGeometryCompress
+module
+
+public import Proofs.Combinatorics.GNRSDepthCap
+public import Proofs.Combinatorics.GNRSVortexBaseExcluded
+public import Proofs.Combinatorics.GNRSColumnGeometryCompress
 
 /-!
 # The graph carried by a polygonal disk is planar
@@ -10,6 +12,8 @@ sphere has exactly one location per vertex. This permits the
 minor exclusion theorem for flag maps to be applied directly
 on the original vertex type, allowing isolated labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,9 +79,5 @@ theorem Disc.Patch.planar [Finite V] (h : Disc.Patch G S L F) :
   exact Column.excluded_subgraph ((Depth.Circle.cap patch).planar live)
     (fun _ _ e => ⟨Depth.Circle.base patch e.1,e.2⟩)
 
-
-#print axioms Vortex.FlagMap.empty_count
-#print axioms Depth.Cap.planar
-#print axioms Disc.Patch.planar
 
 end GNRS

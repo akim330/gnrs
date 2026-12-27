@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundMenger
+module
+
+public import Proofs.Combinatorics.GNRSRoundMenger
 
 /-!
 # Cutting out the open portions of two paths
@@ -7,6 +9,8 @@ Trim the two paths at consecutive contacts with the old rims.
 Each resulting open segment avoids both circuits. It belongs to
 the inner side of the first and the outer side of the second.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,10 +81,6 @@ lemma radial_of_line (m : Line G a b (Depth.segment a P b))
   rintro (u|u)
   · exact (r inP).2 u
   exact Set.disjoint_left.mp front ha (H.remain l c inQ (by simp) u)
-
-#print axioms remain
-#print axioms trim
-#print axioms radial_of_line
 
 end Sheet
 end GNRS.Round

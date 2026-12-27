@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRotation
-import Proofs.Combinatorics.GNRSColumnRobust
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRotation
+public import Proofs.Combinatorics.GNRSColumnRobust
 
 /-!
 # Disjoint connections cannot alternate around a vertex
@@ -10,6 +12,8 @@ elsewhere. Alternation would contribute two there. This argument
 also applies if the connections use a subgraph of the ambient graph,
 as required for undoing an edge contraction.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -125,12 +129,5 @@ theorem Rotation.no_pair (D : Rotation H) (hz : z ∉ S)
   simp only [pair_pulse, sign_lt ab, sign_lt (ab.trans (bc.trans cd)), sign_gt bc,
     sign_lt cd] at zero
   omega
-
-#print axioms Spin.arc_anti
-#print axioms Spin.arc_sum
-#print axioms Spin.arc_zero
-#print axioms Spin.path
-#print axioms Spin.close_path
-#print axioms Rotation.no_pair
 
 end GNRS.Column

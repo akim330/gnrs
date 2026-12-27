@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtractingBase
-import Proofs.Combinatorics.GNRSSurgeryShapeStrip
-import Proofs.Combinatorics.GNRSTilesMarks
+module
+
+public import Proofs.Combinatorics.GNRSExtractingBase
+public import Proofs.Combinatorics.GNRSSurgeryShapeStrip
+public import Proofs.Combinatorics.GNRSTilesMarks
 
 /-!
 # From the search graph to the compressed cell
@@ -14,6 +16,8 @@ The compressed graph of the cell and the torso in the search graph then
 agree on the strip. So the disk and its bars are also valid in the
 compressed cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -235,19 +239,6 @@ def rung (r : Ladder (torso H ((h.society \ W) \ A)) T₀ (box.box X Y) l (l+k+1
   b := hb
   c := hc
   r := hr
-
-#print axioms robust_agree
-#print axioms frame_agree
-#print axioms Ladder.agree
-#print axioms touched
-#print axioms core_cell
-#print axioms active
-#print axioms cell
-#print axioms kept
-#print axioms shrink
-#print axioms agree
-#print axioms strip_cell
-#print axioms rung
 
 end Hosts
 end GNRS.Tiles

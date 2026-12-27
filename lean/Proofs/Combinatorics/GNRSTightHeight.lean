@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTightCuts
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSTightCuts
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Replacing weighted edges by tight edges
@@ -12,6 +14,8 @@ actual lengths. On this graph assign a new height extending the given
 one and take all lengths to be its absolute increments. Every original
 edge becomes a path of exactly its original length.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -133,20 +137,6 @@ lemma adjusted_lengths : Lengths (T.subdivision (T.cutMesh A.loose)) (A.adjusted
   ⟨fun _ _ e => A.adjusted_pos T e, fun x y _ => A.adjusted_symm T x y⟩
 
 lemma height_preserved (v : V) : (A.tightened T).h (T.cutVertex A.loose v) = A.h v := rfl
-
-#print axioms above
-#print axioms apex_sum
-#print axioms rank_injective
-#print axioms chart
-#print axioms unsplit
-#print axioms adjusted_symm
-#print axioms adjusted_whole
-#print axioms adjusted_left
-#print axioms adjusted_right
-#print axioms adjusted_pos
-#print axioms tightened
-#print axioms adjusted_lengths
-#print axioms height_preserved
 
 end WeightedHeight
 end GNRS.Trace

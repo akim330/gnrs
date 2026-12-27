@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatRemote
+module
+
+public import Proofs.Combinatorics.GNRSFlatRemote
 
 /-!
 # A large packing of long jumps forces a clique
@@ -9,6 +11,8 @@ column cut can be paired in a reserve rectangle. Otherwise there
 are enough jumps with mutually disjoint column projections to use
 them directly in a taller working rectangle.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph
@@ -171,8 +175,5 @@ theorem Aligned.clique {W : Windows M.marks ι} (A : M.Aligned W p a b)
   apply J.clique le_rfl
   rw [Fintype.card_coe]
   exact large
-
-#print axioms Jumps.clique
-#print axioms Aligned.clique
 
 end GNRS.Flat.Mesh

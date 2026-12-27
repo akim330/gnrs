@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealGaps
+module
+
+public import Proofs.Combinatorics.GNRSRealGaps
 
 /-!
 # Incidences at a marked interior point
@@ -8,6 +10,8 @@ that edge. On either side there is at most one adjacent mark. These
 are the facts needed to suppress the point in a minor model; neither
 the metric nor connectivity is needed for this local argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -122,14 +126,5 @@ lemma merge_edge (hd : d.val = .inside v w e up t ht) (gone : d.val ∉ R)
   · exact Or.inl (merge_gap h hd gone f g)
   · exact Or.inr (merge_gap h hd gone g f)
   · exact (hne (Subtype.ext (congrArg (fun x : S => x.val) (f.unique g)))).elim
-
-#print axioms LeftOf.unique
-#print axioms RightOf.unique
-#print axioms incident
-#print axioms incident_degree
-#print axioms keep_gap
-#print axioms keep_edge
-#print axioms merge_gap
-#print axioms merge_edge
 
 end GNRS.Trace.Tight

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreLift
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreLift
 
 /-!
 # Comparing laws by their off-chain masses
@@ -13,6 +15,8 @@ the sweep, even in the presence of ties.
 Thus equal total and individual masses and domination of every pattern
 outside the chain suffice for submodular domination on an adhesion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -181,12 +185,5 @@ theorem sweep_minimal [Fintype V] (u : V → ℝ) (hm : L.mass = M.mass)
     · rfl
   rw [zero]
   exact sum_nonneg fun i _ => by split; exact M.pos i; exact le_rfl
-
-#print axioms ModularData
-#print axioms support
-#print axioms fill_restrict
-#print axioms integral_patterns
-#print axioms below_of_patterns
-#print axioms sweep_minimal
 
 end GNRS.Assembly.Law

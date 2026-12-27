@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChopTrip
+module
+
+public import Proofs.Combinatorics.GNRSChopTrip
 
 /-!
 # Distance to a root after deleting edges
@@ -9,6 +11,8 @@ to the first edge going below it. We use a single threshold lemma for
 locating a representative and connecting it to the next branch of a
 clique model.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -131,14 +135,5 @@ lemma Radial.access (D : Radial G U) (ha : 0 < a) :
   refine ⟨u, ⟨hu', h₁, v, hv, e, h₂⟩, D.f y - D.f u, by linarith only [hr, h₁], ?_⟩
   rw [cell_eq hy]
   exact q.in_cell
-
-#print axioms Radial.exists_of_connected
-#print axioms Radial.lower
-#print axioms Radial.upper
-#print axioms Radial.root_dist
-#print axioms Radial.seek_aux
-#print axioms Radial.seek
-#print axioms Radial.sublevel
-#print axioms Radial.access
 
 end GNRS.Chop

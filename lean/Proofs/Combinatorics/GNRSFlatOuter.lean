@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatBand
-import Proofs.Combinatorics.GNRSFlatCorners
+module
+
+public import Proofs.Combinatorics.GNRSFlatBand
+public import Proofs.Combinatorics.GNRSFlatCorners
 
 /-!
 # The outer ring of a clean patch
@@ -8,6 +10,8 @@ All edges leaving the patch, apart from those to the exceptional
 vertices, start in the hull of the outer ring. This hull is connected
 and is separated from the core by at least four marked layers.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Layout
 open SimpleGraph Disc Set
@@ -90,11 +94,5 @@ theorem outer_far (hk : k < 6) :
   have mark := (L.layers M).marked i ((L.layers M).mono (by decide) le_rfl _ hy)
   have meet := (clean.guard k (by omega)).meet hx mark ax ay
   exact out ((L.layers M).mono hk (by decide) i meet)
-
-#print axioms ring_conn
-#print axioms outer_conn
-#print axioms Corners.in_outer
-#print axioms closed
-#print axioms outer_far
 
 end GNRS.Flat.Layout

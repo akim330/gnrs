@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCappingEdges
-import Proofs.Combinatorics.GNRSCappingMiss
-import Proofs.Combinatorics.GNRSGluingReturn
+module
+
+public import Proofs.Combinatorics.GNRSCappingEdges
+public import Proofs.Combinatorics.GNRSCappingMiss
+public import Proofs.Combinatorics.GNRSGluingReturn
 
 /-!
 # The new cell of a crosscap
@@ -9,6 +11,8 @@ Return the new ring to the vertices left inside row c. The surface then
 consists of the disk beyond row b and of the long strip, and it has one
 opening. The new cell and its graph form a genuine system.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -114,6 +118,4 @@ theorem installed (fr : x.Framed) (u : a.Cuts D) (o : Oriented a.U c h) (v : Ori
   exact ⟨Q,got.1,got.2.1,got.2.2.1,got.2.2.2,clean⟩
 
 end Crown
-
-#print axioms Crown.installed
 end GNRS.Tiles

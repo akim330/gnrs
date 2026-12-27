@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderEnvelope
+module
+
+public import Proofs.Combinatorics.GNRSCylinderEnvelope
 
 /-!
 # Transfer of the strip hypotheses to the host graph
@@ -8,6 +10,8 @@ The first test of crookedness is still on a later row. Change
 graphs without changing the correspondence of the ports or any
 of the chord reserves.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -84,12 +88,5 @@ theorem in_host {k : ℕ} (hc : 2*k+2 < c) (ca : c < a)
   obtain ⟨M,B,cr,card,p⟩ := o.rooted u w hc (ca.trans ab) bd kn big m
   exact ⟨M,B,cr,card,v.routes u w (by omega) ca (by omega) p⟩
 
-#print axioms envelope_excludes
-#print axioms early
-#print axioms routes
-#print axioms in_host
-
 end Oriented
-#print axioms Channel.Available.ready
-#print axioms Halo.gated
 end GNRS.Flat

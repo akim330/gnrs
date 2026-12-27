@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationRectangle
-import Proofs.Combinatorics.GNRSColumnSeparationHit
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationRectangle
+public import Proofs.Combinatorics.GNRSColumnSeparationHit
 
 /-!
 # Quantitative separation by the signed transverse field
@@ -11,6 +13,8 @@ sweeps lie on opposite arcs. A route in the old band supplies the upper
 bounds, so both transverse coordinates are on the plateau of the
 secondary increment in original units.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Arc
@@ -137,13 +141,5 @@ theorem gain (hr : 0 < r) (sub : J ⊆ K) (thin : ∀ h ∈ J, |h-x.2| ≤ r/10^
       |(a + orderedMove κ r (F.coord x) 1 σ) - (b + orderedMove κ r (F.coord y) 1 σ)| := by
   obtain ⟨l,h,l',h',sign⟩ := two_side hr sub thin far near p close left right
   exact ordered_choice a b hr hk l h l' h' sign
-
-#print axioms Test.nonempty
-#print axioms Test.lower
-#print axioms Test.sign
-#print axioms Test.signs
-#print axioms Test.estimates
-#print axioms two_side
-#print axioms gain
 
 end GNRS.Column.Root.Contour.Arc

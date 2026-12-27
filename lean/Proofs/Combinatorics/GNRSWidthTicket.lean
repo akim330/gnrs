@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthExtract
+module
+
+public import Proofs.Combinatorics.GNRSWidthExtract
 
 /-!
 # Local rule of the separator schedule
@@ -10,6 +12,8 @@ at this station, even if it was launched at this very station.
 The extra launch refresh in the final step preserves the resulting
 uniform-offset estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -64,9 +68,6 @@ theorem ticket (S : Station dist H R A B π k m M β)
     exact test i hi x ((narrow.holds i).soft soft)
   · intro W x z y s p need lip pos small chance
     exact O.single need lip pos small chance
-
-#print axioms Ticket
-#print axioms ticket
 
 end Plot
 end GNRS.Width

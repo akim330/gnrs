@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChopLaw
-import Proofs.Combinatorics.GNRSRealSubdivision
-import Proofs.Combinatorics.GNRSRealMinor
+module
+
+public import Proofs.Combinatorics.GNRSChopLaw
+public import Proofs.Combinatorics.GNRSRealSubdivision
+public import Proofs.Combinatorics.GNRSRealMinor
 
 /-!
 # Padded partitions under changes of length and subdivision
@@ -9,6 +11,8 @@ The constants in both applications depend only on the order of the
 excluded clique. On a finite subdivision the labels can always be
 chosen in the same mesh, independent of the desired diameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 open SimpleGraph
@@ -33,8 +37,6 @@ theorem partition (hl : Lengths G l) (hc : G.Connected)
   rw [show d / factor k / 8 = alpha k * d by unfold alpha; ring] at pad
   exact ⟨L, diam, pad⟩
 
-#print axioms partition
-
 end GNRS.Problem.Lengths
 
 namespace GNRS.Trace.Tight
@@ -52,7 +54,5 @@ theorem mesh_partitions (hv : ∀ v, T.network.pt v ∈ S) (hk : 4 ≤ k)
   mesh_law (T.sub_connected S hv)
     (realized_of_distance (T.sub_connected S hv) (T.sub_distance S hv))
     (T.sub_excludes S hk ex) hd ht
-
-#print axioms mesh_partitions
 
 end GNRS.Trace.Tight

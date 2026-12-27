@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridCornerCut
+module
+
+public import Proofs.Combinatorics.GNRSGridCornerCut
 
 /-!
 # The orders of opposite corners
@@ -9,6 +11,8 @@ retains the two large parts of `X`. Hence its order increases. The
 opposite corner loses at least one unit of order, enough to put the
 deleted edge back by inserting its first endpoint into the separator.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid.Corner
 open SimpleGraph
@@ -110,12 +114,5 @@ lemma second_strict (linked : WellLinked G X) (sep : Separation G A B)
     exact sep.apart z ⟨hu.resolve_right hn, hn⟩ x hx e.symm
   refine (Set.ssubset_iff_of_subset (Set.insert_subset hx.1 Set.inter_subset_left)).mpr ?_
   exact ⟨z, hzB, fun h ↦ hz.2 (((Set.mem_insert_iff.mp h).resolve_left e.ne.symm).2)⟩
-
-#print axioms first
-#print axioms second
-#print axioms orders
-#print axioms first_large
-#print axioms second_small
-#print axioms second_strict
 
 end GNRS.Grid.Corner

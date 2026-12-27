@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthFlags
+module
+
+public import Proofs.Combinatorics.GNRSDepthFlags
 
 /-!
 # The tile count is the face count
@@ -8,6 +10,8 @@ polygon links all its vertices, and the two flags on any of its
 corners are linked by a corner move. Thus the face quotient is
 in bijection with the original tiles, even without an orientation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,14 +90,6 @@ theorem euler_eq {g : ℕ} (eq : Nat.card V + Nat.card J + g = G.edgeSet.ncard +
 /-- Finite ordinal labels for use in the cellular core declarations. -/
 def labels [Finite V] [Finite J] : T.Flag ≃ Fin (Nat.card T.Flag) :=
   Finite.equivFin _
-
-#print axioms preserves
-#print axioms tile
-#print axioms walks
-#print axioms bijective
-#print axioms face_count
-#print axioms euler_eq
-#print axioms labels
 
 end Tiles
 end GNRS.Depth

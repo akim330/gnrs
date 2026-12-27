@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnPlanarRadial
-import Proofs.Combinatorics.GNRSWidth
-import Proofs.Combinatorics.GNRSAssemblyPrescribed
-import Proofs.Combinatorics.GNRSReduction
+module
+
+public import Proofs.Combinatorics.GNRSColumnPlanarRadial
+public import Proofs.Combinatorics.GNRSWidth
+public import Proofs.Combinatorics.GNRSAssemblyPrescribed
+public import Proofs.Combinatorics.GNRSReduction
 
 /-!
 # The metric assertion of GNRS for the full class of cellular trees
@@ -14,6 +16,8 @@ real ℓ₁. The distortion is independent even of the supplied bound
 on adhesion size. The metric theorem uses no axiom for any external
 graph theory result.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,17 +80,5 @@ theorem StructureAt.height {r : ℕ} (s : StructureAt.{u} r) : UniformHeight.{u}
 unweighted decomposition with constants uniform in each rank. -/
 theorem gnrs_of_structure (s : StructureTheorem.{u}) : Conjecture.{u,v} :=
   conjecture_of_height (fun r => (s r).height)
-
-#check gnrs_of_structure
-
-#print axioms Column.planarRadial
-#print axioms Extend.widthTheorem
-#print axioms Assembly.assembly
-#print axioms planar_height
-#print axioms cellular_prescribed
-#print axioms Prescribed.embeds
-#print axioms cellular_embeddings
-#print axioms StructureAt.height
-#print axioms gnrs_of_structure
 
 end GNRS.Problem

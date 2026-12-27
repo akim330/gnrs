@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRouteOrder
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSRouteOrder
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Minimizing connected middles of routed chords
@@ -15,6 +17,8 @@ middle from the downward closure, even if the two parts together
 still cover every vertex. This is the strict improvement needed
 when a chord splits into two.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,17 +105,5 @@ theorem Tight.retain (h : Tight G H f M U) (big : 4 ≤ M.card)
   obtain ⟨q,hq,t⟩ := rev (show (U p).core ∈ lower M U from ⟨p,hp,Subset.rfl⟩)
   exact ⟨q,r hq,t⟩
 
-
-#print axioms Box
-#print axioms Hook
-#print axioms Carries
-#print axioms Boxes
-#print axioms Packing
-#print axioms Packing.mono
-#print axioms lower
-#print axioms Possible
-#print axioms Tight
-#print axioms tighten
-#print axioms Tight.retain
 
 end GNRS.Route

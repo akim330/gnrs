@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatRail
+module
+
+public import Proofs.Combinatorics.GNRSFlatRail
 
 /-!
 # Routing through independent crossings between horizontal bands
@@ -9,6 +11,8 @@ different coordinates from those in the upper band. Extend the last
 row of the upper band by the crossing arms. The contacts with the
 lower band supply the two diagonals for each consecutive pair.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -85,7 +89,7 @@ private theorem apart (hi : i < 2*q) (hj : j < 2*q) (hy : y ≤ 4*p+1) (hz : z �
       (lt_of_le_of_lt (C.upper.hi hj) C.width) (by omega) (by omega)
   exact C.lower.dis M C.width hi hj (by omega) (by omega) (by omega)
 
-private theorem horiz (hi : i+1 < 2*q) (hy : y ≤ 4*p+1) :
+theorem horiz (hi : i+1 < 2*q) (hy : y ≤ 4*p+1) :
     Touch G (C.base i y) (C.base (i+1) y) := by
   have := C.room
   have := C.height
@@ -95,7 +99,7 @@ private theorem horiz (hi : i+1 < 2*q) (hy : y ≤ 4*p+1) :
   · exact C.upper.hor M C.width hi (by omega)
   exact C.lower.hor M C.width hi (by omega)
 
-private theorem vert (hi : i < 2*q) (hy : y < 4*p+1) (ne : y ≠ 2*p) :
+theorem vert (hi : i < 2*q) (hy : y < 4*p+1) (ne : y ≠ 2*p) :
     Touch G (C.base i y) (C.base i (y+1)) := by
   have := C.room
   have := C.height
@@ -111,7 +115,7 @@ private theorem vert (hi : i < 2*q) (hy : y < 4*p+1) (ne : y ≠ 2*p) :
 /-- The upper boundary row owns the interior of each crossing arm. -/
 def bag (i y : ℕ) := C.base i y ∪ (if y = 2*p then C.arm i else ∅)
 
-private theorem keep (i y) : C.base i y ⊆ C.bag i y := Set.subset_union_left
+theorem keep (i y) : C.base i y ⊆ C.bag i y := Set.subset_union_left
 
 private theorem keep_arm (i) : C.arm i ⊆ C.bag i (2*p) := by
   rw [bag,ite_eq_left rfl]
@@ -155,9 +159,6 @@ def grid : Bend.PairGrid G p q where
 include C in
 theorem clique (large : Bend.PairGrid.needed p ≤ q) :
     Problem.Minor (completeGraph (Fin p)) G := C.grid.clique large
-
-#print axioms grid
-#print axioms clique
 
 end Crossings
 end GNRS.Flat.Mesh

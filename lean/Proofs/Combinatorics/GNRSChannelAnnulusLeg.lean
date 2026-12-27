@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusTrack
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusTrack
 
 /-!
 # Simplicity and order along a channel track
@@ -7,6 +9,8 @@ A completed section lies entirely off the band from the next
 gate onward. Hence the half-open tracks can be joined at any
 intermediate gate without introducing repetitions.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat.Channel
@@ -82,13 +86,5 @@ theorem leg_radial (ha : 1 ≤ a) (ar : a ≤ r) (rb : r < b) (bd : b ≤ d) (i 
   refine ⟨U.track a r i ++ A,B,?_⟩
   rw [U.leg_at ar rb,e,f]
   simp [Depth.segment]
-
-#print axioms column_before
-#print axioms private_band
-#print axioms leg_band
-#print axioms leg_step
-#print axioms leg_line
-#print axioms leg_parts
-#print axioms leg_radial
 
 end GNRS.Flat.Channel

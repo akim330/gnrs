@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationActive
-import Proofs.Combinatorics.GNRSColumnChartMainBatch
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationActive
+public import Proofs.Combinatorics.GNRSColumnChartMainBatch
 
 /-!
 # Movement in the actual winning branch of a batch
@@ -9,6 +11,8 @@ offer bounds the winning value even in the presence of ties. If no
 offer is available the signal is unchanged. We apply these statements
 to the actual collection of kept main cells, in either endpoint order.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,11 +96,5 @@ theorem main_moved
   change _ ≤ (1/10^70)*(((M.clip b).offer M.hm (M.draw b) (1/10^70) low a w).1 -
     A.old true (w.col,w.ht))
   linarith only [gain,hr]
-
-#print axioms Round.displacement
-#print axioms Round.lower
-#print axioms Round.untouched
-#print axioms main_untouched
-#print axioms main_moved
 
 end GNRS.Column.Root.Contour.Region

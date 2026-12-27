@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnRows
+module
+
+public import Proofs.Combinatorics.GNRSColumnRows
 
 /-!
 # Directed events in the finite component law
@@ -7,6 +9,8 @@ Two singleton events give the height difference and the cost. For the
 directed variation assertion we use a single set of targets, even when
 the radius is zero. See §3.2 of `Papers/gnrs-article.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -44,8 +48,5 @@ theorem variation (d : V → V → ℝ) (H : V → ℝ) (K : ℝ) (hK : 0 ≤ K)
   rw [← measureReal_def, ← A.law_loss x _ hf]
   refine le_of_eq (sum_congr rfl fun i _ => ?_)
   simp only [Set.mem_ofPred_eq, Set.mem_univ, true_and, and_comm]
-
-#print axioms pair
-#print axioms variation
 
 end GNRS.Column.System

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSProblem
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Proofs.Combinatorics.GNRSProblem
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Paths inside a band for the Klein–Plotkin–Rao argument
@@ -14,6 +16,8 @@ We use Mathlib's induced graph and `SimpleGraph.Reachable` for connectivity.
 The predicate below records an exact additional length in the ambient
 metric. It allows repeated vertices and arbitrary vertex subsets.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -130,23 +134,5 @@ lemma Trip.lip (p : Trip G U x y a) {f : V → ℝ}
   | step hx e p ih =>
     rw [add_assoc]
     exact (hl _ hx _ p.src e).trans (add_le_add_right ih _)
-
-#print axioms Trip.src
-#print axioms Trip.dst
-#print axioms Trip.chord
-#print axioms Trip.edge
-#print axioms Trip.append
-#print axioms Trip.reverse
-#print axioms Trip.mono
-#print axioms Trip.reachable
-#print axioms Trip.restrict
-#print axioms mem_cell
-#print axioms cell_sub
-#print axioms cell_eq
-#print axioms Trip.in_cell
-#print axioms cell_connected
-#print axioms induced_trip
-#print axioms trip_of_connected
-#print axioms Trip.lip
 
 end GNRS.Chop

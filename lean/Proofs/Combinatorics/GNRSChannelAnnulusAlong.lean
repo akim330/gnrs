@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscLine
+module
+
+public import Proofs.Combinatorics.GNRSDiscLine
 
 /-!
 # Specified subpaths and joins of simple paths
@@ -7,6 +9,8 @@ Keep the lists themselves, so that interior portions can be
 recovered after many joins. The degenerate one-point case matters
 on wheel blocks where both incident radial paths use the same gate.
 -/
+
+@[expose] public section
 
 namespace GNRS.Disc
 open SimpleGraph Set List
@@ -74,11 +78,5 @@ theorem interval (h : P.IsChain G.Adj) (n : P.Nodup) (hx : x ∈ P) (hy : y ∈ 
   obtain ⟨C,D,rfl⟩ := List.append_of_mem u
   obtain ⟨Q,q,s⟩ := piece A C D h n
   exact ⟨Q,q,.inl s⟩
-
-#print axioms Line.point
-#print axioms Line.prepend
-#print axioms Line.extend
-#print axioms Line.join
-#print axioms interval
 
 end GNRS.Disc

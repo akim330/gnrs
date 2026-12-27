@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripAttach
+module
+
+public import Proofs.Combinatorics.GNRSStripAttach
 
 /-!
 # The common interface for single and double wheels
@@ -8,6 +10,8 @@ return row beyond the local levels of the other bank. No
 additional topological assumption is made on the region joining
 the two banks.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -51,9 +55,6 @@ theorem collars (quiet : M.Quiet W Z i) (first : 0 < W.base i)
   obtain ⟨_,up⟩ := j.upper
   obtain ⟨_,down⟩ := j.lower
   exact up.collars down quiet first wide clean j.first j.second
-
-#print axioms reserved
-#print axioms collars
 end Joined
 
 /-- On one wheel the two sectors have disjoint angular intervals.
@@ -89,7 +90,4 @@ theorem Joined.one {g : Fin w → Fin n} {B : Fin w → Set V}
   have out : f i ∉ spread o (g l) (g r) :=
     Set.disjoint_left.mp (spread_dis before i i l r) (by simp [spread])
   exact z.resolve_left (Set.disjoint_left.mp (Approach.sector_off s lo hi out) m.1)
-
-#print axioms Joined
-#print axioms Joined.one
 end GNRS.Strip

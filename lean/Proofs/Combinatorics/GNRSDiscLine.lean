@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscOrder
+module
+
+public import Proofs.Combinatorics.GNRSDiscOrder
 
 /-!
 # Cutting a simple path at a prescribed vertex
@@ -7,6 +9,8 @@ Use a list with no repetitions for the path in the disk split. We get
 these lists from Mathlib's simple paths. Interior vertices can be
 removed to obtain disjoint connected pieces and hence a bypass test.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -128,16 +132,4 @@ lemma pieces (p : Line G a c P) (h : [x,y,z] <+ P) :
       fun e => off' ((show w = y from e) ▸ hw)⟩) zr right
 
 end Line
-
-#print axioms marked
-#print axioms mark_middle
-#print axioms chain_connected
-#print axioms Via.line
-#print axioms Line.start
-#print axioms Line.finish
-#print axioms Line.conn
-#print axioms Line.reverse
-#print axioms Line.start_left
-#print axioms Line.finish_right
-#print axioms Line.pieces
 end GNRS.Disc

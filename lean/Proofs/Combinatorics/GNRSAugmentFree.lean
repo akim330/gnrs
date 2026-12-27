@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAugmentClear
-import Proofs.Combinatorics.GNRSAugmentLinkage
-import Proofs.Combinatorics.GNRSAugmentPartitionIndexed
-import Proofs.Combinatorics.GNRSAugmentRerouteOn
+module
+
+public import Proofs.Combinatorics.GNRSAugmentClear
+public import Proofs.Combinatorics.GNRSAugmentLinkage
+public import Proofs.Combinatorics.GNRSAugmentPartitionIndexed
+public import Proofs.Combinatorics.GNRSAugmentRerouteOn
 
 /-!
 # Freeing one arm while preserving separation
@@ -12,6 +14,8 @@ possible new endpoints, reroute within that selection, and recover the
 distance bounds from the major colors. This is the combinatorial step
 of KTW, `secSpaths.tex`, Lemma `augmentleap`.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Finset
@@ -89,7 +93,4 @@ theorem free [Fintype C] [DecidableEq C] [Fintype I] [Fintype J]
     · exact Set.disjoint_left.mp (sep c i) hz old
     obtain ⟨r,_,hr⟩ := Set.mem_iUnion₂.mp arm
     exact Set.disjoint_left.mp (base c (keep hc) r) hz hr
-
-#print axioms endpoint_mem
-#print axioms free
 end GNRS.Augment

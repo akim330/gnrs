@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEarHigh
-import Mathlib.Data.Finset.Sort
+module
+
+public import Proofs.Combinatorics.GNRSEarHigh
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Sorting the planar subfamily
@@ -7,6 +9,8 @@ import Mathlib.Data.Finset.Sort
 Sort by the positions in the initial segment. Planarity and
 disjointness force the reverse order on the final segment.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -71,8 +75,4 @@ theorem ordered (inj : Function.Injective f) (inside : Set.range f ⊆ S)
     ⟨fun _ => r.ne _,fun _ => r.path _,fun i j ne => r.apart _ _ (fun m => ne (inj' m))⟩,
     fun _ => left _,fun _ => right _,mono,fun i j lt =>
       r.reverse_order left right planar (entry i) (entry j) (mono lt)⟩
-
-#print axioms Draft.select
-#print axioms Draft.reverse_order
-#print axioms ordered
 end GNRS.Ear

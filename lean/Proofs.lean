@@ -1,2 +1,4 @@
-import Proofs.Combinatorics.GNRSTheorem
-import Proofs.Combinatorics.GNRSHeightTheorem
+module
+
+public import Proofs.Combinatorics.GNRSTheorem
+public import Proofs.Combinatorics.GNRSHeightTheorem

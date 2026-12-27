@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthFresh
+module
+
+public import Proofs.Combinatorics.GNRSWidthFresh
 
 /-!
 # The one- and two-frozen-column inequalities
@@ -10,6 +12,8 @@ earlier operations on the way to the root preserve the bounds by
 For the one-column case `m` is its mass at the original occurrence,
 even when many refreshes have taken place since then.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -63,9 +67,5 @@ theorem two_frozen (chain : P.All fun B => Chain (B i) (insert x (insert y X)))
   intro r
   rw [total_put, total_put]
   exact eq _ _ _ _
-
-#print axioms one_frozen
-#print axioms total_put
-#print axioms two_frozen
 
 end GNRS.Width

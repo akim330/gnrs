@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSClosingExit
-import Proofs.Combinatorics.GNRSClosingCross
+module
+
+public import Proofs.Combinatorics.GNRSClosingExit
+public import Proofs.Combinatorics.GNRSClosingCross
 
 /-!
 # The closing stage
@@ -9,6 +11,8 @@ has to be done. Otherwise the crossover through a deleted vertex is
 used. The number of further deletions is at most 2 * max k 1 and does
 not depend on the earlier deletions.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -40,7 +44,4 @@ theorem closing (t ℓ k s : ℕ) : Closing.{u} t ℓ k s := by
       .inl ⟨fun free => cross 0 (((v.act 0).regard_free (Set.union_assoc Z W X)).mp free),
         fun free => cross 1 (((v.act 1).regard_free (Set.union_assoc Z W X)).mp free)⟩⟩
   exact closing_exit v none st small (by omega) (by omega)
-
-#print axioms Active.regard_free
-#print axioms closing
 end GNRS.Tiles

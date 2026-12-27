@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarFence
+module
+
+public import Proofs.Combinatorics.GNRSEarFence
 
 /-!
 # Trimming connections to two rim contacts
@@ -7,6 +9,8 @@ A thread is a private connected reserve described by actual endpoint
 vertices. The transition lemma trims any connection between different
 parts of the rim to a thread, retaining the old reserve as a container.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -72,12 +76,4 @@ lemma thread_between (s : A ⊆ S) (c : (G.induce A).Connected)
 
 lemma nodes_range (L : List V) : nodes L = Set.range L.get :=
   Set.ext fun _ => List.mem_iff_get
-
-#print axioms Thread
-#print axioms Thread.symm
-#print axioms Thread.route
-#print axioms Route.thread
-#print axioms thread_of_link
-#print axioms thread_between
-#print axioms nodes_range
 end GNRS.Ear

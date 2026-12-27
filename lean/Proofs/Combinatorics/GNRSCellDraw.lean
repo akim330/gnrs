@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCellRefine
-import Proofs.Combinatorics.GNRSDrawCells
-import Proofs.Combinatorics.GNRSDrawMixture
+module
+
+public import Proofs.Combinatorics.GNRSCellRefine
+public import Proofs.Combinatorics.GNRSDrawCells
+public import Proofs.Combinatorics.GNRSDrawMixture
 
 /-!
 # A centered perturbation from one family of local laws
@@ -12,6 +14,8 @@ partitions and both parities together. This keeps the edge bounds in
 every outcome and gives an absolute increment bound from below, even
 after an arbitrary fixed translation of the increment.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,10 +125,6 @@ theorem draw (gc : G.Connected) (hm : Lengths G m)
     refine le_trans ?_ (mul_le_mul_of_nonneg_left (hg t p i hm u) hp)
     unfold gain
     exact le_of_eq (by ring)
-
-#print axioms gain_pos
-#print axioms one_trial
-#print axioms draw
 
 end Family
 end GNRS.Cells

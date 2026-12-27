@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureRecursive
+module
+
+public import Proofs.Combinatorics.GNRSStructureRecursive
 
 /-!
 # Well-linkedness of the remaining requests
@@ -9,6 +11,8 @@ region. This also implies the same inequalities after adding all
 outside vertices and edges back to the original graph. No artificially
 completed edges of any ancestor are used.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure.Large
@@ -76,11 +80,5 @@ lemma request_size : (Subtype.val ⁻¹' X : Set W).ncard = k := by
   rw [Set.ncard_preimage_of_injective_subset_range Subtype.val_injective
     (by rw [Subtype.range_coe]; exact h.sub)]
   exact h.full
-
-#print axioms linked
-#print axioms ambient
-#print axioms count
-#print axioms induced
-#print axioms request_size
 
 end GNRS.Structure.Large

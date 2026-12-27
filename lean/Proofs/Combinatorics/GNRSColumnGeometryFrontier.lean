@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryCone
-import Proofs.Combinatorics.GNRSColumnGeometryRoute
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryCone
+public import Proofs.Combinatorics.GNRSColumnGeometryRoute
 
 /-!
 # The rooted frontier excludes both outerplanar obstructions
@@ -16,6 +18,8 @@ equal or adjacent parts. The frontier graph is distinct from the
 graph of all column copies. This argument does not supply a
 noncrossing contour common to all cuts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -156,17 +160,5 @@ theorem low_base_switch {L : R.Links} {c d : R.Index} {t : ℝ} (sw : L.Switch c
   rcases sw with ⟨_, _, hc, _, hv⟩ | ⟨e, _⟩
   · exact (h.not_ge ((ht.trans hv.2).trans (R.ancestor_height hc))).elim
   · exact e
-
-#print axioms ancestor_reach
-#print axioms ancestor_height
-#print axioms inner_connected
-#print axioms descendants_connected
-#print axioms front_antichain
-#print axioms front_unique
-#print axioms front_exists
-#print axioms frontier
-#print axioms frontier_excluded
-#print axioms frontier_switch
-#print axioms low_base_switch
 
 end GNRS.Column.Root

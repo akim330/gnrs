@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexPrune
-import Proofs.Combinatorics.GNRSVortexSelection
+module
+
+public import Proofs.Combinatorics.GNRSVortexPrune
+public import Proofs.Combinatorics.GNRSVortexSelection
 
 /-!
 # The retained graph on selected root paths and poles
@@ -11,6 +13,8 @@ the graph induced on the retained vertices by the chosen tree together
 with the residual edges is connected, including the case of a single
 isolated pole and no true vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Forest
@@ -86,14 +90,5 @@ variable [Finite P]
 theorem retained_connected (ho : (A.poles π).graph ≤ B) (ht : B.IsTree) :
     ((B ⊔ fromEdgeSet J).induce (A.retained (A.keep π B J))).Connected :=
   (A.pruned π B J ho).connected (ht.connected.mono le_sup_left)
-
-#print axioms retained_base
-#print axioms retained_pole
-#print axioms cut_parent
-#print axioms retained_parent
-#print axioms retained_link
-#print axioms pole_moves
-#print axioms pruned
-#print axioms retained_connected
 
 end GNRS.Vortex.Forest

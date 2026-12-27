@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSJoiningSecond
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
-import Proofs.Combinatorics.GNRSExtractingPress
+module
+
+public import Proofs.Combinatorics.GNRSJoiningSecond
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
+public import Proofs.Combinatorics.GNRSExtractingPress
 
 /-!
 # The second compression of the cell
@@ -12,6 +14,8 @@ not retain. Everything outside the two cuts is kept. This is again a
 compression in the sense of `Shrink`, with at most three attachments for
 each dropped piece.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -139,9 +143,5 @@ theorem shrink (σ : b.Second b' k w₀) :
   refine ⟨?_,y,hy,s.2.symm⟩
   by_contra out
   exact hx.2 ⟨s.1,soc,out⟩
-
-#print axioms Twin.joint
-#print axioms residual_step
-#print axioms shrink
 end Paired
 end GNRS.Tiles

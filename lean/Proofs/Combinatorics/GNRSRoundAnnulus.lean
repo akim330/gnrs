@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundContacts
-import Proofs.Combinatorics.GNRSTilesTogether
+module
+
+public import Proofs.Combinatorics.GNRSRoundContacts
+public import Proofs.Combinatorics.GNRSTilesTogether
 
 /-!
 # The full annulus between two consistently ordered circuits
@@ -8,6 +10,8 @@ Use the two actual sector patches to obtain the ordinary
 surface model with two boundary components. Retain exact label
 adjacencies as well as biconnectivity on the original vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -43,8 +47,6 @@ theorem ring (s : C.Split H r.sheet r.flip.sheet) (conn : Tiles.Biconnected G S)
   have v := (Tiles.Biconnected.single p).close q' (r.meet s)
   rw [List.reverse_reverse,s.tiles,s.union r.sep] at u v
   exact ⟨u.reorder (.inl r.outer.symm) (Tiles.Row.restore.trans (.inl r.inner.symm)),v⟩
-
-#print axioms ring
 
 end Cuts
 end Sheet

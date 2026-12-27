@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingSparse
-import Proofs.Combinatorics.GNRSRoundStrip
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingSparse
+public import Proofs.Combinatorics.GNRSRoundStrip
 
 /-!
 # Every required edge lies in the surviving annulus
@@ -8,6 +10,8 @@ The only delicate edges have both endpoints on a cutting wheel.
 Deleting all unused wheel chords makes the graph of the surviving
 band a subgraph of the actual annulus defined by the two sheets.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Round
@@ -31,6 +35,4 @@ theorem strip_live {C : Sheet D₀ S (U.wheel a).rim} {H : Sheet D₀ S (U.wheel
   intro h
   have z : H.graph.Adj x y ∧ x ∈ H.face ∧ y ∈ H.face := not_not.mp h
   exact e.2 b bd (by_contra fun f => l.2 ⟨z.2.1,f⟩) (by_contra fun f => r.2 ⟨z.2.2,f⟩)
-
-#print axioms strip_live
 end GNRS.Flat.Channel

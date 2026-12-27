@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesMerge
-import Proofs.Combinatorics.GNRSDepthFanCount
+module
+
+public import Proofs.Combinatorics.GNRSTilesMerge
+public import Proofs.Combinatorics.GNRSDepthFanCount
 
 /-!
 # Moving an active rim across a tiled annulus
@@ -8,6 +10,8 @@ The common circumference has one edge for each vertex, hence
 gluing the whole annulus leaves the Euler parameter unchanged.
 All remaining rims are disjoint from the annulus.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,11 +86,6 @@ theorem slide_one (A : Surface S {L} d) (B : Tiles.Ring G T L M)
   have eq : {L} = (insert L ∅ : Set (List V)) := by simp
   obtain ⟨C,h⟩ := (A.reindex eq).slide B meet (by simp [Rim])
   exact ⟨C.reindex (by simp),h⟩
-
-#print axioms rim_count
-#print axioms slide_data
-#print axioms slide
-#print axioms slide_one
 
 end Surface
 end GNRS.Depth

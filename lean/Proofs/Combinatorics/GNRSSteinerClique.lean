@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerPreserve
+module
+
+public import Proofs.Combinatorics.GNRSSteinerPreserve
 
 /-!
 # Bounding a visible bag by the excluded minor
@@ -8,6 +10,8 @@ connected group and all pairs touch. Such a bag has fewer than `h`
 entries. We can therefore create another group meeting them all, using
 one geodesic to each witness and one extra point for the root.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,9 +80,5 @@ theorem Zone.skeleton [Fintype V] (Z : Zone G s S B) (F : Frame G h s)
   intro i hi
   obtain ⟨x, hx, he⟩ := vis i hi
   exact ⟨x, inside _ hx, he⟩
-
-#print axioms Zone.width_lt
-#print axioms Zone.witnesses
-#print axioms Zone.skeleton
 
 end GNRS.Steiner

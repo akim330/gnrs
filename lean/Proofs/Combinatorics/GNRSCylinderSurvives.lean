@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderFour
+module
+
+public import Proofs.Combinatorics.GNRSCylinderFour
 
 /-!
 # Surviving branches in a compressed disk
@@ -8,6 +10,8 @@ component. Every neighbor of a swallowed branch either lies in the
 same component or is marked. Branch disjointness bounds the number
 of marks by three, whereas the cylindrical boundary lemma forces four.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,12 +92,5 @@ theorem Cylinder.survives [Finite V] (c : Cylinder D f M) (keep : Set.range f ‚ä
   exact (not_le_of_gt big) ((marks M _).trans (small _ (part_sub H _ x)
     (part_connected H (sub hx))))
 
-
-#print axioms Cylinder.across
-#print axioms along
-#print axioms Cylinder.follow
-#print axioms Cylinder.color
-#print axioms marks
-#print axioms Cylinder.survives
 
 end GNRS.Flat

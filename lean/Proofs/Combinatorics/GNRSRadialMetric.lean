@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRadialEnvelope
+module
+
+public import Proofs.Combinatorics.GNRSRadialEnvelope
 
 /-!
 # Realizing a suffix envelope by reweighting the same graph
@@ -11,6 +13,8 @@ height change and its original length times the suffix parameter. Every
 vertex except the root has a strictly lower tight neighbor. In particular
 a radial theorem for reweightings of this very graph suffices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Radial
@@ -163,13 +167,5 @@ theorem modified_upper {L : ℝ} (F : Feasible D Z a H) (ha : 0 < a) (ha' : a �
   obtain ⟨q, hq, away⟩ := path
   rw [distance_eq hq]
   exact ((modified_lengths D ha p).dist_le D.connected q).trans (modified_walk F ha' same q away)
-
-#print axioms closer
-#print axioms shifted
-#print axioms modified_lengths
-#print axioms realization
-#print axioms modified_lower
-#print axioms modified_walk
-#print axioms modified_upper
 
 end GNRS.Trace.Radial

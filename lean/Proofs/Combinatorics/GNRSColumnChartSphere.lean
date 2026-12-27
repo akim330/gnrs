@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnChartMain
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Algebra.Order.Group.Pointwise.Interval
-import Mathlib.Data.Set.Finite.Lemmas
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartMain
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Algebra.Order.Group.Pointwise.Interval
+public import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Distance boundaries of secondary proposals
@@ -12,6 +14,8 @@ the ball, its exact boundary also meets the ball. The proof uses the
 intermediate value theorem on a single vertical segment of a witnessing
 path. Switches have pseudodistance zero, including a chain of switches.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,14 +133,5 @@ theorem interpolate [Fintype V] (w : S.Wide) (hr : 0 < r)
   intro u v _ d p
   rw [← mul_sub,abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 9/10)]
   linarith only [(F.short u v).trans (p.bounds S.B)]
-
-#print axioms path_value
-#print axioms ball_value
-#print axioms member
-#print axioms best
-#print axioms at_seed
-#print axioms short
-#print axioms boundary
-#print axioms interpolate
 end Seeds
 end GNRS.Column.Root.Contour.Region

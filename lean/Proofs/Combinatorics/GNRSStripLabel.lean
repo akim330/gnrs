@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripMarks
+module
+
+public import Proofs.Combinatorics.GNRSStripMarks
 
 /-!
 # Labelling the four corners of a window
@@ -9,6 +11,8 @@ brackets the leftmost upper pin in the old left arc. The analogous
 order holds at the right end. This uses the whole perimeter blocks,
 including extra vertices between the pins.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -67,7 +71,4 @@ theorem Marks.label (m : Marks M R) (li : l < i) (ij : i < j) (jr : j < r) (rw :
   have t := arc_pair (show j+1 ≤ x from jx) xr (show r < r+1 by omega)
     (m.point true (i := x) (by omega)) (m.point true rw)
   exact (t.trans cr).append (List.singleton_sublist.mpr (List.mem_reverse.mpr q))
-
-#print axioms Label
-#print axioms Marks.label
 end GNRS.Strip

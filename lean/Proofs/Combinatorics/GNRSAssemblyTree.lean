@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSHeightProperty
-import Mathlib.Data.Set.Card
+module
+
+public import Proofs.Combinatorics.GNRSHeightProperty
+public import Mathlib.Data.Set.Card
 
 /-!
 # Trees of pieces and the assembly target
@@ -11,6 +13,8 @@ a bag belongs to its parent. This formulation also allows repeated bags.
 The graph on a bag is the piece *before* deletions. The metric and padding
 in the conclusion refer to the final graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -83,13 +87,5 @@ def AssemblyTheorem : Prop :=
       ∀ l, Lengths G l → Padding (distance G l) α π →
       ∀ h : V → ℝ, (∀ x y, |h x - h y| ≤ distance G l x y) →
         HeightLaw (distance G l) h c
-
-#print axioms Decomposition
-#print axioms Decomposition.input
-#print axioms Pieces
-#print axioms Pieces.Cores
-#print axioms Padding
-#print axioms HeightLaw
-#print axioms AssemblyTheorem
 
 end GNRS.Assembly

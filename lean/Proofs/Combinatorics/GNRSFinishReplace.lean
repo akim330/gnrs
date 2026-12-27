@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFinishStage
-import Proofs.Combinatorics.GNRSFinishTransport
-import Proofs.Combinatorics.GNRSSurgeryTarget
+module
+
+public import Proofs.Combinatorics.GNRSFinishStage
+public import Proofs.Combinatorics.GNRSFinishTransport
+public import Proofs.Combinatorics.GNRSSurgeryTarget
 
 /-!
 # Replacing one cell in a stage
@@ -10,6 +12,8 @@ cell is unchanged and disjoint from the deleted vertices, so its bounds
 remain valid. If the new cells together weigh less than cell i did, the
 new system is a stage of smaller total weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,11 +94,5 @@ theorem Successor.held {f : Fin q → List V} {cell : Fin q → Set V} {net : Fi
   have ok := R.faith.narrow (index {i} b (.inr j))
   rw [Depth.Surface.System.add,Depth.Surface.System.add] at ok
   exact (R.act j).held v ok R.no
-
-#print axioms Active.Held.widen
-#print axioms Loaded.widen
-#print axioms revised_total
-#print axioms Stage.replace
-#print axioms Successor.held
 
 end GNRS.Tiles

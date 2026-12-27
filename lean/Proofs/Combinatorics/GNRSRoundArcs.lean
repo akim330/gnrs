@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundIncidence
-import Proofs.Combinatorics.GNRSDepthInterval
+module
+
+public import Proofs.Combinatorics.GNRSRoundIncidence
+public import Proofs.Combinatorics.GNRSDepthInterval
 
 /-!
 # Cutting a cyclic listing at a pair of opposite terminals
@@ -8,6 +10,8 @@ Record both open arcs. Every vertex strictly inside the first
 arc has the same two neighbors before and after replacing the
 second arc. At the initial terminal just the predecessor changes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,21 +96,5 @@ lemma middle (h : b ∈ M) :
   exact ⟨u,v,by simpa using l.reverse,r⟩
 
 
-#print axioms neat
-#print axioms simple
-#print axioms separate
-#print axioms ne
-#print axioms sub
-#print axioms other
-#print axioms left
-#print axioms right
-#print axioms chain
-#print axioms inside
-#print axioms from_start
-#print axioms into_start
-#print axioms middle
-
 end Split
-#print axioms split
-#print axioms Split
 end GNRS.Round

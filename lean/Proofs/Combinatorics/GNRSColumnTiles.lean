@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnCatalog
+module
+
+public import Proofs.Combinatorics.GNRSColumnCatalog
 
 /-!
 # Finitely many height bands and their component indices
@@ -13,6 +15,8 @@ A ball far from the grid boundaries uses the same component index
 throughout, even at zero-distance switches. This is the indexing fact
 needed to use one component marginal in the persistence estimate.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,22 +133,6 @@ theorem loc_ball {x : V}
   have path := (D.links.shortest (point R x) y).in_band fun h hh => within h (hh.trans near)
   rw [loc,loc,sort]
   exact T.lookup_same ((T.catalog _).along path)
-
-#print axioms catalog
-#print axioms levels_finite
-#print axioms centers_finite
-#print axioms at_origin
-#print axioms piece_slot
-#print axioms piece_center
-#print axioms here
-#print axioms wide
-#print axioms tall
-#print axioms size
-#print axioms lookup_level
-#print axioms lookup_same
-#print axioms loc_of_interior
-#print axioms loc_vertex
-#print axioms loc_ball
 
 end Tiles
 end GNRS.Column.Root.Contour

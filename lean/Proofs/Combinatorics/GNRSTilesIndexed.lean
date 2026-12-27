@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesOrders
-import Proofs.Combinatorics.GNRSDepthOutcome
+module
+
+public import Proofs.Combinatorics.GNRSTilesOrders
+public import Proofs.Combinatorics.GNRSDepthOutcome
 
 /-!
 # Indexed split and twist on one active bare rim
@@ -8,6 +10,8 @@ The selected perimeter may be read in either direction and from
 any starting corner. The new lists use exactly the indexing of
 the corresponding cell replacement.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,12 +71,6 @@ theorem half_indexed (w : Row G T a U b X r O.reverse c Y) :
   refine ⟨o.revised (single_order nd length_four) off ?_,A.reindex (by rw [range_eq,Assignment.range_one]; rfl),eq⟩
   rw [Assignment.range_one,active_nodes ord,twist_nodes,old_one]
   exact contained (twist_sub.trans w.inside)
-
-#print axioms single_order
-#print axioms active_nodes
-#print axioms contained
-#print axioms flat_indexed
-#print axioms half_indexed
 
 end Surface
 end GNRS.Depth

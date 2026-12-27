@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingLayout
-import Proofs.Combinatorics.GNRSChannelRingOpposite
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingLayout
+public import Proofs.Combinatorics.GNRSChannelRingOpposite
 
 /-!
 # Opposite sectors from nonoverlapping intervals of columns
@@ -10,6 +12,8 @@ intervening blocks. The two stems use only their respective
 columns. Hence disjoint closed intervals give disjoint sectors,
 even when the two intervals are read from different cuts.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Round Depth.Strip
@@ -84,9 +88,4 @@ theorem sectors_disjoint
     rintro rfl
     exact Set.disjoint_left.mp dis l k
   exact Set.disjoint_left.mp (U.full_apart bd ne) h v
-
-#print axioms private_full
-#print axioms full_apart
-#print axioms sector_vertex
-#print axioms sectors_disjoint
 end GNRS.Flat.Channel

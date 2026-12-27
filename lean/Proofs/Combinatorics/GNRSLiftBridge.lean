@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSLiftInside
-import Proofs.Combinatorics.GNRSAugmentLeap
+module
+
+public import Proofs.Combinatorics.GNRSLiftInside
+public import Proofs.Combinatorics.GNRSAugmentLeap
 
 /-!
 # A new chord through the deleted region
@@ -11,6 +13,8 @@ side a path leads from an exit to a gate b inside Q₁. A connected set
 joins the two exits. The three pieces together realize the chord {a,b},
 disjointly from the leap and from any chords realized off Q₁ and Q₂.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,7 +103,4 @@ theorem bridge (inj : Function.Injective g) (ht : 1 ≤ t) (lp : Leap P J k (2*(
   split_ifs with h
   · exact sep q h
   exact sepN q ((Finset.mem_union.mp hq).resolve_left h)
-
-#print axioms linkage_less
-#print axioms bridge
 end GNRS.Tiles

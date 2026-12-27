@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundCut
+module
+
+public import Proofs.Combinatorics.GNRSRoundCut
 
 /-!
 # Gluing polygonal disks along a path with chords
@@ -7,6 +9,8 @@ The perimeter and Euler equations use the actual seam length.
 Chords between vertices of the seam are allocated by the directed
 partition theorem, so the two lists of internal faces are disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,14 +72,6 @@ theorem glue : Patch C.graph C.face L (F ∪ J) := by
   change (x,y) ∈ darts (F ∪ J) ↔ (x,y) ∈ C.arrows
   rw [darts_union,arrows_eq p,arrows_eq q,h.divides.cover]
 
-#print axioms separate
-#print axioms share
-#print axioms euler
-#print axioms glue
-
 end Seam
-#print axioms arrows_eq
-#print axioms incident
-#print axioms occurs
 end Sheet
 end GNRS.Round

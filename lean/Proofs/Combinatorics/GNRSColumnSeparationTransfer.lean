@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationBarrier
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationBarrier
 
 /-!
 # Changing the source of the broad-band component
@@ -8,6 +10,8 @@ A descending witness already has a path of length at most r/50.
 Choosing another cap above r therefore preserves its length exactly,
 even when the other endpoint is in a disconnected component.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour
@@ -43,7 +47,4 @@ theorem Survives.transfer [Fintype V] {A : D.Valid (1/10^70) r false (F 0)}
     (p : D.Survives F r J S x y A) (room : r < T.B) : D.Survives F r J T x y A :=
   ⟨p.pair,p.nested,p.first,p.second,p.down.transfer p.pair.pos room,
     p.partner.transfer p.pair.pos room⟩
-
-#print axioms Region.Descends.transfer
-#print axioms Survives.transfer
 end GNRS.Column.Root.Contour

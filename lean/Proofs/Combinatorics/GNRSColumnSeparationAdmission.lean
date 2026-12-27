@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationTransverse
-import Proofs.Combinatorics.GNRSColumnSeparationProfile
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationTransverse
+public import Proofs.Combinatorics.GNRSColumnSeparationProfile
 
 /-!
 # Rejected admission in both ordered orientations
@@ -12,6 +14,8 @@ values by the accumulated increments still leaves a large excursion of
 the fixed ordered field. This proves the ordered alternative of
 `secondary.tex`, lines 222–266 in the pinned planar proof.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour
@@ -154,12 +158,5 @@ theorem ordered_alternative {T : Region D J} {v : T.Point} {e κ : ℝ}
   exact .inr (Arc.gain hr sub thin far near p close first second a b hk)
 
 end Region
-
-#print axioms Arc.light_accumulated
-#print axioms Arc.along
-#print axioms Arc.Light.lip
-#print axioms Arc.Light.cutoff
-#print axioms Region.rays_of_rejection
-#print axioms Region.ordered_alternative
 
 end GNRS.Column.Root.Contour

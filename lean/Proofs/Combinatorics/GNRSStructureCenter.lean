@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureFlap
+module
+
+public import Proofs.Combinatorics.GNRSStructureFlap
 
 /-!
 # Assembling a central torso and the trees of its flaps
@@ -9,6 +11,8 @@ only for the induced regions consisting of each component together
 with its rim. After each attachment the first bag and first graph
 stay fixed. Their intersection with the next region is exactly its rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -140,17 +144,6 @@ theorem tree [Finite V] : ∃ S : Tree G W k Good, S.Accepts X := by
   refine ⟨S,?_⟩
   rw [Tree.Accepts, bag, graph]
   exact ⟨b.request,b.clique⟩
-
-#print axioms Center
-#print axioms region
-#print axioms first
-#print axioms region_empty
-#print axioms region_sub
-#print axioms region_insert
-#print axioms intersection
-#print axioms region_edges
-#print axioms partial_tree
-#print axioms tree
 
 end Center
 end GNRS.Structure

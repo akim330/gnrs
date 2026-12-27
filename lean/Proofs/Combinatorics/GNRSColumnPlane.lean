@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnTape
+module
+
+public import Proofs.Combinatorics.GNRSColumnTape
 
 /-!
 # Recording numerical fields on a common tape
@@ -9,6 +11,8 @@ the winning formula and a list of height changes for interpreting
 the labels. Distinct formulas may share this list. We turn each
 history of numerical updates into actual frames on a fixed tape.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -106,13 +110,6 @@ theorem idle (H : X → ℝ) (hr : 0 < r)
   move _ := by rw [sub_self,abs_zero]; positivity
   record _ := .inl ⟨rfl,rfl⟩
   boundary _ _ _ _ := ⟨rfl,rfl,rfl,.inl rfl⟩
-
-#print axioms start_bounded
-#print axioms Writes.count
-#print axioms Edit.bounded
-#print axioms Writes.recording
-#print axioms Edit.update
-#print axioms idle
 
 end Plane
 end GNRS.Column

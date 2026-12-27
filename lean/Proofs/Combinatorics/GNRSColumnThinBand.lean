@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnAtoms
+module
+
+public import Proofs.Combinatorics.GNRSColumnAtoms
 
 /-!
 # Thin-band interpolation, finite grid version
@@ -14,6 +16,8 @@ The noncrossing contour is an input to this result. For graphs with
 the two forbidden minors excluded, `GNRSColumnGeometryPlanar` supplies
 the contour for any shortest-path predecessor tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,8 +98,4 @@ theorem Wide.interpolate (w : S.Wide) (p : S.Point → ℝ) {E ζ : ℝ}
   · exact fun hm a x hx => ⟨source_here thin hm a x hx, sign_cases _, formula hm a x⟩
   · exact fun x ρ hx hr h => w.list thin hx hr (ball_size ρ h) budget
   · exact fun x ρ hx hr h {m} hm => w.stability thin hm hx hr (ball_size ρ h) budget
-
-#print axioms enough
-#print axioms Interpolated
-#print axioms Wide.interpolate
 end GNRS.Column.Root.Contour.Region

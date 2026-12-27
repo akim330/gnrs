@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusWing
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusWing
 
 /-!
 # The middle row joining two wings
@@ -7,6 +9,8 @@ Each bar is kept as its given simple path. The two perimeter blocks
 at its ends supply all contacts with the wings, and the full old
 perimeter is covered by these blocks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Strip.Wing
 open SimpleGraph Disc Set
@@ -94,11 +98,6 @@ theorem middle_cover (hi : i < w) : ∃ L : Fin 4 → List V,
   · exact ⟨0,h⟩
   · exact ⟨1,h⟩
   exact ⟨2,h⟩
-
-#print axioms disjoint
-#print axioms middle_rim
-#print axioms middle_conn
-#print axioms middle_cover
 
 end Join
 end GNRS.Strip.Wing

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingShores
-import Proofs.Combinatorics.GNRSChannelRingChannel
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingShores
+public import Proofs.Combinatorics.GNRSChannelRingChannel
 
 /-!
 # Keeping the two sides of a new channel distinct
@@ -9,6 +11,8 @@ sides. The first rail touches the lower side. A connected set
 through the final rail reaches the upper side, avoiding every
 earlier rail and both seams. This set can be just one old column.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List Flat
@@ -99,8 +103,5 @@ theorem close {C : Channel (G ⊔ H) k q}
   intro i iq
   rw [join i iq.le,Set.disjoint_union_right]
   exact ⟨m _ iq,off.mono_right (B.sub _ iq.le)⟩
-
-#print axioms carry
-#print axioms close
 end Guard
 end GNRS.Tiles

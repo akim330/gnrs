@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripColumns
+module
+
+public import Proofs.Combinatorics.GNRSStripColumns
 
 /-!
 # Gates on both sides of a two-wheel search
@@ -8,6 +10,8 @@ Menger test. In either collar an undeleted row and column reach
 one of those terminals. This guarantees protection of the entire
 rim, even when there are many more vertices than terminals.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -30,9 +34,6 @@ lemma outgoing_sub (U : Channel P n d) (ad : a < d) (f : Fin k → Fin n) :
     U.outgoing a f ⊆ nodes (U.wheel a).rim := by
   rintro _ ⟨j,rfl⟩
   exact (U.wheel a).sub _ (U.first a ad _)
-
-#print axioms outgoing
-#print axioms outgoing_sub
 end Channel
 
 namespace Oriented
@@ -81,8 +82,5 @@ theorem gates_or_divider (u : Nest G Z K R D₀ U) (v : Oriented U a l)
   have y : T.outgoing a' g ⊆ J := fun _ m => (j.rim (T.outgoing_sub ad' g m)).1
   exact (v.gateway u left (dis.symm.mono_left y) inj hk ka ad).alternative
     (t.gateway s right (dis.mono_left x) inj' hk ka' ad')
-
-#print axioms gateway
-#print axioms gates_or_divider
 end Oriented
 end GNRS.Flat

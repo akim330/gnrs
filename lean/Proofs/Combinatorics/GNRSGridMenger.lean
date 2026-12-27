@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
-import Mathlib.Combinatorics.Hall.Finite
-import Mathlib.Data.Finset.Sum
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
+public import Mathlib.Combinatorics.Hall.Finite
+public import Mathlib.Data.Finset.Sum
 
 /-!
 # Finite vertex Menger by a matching on two copies of an enlarged graph
@@ -16,6 +18,8 @@ cycles give disjoint walks from `S` to `T`. The same graph vertex can be
 both the first and the last of one such interval. In particular no
 disjointness assumption on `S` and `T` is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Grid
@@ -174,6 +178,4 @@ theorem menger : Menger.{u} := by
   intro i j ne z hi hj
   exact ne (unique inj (mem i z ((p i).support_bypass_subset_support hi))
     (mem j z ((p j).support_bypass_subset_support hj)))
-
-#print axioms menger
 end GNRS.Grid

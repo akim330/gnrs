@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChordClique
-import Proofs.Combinatorics.GNRSChordSlots
+module
+
+public import Proofs.Combinatorics.GNRSChordClique
+public import Proofs.Combinatorics.GNRSChordSlots
 
 /-!
 # Combining pairs of jumps at remote sites
@@ -11,6 +13,8 @@ ends lie on one bank and their ranks are separated from every active
 rank on the same side, the intervals avoid the two active bank hulls.
 Each pair therefore supplies one jump through its own exterior bridge.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend
@@ -75,7 +79,4 @@ theorem ordered_remote (A : Annulus G M h) (R : Rungs M o f w)
     rcases apart with before | after
     · exact .inr fun j => ⟨before j _,before j _⟩
     · exact .inl fun j => ⟨after j _,after j _⟩
-
-#print axioms arc_disjoint
-#print axioms ordered_remote
 end GNRS.Chord

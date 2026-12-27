@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripArc
+module
+
+public import Proofs.Combinatorics.GNRSStripArc
 
 /-!
 # Turning alternating contacts into opposite-bank contacts
@@ -9,6 +11,8 @@ For three contacts on a bank only the one nearest the right spare
 bar has to move. For two on each bank the crossing is already in
 the required form.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -61,8 +65,4 @@ theorem plan {n t i j k l : ℕ}
   refine ⟨⟨i,i⟩,⟨j,j⟩,⟨k,k⟩,⟨l,l⟩,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,
     i,j,k,l,?_,?_,?_,?_,?_,.inl ?_⟩ <;>
     (try simp only [Span.Apart,Span.sees,Span.holds]) <;> intros <;> omega
-
-#print axioms Span.sees
-#print axioms Planned
-#print axioms plan
 end GNRS.Strip

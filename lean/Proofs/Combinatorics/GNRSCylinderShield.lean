@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderHalo
+module
+
+public import Proofs.Combinatorics.GNRSCylinderHalo
 
 /-!
 # Separating layers and real radial edges
@@ -7,6 +9,8 @@ A connected set reaching the old perimeter and missing a whole
 circuit cannot enter its core. For two successively nested circuits
 this puts the entire set strictly outside the second one as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -71,14 +75,6 @@ theorem band (sub : H ≤ h.rest) (away : ∀ ⦃x y⦄, H.Adj x y → x ∉ far
   h.frontier.band h.disk.distinct
     (fun _ m => m (h.near (h.rim (List.get_mem _ _)))) sub away
     (h.index.no_cross h.cycle h.nz)
-
-#print axioms circuit
-#print axioms shore_disjoint
-#print axioms block
-#print axioms shield
-#print axioms use
-#print axioms free
-#print axioms band
 
 end Halo
 end GNRS.Flat

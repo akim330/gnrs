@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordTarget
+module
+
+public import Proofs.Combinatorics.GNRSChordTarget
 
 /-!
 # Ordering the base chords of an ordinary leap
@@ -11,6 +13,8 @@ listed rungs that contain exactly one port on their open arc.
 The major-end assignment of the original leap then gives the
 designated endpoint of each indexed jump.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open Bend Finset
@@ -169,7 +173,4 @@ theorem of_ordinary (hp : P ⊆ M) (hq : Q ⊆ M) (leap : Bend.Leap P Q k l) :
   obtain ⟨o,c,banks⟩ := leap.transaction
   obtain ⟨w,R,_,jumps⟩ := of_banks hp hq leap banks
   exact ⟨o,w,R,jumps⟩
-
-#print axioms of_banks
-#print axioms of_ordinary
 end GNRS.Chord

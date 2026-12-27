@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationKeys
-import Proofs.Combinatorics.GNRSColumnChartBatch
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationKeys
+public import Proofs.Combinatorics.GNRSColumnChartBatch
 
 /-!
 # Constructing the main proposals of an actual frame
@@ -9,6 +11,8 @@ transfers that witness to every representative on the cell. Common
 names throughout the required balls and the pathwise slope on the
 whole band follow, so interpolation can be fixed before the draw.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -125,23 +129,6 @@ theorem clip_at (hx : (Links.Schedule.point R x).2 ∈ I) (mem : Sum.inl x ∈ b
   change (F 0).name (Links.Schedule.point R x) = b.key at name
   rw [clip_raw,oldAt,name]
 
-#print axioms inside
-#print axioms here
-#print axioms together
-#print axioms shape
-#print axioms contains
-#print axioms related
-#print axioms close
-#print axioms named
-#print axioms common
-#print axioms sub
-#print axioms plain
-#print axioms variation
-#print axioms clip
-#print axioms clip_cell
-#print axioms clip_raw
-#print axioms clip_at
-
 end GNRS.Column.Root.Contour.Region.Active
 
 namespace GNRS.Column.Root.Contour.Region
@@ -168,7 +155,5 @@ def mainBatch (A : D.Valid (1/10^70) r false (F 0)) (hr : 0 < r)
     have closed : IsClosed I := by rw [band]; exact isClosed_Icc
     exact ⟨b.related mem,b.named hr wide closed width (w := w) mem,
       b.common hr wide closed width (w := w) mem,rfl⟩
-
-#print axioms mainBatch
 
 end GNRS.Column.Root.Contour.Region

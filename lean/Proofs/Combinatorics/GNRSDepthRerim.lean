@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthHabitCenter
-import Proofs.Combinatorics.GNRSDepthEars
+module
+
+public import Proofs.Combinatorics.GNRSDepthHabitCenter
+public import Proofs.Combinatorics.GNRSDepthEars
 
 /-!
 # Choosing one active hole in a family of renditions
@@ -8,6 +10,8 @@ A change of notation for the boundary leaves the drawing and
 its edges definitionally unchanged. Thus one index can be
 singled out, processed, and returned to the family.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,14 +92,6 @@ theorem Pending.process [Finite V] (P : Pending k D cell vortex U) (m : i ∈ U)
   apply (P.fresh i m).assemble _ (P.meet i)
   rintro x y ⟨_,⟨j,h,rfl⟩,e⟩
   exact Set.disjoint_left.mp (P.apart j i h) (((P.meet j).superset e.left).2)
-
-#print axioms reindex
-#print axioms others
-#print axioms others_eq
-#print axioms replace_eq
-#print axioms Pending
-#print axioms focus
-#print axioms Pending.process
 
 end Surface
 end GNRS.Depth

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeStrip
-import Proofs.Combinatorics.GNRSStripEntry
-import Proofs.Combinatorics.GNRSTilesReinstall
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeStrip
+public import Proofs.Combinatorics.GNRSStripEntry
+public import Proofs.Combinatorics.GNRSTilesReinstall
 
 /-!
 # Two rings on one society
@@ -18,6 +20,8 @@ parallel chords `arm` on the parent's gates at row e.
 
 This file contains definitions only.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

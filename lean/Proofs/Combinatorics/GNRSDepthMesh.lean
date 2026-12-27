@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthDisk
+module
+
+public import Proofs.Combinatorics.GNRSDepthDisk
 
 /-!
 # Polygonal surfaces before the holes are capped
@@ -11,6 +13,8 @@ in the Euler equation is the Euler genus plus the number of open
 boundary components. This quantity is convenient when gluing
 an untwisted or twisted band to a disk.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,20 +85,6 @@ theorem other (h : P i x y) (off : ¬ Exposed P x y) : ∃! j, P j x y ∧ j ≠
     exact off ⟨i,h,bad⟩
   obtain ⟨j,hj,ne⟩ := ex
   exact ⟨j,⟨hj,ne⟩,fun _ e => M.pair h e.1 hj e.2 ne⟩
-
-#print axioms Ends
-#print axioms Side
-#print axioms arrows
-#print axioms Exposed
-#print axioms Angle
-#print axioms Mesh
-#print axioms Exposed.side
-#print axioms reverse
-#print axioms first
-#print axioms last
-#print axioms ne
-#print axioms border
-#print axioms other
 
 end Mesh
 end GNRS.Depth

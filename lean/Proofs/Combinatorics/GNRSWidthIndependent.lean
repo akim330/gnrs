@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthTrial
+module
+
+public import Proofs.Combinatorics.GNRSWidthTrial
 
 /-!
 # Independent finite draws
@@ -8,6 +10,8 @@ invariance under exchanging that coordinate with an independent
 copy. The exchange is a weight-preserving involution even for
 different sample spaces in the various coordinates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,13 +103,6 @@ theorem marginal (i : I) (f : α → ℝ) :
     (independent P).E (fun x => f (x i)) = (P i).E f := by
   rw [refresh P i]
   simp only [Function.update_self, Trial.const]
-
-#print axioms independent
-#print axioms independent_all
-#print axioms swap
-#print axioms swap_mass
-#print axioms refresh
-#print axioms marginal
 
 end Trial
 end GNRS.Width

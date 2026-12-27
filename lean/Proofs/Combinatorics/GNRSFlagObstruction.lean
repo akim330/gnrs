@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlagSelect
-import Mathlib.Combinatorics.SimpleGraph.Bipartite
+module
+
+public import Proofs.Combinatorics.GNRSFlagSelect
+public import Mathlib.Combinatorics.SimpleGraph.Bipartite
 
 /-!
 # Two obstructions to a planar complement
@@ -10,6 +12,8 @@ Mathlib supplies the edge counts by
 boundary bounds to the five-vertex complete graph and the complete
 bipartite graph on two triples.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -57,10 +61,5 @@ theorem no_bipartite (gc : G.Connected)
     (by rintro (x|x) (y|y) <;> simp [color])
   rw [count,Nat.card_eq_fintype_card,Fintype.card_sum,Fintype.card_fin] at h
   omega
-
-#print axioms five_neighbors
-#print axioms bipartite_neighbors
-#print axioms no_five
-#print axioms no_bipartite
 
 end GNRS.Vortex.FlagMap

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSVortexCorners
-import Proofs.Combinatorics.GNRSVortexCotree
-import Proofs.Combinatorics.GNRSVortexCutGraph
-import Proofs.Combinatorics.GNRSSteinerScattering
+module
+
+public import Proofs.Combinatorics.GNRSVortexCorners
+public import Proofs.Combinatorics.GNRSVortexCotree
+public import Proofs.Combinatorics.GNRSVortexCutGraph
+public import Proofs.Combinatorics.GNRSSteinerScattering
 
 /-!
 # Finite incidence data for a connected core
@@ -14,6 +16,8 @@ There are no length-dependent data, prescribed cut graphs or chosen
 trees in this input. Pole and flag identifiers use finite ordinals
 so the structure remains in the universe of the host vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,12 +110,6 @@ theorem cut_data [Fintype V] {l : V → V → ℝ} (hl : Problem.Lengths G l) :
   have : Nonempty (Fin C.r) := ⟨⟨0, C.flags_pos⟩⟩
   obtain ⟨A, B, ho, hb, ht⟩ := C.parts.tree C.connected hl
   exact ⟨A, B, ho, hb, ht, C.D.cotree ht hb C.euler⟩
-
-#print axioms FlagMap.postPos_eq
-#print axioms terminals
-#print axioms poles_pos
-#print axioms flags_pos
-#print axioms cut_data
 
 end Core
 end GNRS.Vortex

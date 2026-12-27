@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesView
+module
+
+public import Proofs.Combinatorics.GNRSTilesView
 
 /-!
 # Joining two independently drawn surfaces
@@ -8,6 +10,8 @@ to the common boundary. Resolve such sides by subdivision, then
 glue just the exposed darts. The resulting graph on ordinary
 labels is exactly the union, with both implications recorded.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,10 +85,6 @@ theorem merge (A : Surface S R d) (B : Surface T H e)
     (Common.injective A.injective _) (Common.old _ B.injective)
   obtain ⟨C,edges⟩ := left.merge right inj (Common.intersection A B) h
   exact ⟨C,fun x y => (edges x y).trans (or_congr (a x y) (b x y))⟩
-
-#print axioms JoinData
-#print axioms View.merge
-#print axioms merge
 
 end Surface
 end GNRS.Depth

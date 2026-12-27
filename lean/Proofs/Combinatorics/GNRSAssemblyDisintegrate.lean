@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyPadded
-import Proofs.Combinatorics.GNRSAssemblyTests
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyPadded
+public import Proofs.Combinatorics.GNRSAssemblyTests
 
 /-!
 # Replacing a launch block by a fresh uniform draw
@@ -11,6 +13,8 @@ the distribution of all blocks unchanged and exposes exactly the
 independent grid required by `Samples`. No division by a conditioning
 event is involved, even for rows with zero preparation weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -86,6 +90,4 @@ theorem disintegrate (hk : 0 < k) (w : Ω → ℝ) (pos : ∀ i, 0 ≤ w i)
   intro i _
   simp only [p,rows,id_eq,← mul_sum]
   rw [exchange j (fun t => (L i t).cost y z)]
-
-#print axioms disintegrate
 end GNRS.Assembly.Schedule

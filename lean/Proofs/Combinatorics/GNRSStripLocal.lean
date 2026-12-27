@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripWall
+module
+
+public import Proofs.Combinatorics.GNRSStripWall
 
 /-!
 # Local no-cross strips in an arbitrary host
@@ -8,6 +10,8 @@ compression in the whole society. All vertices outside the
 window and all old terminals of the window are retained. This
 uses no robustness assumption on the graph after apex deletion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -76,10 +80,4 @@ theorem Wall.piece [Finite V] (w : Wall G D d B P Q) (sub : D ⊆ S)
   obtain ⟨A,t⟩ := transfer safe sub ks small w.inside w.arms (w.hit rim) z
   exact ⟨A,_,X,Y,F,t.keeps_out,rim.trans t.keeps,t.inside,t.small,
     c.sub.trans ks,t.carve c⟩
-
-#print axioms change_line
-#print axioms change_frame
-#print axioms Transfer.carve
-#print axioms Piece
-#print axioms Wall.piece
 end GNRS.Strip

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCrop
-import Proofs.Combinatorics.GNRSAvailable
+module
+
+public import Proofs.Combinatorics.GNRSCrop
+public import Proofs.Combinatorics.GNRSAvailable
 
 /-!
 # Counting the retained experiments at an unselected demand
@@ -14,6 +16,8 @@ the shift the sum of retained probabilities is at least three quarters
 for each unselected demand. For each fixed shift there are at most
 `6 * (H + 2)` terms, even when levels are missing.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -133,14 +137,5 @@ theorem simultaneous {α : Type*} (I : Finset α) (u : α → X) (r : α → ℝ
   obtain ⟨S, w, hw, ht, hm⟩ := middle_law D.levels I (fun i => A.row (u i))
     (fun i _ j _ => A.row_bounds (u i) j)
   exact ⟨S, w, hw, ht, fun i hi => A.menu_mass _ _ (hm i hi) (hu i hi)⟩
-
-#print axioms row_bounds
-#print axioms eligible
-#print axioms within
-#print axioms retained_card
-#print axioms menu_sum
-#print axioms menu_count
-#print axioms menu_mass
-#print axioms simultaneous
 
 end GNRS.Changing.Picked

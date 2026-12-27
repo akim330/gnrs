@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscTorso
-import Proofs.Combinatorics.GNRSMinorTrans
+module
+
+public import Proofs.Combinatorics.GNRSDiscTorso
+public import Proofs.Combinatorics.GNRSMinorTrans
 
 /-!
 # One owner for every hole with at most three attachments
@@ -15,6 +17,8 @@ four distinct attachment vertices. For a triangle-free target the
 requests therefore all have a common label, by the elementary
 Helly property of edges of a triangle-free graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,15 +94,5 @@ theorem Model.cover [Finite V] (M : Model F H K B) (small : S.ncard ≤ 3)
   subst l
   exact free i j k (a.1.resolve_left ij) (b.1.resolve_left jl) (c.1.resolve_left ik).symm
 
-
-#print axioms Model
-#print axioms Model.minor
-#print axioms Request
-#print axioms Request.symm
-#print axioms Model.different
-#print axioms Model.inter
-#print axioms Covers
-#print axioms Model.bypass
-#print axioms Model.cover
 
 end GNRS.Lift

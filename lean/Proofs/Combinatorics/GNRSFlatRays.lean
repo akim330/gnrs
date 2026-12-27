@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatSpokes
-import Proofs.Combinatorics.GNRSFlatInterior
+module
+
+public import Proofs.Combinatorics.GNRSFlatSpokes
+public import Proofs.Combinatorics.GNRSFlatInterior
 
 /-!
 # Reaching ordered ports from a screened square
@@ -8,6 +10,8 @@ The level-seven row is outside the extracted disk. From every
 column of the central square the vertical segment to that row
 is still present after the exceptional vertices are removed.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Layout
 open SimpleGraph Set
@@ -48,7 +52,5 @@ theorem rays (L : Layout w h p (side n) N) (M : Mesh G w h)
   have sub : M.rect c c (L.top 7) (L.top 0) ⊆ (L.layers M).zone 7 i :=
     M.rect_mono (by omega) (by omega) le_rfl (by omega)
   exact clean.clear.mono_left (sub.trans ((L.layers M).mono h7 le_rfl i))
-
-#print axioms rays
 
 end GNRS.Flat.Layout

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripArcList
+module
+
+public import Proofs.Combinatorics.GNRSStripArcList
 
 /-!
 # Central marked row of the mesh
@@ -10,6 +12,8 @@ consists of these two blocks and the actual transaction bar between
 their pins. The column order on the local disk is always increasing
 on the upper bank and decreasing on the lower bank.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -110,18 +114,4 @@ lemma mem_rim (hr : r ≤ w) : x ∈ m.rim l r ↔ x ∈ R ∧ ∃ j, l ≤ j �
   exact t.imp (fun z => ⟨j,a,b,z⟩) (fun z => ⟨j,a,b,z⟩)
 
 end Marks
-
-#print axioms Marks
-#print axioms Marks.cell_off
-#print axioms Marks.side
-#print axioms Marks.old
-#print axioms Marks.sub
-#print axioms Marks.pin_mem
-#print axioms Marks.bar_dis
-#print axioms Marks.pin_ne
-#print axioms Marks.rim
-#print axioms Marks.block_dis
-#print axioms Marks.arc_nd
-#print axioms Marks.rim_nd
-#print axioms Marks.mem_rim
 end GNRS.Strip

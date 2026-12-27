@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealSuppression
+module
+
+public import Proofs.Combinatorics.GNRSRealSuppression
 
 /-!
 # Connected minor models and components
@@ -8,6 +10,8 @@ the branch sets fail to cover the host. After localizing a model
 we can use the same clique bound in every component of an arbitrary
 residual graph in §11 of `Papers/gnrs-article.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Problem.Minor
@@ -54,8 +58,5 @@ theorem exclude_components {k : ℕ} (hk : 0 < k)
     · exact ((top_adj _ _).mpr eq).reachable
   obtain ⟨C,h⟩ := hm.in_component hc
   exact ex C h
-
-#print axioms in_component
-#print axioms exclude_components
 
 end GNRS.Problem.Minor

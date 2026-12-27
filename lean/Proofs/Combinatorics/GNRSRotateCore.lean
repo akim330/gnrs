@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRotateMoves
-import Proofs.Combinatorics.GNRSRotateLayer
+module
+
+public import Proofs.Combinatorics.GNRSRotateMoves
+public import Proofs.Combinatorics.GNRSRotateLayer
 
 /-!
 # Changing the ordered endpoints inside a channel
@@ -12,6 +14,8 @@ connected sets join corresponding gates inside the band between
 the rows. The number of rows does not depend on the number of columns.
 On row b these sets contain nothing but their own gates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -176,11 +180,5 @@ theorem shift (U : Channel G n d) {X : Finset (Fin n)} {τ : Fin n → Fin n}
   refine all fun i => all fun j => fun ne => ?_
   rw [eq,eq]
   exact dis i j (fun e => ne (congrArg x e))
-
-#print axioms rotate
-#print axioms Turns.inj
-#print axioms turns_of_between
-#print axioms listed
-#print axioms shift
 
 end GNRS.Rotate

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPartingRing
-import Proofs.Combinatorics.GNRSSurgeryState
+module
+
+public import Proofs.Combinatorics.GNRSPartingRing
+public import Proofs.Combinatorics.GNRSSurgeryState
 
 /-!
 # Dropping the first rows of a protected cell
@@ -15,6 +17,8 @@ edges on C.
 For a deleted set Y, use a set C disjoint from Y. Then Y must miss the
 whole closed part, not only its rows and columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -71,8 +75,5 @@ theorem crop (a : Active E T Z M n d) {D : Rotation a.P} (b : a.Cuts D)
   exact ⟨⟨_,h.core,(a.U.wheel r).rim,U,ring,two,
     a.outer_crossing b o hr hq room mid rims,keep,real,casing⟩,
     rfl,rfl,rfl,start,stop,mid,rims,blocks⟩
-
-#print axioms Cropped
-#print axioms crop
 end Active
 end GNRS.Tiles

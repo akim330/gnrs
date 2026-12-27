@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidLaunch
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidLaunch
 
 /-!
 # Separator comparisons at near anchors
@@ -9,6 +11,8 @@ anchor is at least half the current station distance. The active
 markers lose at most another fifth. Condition only on bump coefficients
 for this estimate, then intersect its event with the far event.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,10 +112,6 @@ theorem gap (cfg : Parameters k m (a*p*τ/12) 1 (1/4))
   by_cases h : π y ∈ T
   · exact hit y ⟨hy,h⟩
   · exact miss y ⟨hy,h⟩
-
-#print axioms advantage
-#print axioms near
-#print axioms gap
 
 end Launch
 end GNRS.Width.Avoid

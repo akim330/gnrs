@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFanBasic
-import Mathlib.Data.Fintype.EquivFin
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
+public import Mathlib.Data.Fintype.EquivFin
 
 /-!
 # Supplying the layer hypotheses by ordinary path cutsets
@@ -9,6 +11,8 @@ the rim and the exterior of the prescribed interior. Take the component
 of z after deleting one layer. Adding the layer gives the closed inner
 side of the required separation.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set Disc
@@ -75,8 +79,4 @@ theorem Layers.of_cuts [Fintype I] (C : I → Set V) (many : r ≤ Fintype.card 
   exact ⟨C ∘ f,fun _ _ ne => apart (f.injective.ne ne),fun i =>
     ⟨conn (f i),spokes (f i),
       layer_separation (zin (f i)) (rim (f i)) (sub (f i)) (cut (f i))⟩⟩
-
-#print axioms path_within
-#print axioms layer_separation
-#print axioms Layers.of_cuts
 end GNRS.Fan

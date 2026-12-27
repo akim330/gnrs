@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridRouteBand
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteBand
 
 /-!
 # Consecutive blocks of a path or chain of connected sets
@@ -8,6 +10,8 @@ routing, first to divide a path into row segments and then to collect
 the row segments belonging to one grid column, including the gaps
 between the columns selected by the pigeonhole argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Grid.Route
@@ -104,17 +108,6 @@ theorem touch (R : Fin d → Set V)
   apply (step a b (by dsimp [a,b]; omega)).mono
   · exact L.sub _ (by unfold has; rw [ij]; dsimp [a]; omega)
   · exact L.sub _ ⟨le_rfl,right⟩
-
-#print axioms Blocks
-#print axioms mono
-#print axioms has
-#print axioms before
-#print axioms unique
-#print axioms part
-#print axioms sub
-#print axioms interval
-#print axioms connected
-#print axioms touch
 
 end Blocks
 end GNRS.Grid.Route

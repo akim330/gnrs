@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtractingArms
-import Proofs.Combinatorics.GNRSExtractingBase
-import Proofs.Combinatorics.GNRSSurgeryShapeStrip
+module
+
+public import Proofs.Combinatorics.GNRSExtractingArms
+public import Proofs.Combinatorics.GNRSExtractingBase
+public import Proofs.Combinatorics.GNRSSurgeryShapeStrip
 
 /-!
 # Bars of a strip as routes on a later row
@@ -14,6 +16,8 @@ They also miss everything belonging to a child cell which is disjoint
 from the chosen bars and columns. The point is that the columns lie in
 the core of row c, so they are kept, and a lift adds only dropped vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -248,21 +252,5 @@ theorem barArm_aside {T' : Set V} {n' s : ℕ} {f : Fin n' → Fin n} (hs : c �
 
 end Choice
 end Extract
-
-#print axioms pressed_inner
-#print axioms col_core
-#print axioms Extract.barChord_mem
-#print axioms Extract.barChord_inj
-#print axioms Extract.bar_kept
-#print axioms Extract.bar_core
-#print axioms Extract.bar_gate
-#print axioms Extract.bar_col
-#print axioms Extract.bar_later
-#print axioms Extract.barFamily_sub
-#print axioms Extract.lift_chord
-#print axioms Extract.barArm_eq
-#print axioms Extract.barArm_routes
-#print axioms Extract.barArm_free
-#print axioms Extract.barArm_aside
 
 end GNRS.Tiles

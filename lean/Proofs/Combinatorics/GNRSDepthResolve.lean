@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthReserves
+module
+
+public import Proofs.Combinatorics.GNRSDepthReserves
 
 /-!
 # Keeping one genuine copy of every graph edge
@@ -10,6 +12,8 @@ internal. The requests are disjoint and symmetric. Consequently the
 new meshes meet exactly at the old shared vertices and their shared
 open edges, and no original adjacency disappears from their union.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,14 +100,6 @@ theorem kept (M : Mesh S P d) (N : Mesh T Q e) : Side (glue B C) (original x) (o
   rintro (m|m)
   · exact p m.1.side
   exact p (M.reverse m.1.side)
-
-#print axioms early
-#print axioms late
-#print axioms Resolved
-#print axioms resolve
-#print axioms inter
-#print axioms shared
-#print axioms kept
 
 end Resolved
 end GNRS.Depth

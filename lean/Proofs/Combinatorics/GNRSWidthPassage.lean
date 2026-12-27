@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPlot
+module
+
+public import Proofs.Combinatorics.GNRSWidthPlot
 
 /-!
 # What remains true through a transition
@@ -8,6 +10,8 @@ implications and unconditional estimates survive every transition.
 Conditional tests survive while the corresponding slot is protected.
 Its original integral survives until its first refresh.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,23 +85,6 @@ theorem Cross.before (h : Q.Cross W y) (e : P.Embeds Q) : P.Cross W y :=
 theorem narrow_embed (sub : B ⊆ P.face) : P.Embeds (P.narrow sub) := by
   refine ⟨⟨Set.Subset.refl _, fun _ _ h => h, fun _ _ _ h => h⟩, ?_⟩
   exact fun i => ⟨⟨fun _ h => h, fun _ _ _ h => h⟩, fun _ h => h⟩
-
-#print axioms Passes
-#print axioms Keeps
-#print axioms Holds
-#print axioms Cross
-#print axioms Embeds
-#print axioms Passes.refl
-#print axioms Passes.trans
-#print axioms Keeps.refl
-#print axioms Keeps.trans
-#print axioms Holds.refl
-#print axioms Holds.trans
-#print axioms Embeds.refl
-#print axioms Embeds.trans
-#print axioms Cross.after
-#print axioms Cross.before
-#print axioms narrow_embed
 
 end Plot
 end GNRS.Width

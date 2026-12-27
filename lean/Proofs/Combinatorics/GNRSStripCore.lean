@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripFinal
-import Proofs.Combinatorics.GNRSStripEnvelope
+module
+
+public import Proofs.Combinatorics.GNRSStripFinal
+public import Proofs.Combinatorics.GNRSStripEnvelope
 
 /-!
 # Whole protected disks in the original unshifted channel
@@ -8,6 +10,8 @@ Specialize the open sides to oriented nested circuits. This
 identifies the disk avoided by the deletion, including vertices
 not on the sampled cycles or radial paths of the channel.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -56,9 +60,5 @@ theorem protected_core {b : U.Available H u q} {o : Survey b.channel S K a c}
   have safe := dry.safe
   rw [eq] at safe
   exact Set.disjoint_left.mp safe ⟨g,v,hx,off⟩ paid
-
-#print axioms shifted_survey_exact
-#print axioms envelope_survey_exact
-#print axioms protected_core
 end Oriented
 end GNRS.Flat

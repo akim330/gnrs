@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGluingMarks
-import Proofs.Combinatorics.GNRSSurgeryShapeStrip
+module
+
+public import Proofs.Combinatorics.GNRSGluingMarks
+public import Proofs.Combinatorics.GNRSSurgeryShapeStrip
 
 /-!
 # Chords of the first wheel in the annulus
@@ -9,6 +11,8 @@ It cannot separate two other columns, since these are joined by the
 next wheel. We also show that three marked vertices determine the order
 of their columns, up to rotation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -161,10 +165,4 @@ theorem no_chord (u : Nest G Z K R D U) (o : Oriented U c h) (hc : 1 ≤ c) (cd 
     .inl (.inl (first i)),.inr (first j),by simp,by simp⟩
 
 end Chord
-
-#print axioms offset_iff
-#print axioms swap_once
-#print axioms wheel_order
-#print axioms closed_conn
-#print axioms no_chord
 end GNRS.Tiles.Splitting

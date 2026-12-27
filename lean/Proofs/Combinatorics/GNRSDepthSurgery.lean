@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthStripOrders
+module
+
+public import Proofs.Combinatorics.GNRSDepthStripOrders
 
 /-!
 # Genus and perimeter changes under strip surgery
@@ -13,6 +15,8 @@ All old ordinary edges remain at their labels. The added patch
 contributes all its polygon sides, including the original graph
 edges that it covers.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,10 +83,6 @@ theorem handle (B : Surface S (insert (two a U b M) (insert (two c O r N) H)) d)
   have m := join_simple sep D.nd left right D.inside meet
   exact ⟨m,(join_order sep D.nd m).attach_at B D (Banks.mk_four D.nd) meet other
     (by rw [Set.insert_union,Set.singleton_union]) (by simp)⟩
-
-#print axioms split_strip
-#print axioms crosscap
-#print axioms handle
 
 end Surface
 end GNRS.Depth

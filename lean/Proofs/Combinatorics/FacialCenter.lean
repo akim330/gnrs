@@ -1,7 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Data.Set.Finite.Lemmas
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Data.Set.Finite.Lemmas
+public import Mathlib.Tactic.Linarith
 
 /-!
 # A facial triangle has no two separated approximate centers
@@ -11,6 +13,8 @@ plane drawing with three cofacial terminals, adding a common neighbor
 in the face would turn such a minor into a K₃,₃ minor. We do not need a
 formal theory of drawings to state and prove the metric implication.
 -/
+
+@[expose] public section
 
 namespace GNRS.Facial
 open SimpleGraph
@@ -341,8 +345,3 @@ theorem center_cover (geo : Geodesic G d) (t : Fin 3 → V) (r : Fin 3 → ℝ)
   exact exclude ⟨U,B,C,big.trans size,model⟩
 
 end GNRS.Facial
-
-#print axioms GNRS.Facial.center_diameter
-#print axioms GNRS.Facial.excess
-#print axioms GNRS.Facial.many_of_separated
-#print axioms GNRS.Facial.center_cover

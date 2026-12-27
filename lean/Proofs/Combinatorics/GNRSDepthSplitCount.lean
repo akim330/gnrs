@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSplitLinks
+module
+
+public import Proofs.Combinatorics.GNRSDepthSplitLinks
 
 /-!
 # The Euler count under an edge subdivision
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSDepthSplitLinks
 The two old darts disappear. The two new edges each contribute
 two darts. The fresh vertex pays for this increase exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,11 +76,6 @@ theorem split_count [Finite V] :
   rw [twins_count xy] at old
   rw [eq,Set.ncard_union_eq left,Set.ncard_union_eq right,twins_count xz,twins_count yz]
   omega
-
-#print axioms twins
-#print axioms twins_count
-#print axioms fresh_pair
-#print axioms split_count
 
 end Mesh
 end GNRS.Depth

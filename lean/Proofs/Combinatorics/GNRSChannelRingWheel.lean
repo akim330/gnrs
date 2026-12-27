@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderChannel
+module
+
+public import Proofs.Combinatorics.GNRSCylinderChannel
 
 /-!
 # Partitioning a simple circuit into wheel blocks
@@ -8,6 +10,8 @@ reading the circuit with its chosen blocks. Append the remainder
 of the circuit to the last block, preserving the contact vertices
 of every chosen column.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Wheel
 open SimpleGraph Set Disc Round List
@@ -85,10 +89,5 @@ theorem retain (hn : 4 ≤ n) (ne : ∀ i, f i ≠ []) (h : Circuit G P)
     ⟨e.nodup_iff.mp h.nd,h.long.trans_eq e.perm.length_eq,fun _ _ k => h.edge (k.rotate e.symm)⟩
   obtain ⟨W,b⟩ := of_parts hn (fun i => (finish_full _ _ i).isInfix.ne_nil (ne i)) c
   exact ⟨W,by rw [rim,b]; exact e,fun i => by rw [b]; exact finish_full _ _ i⟩
-
-#print axioms of_parts
-#print axioms finish_full
-#print axioms finish_all
-#print axioms retain
 
 end GNRS.Flat.Wheel

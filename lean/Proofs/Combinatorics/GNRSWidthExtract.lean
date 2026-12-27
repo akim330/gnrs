@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthSolve
+module
+
+public import Proofs.Combinatorics.GNRSWidthSolve
 
 /-!
 # Extracting one global cut law from the finished tree
@@ -7,6 +9,8 @@ Each recording implication passes to the root, and so does every
 completed estimate. Take a deterministic initial field list and
 average over the slots only after finishing all tree operations.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -47,10 +51,6 @@ theorem complete (x : V) : x ∈ (F 0).region := by
   obtain ⟨b,hb⟩ := D.cover x
   exact ⟨b,D.below_root _,hb⟩
 
-#print axioms ascend
-#print axioms certify
-#print axioms complete
-
 end Branch
 end GNRS.Width
 
@@ -88,7 +88,5 @@ theorem extract {K : Type} :
     have h := (ascend ok (P.tree.below_root b)).earn earned
     simpa only [Fintype.card_fin] using
       (Trial.law_lower (P := U.trial) (x := x) (y := y) (g := s) (h.2 Z f))
-
-#print axioms extract
 
 end GNRS.Width.Display

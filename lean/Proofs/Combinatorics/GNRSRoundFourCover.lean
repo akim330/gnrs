@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundFour
+module
+
+public import Proofs.Combinatorics.GNRSRoundFour
 
 /-!
 # Exact edge and vertex coverage by four sectors
@@ -7,6 +9,8 @@ At a shared seam the two directions of a dart are allocated
 separately. Passing to simple graphs only after this allocation
 prevents extra chords of a seam from being lost or duplicated.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Round
@@ -72,10 +76,6 @@ lemma union {L' O' : List V} {A : Sheet D S L'} {B : Sheet D S O'}
   simp only [Set.mem_union,vertices_zone s sep,w.difference,E.vertices,F.vertices,
     P₀.vertices,Q₀.vertices,exists_or]
   rfl
-
-#print axioms difference
-#print axioms tiles
-#print axioms union
 
 end Four
 end Sheet

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChopPieces
-import Proofs.Combinatorics.GNRSProbeLaw
-import Mathlib.Data.Fintype.Pi
+module
+
+public import Proofs.Combinatorics.GNRSChopPieces
+public import Proofs.Combinatorics.GNRSProbeLaw
+public import Mathlib.Data.Fintype.Pi
 
 /-!
 # Uniform finite padded partitions for graphs with an excluded clique
@@ -9,6 +11,8 @@ Use the chopping diameter bound on the graph of short edges. Each point
 has a favorable word, giving a uniform lower bound for the probability of
 padding its closed ball. The law has the type used in the probe experiment.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -121,14 +125,5 @@ theorem mesh_law {S : Finset V} {F : SimpleGraph S}
     obtain rfl := mem_singleton.mp hi
     rw [eq _ w hw, eq _ v hv]
     exact hn ⟨w,hw⟩ (h.trans ht')
-
-#print axioms trip_of_walk
-#print axioms realized_of_distance
-#print axioms partition_family
-#print axioms alpha_pos
-#print axioms alpha_le
-#print axioms prob_pos
-#print axioms prob_total
-#print axioms mesh_law
 
 end GNRS.Chop

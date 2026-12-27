@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSNetwork
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
+module
+
+public import Proofs.Combinatorics.GNRSNetwork
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 
 /-!
 # Varying the density on an edge
@@ -9,6 +11,8 @@ profiles and vary the parameter `t` from zero to the prescribed rate. The
 original arclength interval stays fixed, so joint continuity of the density
 in the parameter and arclength gives continuous edge lengths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -56,10 +60,5 @@ lemma shortened_pos (t : ℝ) (v w : V) (e : G.Adj v w) : 0 < N.shortened g t v 
   intervalIntegral.intervalIntegral_pos_of_pos
     (((discount g t).continuous.comp (N.lip v w e).continuous).intervalIntegrable _ _)
     (fun _ => Real.exp_pos _) (N.pos v w e)
-
-#print axioms shortened_zero
-#print axioms shortened_cont
-#print axioms shortened_le
-#print axioms shortened_pos
 
 end GNRS.Trace.Network

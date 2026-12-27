@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingTraversal
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingTraversal
 
 /-!
 # Rings assembled from two or four alternating tiles
@@ -8,6 +10,8 @@ Two sectors and two tight strip tiles give the four-tile ring.
 In both cases one old sector supplies every new radial column.
 The returned rows have exactly the prescribed vertex sets.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Tiled
 open SimpleGraph Set Disc List Depth.Strip Flat
@@ -70,7 +74,4 @@ theorem around_four (safe : R.Protected)
   intro i hi
   rw [(l i hi).1,(l₂ i hi).2.2,(l₁ i hi).2.2,← b₁,← b₂]
   exact ⟨rfl,(l i hi).2⟩
-
-#print axioms around_two
-#print axioms around_four
 end GNRS.Tiles.Tiled

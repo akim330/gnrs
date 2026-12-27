@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthBankEdges
+module
+
+public import Proofs.Combinatorics.GNRSDepthBankEdges
 
 /-!
 # The two seams of a strip
@@ -7,6 +9,8 @@ Two vertex-disjoint paths, each having at least one side, give
 Euler increment one. This formula works for any placement of
 the two paths in the old boundary, including different holes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,14 +96,6 @@ theorem attach [Finite V] (B : Surface S (R ∪ H) d) (D : Disc.Patch G T L F) :
     ∃ C : Surface (S ∪ T) (R' ∪ H) (d+1),
       ∀ x y, C.Edge x y ↔ B.Edge x y ∨ Side (polygons F) x y :=
   B.sew D (h.sew paths meet other D.inside) rfl
-
-#print axioms Banks
-#print axioms Banks.mk_four
-#print axioms Banks.apart
-#print axioms Banks.contact
-#print axioms Banks.count
-#print axioms sew
-#print axioms attach
 
 end Exchange
 end Strip

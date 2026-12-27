@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerWalk
+module
+
+public import Proofs.Combinatorics.GNRSSteinerWalk
 
 /-!
 # Intrinsic walks in a region
@@ -8,6 +10,8 @@ Solomon and Than, arXiv:2308.00555, §§3–4. All walk costs here use the
 actual edge lengths. No reduction to shortest endpoint distances is
 needed, and the host graph may be disconnected.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -125,25 +129,5 @@ theorem Area.intrinsic [Fintype V] (hl : Lengths G l) (h : Area G S) (hs : S.Non
   · intro x y p hp
     simp only [d, dite_eq_left hp.left, dite_eq_left hp.right]
     exact (hl'.dist_le hc (p.induce S hp)).trans_eq (cost_induce l hp)
-
-#print axioms Inside.left
-#print axioms Inside.right
-#print axioms Inside.mono
-#print axioms Inside.reverse
-#print axioms Inside.append
-#print axioms Inside.prefix
-#print axioms Inside.suffix
-#print axioms Inside.cons
-#print axioms inside_nil
-#print axioms Area.connected
-#print axioms area_of_hub
-#print axioms region_self
-#print axioms region_sub
-#print axioms Inside.region
-#print axioms region_area
-#print axioms region_adj
-#print axioms project_induced
-#print axioms cost_induce
-#print axioms Area.intrinsic
 
 end GNRS.Steiner

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSProbeDraw
-import Proofs.Combinatorics.GNRSDrawCover
-import Proofs.Combinatorics.GNRSDrawSelected
-import Proofs.Combinatorics.GNRSDrawHeight
+module
+
+public import Proofs.Combinatorics.GNRSProbeDraw
+public import Proofs.Combinatorics.GNRSDrawCover
+public import Proofs.Combinatorics.GNRSDrawSelected
+public import Proofs.Combinatorics.GNRSDrawHeight
 
 /-!
 # One law for a finite list of normalized demands
@@ -13,6 +15,8 @@ the assignment to the original level list, and the radial walk law.
 Both the selected and the unselected alternatives use the actual centers
 obtained by descending selection.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,10 +113,6 @@ theorem combined
       (mul_le_mul_of_nonneg_right (min_le_left _ _) hd))
   · exact .inl ((lp i (mem_filter.mpr ⟨hi,hs⟩)).mono
       (mul_le_mul_of_nonneg_right (min_le_right _ _) hd))
-
-#print axioms bothFactor_pos
-#print axioms unselected
-#print axioms combined
 
 end Tests
 end GNRS.Changing.Picked

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparation
-import Proofs.Combinatorics.GNRSColumnSeparationPacking
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparation
+public import Proofs.Combinatorics.GNRSColumnSeparationPacking
+public import Mathlib.Data.Fintype.BigOperators
 
 /-!
 # Isolating a group with one shared family of fair coins
@@ -11,6 +13,8 @@ coins are free. The chosen prescriptions can depend on the requested
 pair. The probability distribution is the same for all pairs and
 depends on the past only through the finite family of available coins.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation
@@ -150,12 +154,5 @@ theorem local_success {J : Ω → Type*} [∀ ω, Fintype (J ω)] [∀ ω, Decid
         apply mul_nonneg (hw ω)
         unfold mass coinWeight
         exact sum_nonneg fun _ _ => by split <;> positivity
-
-#print axioms prescribe
-#print axioms coin_total
-#print axioms coin_gain
-#print axioms prescribed_count
-#print axioms interior_mass
-#print axioms local_success
 
 end GNRS.Column.Separation

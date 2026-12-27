@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnBand
-import Proofs.Combinatorics.GNRSColumnSchedule
+module
+
+public import Proofs.Combinatorics.GNRSColumnBand
+public import Proofs.Combinatorics.GNRSColumnSchedule
 
 /-!
 # Cutting the cyclic order at an arbitrary distance source
@@ -10,6 +12,8 @@ A switch forces a lower bound on all intervening distance values by
 connectivity of strict sublevels. We also supply the geometric barrier
 of `Schedule.Hit` directly from a separating terminal chord.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour
@@ -128,13 +132,5 @@ theorem collision {I : Set ℝ} {h B : ℝ} (ht : t ∈ I) (sw : D.links.Switch 
     rw [D.unique a eq, hv'] at vlow
     exact lt_irrefl _ vlow
   exact D.no_jump sw (D.links.reverse_switch step) lo hi (by omega)
-
-#print axioms barrier
-#print axioms below
-#print axioms first
-#print axioms unique
-#print axioms cyclic
-#print axioms no_jump
-#print axioms collision
 
 end GNRS.Column.Root.Contour

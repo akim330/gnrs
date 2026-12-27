@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagEuler
+module
+
+public import Proofs.Combinatorics.GNRSFlagEuler
 
 /-!
 # Leaving a planar complement
@@ -9,6 +11,8 @@ the cut graph. To contract a complementary edge between two distinct
 vertices, include it among the selected edges. The switch rule
 merges exactly the two vertices and preserves the Euler identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,14 +103,5 @@ theorem collapse {f : I → L} (r : D.Respects R f) :
     exact ⟨S,(Set.subset_insert _ _).trans sub,w,q,fun x y e => c x y (p.coarser ne e),last⟩
 
 end Plane
-
-#print axioms Plane
-#print axioms Respects.tail_eq
-#print axioms Plane.respects
-#print axioms Plane.based
-#print axioms Plane.join
-#print axioms Plane.coarser
-#print axioms Plane.contract
-#print axioms Plane.collapse
 
 end GNRS.Vortex.FlagMap

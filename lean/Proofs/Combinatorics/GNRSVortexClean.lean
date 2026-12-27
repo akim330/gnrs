@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSVortexGamma
-import Proofs.Combinatorics.GNRSVortexDisjoint
-import Proofs.Combinatorics.GNRSVortexLiftRegion
+module
+
+public import Proofs.Combinatorics.GNRSVortexGamma
+public import Proofs.Combinatorics.GNRSVortexDisjoint
+public import Proofs.Combinatorics.GNRSVortexLiftRegion
 
 /-!
 # The clean order obstruction on the remaining perimeter
@@ -12,6 +14,8 @@ would lift to the auxiliary graph as two disjoint connected regions
 off the hub. Their incident spokes contradict the planar
 noncrossing theorem for the original boundary order.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Forest
@@ -74,8 +78,5 @@ theorem gamma_clean (joins : D.Joins ∅ L)
     exact ⟨fun h => h.elim (fun e => e.symm ▸ start) And.left, fun h => .inr ⟨h, start⟩⟩
   exact ⟨fun i => (hub i).mpr, A.clean_of_plane D pole base ho hb ht hj
     (A.gamma_plane D ho hb ht hj joins eq all) hub⟩
-
-#print axioms clean_of_plane
-#print axioms gamma_clean
 
 end GNRS.Vortex.Forest

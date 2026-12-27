@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCappingMerge
+module
+
+public import Proofs.Combinatorics.GNRSCappingMerge
 
 /-!
 # Edges of the ring around a crosscap strip
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSCappingMerge
 Every edge drawn on the near surface is drawn on the far surface or in
 the ring. Every edge of the ring belongs to the compressed cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -181,7 +185,4 @@ theorem ring_edge (fr : x.Framed) (hc : 1 ≤ c) (cb : c < b) (bd : b ≤ d) (hk
   exact (last e).imp Adj.symm Adj.symm
 
 end Crown
-
-#print axioms Crown.near_edges
-#print axioms Crown.ring_edge
 end GNRS.Tiles

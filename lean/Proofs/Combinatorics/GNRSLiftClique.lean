@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLiftInduced
+module
+
+public import Proofs.Combinatorics.GNRSLiftInduced
 
 /-!
 # Uniform excluded clique order after compression
@@ -8,6 +10,8 @@ The same exclusion passes through every order-three compression.
 Only when an actual clique parameter is needed do we spend the
 factor two to convert back.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -54,9 +58,5 @@ theorem excluded [Finite V] {t : ℕ} (small : Small G D K) (sub : K ⊆ D)
   exact no (((pairs (Fin t)).trans bip).injective_map Subtype.val Subtype.val_injective
     (fun _ _ e => e))
 
-
-#print axioms pairs
-#print axioms banks
-#print axioms excluded
 
 end GNRS.Lift

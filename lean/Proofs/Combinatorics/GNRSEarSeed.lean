@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSector
+module
+
+public import Proofs.Combinatorics.GNRSEarSector
 
 /-!
 # Locating the chord and its spanning buffers
@@ -7,6 +9,8 @@ The second bar, directed from its right end to its left end,
 surrounds at least one contact of the first bar. Each later bar
 connects the two flanks of the resulting interval.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -74,8 +78,4 @@ lemma Candidate.seed (h : Candidate G S L w X T) (f : Fence G S L w D B')
   rcases m with l|r
   · exact n.2.2.2 l List.mem_cons_self
   exact (List.nodup_cons.mp n.2.2.1).1 r
-
-#print axioms Candidate
-#print axioms Ladder.prepare
-#print axioms Candidate.seed
 end GNRS.Ear

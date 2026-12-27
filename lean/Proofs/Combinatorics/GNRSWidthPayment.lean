@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthThreshold
+module
+
+public import Proofs.Combinatorics.GNRSWidthThreshold
 
 /-!
 # A finite charge for one active group
@@ -9,6 +11,8 @@ distance sweep must separate the same two points. We charge the
 entire set of such paying rows, independently of how the witness
 was chosen. This eliminates any need for measurable tie-breaking.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,12 +110,5 @@ theorem payment (h : Residual B f F) (ha : 0 < a) (hd : 0 < D v w)
   rw [← mul_assoc]
   exact le_mul_of_one_le_left (h.nn _) (cancel.symm.trans_le
     (mul_le_mul_of_nonneg_left wide hrate.le))
-
-#print axioms Narrow
-#print axioms tilt
-#print axioms Covers
-#print axioms Shared
-#print axioms fee_nonneg
-#print axioms payment
 
 end GNRS.Width

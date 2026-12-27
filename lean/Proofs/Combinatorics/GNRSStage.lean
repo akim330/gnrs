@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCalibration
-import Proofs.Combinatorics.GNRSDistances
-import Proofs.Combinatorics.GNRSRealRoot
+module
+
+public import Proofs.Combinatorics.GNRSCalibration
+public import Proofs.Combinatorics.GNRSDistances
+public import Proofs.Combinatorics.GNRSRealRoot
 
 /-!
 # Supplying the partition laws, mesh and numerical hypotheses
@@ -12,6 +14,8 @@ graph, whereas every constant was chosen in `GNRSCalibration` first.
 The tolerance `θ` is any positive real. It is a parameter here and must
 match the tolerance in the eventual radial cut theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -117,10 +121,6 @@ def rates : Rates B.setup where
   small := P.small
   band := P.band
   last := P.last
-
-#print axioms exists_uniform
-#print axioms setup
-#print axioms rates
 
 end Stage
 end GNRS.Changing

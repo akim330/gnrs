@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGrowRank
+module
+
+public import Proofs.Combinatorics.GNRSGrowRank
 
 /-!
 # Adding one jump to a leap
@@ -13,6 +15,8 @@ All m new base chords separate b from every old site. If l ≤ m, the
 new chord is long enough, and its end b is far enough from the major
 ends of the old jumps. The old distances can only grow.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -252,12 +256,5 @@ theorem Leap.grow (lp : Leap P Q (k-1) l) (hk : 1 ≤ k) (hP : Lined P v) (lm : 
     exact old' hq
   rw [Function.update_of_ne (stay hq),Function.update_of_ne (stay hr)]
   exact (apart q hq r hr ne).trans (leapDistance_mono Finset.subset_union_left _ _)
-
-#print axioms Matching.union
-#print axioms Lined.matching
-#print axioms rungs_lined
-#print axioms Lined.frame
-#print axioms rungs_distance
-#print axioms Leap.grow
 
 end GNRS.Bend

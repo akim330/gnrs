@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRecordContact
+module
+
+public import Proofs.Combinatorics.GNRSRecordContact
 
 /-!
 # Moving a record witness to a nearby demand
@@ -17,6 +19,8 @@ The metric hypotheses here are independent of the construction of a
 geometric graph. In particular, the existence of shortest segments and
 the contraction bounds on the walk and probes are inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 open Set
@@ -302,13 +306,5 @@ theorem record_probability_le_success {Ω : Type*}
     · rw [indicator_of_mem hs]
       exact hp i hi
     · rw [indicator_of_notMem hs]
-
-#print axioms Witness.suffix_partitions
-#print axioms start_mem_exterior
-#print axioms append_segment
-#print axioms record_implies_test
-#print axioms transfer_bounds
-#print axioms measurableSet_recordPositions
-#print axioms record_probability_le_success
 
 end GNRS.WitnessTransfer

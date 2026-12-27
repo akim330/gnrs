@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderInclusion
-import Proofs.Combinatorics.GNRSChannelAnnulusShift
+module
+
+public import Proofs.Combinatorics.GNRSCylinderInclusion
+public import Proofs.Combinatorics.GNRSChannelAnnulusShift
 
 /-!
 # Moving a channel by its actual edges
@@ -8,6 +10,8 @@ It suffices to preserve every step of the wheels and of their
 radial paths. Chords between nonconsecutive sites may have
 already been assigned to the disk and need not be available.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,17 +110,6 @@ lemma channel_band (fit : r+b ≤ q) :
   change x ∈ nodes (U.mid (a+(s-a)) i)
   rwa [show a+(s-a) = s by omega]
 
-#print axioms wheel
-#print axioms block
-#print axioms rim
-#print axioms channel
-#print axioms channel_rim
-#print axioms channel_block
-#print axioms channel_stop
-#print axioms channel_band
-
 end Available
-#print axioms Available
 end Channel
-#print axioms Wheel.restrictTo
 end GNRS.Flat

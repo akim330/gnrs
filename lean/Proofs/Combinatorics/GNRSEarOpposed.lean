@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarDistrict
+module
+
+public import Proofs.Combinatorics.GNRSEarDistrict
 
 /-!
 # Crosses at opposite ends cannot coexist
@@ -7,6 +9,8 @@ If two of their reserves meet, their union has a transverse subpath
 alternating with every middle bar. If all reserves are disjoint,
 both crosses and all middle bars are one crooked transaction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -76,7 +80,4 @@ theorem one_clear (left : District G S L I (A ++ J ++ B) D m.tracks)
   have ne : p.c ≠ q.c := fun e => Set.disjoint_left.mp sep (e ▸ p.point) q.point
   have all := ((first.join second sep).join bars off).complete left.nd p.rim q.rim ne Subset.rfl
   exact absent (all.thin hk (by simp [Fintype.card_sum]))
-
-#print axioms separate_ends
-#print axioms one_clear
 end GNRS.Ear

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelRingSupport
-import Proofs.Combinatorics.GNRSChannelRingGuarded
-import Proofs.Combinatorics.GNRSChannelRingLift
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingSupport
+public import Proofs.Combinatorics.GNRSChannelRingGuarded
+public import Proofs.Combinatorics.GNRSChannelRingLift
 
 /-!
 # Starting a tiled row at an old sector
@@ -10,6 +12,8 @@ annulus and a patch in the sector graph. Only the selected old
 columns and the seams are needed in the surviving part of that
 graph. Any one of the sectors can supply the new radial system.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open SimpleGraph Set Disc List Tiles Depth.Strip
@@ -93,10 +97,6 @@ theorem start [Finite V]
       left right keep first last
   exact ⟨Tiled.single patch (M.lift t.sub t.edges) (N.lift t.sub t.edges),
     safe.lift t.sub t.edges,h,rfl,rfl,rfl,rfl⟩
-
-#print axioms small
-#print axioms rails
-#print axioms start
 
 end Tile
 end GNRS.Flat.Channel.Fan

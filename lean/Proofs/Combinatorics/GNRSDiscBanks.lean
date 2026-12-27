@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscRim
+module
+
+public import Proofs.Combinatorics.GNRSDiscRim
 
 /-!
 # The two sides of a stable chord
@@ -8,6 +10,8 @@ Stability ensures that it reaches at least one, and a connection between
 the arcs would cross the chord. This yields disjoint exterior regions,
 closed to one another, for the two smaller disk problems.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -132,19 +136,4 @@ lemma smaller : nodes P ∪ bank G (S \ nodes P) (nodes O) ⊂ S := by
   exact Set.disjoint_left.mp h.apart k ((back xs).resolve_left np)
 
 end Slice
-
-#print axioms bank_sub
-#print axioms bank_closed
-#print axioms bank_access
-#print axioms Slice.flip
-#print axioms Slice.right_sub
-#print axioms Slice.left_sub
-#print axioms Slice.apart
-#print axioms Slice.all
-#print axioms Slice.closed
-#print axioms Slice.separate
-#print axioms Slice.side
-#print axioms Slice.old
-#print axioms Slice.right_frame
-#print axioms Slice.smaller
 end GNRS.Disc

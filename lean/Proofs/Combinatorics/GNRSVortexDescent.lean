@@ -1,6 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
-import Mathlib.Basic.Real.Basic
-import Mathlib.Data.Set.Finite.Lemmas
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Forests from a decreasing parent map
@@ -13,6 +15,8 @@ the parent is the only possible lower neighbor. Mathlib's cycle-graph
 criterion makes this argument independent of the choice of a base
 point on a cycle.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -125,20 +129,6 @@ lemma root_walk (p : D.graph.Walk x y) : D.root x = D.root y := by
   induction p with
   | nil => rfl
   | cons e _ ih => exact (D.root_adj e).trans ih
-
-#print axioms graph
-#print axioms step
-#print axioms parent_of_le
-#print axioms acyclic
-#print axioms induction
-#print axioms terminates
-#print axioms fixed
-#print axioms orbit
-#print axioms root_eq
-#print axioms root_self
-#print axioms root_parent
-#print axioms root_adj
-#print axioms root_walk
 
 end Descent
 end GNRS.Vortex

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusCentral
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusCentral
 
 /-!
 # Gluing two wings along a row of private bars
@@ -8,6 +10,8 @@ increasing depth. The two level-zero cells and their common bar form
 one middle cell. Its two contacts in the mesh still come from the
 two separate rim blocks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Strip.Wing
 open SimpleGraph Disc Set
@@ -163,10 +167,6 @@ def marks (room : 6*p+3 ≤ k) : Marks (J.belt room) R where
     change Touch G (A.row B P i (k-1)) (nodes (A.block i))
     rw [upper (by omega),show k-(k-1) = 1 by omega,← A.first hi]
     exact (A.ver hi (y := 0) (by omega)).symm
-
-#print axioms separated
-#print axioms belt
-#print axioms marks
 
 end Join
 end GNRS.Strip.Wing

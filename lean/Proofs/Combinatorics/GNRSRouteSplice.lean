@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteMoves
+module
+
+public import Proofs.Combinatorics.GNRSRouteMoves
 
 /-!
 # Splicing arms from an unused corridor
@@ -8,6 +10,8 @@ starting at a point adjacent to the path. We also allow immediate
 termination at a source. These are precisely the two types of
 vertices we will have to pay for in the separation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -80,8 +84,5 @@ lemma splice (cut : (P.arm i).path = A ++ z :: B) (src : s ∈ S)
   refine ⟨Q,⟨i,same,A ++ [z],B,C,by simpa using cut,by simpa using path,?_⟩,path⟩
   exact Set.disjoint_left.mpr fun y hy hc => fresh hc i (by rw [cut]; simp [mem_nodes.mp hy])
 
-
-#print axioms exchange
-#print axioms splice
 
 end GNRS.Route.Rack

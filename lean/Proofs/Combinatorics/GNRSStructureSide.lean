@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStructureLift
-import Proofs.Combinatorics.GNRSFlatTarget
+module
+
+public import Proofs.Combinatorics.GNRSStructureLift
+public import Proofs.Combinatorics.GNRSFlatTarget
 
 /-!
 # Central pieces from the large side of a grid
@@ -11,6 +13,8 @@ separation around a discarded component then has the small side
 there. This gives the bound on the number of prescribed vertices
 we will have to add to any one adhesion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure
@@ -77,11 +81,5 @@ theorem local_of_hits {M : Grid.Model F n}
   intro C c
   obtain ⟨clique,bound⟩ := joins C c
   exact ⟨clique,bound,(c.few linked track hit (bound.trans_lt order) size).trans bound⟩
-
-#print axioms Flap.separation
-#print axioms Hits
-#print axioms Hits.mono
-#print axioms Flap.few
-#print axioms local_of_hits
 
 end GNRS.Structure

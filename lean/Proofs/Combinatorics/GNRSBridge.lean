@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSPayments
+module
+
+public import Proofs.Combinatorics.GNRSPayments
 
 /-!
 # Comparing graph distances with all partial-edge competitors
@@ -9,6 +11,8 @@ edges, interpolate the potential by a maximum of two lower bounds. Use
 the accumulated price in each direction. The formula is unchanged under
 reversing the chart, including when one direction is free.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -161,16 +165,5 @@ theorem measured_min (hg : Geodesic N.Piece) (S : Scales X)
   have hv' : u.val.dst = q.dst := hv
   exact eq.le.trans (N.payment_competitor dir _ gc (fun x =>
     mul_pos (Real.exp_pos _) (Real.exp_pos _)) u.property (hu'.trans hs) (hv'.trans ht))
-
-#print axioms bridge_reverse
-#print axioms bridge_start
-#print axioms bridge_finish
-#print axioms bridge_inc
-#print axioms bridge_extension
-#print axioms weighted_lengths
-#print axioms price_shortest
-#print axioms price_self
-#print axioms payment_competitor
-#print axioms measured_min
 
 end GNRS.Trace.Network

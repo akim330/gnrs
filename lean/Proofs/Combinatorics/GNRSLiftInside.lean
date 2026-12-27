@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSLiftTail
-import Proofs.Combinatorics.GNRSSurgeryTarget
+module
+
+public import Proofs.Combinatorics.GNRSLiftTail
+public import Proofs.Combinatorics.GNRSSurgeryTarget
 
 /-!
 # Pushing a child's pattern out to the parent
@@ -14,6 +16,8 @@ Each new route is covered by the lift of one connected set of the child
 and by the child's columns from row s+1. This is all that is needed to
 see that it avoids other sets.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -145,10 +149,4 @@ theorem push (w : Inside a a' f s e G K l) (p : Press (internal E T) G T K W)
     (Set.subset_iUnion (fun j => a.U.privatePath (s+1) e (f j)) i)
 
 end Inside
-
-#print axioms routes_union
-#print axioms Covered.avoid
-#print axioms Inside.arm_only
-#print axioms Inside.lift
-#print axioms Inside.push
 end GNRS.Tiles

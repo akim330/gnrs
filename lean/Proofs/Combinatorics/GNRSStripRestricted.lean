@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripIntact
+module
+
+public import Proofs.Combinatorics.GNRSStripIntact
 
 /-!
 # Restriction of a strip to the graph on its society
@@ -7,6 +9,8 @@ The graph used for the clique test may include extra rows outside
 the society. Its compression, both stable cuts, and its actual
 polygonal patch depend only on adjacencies in the society.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -67,13 +71,4 @@ theorem Insert.restrict (h : Insert G S R Z d A T X Y F) (u : Agrees G H S) :
   have agree := u.mono (Set.sdiff_subset (s := S) (t := Z))
   exact ⟨h.retain,h.sub,agree.small h.sub h.small,
     ((agree.graph Set.sdiff_subset).mono h.sub).carve h.disk,h.meet⟩
-
-#print axioms Agrees
-#print axioms Agrees.symm
-#print axioms Agrees.mono
-#print axioms Agrees.link
-#print axioms Agrees.graph
-#print axioms Agrees.small
-#print axioms Agrees.carve
-#print axioms Insert.restrict
 end GNRS.Strip

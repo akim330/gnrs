@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusArm
-import Proofs.Combinatorics.GNRSChannelAnnulusTrace
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusArm
+public import Proofs.Combinatorics.GNRSChannelAnnulusTrace
 
 /-!
 # Extending selected chords through one or two bands
@@ -9,6 +11,8 @@ agree when two separate channels supply the banks. For a single
 channel, disjointness of the reserves ensures disjointness of
 the selected columns on different bars.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List
@@ -83,9 +87,5 @@ theorem Across.two (h : Across G S (U.band a (c-a) ∪ T.band a' (c'-a'))
     (q'.enlarge subset_union_right (fun _ m =>
     m.2.resolve_left fun z => Set.disjoint_left.mp dis (l z) m.1))
     (fun i j => dis.mono (p.sub i) (q'.sub j)) sub (union_subset_union l r)
-
-#print axioms leg_lanes
-#print axioms Across.one
-#print axioms Across.two
 
 end GNRS.Flat.Channel

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerClique
+module
+
+public import Proofs.Combinatorics.GNRSSteinerClique
 
 /-!
 # The buffer update for one invisible group
@@ -9,6 +11,8 @@ In particular a newly assigned vertex inherits both the group and the
 cluster of its actual boundary seed. The discarded entry pays for this
 growth out of the reserve on that boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -125,12 +129,5 @@ theorem reserve (Z : Zone G s S B) (H : Buffered G l h d s) (hx : x ∈ A) :
   exact ⟨_, hp.append hq', by rw [Signed.cost_append]; linarith only [lp, lq]⟩
 
 end Grow
-
-#print axioms Grow.route
-#print axioms Grow.old
-#print axioms Grow.linked
-#print axioms Grow.frame
-#print axioms Grow.release
-#print axioms Grow.reserve
 
 end GNRS.Steiner

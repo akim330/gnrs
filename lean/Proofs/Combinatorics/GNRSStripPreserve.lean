@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripInner
+module
+
+public import Proofs.Combinatorics.GNRSStripInner
 
 /-!
 # Preserving arbitrary interior connections under the two cuts
@@ -8,6 +10,8 @@ arc is added to the protected terminals at both cuts. Its vertices
 remain on both retained sides, and the new paths are disjoint from
 all of them. The number of prescribed connections is unrestricted.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -109,10 +113,4 @@ theorem preserve [Finite V] (f : Frame G K d.rim) (sub : E ⊆ K)
     Set.disjoint_left.mp (gone q inter_subset_right keepB survive) ⟨b,q.side.sub h⟩ h
 
 end Seeds
-
-#print axioms guide_union
-#print axioms guide_more
-#print axioms keep_extra
-#print axioms Seeds.protect_right
-#print axioms Seeds.preserve
 end GNRS.Strip

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteRefit
+module
+
+public import Proofs.Combinatorics.GNRSRouteRefit
 
 /-!
 # Two independent contacts from unmarked ports
@@ -7,6 +9,8 @@ An extra arm may have length zero. Its end in the middle is its
 only contact with all the restored reserves together. We can use
 this in a new packing without reusing any old arm vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,11 +107,5 @@ theorem Tight.expose (w : Tight G H f M U) (s : Band G H I f) (pos : 0 < M.card)
   exact ⟨_,_,Initial.tight Q A w s t pos,Initial.new_size Q m,
     p,q,a,b,x,y,_,_,u,v,sep,fun j k a b => Initial.bypass m e d j k a b A⟩
 
-
-#print axioms Tap
-#print axioms Initial.to_tap
-#print axioms Initial.bypass
-#print axioms Avoids
-#print axioms Tight.expose
 
 end GNRS.Route

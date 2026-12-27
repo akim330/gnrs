@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyRefreshFrozen
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefreshFrozen
 
 /-!
 # One simultaneous separator law for a prepared tree
@@ -11,6 +13,8 @@ the frozen threshold tests and both signs together give the prescribed
 height and upper bound. The preparation and averaging over the fresh
 perturbations are separate from this theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -100,9 +104,6 @@ theorem sampler (prep : Prepared T M h (distance G l) F S)
     refine ⟨b,hb,bd.trans ?_⟩
     rw [scaled]
     exact le_add_of_nonneg_right (B.law.nonneg _ _)
-
-#print axioms grid
-#print axioms sampler
 
 end Prepared
 end GNRS.Assembly.Slots

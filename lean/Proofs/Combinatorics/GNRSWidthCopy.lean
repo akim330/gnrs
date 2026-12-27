@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthBucket
+module
+
+public import Proofs.Combinatorics.GNRSWidthBucket
 
 /-!
 # Resampling a slot on station intervals
@@ -9,6 +11,8 @@ station trace exactly and preserves every test integral on the
 whole space in expectation. All previous implications survive
 outcome by outcome.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,16 +96,6 @@ theorem expected_one (x : V) :
 /-- Use any consequence of the row-wise copying property. -/
 theorem resample_all {p : Law V → Prop} (h : ∀ z, Good L X z → p (copy L X z)) :
     (resample L X).All p := fun j => h _ (good L X j)
-
-#print axioms good
-#print axioms Good.hit
-#print axioms Good.trace
-#print axioms Good.rising
-#print axioms Good.chain
-#print axioms Good.unique
-#print axioms expected
-#print axioms expected_one
-#print axioms resample_all
 
 end Bucket
 end GNRS.Width

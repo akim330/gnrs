@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCliqueSide
-import Proofs.Combinatorics.GNRSApplyAssembly
+module
+
+public import Proofs.Combinatorics.GNRSCliqueSide
+public import Proofs.Combinatorics.GNRSApplyAssembly
 
 /-!
 # Clique exclusion in a tree of pieces
@@ -10,6 +12,8 @@ theorem. Start with the union before deletions and peel pieces in
 reverse order. At every step running intersection and the restored
 cliques allow the restriction of a whole branch-set model.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -165,15 +169,5 @@ theorem AssemblyTheorem.on_excluding_pieces (assm : AssemblyTheorem.{u})
         P.Cores b β → Prescribed G c := by
   obtain ⟨c,hc,hc',h⟩ := assm.on_pieces r k b hb
   exact ⟨c,hc,hc',fun V _ G gc n T P ex => h V G gc (P.excludes ex) n T P⟩
-
-#print axioms Pieces.touch_old
-#print axioms Pieces.split_last
-#print axioms Pieces.cover_last
-#print axioms Pieces.to_prior
-#print axioms Pieces.to_last
-#print axioms Pieces.step
-#print axioms Pieces.clique_in_piece
-#print axioms Pieces.excludes
-#print axioms AssemblyTheorem.on_excluding_pieces
 
 end GNRS.Assembly

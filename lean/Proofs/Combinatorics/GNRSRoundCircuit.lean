@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRoundPotential
-import Proofs.Combinatorics.GNRSDepthBoundary
-import Proofs.Combinatorics.GNRSDiscTrim
+module
+
+public import Proofs.Combinatorics.GNRSRoundPotential
+public import Proofs.Combinatorics.GNRSDepthBoundary
+public import Proofs.Combinatorics.GNRSDiscTrim
 
 /-!
 # Unit circulation of an oriented simple polygon
@@ -10,6 +12,8 @@ incoming. The third incidence lies on one of two sides as measured
 by the alternating sign of three ranks. A polygon edge itself
 has sign zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -105,19 +109,5 @@ lemma change [Fintype V] (D : Rotation G)
     (fun h => l (inj e (C.edge p).symm h.symm)) (fun h => r (inj e (C.edge s) h.symm))
 
 
-#print axioms adjacent
-#print axioms row
-#print axioms circulation
-#print axioms connected
-#print axioms change
-
 end Circuit
-#print axioms Circuit
-#print axioms side
-#print axioms same_left
-#print axioms same_right
-#print axioms swap
-#print axioms nonzero
-#print axioms loop
-#print axioms off
 end GNRS.Round

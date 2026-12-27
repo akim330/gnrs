@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidEdges
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidEdges
 
 /-!
 # Both retirement tests from the separator schedule
@@ -8,6 +10,8 @@ uses a later occurrence directly. The gap test uses a nearest
 retirement point as a proxy for the endpoint. Station choices
 are determined by the true geometry and precede every fresh draw.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,7 +123,5 @@ theorem tests (W : Pieces T k) (ho : o ∈ T.bag 0) (engine : P.SeparatorEngine 
   change F.cost z y ≤ upper k * distance G l x z + F.cost y x
   rw [P.hl.dist_symm P.gc x z,F.symm y x]
   exact (F.triangle z x y).trans (add_le_add (P.upper_cost fit z x) le_rfl)
-
-#print axioms tests
 
 end GNRS.Width.Display

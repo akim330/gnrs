@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRouteTails
-import Proofs.Combinatorics.GNRSBendMove
+module
+
+public import Proofs.Combinatorics.GNRSRouteTails
+public import Proofs.Combinatorics.GNRSBendMove
 
 /-!
 # Carrying a crooked transaction through rerouting
@@ -8,6 +10,8 @@ Every arm keeps its own target, so there is a canonical new reserve
 for each *old* label. This file gives the correspondence between
 the old chord set and the actual new matching on the rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,19 +89,6 @@ lemma push_apply (W : Boxes V n) (m : Matching M) (hp : p ∈ M) :
   have inj : Set.InjOn (imageChord Q) M := Finset.card_image_iff.mp (new_size Q m)
   exact congrArg W (inj.leftInvOn_invFunOn hp)
 
-
-#print axioms Placement
-#print axioms portAt
-#print axioms at_mark
-#print axioms imageChord
-#print axioms newFamily
-#print axioms belongs
-#print axioms used
-#print axioms shift_inj
-#print axioms new_size
-#print axioms shifted
-#print axioms push
-#print axioms push_apply
 
 end Initial
 end GNRS.Route

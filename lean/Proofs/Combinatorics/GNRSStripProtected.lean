@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripThreads
+module
+
+public import Proofs.Combinatorics.GNRSStripThreads
 
 /-!
 # A patch with protected central bars
@@ -7,6 +9,8 @@ Keep all prescribed internal bars during the two stable cuts,
 then transfer the patch to the global compression. The witnesses
 identify the exact traces of the original bars on the new patch.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -63,7 +67,4 @@ theorem Wall.preserve [Finite V] (w : Wall G D d B X Y) (sub : D ⊆ S)
   intro j
   have take : E j ∩ K ⊆ reserve K E := Set.subset_iUnion (fun k => E k ∩ K) j
   exact t.thread c (bars j) rim (take.trans kept) (eq ▸ diff.mono_right take)
-
-#print axioms Slices.carve_fronts
-#print axioms Wall.preserve
 end GNRS.Strip

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDrawAffine
-import Proofs.Combinatorics.GNRSDrawPadded
-import Proofs.Combinatorics.GNRSLocalPicked
+module
+
+public import Proofs.Combinatorics.GNRSDrawAffine
+public import Proofs.Combinatorics.GNRSDrawPadded
+public import Proofs.Combinatorics.GNRSLocalPicked
 
 /-!
 # The function law for selected demands
@@ -14,6 +16,8 @@ signs are centered already. The sum is symmetric and its lower bound
 survives every fixed offset, so adding the prescribed height gives the
 required law directly.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS
@@ -157,14 +161,6 @@ theorem selected_law (ex : ¬ Minor (⊤ : SimpleGraph (Fin k)) G)
   unfold selectedFactor
   rw [mul_assoc]
   exact hgain j hj _ _ _ (hgain0 j x y hx hlo hhi)
-
-#print axioms Shifts.bound_pos
-#print axioms Shifts.hit_full
-#print axioms selectedFactor_pos
-#print axioms selected_near
-#print axioms selected_active
-#print axioms selected_level
-#print axioms selected_law
 
 end Changing.Picked
 end GNRS

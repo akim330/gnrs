@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSJoiningPair
+module
+
+public import Proofs.Combinatorics.GNRSJoiningPair
 
 /-!
 # The ring fills the gap between the two surfaces
@@ -8,6 +10,8 @@ second strip. The two parts share the inner rim of the ring, and they
 account for all edges. Conversely each edge of the ring lies in one of the
 disks or in the compressed graph between them.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -307,10 +311,5 @@ theorem gap_meet (dis : Disjoint A₀.K A₁.K) (pos : 0 < k) (fr : σ.Framed)
   · exact wall' E.left_sub eA ⟨m,t⟩
   · exact cut' ⟨m,t⟩
   exact wall' E.right_sub eC ⟨m,t⟩
-
-#print axioms gap_area
-#print axioms gap_edges
-#print axioms loop_edge
-#print axioms gap_meet
 end ThreeCuts.Second
 end GNRS.Flat

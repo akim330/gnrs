@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryBranch
-import Proofs.Combinatorics.GNRSColumnGeometryRotation
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryBranch
+public import Proofs.Combinatorics.GNRSColumnGeometryRotation
 
 /-!
 # The leaf order induced by local rotations
@@ -9,6 +11,8 @@ the forks in a comparison chain are ancestors of the middle leaf and
 are therefore comparable. The original vertex column can precede all
 outward ports at the same vertex. It has no distinct mate.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,18 +125,5 @@ lemma leaf_sign (ha : a ≠ R.mate a) (hb : b ≠ R.mate b) (h : R.Fork a b x) :
   rcases (R.slot_inj D h).lt_or_gt with k | k
   · rw [sign_lt (R.leaf_lt D ⟨x,h.1,h.2.1,k⟩), sign_lt (by omega)]
   · rw [sign_gt (R.leaf_lt D ⟨x,h.2.1,h.1,k⟩), sign_gt (by omega)]
-
-#print axioms slot_edge
-#print axioms port_mem
-#print axioms slot_inj
-#print axioms earlier_irrefl
-#print axioms earlier_total
-#print axioms earlier_trans
-#print axioms earlier_block
-#print axioms leaf_lt
-#print axioms leaf_inj
-#print axioms earlier_of_lt
-#print axioms leaf_block
-#print axioms leaf_sign
 
 end GNRS.Column.Root

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSClosingExitFlank
-import Proofs.Combinatorics.GNRSLiftBridge
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitFlank
+public import Proofs.Combinatorics.GNRSLiftBridge
 
 /-!
 # Closing with a deleted vertex
@@ -10,6 +12,8 @@ neighbour on each side, delete both cuts, and drop the rows used for the
 search. The result is the second outcome of the surgery step, with a
 crossover through z.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -154,9 +158,4 @@ theorem closing_exit (v : Halves tw X n₂ d₂) (some : W ∪ X ≠ ∅) {s k w
       (by omega) (le_max_left _ _) (le_max_right _ _),
     .inr (F.crossover st.base st.second ed (by omega) (by omega) room (by omega) total
       (by omega) (le_max_left _ _) (le_max_left _ _))⟩
-
-#print axioms Halves.fans
-#print axioms Rooms.live
-#print axioms Fans.crossover
-#print axioms closing_exit
 end GNRS.Tiles

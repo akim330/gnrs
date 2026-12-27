@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundArcs
-import Proofs.Combinatorics.GNRSDiscMinimal
+module
+
+public import Proofs.Combinatorics.GNRSRoundArcs
+public import Proofs.Combinatorics.GNRSDiscMinimal
 
 /-!
 # Closing the first arc with an internal path
@@ -10,6 +12,8 @@ The new circuit retains the first arc. Its predecessor at the
 initial vertex lies on the returning path and is on neither
 open arc of the old circuit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,11 +96,5 @@ lemma apart : Disjoint (nodes O) (nodes (Depth.segment a M c ++ W)) := by
     (away.mono_right s.other).symm⟩
 
 
-#print axioms replace
-#print axioms closed
-#print axioms arrival
-#print axioms apart
-
 end Split
-#print axioms route
 end GNRS.Round

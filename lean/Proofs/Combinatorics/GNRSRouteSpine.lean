@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteTap
+module
+
+public import Proofs.Combinatorics.GNRSRouteTap
 
 /-!
 # A minimal core is a path with specified ends
@@ -8,6 +10,8 @@ new ones. Any simple path between the two resulting contact points
 already covers the core, since otherwise one can shrink the core
 in the very same reserve.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -80,11 +84,5 @@ lemma Tight.spine (w : Tight G H f M U) (big : 4 ≤ M.card)
   · exact ⟨x,c.start,Via.along l.conn l.sub l.src l.endpt⟩
   exact ⟨y,c.finish,Via.along r.conn r.sub r.src r.endpt⟩
 
-
-#print axioms Leg
-#print axioms Avoids.leg
-#print axioms Hot.apart
-#print axioms Tight.full
-#print axioms Tight.spine
 
 end GNRS.Route

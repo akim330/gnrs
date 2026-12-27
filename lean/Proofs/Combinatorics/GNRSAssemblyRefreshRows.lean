@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyRefreshTree
-import Proofs.Combinatorics.GNRSAssemblyCoreGlue
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefreshTree
+public import Proofs.Combinatorics.GNRSAssemblyCoreGlue
 
 /-!
 # Reading a single global row from a finite tree sampler
@@ -9,6 +11,8 @@ station. Running intersection therefore identifies all occurrences of
 each vertex. The joint law can be used to evaluate an arbitrary pair,
 including pairs read at different nodes of the tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -95,12 +99,6 @@ theorem bag_cost {i : Fin (n+1)} {x y : V} (hx : x ∈ T.bag i) (hy : y ∈ T.ba
     (R.law T X).cost x y = ∑ a, w a * errorBit (X i a x) (X i a y) :=
   (real.cost ok hx hy).trans
     (real.marginal i (by omega) (fun a => errorBit (X i a x) (X i a y)))
-
-#print axioms errorBit_nonneg
-#print axioms bit_eq
-#print axioms oneMass
-#print axioms cost
-#print axioms bag_cost
 
 end Realizes
 end Joint

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSplit
+module
+
+public import Proofs.Combinatorics.GNRSDepthSplit
 
 /-!
 # Following an edge across a subdivision
@@ -8,6 +10,8 @@ its old neighbors under redirection. Every chain can be followed,
 replacing each split edge by two steps. This applies to the whole
 mesh and separately to the boundary of each face.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,13 +86,6 @@ theorem connected (join : ∀ ⦃a b c d⦄, R a b → R c d → EqvGen R a c)
   obtain ⟨_,_,a,p⟩ := attach rev h
   obtain ⟨_,_,b,q⟩ := attach rev k
   exact .trans _ _ _ p (.trans _ _ _ (chain rev (join a b)) (.symm _ _ q))
-
-#print axioms step
-#print axioms old
-#print axioms path
-#print axioms chain
-#print axioms attach
-#print axioms connected
 
 end Split
 end GNRS.Depth

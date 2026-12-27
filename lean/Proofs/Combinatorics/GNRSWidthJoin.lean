@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthChain
+module
+
+public import Proofs.Combinatorics.GNRSWidthChain
 
 /-!
 # Gluing assignments with threshold columns
@@ -10,6 +12,8 @@ build a common sweep of the marked columns, then glue each side
 to that sweep. The preserved traces include every previous row
 correlation within each side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,12 +107,5 @@ theorem Joinable.spec (h : Joinable X Y U W L M) :
     Joined X Y U W L M (join X Y U W L M) := by
   rw [join, dite_eq_left h]
   exact Classical.choose_spec h.exists
-
-#print axioms Joinable
-#print axioms Joined
-#print axioms chain_of_masses
-#print axioms Joinable.middle
-#print axioms Joinable.exists
-#print axioms Joinable.spec
 
 end GNRS.Width

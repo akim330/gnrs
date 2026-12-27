@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesFive
+module
+
+public import Proofs.Combinatorics.GNRSTilesFive
 
 /-!
 # Four boundary intervals and a cross cannot coexist with a pole
@@ -8,6 +10,8 @@ links have no interior boundary points. Augment the first and
 second boundary branches by their link interiors. No points are
 taken from the third or fourth boundary branches.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -52,7 +56,5 @@ theorem obstruction (excluded : Trace.TwoExcluded G) (spoke : ∀ x ∈ R, G.Adj
     (pole eu (au ha) (spoke _ (ra ha))) (pole ew (bw hb) (spoke _ (rb hb)))
     (pole (fun h => away (rc h)) hc (spoke _ (rc hc)))
     (pole (fun h => away (rd h)) hd (spoke _ (rd hd)))
-
-#print axioms obstruction
 
 end GNRS.Tiles

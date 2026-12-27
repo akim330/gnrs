@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRealCompact
-import Proofs.Combinatorics.GNRSRealSubdivision
-import Mathlib.Topology.UniformSpace.HeineCantor
+module
+
+public import Proofs.Combinatorics.GNRSRealCompact
+public import Proofs.Combinatorics.GNRSRealSubdivision
+public import Mathlib.Topology.UniformSpace.HeineCantor
 
 /-!
 # Refinement with short edges and controlled density
@@ -13,6 +15,8 @@ logarithms of finitely many positive continuous functions then gives
 one subdivision controlling the variation of all densities, as needed
 in §9 of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -121,10 +125,5 @@ theorem refine_densities {ι : Type*} [Finite ι] (W : Finset T.Point)
   rw [(T.subnetwork M).start x y e, NNReal.coe_one, one_mul, Real.dist_eq, sub_zero,
     abs_of_nonneg ht.1] at hl
   exact h i _ _ (hl.trans_lt (ht.2.trans_lt (short M hM x y e)))
-
-#print axioms midpoint_far
-#print axioms refine_short
-#print axioms density_radius
-#print axioms refine_densities
 
 end GNRS.Trace.Tight

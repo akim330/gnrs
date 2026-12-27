@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthResidual
+module
+
+public import Proofs.Combinatorics.GNRSDepthResidual
 
 /-!
 # The surviving sites in the three strip orders
@@ -7,6 +9,8 @@ The new rim vertices comprise the two new flanks and the unused
 open arcs of the old holes. These formulas also give the contact
 with a residual graph after the inserted disk is removed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,16 +91,6 @@ theorem Margin.of_arcs {I J W : Set V}
   rw [old,new]
   exact Set.union_subset (inside.trans Set.subset_union_right)
     (Set.subset_union_right.trans Set.subset_union_left)
-
-#print axioms flanks
-#print axioms old_one
-#print axioms old_two
-#print axioms split_nodes
-#print axioms twist_nodes
-#print axioms join_nodes
-#print axioms flat_sub
-#print axioms twist_sub
-#print axioms Margin.of_arcs
 
 end Surface
 end GNRS.Depth

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnChartConstants
-import Proofs.Combinatorics.GNRSColumnGeometryRun
-import Proofs.Combinatorics.GNRSColumnStage
-import Proofs.Combinatorics.GNRSColumnTileLaw
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartConstants
+public import Proofs.Combinatorics.GNRSColumnGeometryRun
+public import Proofs.Combinatorics.GNRSColumnStage
+public import Proofs.Combinatorics.GNRSColumnTileLaw
 
 /-!
 # Conditional law of the secondary table draw
@@ -11,6 +13,8 @@ group coins are fixed. A different finite table is then sampled for
 every narrow component. The local persistence estimate applies at
 the unique relevant component, with no union over the number of sites.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -55,9 +59,4 @@ theorem secondary_stability (ht : 0 < t) (rad : t â‰¤ r/10^58) (fine : 1/(n : â„
   refine le_trans (Draw.prob_mono _ ?_) bound
   intro draw fail ok
   exact fail (secondary_together Z.B _ same ok)
-
-#print axioms secondaryRun
-#print axioms secondaryDraw
-#print axioms secondary_valid
-#print axioms secondary_stability
 end GNRS.Column.Root.Contour.Stage

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDiscCuts
-import Proofs.Combinatorics.GNRSFlatTarget
-import Mathlib.Data.List.FinRange
+module
+
+public import Proofs.Combinatorics.GNRSDiscCuts
+public import Proofs.Combinatorics.GNRSFlatTarget
+public import Mathlib.Data.List.FinRange
 
 /-!
 # From the flat disk interface to the recursive disk certificate
@@ -9,6 +11,8 @@ Pass from the prescribed finite order to its list without changing
 the no-cross hypothesis. This conversion works for every finite order,
 including fewer than four ports.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -39,7 +43,4 @@ lemma NoCross.cuts [Finite V] (h : NoCross G D f) (inj : Function.Injective f)
     (by rw [e]; rintro _ ⟨i,rfl⟩; exact inside i)
   rw [e] at s
   exact ⟨K,s,t,small,c⟩
-
-#print axioms NoCross.clear
-#print axioms NoCross.cuts
 end GNRS.Flat

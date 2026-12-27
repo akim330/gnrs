@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripAllocation
+module
+
+public import Proofs.Combinatorics.GNRSStripAllocation
 
 /-!
 # Access from one restored vertex to both gate rims
@@ -8,6 +10,8 @@ All other edges used are edges of the common host. With the two
 gate cells already allocated, each half of a restoration witness
 stays on its assigned side until it reaches the restored vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -77,16 +81,5 @@ theorem entry (le : E ≤ G) (a : Allocation E Z K J A B) (sub : L ⊆ K) :
 theorem both (le : E ≤ G) (a : Allocation E Z K J A B) (sub : L ⊆ K) (other : R ⊆ J) :
     Entry E G z A X L ∧ Entry E G z B Y R :=
   ⟨w.entry le a sub,w.symm.entry le a.symm other⟩
-
-#print axioms symm
-#print axioms entry
-#print axioms both
 end Witness
-
-#print axioms starAt
-#print axioms restore
-#print axioms restore_sub
-#print axioms restore_step
-#print axioms Entry
-#print axioms Witness
 end GNRS.Strip

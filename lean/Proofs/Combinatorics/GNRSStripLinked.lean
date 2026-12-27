@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripLaunch
-import Proofs.Combinatorics.GNRSChannelAnnulusAssign
+module
+
+public import Proofs.Combinatorics.GNRSStripLaunch
+public import Proofs.Combinatorics.GNRSChannelAnnulusAssign
 
 /-!
 # Reading the Menger paths as ordered private reserves
@@ -8,6 +10,8 @@ The linkage may be arbitrarily permuted at either end.
 Record those index maps explicitly and extract an ordered
 subsequence in either orientation by finite Erdős–Szekeres.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat.Channel
@@ -61,9 +65,5 @@ theorem ordered (h : Across G S E (r ∘ f) (t ∘ g) W) (o : Fin n) (b : Fin n'
     (by rw [Fintype.card_fin]; exact wide)
   · exact ⟨α,false,l,j,h.pick (fun _ _ e => l.injective (congrArg (Bend.clock o ∘ f) e))⟩
   exact ⟨α,true,l,j,h.pick (fun _ _ e => l.injective (congrArg (Bend.clock o ∘ f) e))⟩
-
-#print axioms from_link
-#print axioms pick
-#print axioms ordered
 end Across
 end GNRS.Flat.Channel

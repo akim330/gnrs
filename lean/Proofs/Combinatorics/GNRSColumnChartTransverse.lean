@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnBand
-import Proofs.Combinatorics.GNRSColumnChartOrdered
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Proofs.Combinatorics.GNRSColumnBand
+public import Proofs.Combinatorics.GNRSColumnChartOrdered
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # Transverse distance of a chart
@@ -10,6 +12,8 @@ the two open arcs of columns. We use `none` on the two boundary columns.
 The Lipschitz estimate only uses the slope of the original field and its
 switch identities, so it applies to any such assignment of sides.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Links
@@ -74,9 +78,5 @@ theorem travel {a : R.Index} {u : ℝ} (p : D.Travel I a u i t r) :
     exact ⟨ht, (abs_sub_le _ (T.value i s) _).trans
       (by linarith only [T.vertical i ht ih.1, ih.2])⟩
   | cross _ e ih => rw [← T.switch ih.1 e]; exact ih
-
-#print axioms vertical
-#print axioms switch
-#print axioms travel
 end Transverse
 end GNRS.Column.Root.Links

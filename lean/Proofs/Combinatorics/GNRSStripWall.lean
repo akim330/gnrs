@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripCarve
+module
+
+public import Proofs.Combinatorics.GNRSStripCarve
 
 /-!
 # Projecting the two initial bars and the protecting guards
@@ -8,6 +10,8 @@ simple path. The two initial bars have exactly the intended two
 rim contacts. Under compression the traces of all these connections
 remain disjoint, connected, and attached at the same endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -78,12 +82,4 @@ lemma seeds (rim : nodes d.rim ⊆ K) :
   exact ⟨a,t,Via.along c (Set.subset_iUnion (fun j => B j ∩ K) i) hi ⟨ha,rim (.inr t)⟩⟩
 
 end Wall
-
-#print axioms thread_proj
-#print axioms Wall
-#print axioms Wall.arms
-#print axioms Wall.meets
-#print axioms Wall.hit
-#print axioms Wall.full
-#print axioms Wall.seeds
 end GNRS.Strip

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingIndices
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingIndices
 
 /-!
 # The two directions in which a bank can occur
@@ -7,6 +9,8 @@ Read each sequence from the inner corner to the outer corner,
 then to the spare cut. The two sides of a sector require opposite
 directions in the chosen linear order of the old wheel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open Bend
@@ -67,17 +71,5 @@ theorem early_decreasing (dec : StrictAnti (clock o ∘ f)) : LeftOrder o d (h.e
 theorem late_decreasing (dec : StrictAnti (clock o ∘ f)) : RightOrder o d (h.late f) :=
   ⟨dec h.last_spare,dec (h.before_down _ le_rfl).1,dec (h.before_down _ (Nat.zero_le _)).2,
     fun i j h' u => dec (h.down_order i j h' u)⟩
-
-#print axioms before_up
-#print axioms before_down
-#print axioms up_order
-#print axioms down_order
-#print axioms first_spare
-#print axioms last_spare
-#print axioms spares
-#print axioms early_increasing
-#print axioms late_increasing
-#print axioms early_decreasing
-#print axioms late_decreasing
 end Selection
 end GNRS.Flat.Channel.Fan

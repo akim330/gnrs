@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthScales
+module
+
+public import Proofs.Combinatorics.GNRSWidthScales
 
 /-!
 # The finite marker table and recording bags
@@ -8,6 +10,8 @@ integer grid index. The recording bags contain this leaf at every bag
 meeting the cell. These are different from the metric attachment
 points, which are the chosen centers of the cells.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -111,14 +115,5 @@ theorem incident [Fintype V] {x : V} {p : P.X} (hx : x ∈ P.cell p) :
     subst v
     simp [R, foot, P.hl.dist_zero P.gc]
   | inr m => exact (P.cover _).diam _ (P.mark_mem m).1 _ hx _ (P.foot_mem (.inr m))
-
-#print axioms entry
-#print axioms true_mem
-#print axioms anchors_sub
-#print axioms mark_mem
-#print axioms foot_mem
-#print axioms cell_connected
-#print axioms R_nonneg
-#print axioms incident
 
 end GNRS.Width.Display

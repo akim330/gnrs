@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarGate
+module
+
+public import Proofs.Combinatorics.GNRSEarGate
 
 /-!
 # The two sides of the stable path in the local disk
@@ -8,6 +10,8 @@ the inner bank touches the shared arc W and avoids the guarding
 set. Consequently the entire inner bank stays in the region where
 the local and ambient graphs agree.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -112,18 +116,4 @@ lemma chord : Chord G w.a w.c P := by
   exact h.induced ord ((eq x z (ord.subset (by simp)) (ord.subset (by simp))).mp e)
 
 end Selected
-
-#print axioms Arcs.innerBank
-#print axioms Arcs.outerBank
-#print axioms Arcs.outside
-#print axioms Selected
-#print axioms Selected.wall
-#print axioms Selected.marker
-#print axioms Selected.disk
-#print axioms Selected.right
-#print axioms Selected.contacts_off
-#print axioms Selected.flank_off
-#print axioms Selected.on_local
-#print axioms Selected.cut_edges
-#print axioms Selected.chord
 end GNRS.Ear

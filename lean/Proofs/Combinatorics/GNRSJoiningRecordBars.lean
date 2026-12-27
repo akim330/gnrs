@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSJoiningBase
+module
+
+public import Proofs.Combinatorics.GNRSJoiningBase
 
 /-!
 # The bars of the second strip in the parent
@@ -12,6 +14,8 @@ the second compression. Among the vertices of the common society they
 contain only vertices of the core of their ring. So such a column meets
 no bar except the one which ends on it.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -123,19 +127,5 @@ kept entirely. -/
 theorem held_core {A : Set V} (sub : A ⊆ K)
     (core : A ∩ T₂ ⊆ b.active.core ∪ b'.active.core) : A ⊆ held K σ :=
   fun _ hx => ⟨sub hx,fun k => dropped_off σ k.2.1 k.2.2 (core ⟨hx,k.1⟩)⟩
-
-#print axioms Shrink.twice_lift
-#print axioms held_keep
-#print axioms bar_society
-#print axioms bar_held
-#print axioms bar_conn
-#print axioms bar_pins
-#print axioms pin_first
-#print axioms pin_second
-#print axioms first_core
-#print axioms second_core
-#print axioms bar_first
-#print axioms bar_second
-#print axioms held_core
 end Paired
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendData
+module
+
+public import Proofs.Combinatorics.GNRSExtendData
 
 /-!
 # Mixing nonexpanding laws with a common prescribed height
@@ -7,6 +9,8 @@ The mixtures in §10 of `Papers/gnrs-article.tex` are finite. At an
 ordered pair one may use a single good index, chosen separately for
 that pair, to obtain a lower bound for the resulting law.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -57,9 +61,5 @@ theorem uniform {s : ℕ} (hs : 0 < s) (L : Fin s → Law V)
   have hp : (0 : ℝ) < s := by exact_mod_cast hs
   refine mix (fun _ : Fin s => (s : ℝ)⁻¹) (fun _ => (inv_pos.mpr hp).le) ?_ L hm hu
   simp [hp.ne']
-
-#print axioms mix
-#print axioms halfway
-#print axioms uniform
 
 end GNRS.Extend

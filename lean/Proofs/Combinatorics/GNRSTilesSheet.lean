@@ -1,11 +1,15 @@
-import Proofs.Combinatorics.GNRSTilesSystem
-import Proofs.Combinatorics.GNRSRoundAnnulus
+module
+
+public import Proofs.Combinatorics.GNRSTilesSystem
+public import Proofs.Combinatorics.GNRSRoundAnnulus
 
 /-!
 # Sliding from a disk to an inner disk
 
 Use the directed difference of two planar sheets.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -63,11 +67,6 @@ theorem Cuts.collar (r : C.Cuts H a b c d U W X Y P Q)
     (s : C.Split H r.sheet r.flip.sheet) (conn : Tiles.Biconnected G S) :
     Collar C.graph C.face L (C.strip H) (C.zone H) O H.graph H.face :=
   Sheet.collar s.nested (r.ring s conn).1
-
-#print axioms Split.nested
-#print axioms inside_edge
-#print axioms collar
-#print axioms Cuts.collar
 
 end Sheet
 end GNRS.Round

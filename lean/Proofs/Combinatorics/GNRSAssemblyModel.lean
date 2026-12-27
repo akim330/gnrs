@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyLimit
-import Proofs.Combinatorics.GNRSAssemblyReweight
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyLimit
+public import Proofs.Combinatorics.GNRSAssemblyReweight
 
 /-!
 # Testing the prescribed-height property on a clique minor
@@ -11,6 +13,8 @@ the prescribed distances, even through vertices outside every branch.
 Connectivity inside each branch and one crossing edge per distinct pair
 give a uniform additive error in the other direction.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,9 +133,5 @@ theorem on_clique_model {V X : Type*} [Fintype V] [Fintype X]
   · let L : Law X := ⟨Empty, inferInstance, fun _ => 0, fun _ => le_rfl, fun _ _ => false⟩
     exact ⟨L,fun x => isEmptyElim x,fun x => isEmptyElim x⟩
   exact HeightLaw.of_approx (model_approx core hb model d h diag symm tri hcon)
-
-#print axioms branch_cost
-#print axioms model_approx
-#print axioms on_clique_model
 
 end GNRS.Assembly

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatCrossings
+module
+
+public import Proofs.Combinatorics.GNRSFlatCrossings
 
 /-!
 # Chaining individual switches
@@ -8,6 +10,8 @@ required for the clique router. Within one window, a and c are the
 left endpoints on the upper and lower side respectively, and b and d
 are the right endpoints. The two connected sets run a to d and b to c.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -120,8 +124,6 @@ def assemble (top : ∀ i j, i < j → (S i).b < (S j).a)
   up i hi := by
     simp only [Rail.pair,weave_even _ _ _ hi,weave_odd _ _ _ hi]
     exact (S _).tc
-
-#print axioms assemble
 
 end Switch
 end GNRS.Flat.Mesh

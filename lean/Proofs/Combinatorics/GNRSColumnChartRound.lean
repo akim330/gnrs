@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartBatch
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartBatch
 
 /-!
 # The deterministic maximum on one component
@@ -9,6 +11,8 @@ Winning records are looked up by group and branch, so no label has
 to encode a point or path. A local realization theorem is required
 only on the actual domain of each proposal.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -168,19 +172,6 @@ lemma open_support {l u : ℝ}
     contradiction
   exact ⟨here,lt_of_not_ge (fun he => gt.not_ge (ends b _ here dom (.inl he))),
     lt_of_not_ge (fun he => gt.not_ge (ends b _ here dom (.inr he)))⟩
-
-#print axioms maximum
-#print axioms base
-#print axioms wins
-#print axioms finite
-#print axioms award
-#print axioms support
-#print axioms valid
-#print axioms signal
-#print axioms old
-#print axioms sign
-#print axioms movement
-#print axioms open_support
 end Round
 end Region
 end GNRS.Column.Root.Contour

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationCode
-import Proofs.Combinatorics.GNRSColumnSeparationSides
-import Proofs.Combinatorics.GNRSColumnChartTransverse
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationCode
+public import Proofs.Combinatorics.GNRSColumnSeparationSides
+public import Proofs.Combinatorics.GNRSColumnChartTransverse
 
 /-!
 # Ordered charts and projected short paths
@@ -17,6 +19,8 @@ the secondary radius R. Thus the narrow band is at most 1/1000 of a
 unit wide, an excursion changes the field by more than 400 units, and its
 path length is at most 2000 units.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -165,16 +169,6 @@ theorem Rays.excursion (p : F.Rays J u x) (hu : 0 < u) (sub : J ⊆ K)
     linarith only [hu,drop,n₂,(abs_le.mp (err i t low.finish)).1]
   · rw [profile_code,lt_div_iff₀ hu]
     linarith only [hu,rise,n₁,(abs_le.mp (err j h high.finish)).2]
-
-#print axioms fromSupport
-#print axioms profile_code
-#print axioms monotone
-#print axioms transfer
-#print axioms short.self
-#print axioms short.path
-#print axioms short.joined
-#print axioms short.witness
-#print axioms Rays.excursion
 
 end Arc
 end GNRS.Column.Root.Contour

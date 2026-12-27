@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRing
+module
+
+public import Proofs.Combinatorics.GNRSTilesRing
 
 /-!
 # A common vertex type for two independently constructed surfaces
@@ -8,6 +10,8 @@ ambient type in the left summand. A vertex of the second surface
 with an original label is identified with that same label on the
 left. All other vertices of the second surface stay on the right.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -63,12 +67,6 @@ theorem intersection (A : Surface S R d) (B : Surface T H e) :
     exact ⟨x,⟨(A.exact _).mp h,(B.exact _).mp k⟩,rfl⟩
   rintro ⟨x,⟨h,k⟩,rfl⟩
   exact ⟨⟨_,(A.exact x).mpr h,rfl⟩,⟨_,(B.exact x).mpr k,old _ B.injective x⟩⟩
-
-#print axioms rename
-#print axioms old
-#print axioms injective
-#print axioms collision
-#print axioms intersection
 
 end Common
 end Surface

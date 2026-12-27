@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDepthFaithful
-import Proofs.Combinatorics.GNRSDepthBiclique
-import Proofs.Combinatorics.GNRSColumnGeometryPanel
+module
+
+public import Proofs.Combinatorics.GNRSDepthFaithful
+public import Proofs.Combinatorics.GNRSDepthBiclique
+public import Proofs.Combinatorics.GNRSColumnGeometryPanel
 
 /-!
 # Deleting vertices of one cell of a system
@@ -14,6 +16,8 @@ The conditions on a system mention a cell graph only between vertices of
 its cell. So a cell graph may be replaced by another one which agrees
 with it there.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,13 +125,5 @@ theorem Faithful.delete (h : Faithful G Z cell net) (sub : W ⊆ cell i)
 theorem supported_delete (h : Column.Supported G (unionCells S cell ∪ Z)) (sub : W ⊆ cell i) :
     Column.Supported G (unionCells S (update cell i (cell i \ W)) ∪ (Z ∪ W)) := by
   rwa [delete_cover sub]
-
-#print axioms System.agree
-#print axioms Faithful.agree
-#print axioms delete_cover
-#print axioms delete_sub
-#print axioms System.delete
-#print axioms Faithful.delete
-#print axioms supported_delete
 
 end GNRS.Depth.Surface

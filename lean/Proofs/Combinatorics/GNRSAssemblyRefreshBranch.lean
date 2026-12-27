@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyRefreshPair
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefreshPair
 
 /-!
 # The frozen continuation on a branch
@@ -11,6 +13,8 @@ between the incoming threshold and any earlier bit. Intermediate thresholds
 are summed out, so the resulting law describes the joint marginal of old
 bits and the terminal bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -195,16 +199,5 @@ theorem frozen (N : ℕ) (S : Finset μ.Ω) (P : Finset ℝ) (L : List (Finset �
   rw [B.lift_at, B.old_mass, hm t ht]
 
 end Branch
-
-#print axioms Grid.walk_nonneg
-#print axioms Grid.walk_sum
-#print axioms Grid.walk_conserved
-#print axioms Grid.walk_bit
-#print axioms Branch.law
-#print axioms Branch.old_mass
-#print axioms Branch.active
-#print axioms Branch.conditional
-#print axioms Branch.terminal_mass
-#print axioms Branch.frozen
 
 end GNRS.Assembly.Refresh

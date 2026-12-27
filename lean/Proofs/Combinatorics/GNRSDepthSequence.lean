@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCuts
+module
+
+public import Proofs.Combinatorics.GNRSDepthCuts
 
 /-!
 # The nested sequence for an ordered vortex
@@ -7,6 +9,8 @@ The gap between consecutive adhesion sets can be large. We retain
 the entire sequence first, then take a torso carrying only the
 boundary of each such region and its prescribed rim vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,17 +85,6 @@ theorem split (ij : i < j) (hi : x ∈ U.raw i) (hj : x ∈ U.raw j) :
 
 theorem adhesion [Finite V] (ij : i < j) : (U.raw i ∩ U.raw j).ncard < k :=
   (Set.ncard_le_ncard (fun x (hx : x ∈ U.raw i ∩ U.raw j) => U.split ij hx.1 hx.2)).trans_lt (U.small _)
-
-#print axioms Sequence
-#print axioms Separable.sequence
-#print axioms boundary
-#print axioms raw
-#print axioms left_rim
-#print axioms right_rim
-#print axioms site
-#print axioms interval
-#print axioms split
-#print axioms adhesion
 
 end Sequence
 end GNRS.Depth

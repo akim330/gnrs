@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceBlocks
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceBlocks
 
 /-!
 # Orienting selected patterns in a common coordinate order
@@ -8,6 +10,8 @@ four blocks. Rotating past the first block exchanges the roles
 of the two rows and reverses the old first row. Two or three
 such changes account for the other possible starts.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -90,13 +94,6 @@ theorem orient_handle (o : Fin n) (h : Handle M k) (wide : 2*p ≤ k) :
       by'.anti (fun _ _ h => db (gi h))⟩
   exact turn S T (fun i j => xx (f i) (g j)) (fun i j => xy (g i) (f j))
     (fun i j => yy (f i) (g j)) ax bx ay by'
-
-#print axioms Strand
-#print axioms Strand.flip
-#print axioms HandleAt
-#print axioms orient_crosscap
-#print axioms turn
-#print axioms orient_handle
 
 end Surface
 end GNRS.Bend

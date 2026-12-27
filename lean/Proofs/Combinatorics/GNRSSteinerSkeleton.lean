@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerSpines
+module
+
+public import Proofs.Combinatorics.GNRSSteinerSpines
 
 /-!
 # Creating one connected group of clusters
@@ -8,6 +10,8 @@ In every occupied height interval of each geodesic choose one seed.
 After simultaneous growth the union contains every geodesic and is
 connected. This avoids any requirement that the geodesics form a tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,9 +79,5 @@ theorem skeleton [Fintype V] (hl : Lengths G l) (hd : 0 < d) (area : Area G S)
     exact ⟨_, (hq.mono (fun _ h => h.1)).append hu.prefix.reverse⟩
   · rintro _ ⟨i, _, e⟩
     exact ⟨i, e⟩
-
-#print axioms Fill.internal
-#print axioms representatives
-#print axioms skeleton
 
 end GNRS.Steiner

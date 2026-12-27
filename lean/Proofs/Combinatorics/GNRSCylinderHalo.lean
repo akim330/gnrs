@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderAmbient
-import Proofs.Combinatorics.GNRSRoundBand
+module
+
+public import Proofs.Combinatorics.GNRSCylinderAmbient
+public import Proofs.Combinatorics.GNRSRoundBand
 
 /-!
 # Cutting along an interior circuit
@@ -9,6 +11,8 @@ compressed graph. Its own cyclic edges are left to the other
 side so that every radial path can still be used. An arbitrary
 graph may be attached beyond the old perimeter.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -137,21 +141,5 @@ theorem frontier : Frontier h.rest (h.index.bank h.sign) (far K R) R := by
   have q := h.bank_of_rest (not_not.mp hx) e
   exact ⟨q,fun m => by_contra fun off => m ⟨h.flat.ends q.1.symm,off⟩⟩
 
-#print axioms nz
-#print axioms either
-#print axioms core
-#print axioms far
-#print axioms closed
-#print axioms rest
-#print axioms rim
-#print axioms near
-#print axioms assigned
-#print axioms edge
-#print axioms disk
-#print axioms rest_of_bank
-#print axioms bank_of_rest
-#print axioms frontier
-
 end Halo
-#print axioms Halo
 end GNRS.Flat

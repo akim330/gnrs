@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryLayout
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryLayout
 
 /-!
 # Restoring parallel incidences at the split vertex
@@ -12,6 +14,8 @@ the second incidence is the pivot, except at coinciding neighbors.
 Separating those ties leaves one signed determinant per common neighbor.
 The terms due to moving the cut cancel the products of total fluxes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -151,14 +155,5 @@ theorem split_pair (ne : x ≠ y) (hc : Circulation G c) (hd : Circulation G d) 
   ring
 
 end Layout
-
-#print axioms mixed_pair
-#print axioms rotated_pair
-#print axioms correction_zero
-#print axioms sum_correction
-#print axioms mark_of_trim
-#print axioms mark_of_trim'
-#print axioms Layout.last_sign
-#print axioms Layout.split_pair
 
 end GNRS.Column.Fold

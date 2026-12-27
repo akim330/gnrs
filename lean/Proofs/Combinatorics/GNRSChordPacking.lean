@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSChordIntervals
-import Proofs.Combinatorics.GNRSChordLocal
-import Proofs.Combinatorics.GNRSChordOrder
-import Proofs.Combinatorics.GNRSChordRemote
+module
+
+public import Proofs.Combinatorics.GNRSChordIntervals
+public import Proofs.Combinatorics.GNRSChordLocal
+public import Proofs.Combinatorics.GNRSChordOrder
+public import Proofs.Combinatorics.GNRSChordRemote
 
 /-!
 # From separated jumps to a clique minor
@@ -12,6 +14,8 @@ point put every lower site before every upper site, so the upper
 sites can be paired away from all the lower ones. The same pairing
 argument will apply when the undesignated sites are crowded.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend Finset
@@ -131,8 +135,4 @@ theorem spaced_clique (x y : Fin N → Fin n)
       unfold Nat.dist
       omega
     exact sep same (ma i) (mb j)
-
-#print axioms many_remote
-#print axioms packed_clique
-#print axioms spaced_clique
 end GNRS.Chord

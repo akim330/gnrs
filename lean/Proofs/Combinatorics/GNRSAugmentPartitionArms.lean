@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentBasic
-import Mathlib.Data.Finset.Card
+module
+
+public import Proofs.Combinatorics.GNRSAugmentBasic
+public import Mathlib.Data.Finset.Card
 
 /-!
 # Choosing the arms in the leap augmentation argument
@@ -11,6 +13,8 @@ of the paths, the upper bound by distinctness of the arm starts.
 Consequently the chosen family can include every such arm. At most
 `D.card + 1` new terminals are needed.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Finset
@@ -114,11 +118,5 @@ theorem choose_arms (size : Fintype.card J = 2*k-1)
       (univ.image a ∪ univ.image b ∪ L.image s).card ≤ 2*(k-1)+(D.card+1) := by
   obtain ⟨L,len,h,_⟩ := choose_all_arms P R size num hk
   exact ⟨L,len,h⟩
-
-#print axioms incident_lower
-#print axioms incident_starts
-#print axioms incident_upper
-#print axioms choose_all_arms
-#print axioms choose_arms
 
 end GNRS.Augment

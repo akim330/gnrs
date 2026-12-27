@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexDual
-import Proofs.Combinatorics.GNRSFlagParity
+module
+
+public import Proofs.Combinatorics.GNRSVortexDual
+public import Proofs.Combinatorics.GNRSFlagParity
 
 /-!
 # Parity at one end of a separating edge
@@ -9,6 +11,8 @@ of the first face meets another separating edge at the same vertex.
 Apply boundary parity before attaching any edges, so that components
 are the vertices and the colors are the current face classes.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -30,7 +34,5 @@ theorem second {i : I} (hi : ¬D.dual S i (D.b i)) :
   refine ⟨j, ht, ?_, fun h => hn ((D.face_eq.mpr h).symm.trans he)⟩
   intro eq
   exact (D.pair i j ht.symm eq.symm).elim hji (fun e => ne (e ▸ he))
-
-#print axioms second
 
 end GNRS.Vortex.FlagMap

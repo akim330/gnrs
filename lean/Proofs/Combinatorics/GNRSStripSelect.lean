@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripBelt
+module
+
+public import Proofs.Combinatorics.GNRSStripBelt
 
 /-!
 # Choosing one window with an intact collar
@@ -8,6 +10,8 @@ collar. Discard those windows in addition to the marked ones. Among
 the survivors one cannot admit a crossing, since simultaneous such
 crossings would give the excluded clique minor.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,9 +82,4 @@ theorem Quiet.clear [Finite V] [NeZero m] (q : M.Quiet U Z i)
   exact q.no (a.swap sub c.gates.distinct (root_cross c bad'))
 
 end Belt
-
-#print axioms cost
-#print axioms undamaged
-#print axioms Belt.find_of_sparse
-#print axioms Belt.Quiet.clear
 end GNRS.Strip

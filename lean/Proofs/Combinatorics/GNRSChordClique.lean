@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChordBridge
-import Proofs.Combinatorics.GNRSChordGadget
+module
+
+public import Proofs.Combinatorics.GNRSChordBridge
+public import Proofs.Combinatorics.GNRSChordGadget
 
 /-!
 # Clique minors from separated jumps
@@ -8,6 +10,8 @@ The two cases use the same four-rung construction. Pairing two
 jumps through a reserved interval of the rim does not cost any
 extra radial layers.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend
@@ -36,8 +40,5 @@ theorem remote_clique (u v : ℕ → Fin n)
     (room : t+1 ≤ h) (wide : PairGrid.needed t ≤ q) :
     Problem.Minor (⊤ : SimpleGraph (Fin t)) G :=
   A.jump_clique S (remote_bridges A S u v jump apart off) room wide
-
-#print axioms direct_clique
-#print axioms remote_clique
 
 end GNRS.Chord

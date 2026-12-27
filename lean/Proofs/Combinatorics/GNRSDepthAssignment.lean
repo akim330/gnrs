@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPassage
+module
+
+public import Proofs.Combinatorics.GNRSDepthPassage
 
 /-!
 # Assigning the survivors to separate holes
@@ -7,6 +9,8 @@ An assignment divides a society among its active holes after
 paying for a specified set of exceptional vertices. The new
 graphs are restrictions of the residual edge set.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -112,16 +116,6 @@ theorem binary {A C : Set V} (sep : Strip.Separate L M)
     exact right
   intro x u y v e
   exact (steps x u y v e).elim (fun m => ⟨0,m⟩) (fun m => ⟨1,m⟩)
-
-#print axioms Assignment
-#print axioms graph
-#print axioms edge
-#print axioms single
-#print axioms both
-#print axioms range_one
-#print axioms range_two
-#print axioms separate
-#print axioms binary
 
 end Assignment
 end Surface

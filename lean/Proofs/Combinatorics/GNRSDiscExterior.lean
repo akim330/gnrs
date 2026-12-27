@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscContact
+module
+
+public import Proofs.Combinatorics.GNRSDiscContact
 
 /-!
 # Reaching a rim terminal from one of the two links
@@ -9,6 +11,8 @@ interior (the tripod argument). With four path ends the two extensions
 together are closed under exterior edges, so at least one reaches an
 old terminal. No hypothesis on shortest connectors is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -88,9 +92,4 @@ lemma no_four (order : [x,y,z,t] <+ P) (sa : A ⊆ D) (sb : B ⊆ D)
     exact h.no_three xy sa sw left cw wa.symm ⟨v,bw hv,yv⟩ hw ro
 
 end Side
-
-#print axioms grow
-#print axioms Access.meet
-#print axioms Side.no_three
-#print axioms Side.no_four
 end GNRS.Disc

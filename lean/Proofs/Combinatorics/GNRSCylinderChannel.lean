@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderCycle
+module
+
+public import Proofs.Combinatorics.GNRSCylinderCycle
 
 /-!
 # A sequence of linked cyclic rows
@@ -9,6 +11,8 @@ column. A path may be a single edge. Paths in successive layers
 may share the endpoint at their common block, or reach different
 vertices of that block.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -34,7 +38,5 @@ structure Channel (G : SimpleGraph V) (n d : ℕ) where
   disjoint : ∀ r < d, ∀ s < d, ∀ i j, r ≠ s ∨ i ≠ j →
     Disjoint (nodes (mid r i)) (nodes (mid s j))
 
-
-#print axioms Channel
 
 end GNRS.Flat

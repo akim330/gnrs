@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartPersistence
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartPersistence
 
 /-!
 # Uniform constants for one-step persistence
@@ -10,6 +12,8 @@ on the two offset coordinates. Here t is the physical radius and
 Î· the allowance for a single mesh step. None of the constants depend
 on the graph, number of current groups, or number of previous updates.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,14 +123,4 @@ theorem step_bound {I : Type*} [Fintype I] [DecidableEq I] (i j : I) (height : â
     (shift_cost hr ht hm fine (d := 10^100) (by positivity))
   rw [stepC,add_mul,add_mul (2*10^64 + 1)]
   exact add_le_add_left ((either_mass _ _).trans (add_le_add l h)) _
-
-#print axioms mesh_spec
-#print axioms clipK_nonneg
-#print axioms stepC_nonneg
-#print axioms cost_le
-#print axioms main_bound
-#print axioms secondary_bound
-#print axioms shift_cost
-#print axioms either_mass
-#print axioms step_bound
 end GNRS.Column.Root.Contour

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceTarget
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceTarget
 
 /-!
 # Disjointness of the prefix routes in grid coordinates
@@ -8,6 +10,8 @@ left range a branch moving toward the boundary is still to the
 left of every later bend. On the right the analogous statement
 uses the output row. Rows outside the prefix go straight through.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -110,19 +114,6 @@ theorem unique {h : ℕ} (u : J.Uses i h r) (v : J.Uses j h r) : i = j := by
 include J in
 theorem bounded (i : ℕ) (hi : i < p) (le : k ≤ p) : σ i < p :=
   J.below (J.finish i) hi le
-
-#print axioms Inward
-#print axioms Outward
-#print axioms Straight
-#print axioms Uses
-#print axioms start
-#print axioms finish
-#print axioms span
-#print axioms shallow
-#print axioms below
-#print axioms unique_small
-#print axioms unique
-#print axioms bounded
 
 end Jump
 end Surface

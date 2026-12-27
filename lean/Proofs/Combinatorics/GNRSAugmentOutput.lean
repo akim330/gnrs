@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAugmentBasic
-import Proofs.Combinatorics.GNRSAugmentSide
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSAugmentBasic
+public import Proofs.Combinatorics.GNRSAugmentSide
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Returning the rerouted endpoints to the rim
@@ -12,6 +14,8 @@ coincidence with a retained chord endpoint. This is precisely where the
 restricted Boolean distance may be read as the circular separation
 distance. No assertion about endpoints of discarded chords is needed.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Bend
@@ -64,7 +68,5 @@ theorem output (inj : Function.Injective f) (K : Finset ↥P)
   · intro i j ne
     rw [← distance_sub pm inj K _ _ (free i (left i)) (free j (left j)),hu,hu]
     exact far ne
-
-#print axioms output
 
 end GNRS.Augment

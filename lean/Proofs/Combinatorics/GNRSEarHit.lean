@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSegments
+module
+
+public import Proofs.Combinatorics.GNRSEarSegments
 
 /-!
 # A first contact in a buffer with both endpoints unused
@@ -8,6 +10,8 @@ fresh rim point to one of the old paths. Keep the portion from the
 last rim point to the first contact. The portion before the contact
 is available for either type of rerouting.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -105,12 +109,4 @@ lemma attach (h : Hit G f M U (T i) p w x B) (sub : T i ⊆ S)
   rw [Set.mem_union,one,h.ends,Finset.mem_insert,Finset.mem_singleton]
 
 end Hit
-
-#print axioms used
-#print axioms Available
-#print axioms Hit
-#print axioms Routes.hit
-#print axioms Hit.fresh
-#print axioms Hit.avoid
-#print axioms Hit.attach
 end GNRS.Ear

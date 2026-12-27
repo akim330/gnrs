@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusLeg
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusLeg
 
 /-!
 # Tracing each selected column inward
@@ -7,6 +9,8 @@ Cut just before and after the interval used on an intermediate
 wheel. The two remaining lists are strictly on opposite sides,
 including the whole radial path interior on each side.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat.Channel
@@ -83,12 +87,5 @@ theorem leg_pin (ha : 1 ≤ a) (bd : b ≤ d) (i : Fin n) :
   intro z hz m
   exact (U.leg_sub ha bd i hz).resolve_right fun t =>
     Set.disjoint_left.mp (U.column_rim bd i) t m
-
-#print axioms stem_sub
-#print axioms stem_clear
-#print axioms stem_line
-#print axioms inward
-#print axioms leg_rim
-#print axioms leg_pin
 
 end GNRS.Flat.Channel

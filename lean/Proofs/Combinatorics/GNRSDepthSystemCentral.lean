@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCellHoles
+module
+
+public import Proofs.Combinatorics.GNRSDepthCellHoles
 
 /-!
 # Reducing all the open cells with a single pullback
@@ -8,6 +10,8 @@ surface edges and the compressed cell edges, plus all edges at
 the apices. Vertices outside that system are isolated. Thus the
 reduced system has no residual attachments to account for.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,10 +89,6 @@ theorem central [Finite V] (apex : Z.ncard ≤ a) (poles : q ≤ max 1 p) (genus
     ((h.trimmed t).renditions parts).center apex poles genus
   exact ⟨B,F,ret,ad,edges,fun C f => ⟨(joins C f).1,(joins C f).2.1⟩⟩
 
-
-#print axioms compression
-#print axioms trimmed
-#print axioms central
 
 end System
 end Surface

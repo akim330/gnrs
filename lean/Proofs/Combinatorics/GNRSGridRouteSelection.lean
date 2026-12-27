@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridRouteOrder
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteOrder
 
 /-!
 # Selecting columns in simultaneous order
@@ -11,6 +13,8 @@ occur in the union of the separators. Each group therefore contains a
 column avoiding the whole union. The cut following any group orders
 its chosen column before every later chosen column on every row.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -126,9 +130,5 @@ theorem ordered [Fintype V] (R : Rows G t) {S T : Set V}
   have right := (order j (sel k) (avoids k j) i b hb qb).not.mpr
     (not_lt_of_ge (later j k jk _))
   exact left.trans_le (not_lt.mp right)
-
-#print axioms avoid
-#print axioms spare
-#print axioms ordered
 
 end GNRS.Grid.Route.Columns

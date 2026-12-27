@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridTarget
+module
+
+public import Proofs.Combinatorics.GNRSGridTarget
 
 /-!
 # Representatives of a grid model and intact crosses
@@ -9,6 +11,8 @@ column. Every intact column meets that row, so all intact columns lie in
 the same open side. Only columns hit by the separator can contribute
 representatives to the other closed side.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid.Model
 open SimpleGraph
@@ -169,6 +173,4 @@ theorem representatives {V : Type u} [Fintype V] {G : SimpleGraph V} {n : ℕ}
     exact size.ge.trans ((Set.ncard_le_ncard cover).trans
       ((Set.ncard_union_le _ _).trans (Nat.add_le_add_left few _)))
   · exact Or.inl cross
-
-#print axioms representatives
 end GNRS.Grid.Model

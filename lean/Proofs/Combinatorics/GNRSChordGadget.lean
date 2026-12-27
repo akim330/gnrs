@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChordLayers
-import Proofs.Combinatorics.GNRSBendPairGrid
+module
+
+public import Proofs.Combinatorics.GNRSChordLayers
+public import Proofs.Combinatorics.GNRSBendPairGrid
 
 /-!
 # Successive long jumps force a clique
@@ -10,6 +12,8 @@ the jump and an ordinary rung supply the two diagonal contacts. The
 adjacent transpositions in the existing crossed-grid proof now yield
 a clique. Both orientations are allowed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Bend
@@ -65,11 +69,6 @@ def pairs (room : p+1 ≤ h) : PairGrid G p q where
     rw [P.lower (by omega),P.upper le_rfl,Nat.sub_self,Nat.sub_self]
     exact (P.up i hi).mono (P.sub_port _ _) (P.sub_port _ _)
 
-#print axioms stack
-#print axioms upper
-#print axioms lower
-#print axioms pairs
-
 end JumpBlocks.Ports
 namespace Annulus
 variable (A : Annulus G M h) (S : JumpBlocks M o f q) {E : ℕ → Set V}
@@ -84,8 +83,5 @@ jumps and for jumps formed by pairing disjoint outside contacts. -/
 theorem jump_clique (br : S.Bridges A E) (room : p+1 ≤ h) (wide : PairGrid.needed p ≤ q) :
     Problem.Minor (completeGraph (Fin p)) G :=
   (A.jump_pairs S br room).clique wide
-
-#print axioms jump_pairs
-#print axioms jump_clique
 end Annulus
 end GNRS.Bend

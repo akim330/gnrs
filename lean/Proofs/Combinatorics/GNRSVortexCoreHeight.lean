@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSVortexBaseExcluded
-import Proofs.Combinatorics.GNRSVortexClean
-import Proofs.Combinatorics.GNRSVortexCutSphere
-import Proofs.Combinatorics.GNRSGeodesicDeletion
+module
+
+public import Proofs.Combinatorics.GNRSVortexBaseExcluded
+public import Proofs.Combinatorics.GNRSVortexClean
+public import Proofs.Combinatorics.GNRSVortexCutSphere
+public import Proofs.Combinatorics.GNRSGeodesicDeletion
 
 /-!
 # Cutting a connected cellular core along ambient geodesics
@@ -13,6 +15,8 @@ hypotheses beyond the initial unweighted incidence data of `Core`.
 The subsequent height estimate uses the two metric inputs from
 §§6 and 9 of `Papers/gnrs-article.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -57,8 +61,5 @@ theorem height (planar : PlanarHeight.{u}) (width : WidthTheorem.{u}) (g p w : �
   intro l hl
   obtain ⟨Z,cover,S⟩ := C.cut l hl
   exact ⟨Z,cover,hs S⟩
-
-#print axioms cut
-#print axioms height
 
 end GNRS.Vortex.Core

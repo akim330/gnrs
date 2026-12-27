@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartShield
-import Proofs.Combinatorics.GNRSColumnSeparationMain
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartShield
+public import Proofs.Combinatorics.GNRSColumnSeparationMain
 
 /-!
 # Persistence for the main clipping operation
@@ -10,6 +12,8 @@ of main-packing.tex. The cells may be empty at the test ball. If several
 cells meet the ball then no proposed field can win, by the frontier margin.
 The estimate counts at most one relevant cell in all cases.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -176,14 +180,5 @@ theorem persistence (vis : Views S view x ρ) (hr : 0 < r)
       (fun b => (cells b.1).listed hm (draw b.1) vis hr width hk tiny rad low)
       size (by positivity) (by positivity) (by positivity)
 end Many
-
-#print axioms Slots.disjoint
-#print axioms Slots.heightList
-#print axioms create
-#print axioms formula
-#print axioms listed
-#print axioms crossing
-#print axioms ends
-#print axioms persistence
 end MainClip
 end GNRS.Column.Root.Contour.Region

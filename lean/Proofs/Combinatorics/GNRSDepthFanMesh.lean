@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLayer
+module
+
+public import Proofs.Combinatorics.GNRSDepthLayer
 
 /-!
 # A fresh fan as a disk mesh
@@ -7,6 +9,8 @@ Its only exposed edges follow the listed perimeter. The pole
 is adjacent to each listed vertex, with each successive pair
 joined by one triangle at the pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,15 +86,6 @@ theorem mesh : Mesh (insert p (nodes L)) (polygons (fan p L)) 1 :=
 theorem border : Exposed (polygons (fan p L)) x y ↔ Border L x y := by
   rw [Polygons.border (patch nd long off),Border,Border,reverse_step,reverse_step]
   exact or_comm
-
-#print axioms spokes
-#print axioms reverse_step
-#print axioms angle
-#print axioms sides
-#print axioms directed
-#print axioms patch
-#print axioms mesh
-#print axioms border
 
 end Fan
 end GNRS.Depth

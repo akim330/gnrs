@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSJoiningRecordRoutes
-import Proofs.Combinatorics.GNRSJoiningRecordBars
-import Proofs.Combinatorics.GNRSPartingInside
+module
+
+public import Proofs.Combinatorics.GNRSJoiningRecordRoutes
+public import Proofs.Combinatorics.GNRSJoiningRecordBars
+public import Proofs.Combinatorics.GNRSPartingInside
 
 /-!
 # The pattern recorded by the second strip
@@ -14,6 +16,8 @@ by routes on the gates of row e.
 The child lies in the common society and misses the bars and their
 columns. So its columns and all lifts of its subsets miss the routes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -241,8 +245,5 @@ theorem Twin.record {E : SimpleGraph V} {T Z S : Set V} {q m n d : ℕ} {f : Fin
       exact one.arms y h j
     rw [together_right (fresh y h)]
     exact ((tw.aside 0).arms y (arms h) (col j)).mono_right (private_mono a.U (by omega) _)
-
-#print axioms Inside.column
-#print axioms Twin.record
 
 end GNRS.Tiles

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSRealMarks
-import Proofs.Combinatorics.GNRSRealSubnetwork
-import Proofs.Combinatorics.GNRSRealVertices
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSRealMarks
+public import Proofs.Combinatorics.GNRSRealSubnetwork
+public import Proofs.Combinatorics.GNRSRealVertices
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Finite subdivisions preserve the geometric metric
@@ -17,6 +19,8 @@ restriction of the old one, and the new network admits geodesics on the
 same ambient space. These are the metric properties of the subdivisions
 of §§1–3 of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -61,11 +65,6 @@ lemma both_interval {v w : V} (e : G.Adj v w) {s t : ℝ}
   · exact (N.reverse v w e t ⟨hs.trans hst, ht⟩).symm
   · exact (N.reverse v w e s ⟨hs, hst.trans ht⟩).symm
   · exact sub_sub_sub_cancel_left _ _ _
-
-#print axioms both_stop
-#print axioms Travelling.join
-#print axioms Both.join
-#print axioms both_interval
 
 end Network
 
@@ -153,15 +152,6 @@ theorem sub_distance :
   funext x y
   obtain ⟨_, hp, hd⟩ := T.sub_vertex_dist S hv x y
   exact (Problem.distance_eq hp).trans hd.symm
-
-#print axioms sub_free
-#print axioms sub_interval
-#print axioms sub_route
-#print axioms sub_geodesic
-#print axioms sub_connected
-#print axioms sub_tight
-#print axioms sub_vertex_dist
-#print axioms sub_distance
 
 end Tight
 end GNRS.Trace

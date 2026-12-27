@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPeel
+module
+
+public import Proofs.Combinatorics.GNRSDepthPeel
 
 /-!
 # Completing the retained graph
@@ -9,6 +11,8 @@ Edges incident with apices will be added separately in the central
 piece. No completion enters the graph on which a depth bound or
 excluded minor is tested.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,15 +79,6 @@ are perimeter sites of that pole. -/
 theorem contact {b : Fin (P.n i)} (hx : x ∈ U.panel i b) (hy : x ∈ P.Y) : x ∈ P.T := by
   obtain ⟨b,hb⟩ := P.meets _ _ hx.1 hy
   exact hb ▸ (P.site i b).property
-
-#print axioms network
-#print axioms graph
-#print axioms base
-#print axioms clique
-#print axioms on_cell
-#print axioms on_main
-#print axioms covers
-#print axioms contact
 
 end Trim
 end Patch

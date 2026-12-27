@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDraw
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Proofs.Combinatorics.GNRSDraw
+public import Mathlib.Algebra.BigOperators.Field
 
 /-!
 # Centering a weighted bit process with one fair coin
@@ -11,6 +13,8 @@ the two values across this fair coin are separated by the original
 absolute difference. Their average absolute value is at least half that
 separation. Thus the second masking coin in (21) can be omitted.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -75,11 +79,5 @@ theorem coin_gain (v z : V) : P.coin.Gain v z (P.variation v z / 2) := by
     exact abs_sub _ _
   unfold a b at h
   linarith only [mul_le_mul_of_nonneg_left h (P.pos i)]
-
-#print axioms coin
-#print axioms coin_mean
-#print axioms coin_zero
-#print axioms coin_step
-#print axioms coin_gain
 
 end GNRS.Draw

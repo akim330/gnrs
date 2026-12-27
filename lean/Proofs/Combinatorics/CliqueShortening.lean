@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.FacialSaturation
-import Proofs.Combinatorics.CutOperations
+module
+
+public import Proofs.Combinatorics.FacialSaturation
+public import Proofs.Combinatorics.CutOperations
 
 /-!
 # Replacing clique lengths by a prescribed smaller cut distance
@@ -9,6 +11,8 @@ which use one prescribed shortcut. We show that it still admits a
 strictly descending first edge on the original graph, so the exact
 triangle result applies to it with the same rooted minor exclusion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Facial
@@ -146,6 +150,3 @@ theorem shorten [Finite V] (geo : Geodesic G d) (T : Law V) (S : Set V)
     fun x y => ⟨p.low geo legal hk hk1 x y, p.direct x y⟩, p.exact_on geo legal⟩
 
 end GNRS.Facial
-
-#print axioms GNRS.Facial.Geodesic.pos
-#print axioms GNRS.Facial.shorten

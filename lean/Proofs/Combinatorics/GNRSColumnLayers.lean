@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnPortals
-import Proofs.Combinatorics.GNRSColumnPrefix
+module
+
+public import Proofs.Combinatorics.GNRSColumnPortals
+public import Proofs.Combinatorics.GNRSColumnPrefix
 
 /-!
 # One finite system of noisy formulas for all columns of a component
@@ -8,6 +10,8 @@ Use the component set itself as a key. Equal ancestors use the same
 portals and the same noises. Each chain views the finite table via a
 slot injection. Unused coordinates remain in the uniform product.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -150,18 +154,4 @@ theorem represent (x : S.Point) (same : x.col ∈ S.node (threshold A n) i)
   rw [old.2, ← hp]
   exact congrArg (Prod.mk _) (high.eq
     (high.mono (increasing A (picked (chain A hm a i) n x).1) same)).symm
-
-#print axioms bound
-#print axioms next_threshold
-#print axioms below
-#print axioms above
-#print axioms increasing
-#print axioms Thin.width
-#print axioms Thin.positive
-#print axioms Thin.dichotomy
-#print axioms grid
-#print axioms shared
-#print axioms spaced
-#print axioms accurate
-#print axioms represent
 end GNRS.Column.Root.Contour.Region

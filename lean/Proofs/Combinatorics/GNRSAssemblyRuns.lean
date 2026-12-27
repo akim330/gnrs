@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyTemporary
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTemporary
 
 /-!
 # Retaining pairs of slots along active runs
@@ -9,6 +11,8 @@ continuing scale, then install new scalars only in free slots. The
 scalar in a witness is a function on the entire host, so it gives a
 bound in every subsequent bag on every branch of the run.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -88,9 +92,6 @@ theorem prepare (small : X.ncard ≤ k) (many : 2*q + (Nat.factorial k)^2 < m)
     · exact pair
     · exact rest b (mem_union_right _ h)
 end
-
-#print axioms install
-#print axioms prepare
 
 /-- The same slot count works at all vertices of all trees with the
 given adhesion bound. This is the article's $N_q$ for active runs. -/
@@ -184,7 +185,4 @@ theorem runs (T : Decomposition G n) (P : Pieces T k)
   unfold u at e
   rw [← sub_div,abs_div,abs_of_pos hb,← mul_div_assoc,div_div,mul_comm B] at e
   exact e
-
-#print axioms runCount_gt
-#print axioms runs
 end GNRS.Assembly.Slots

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesObstruction
-import Proofs.Combinatorics.GNRSEarOrder
+module
+
+public import Proofs.Combinatorics.GNRSTilesObstruction
+public import Proofs.Combinatorics.GNRSEarOrder
 
 /-!
 # Turning an alternating order into four disjoint rim branches
@@ -7,6 +9,8 @@ import Proofs.Combinatorics.GNRSEarOrder
 Use each marked site together with the open interval following
 it. All four branches are nonempty, even for consecutive marks.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -84,9 +88,5 @@ theorem alternating (C : Round.Circuit G L) (ord : L ~r four a U b W c O d N)
     mem_cons_self mem_cons_self mem_cons_self mem_cons_self ca cb cc cd
     ⟨sep.1.1,xa,ma,b,mem_cons_self,ea⟩ ⟨sep.2.1.symm,xb,mb,c,mem_cons_self,eb⟩
     ⟨sep.2.2,xc,mc,d,mem_cons_self,ec⟩ ⟨sep.1.2.symm,xd,md,a,mem_cons_self,ed⟩ ac bd
-
-#print axioms four_arcs
-#print axioms arc
-#print axioms alternating
 
 end GNRS.Tiles

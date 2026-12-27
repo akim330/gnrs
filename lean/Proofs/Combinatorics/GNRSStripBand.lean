@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripEnclose
+module
+
+public import Proofs.Combinatorics.GNRSStripEnclose
 
 /-!
 # Two separate planar collars give the required band property
@@ -8,6 +10,8 @@ contacts are on a common bank, at least one of the two alternating
 terminals is strictly between them on that bank. The enclosure
 lemma then rules out both other types of connection.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -73,9 +77,4 @@ lemma Barrier.stop {L : Set V} (s : Barrier X I A L)
   apply propagate conn cx (sub ax) _ m
   intro u _ v hv e t
   exact (step t e).resolve_right (fun r => Set.disjoint_left.mp off r hv)
-
-#print axioms Frontier.first
-#print axioms Frontier.second
-#print axioms Frontier.band
-#print axioms Barrier.stop
 end GNRS.Strip

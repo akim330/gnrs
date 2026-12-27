@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthRerim
+module
+
+public import Proofs.Combinatorics.GNRSDepthRerim
 
 /-!
 # Replacing one society by its bounded-depth part
@@ -7,6 +9,8 @@ Disjointness of the cells implies that every other cell retains
 its exact overlap with the enlarged surface. No extra separation
 of their edges inside the surface is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,13 +101,6 @@ theorem after (free : i ∉ U) :
     exact ⟨B.nd,B.long,B.depth⟩
   rw [update_of_ne eq,update_of_ne eq]
   exact ps.done j (fun m => eq (m.resolve_right h))
-
-#print axioms restore
-#print axioms shrink
-#print axioms region
-#print axioms preserve
-#print axioms meet_after
-#print axioms after
 
 end Pending
 end Surface

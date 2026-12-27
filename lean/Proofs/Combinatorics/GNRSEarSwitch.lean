@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEarHit
-import Proofs.Combinatorics.GNRSBendReroute
+module
+
+public import Proofs.Combinatorics.GNRSEarHit
+public import Proofs.Combinatorics.GNRSBendReroute
 
 /-!
 # Two fresh contacts contradict edge minimality
@@ -9,6 +11,8 @@ edge on its unused tail. Failing that, the cyclic order lemma forces
 two contacts onto the same chord. Splitting it between the contacts
 gives an extra chord and lets us delete an edge between the buffers.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -113,10 +117,4 @@ lemma no_two (s : State G S f k T M U) (hk : 4 ≤ k) (ij : i ≠ j)
     (nodes_reverse.trans eq) (by simpa using order.reverse)
 
 end State
-
-#print axioms State
-#print axioms State.no_move
-#print axioms State.must_split
-#print axioms State.no_split
-#print axioms State.no_two
 end GNRS.Ear

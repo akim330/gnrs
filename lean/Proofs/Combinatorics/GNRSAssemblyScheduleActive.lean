@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
-import Proofs.Combinatorics.ScaleRuns
-import Mathlib.Data.Int.Interval
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
+public import Proofs.Combinatorics.ScaleRuns
+public import Mathlib.Data.Int.Interval
 
 /-!
 # Active scales on the tree of pieces
@@ -16,6 +18,8 @@ launch. No lower estimate is iterated over the run. We use the predicates
 and inactive-input comparison of `ScaleRuns`, here keeping the two
 pseudometrics separate and working on an actual decomposition.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -228,14 +232,6 @@ theorem common_cost (geo : Geodesic G d) {R P : Law V} {γ ε ω : ℝ}
   rw [Law.plus_cost]
   exact bound.trans (max_le (le_add_of_nonneg_right (P.nonneg x y))
     (le_add_of_nonneg_left (R.nonneg x y)))
-
-#print axioms geodesic_distance
-#print axioms active_scales
-#print axioms runStart
-#print axioms runStart_spec
-#print axioms runStart_parent
-#print axioms common_pair
-#print axioms common_cost
 
 end Decomposition
 end GNRS.Assembly

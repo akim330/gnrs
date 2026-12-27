@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripJoined
+module
+
+public import Proofs.Combinatorics.GNRSStripJoined
 
 /-!
 # Opposite approaches on distinct wheels
@@ -8,6 +10,8 @@ different base heights. Each active perimeter occupies a whole
 wheel in its own channel. Its separation from the other wheel
 replaces comparison of angular intervals.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -78,9 +82,4 @@ theorem Joined.two {B : Fin w → Set V}
         (U.leg_band s.pos (by have := s.space; omega) s.size (f i) u)
   have top := s.active_order (rev := false) (A := arc (m.block true) 0 w) rot
   exact fun _ u => (Set.disjoint_left.mp dis (top u.1) u.2).elim
-
-#print axioms Survey.active
-#print axioms Survey.active_order
-#print axioms Survey.trim
-#print axioms Joined.two
 end GNRS.Strip

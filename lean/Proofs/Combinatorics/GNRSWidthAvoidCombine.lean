@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthRestriction
-import Proofs.Combinatorics.GNRSAssemblyCombine
+module
+
+public import Proofs.Combinatorics.GNRSWidthRestriction
+public import Proofs.Combinatorics.GNRSAssemblyCombine
 
 /-!
 # Combining separator and common-bag laws
@@ -10,6 +12,8 @@ from assembly, paying for movement at the width upper constant. Average
 at the level of the display to keep the implication checks row-wise
 and to use the same bracket proof for variation on every ball.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Width
@@ -87,10 +91,5 @@ theorem mix (hc : 0 ≤ c) (hC : 0 ≤ C) (hl : P.Compatible L) (he : P.Compatib
   linarith only [P.move hc hC hl direct sep x y,one,two]
 
 end Display
-
-#print axioms combinedFactor_pos
-#print axioms Display.half
-#print axioms Display.move
-#print axioms Display.mix
 
 end GNRS.Width

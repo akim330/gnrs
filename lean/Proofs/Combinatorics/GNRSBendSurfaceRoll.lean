@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceMirror
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceMirror
 
 /-!
 # Prefix moves supplied by a handle
@@ -8,6 +10,8 @@ indices through k-1 from the other strand yields a cyclic
 shift of k rows. Both a = 1 and a = k-1 are allowed, including
 the degenerate rotation of a single row.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -78,11 +82,6 @@ theorem handle_moves (h : Handle N k) (sub : N ⊆ M) (place : Within N o c d)
     exact ⟨_,handle_jump H sub place hr rp (Nat.sub_le r 1),by unfold roll; split_ifs <;> omega⟩
   intro r hr rp
   exact ⟨_,handle_jump H sub place hr rp hr,by unfold roll; split_ifs <;> omega⟩
-
-#print axioms roll
-#print axioms roll_rule
-#print axioms handle_jump
-#print axioms handle_moves
 
 end Surface
 end GNRS.Bend

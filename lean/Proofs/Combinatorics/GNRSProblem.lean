@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.CutOperations
-import Proofs.Combinatorics.SignedPotential
-import Mathlib.Analysis.Normed.Lp.PiLp
+module
+
+public import Proofs.Combinatorics.CutOperations
+public import Proofs.Combinatorics.SignedPotential
+public import Mathlib.Analysis.Normed.Lp.PiLp
 
 /-!
 # The GNRS target and its two boundary interfaces
@@ -15,6 +17,8 @@ We prove attainment, the metric laws, reduction of arbitrary lengths
 to distances on edges, and the conversion between a cut measure and
 a map into real ℓ₁. No graph structure assumption enters the target.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Problem
@@ -272,31 +276,5 @@ theorem embeds_singleton [Subsingleton V] (gc : G.Connected) (hl : Lengths G l) 
   refine ⟨Unit, inferInstance, fun _ => 0, fun x y => ?_⟩
   rw [Subsingleton.elim y x, hl.dist_zero gc]
   simp
-
-#print axioms distance_eq
-#print axioms Lengths.cost_nonneg
-#print axioms Lengths.cost_zero
-#print axioms Lengths.cost_reverse
-#print axioms Lengths.shortest
-#print axioms Lengths.dist_le
-#print axioms Lengths.dist_le_edge
-#print axioms Lengths.dist_nonneg
-#print axioms Lengths.dist_zero
-#print axioms Lengths.eq_of_zero
-#print axioms Lengths.dist_pos
-#print axioms Lengths.dist_symm
-#print axioms Lengths.triangle
-#print axioms Lengths.metric
-#print axioms along_walk
-#print axioms Lengths.reduced
-#print axioms Lengths.reduce_eq
-#print axioms dist_coordinates
-#print axioms embeds_iff_cuts
-#print axioms embeds_of_edge_bounds
-#print axioms minor_of_clique
-#print axioms forbidding_of_uniformCuts
-#print axioms conjecture_of_uniformCuts
-#print axioms empty_minor
-#print axioms embeds_singleton
 
 end GNRS.Problem

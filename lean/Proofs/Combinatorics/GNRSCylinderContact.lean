@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderCycle
+module
+
+public import Proofs.Combinatorics.GNRSCylinderCycle
 
 /-!
 # Whole rows and their contacts with a circuit
@@ -9,6 +11,8 @@ current column only. Keep the part before first contact. The
 resulting set contains a vertex of the adjacent row, is disjoint
 from the circuit and has a neighbor in the correct block.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,16 +92,6 @@ theorem Traces.contact (w : M.Traces r W) (hr : r < d) (hs : s < d)
   exact ⟨v,_,w.meets hr l c,sub.trans sdiff_subset,part_connected H b,
     Set.disjoint_left.mpr (fun _ h => (sub h).2),⟨u,m,e.symm⟩,x,mem_part H b,hx⟩
 
-
-#print axioms level
-#print axioms on_level
-#print axioms apart
-#print axioms Traces.on_level
-#print axioms row_conn
-#print axioms Traces.meets
-#print axioms consecutive
-#print axioms Contact
-#print axioms Traces.contact
 
 end Drum
 end GNRS.Flat

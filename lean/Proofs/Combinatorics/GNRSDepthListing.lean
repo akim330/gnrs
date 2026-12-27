@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthBoundary
+module
+
+public import Proofs.Combinatorics.GNRSDepthBoundary
 
 /-!
 # Closed polygon listings with arbitrary vertex labels
@@ -9,6 +11,8 @@ for the side and corner checks. Every face can be listed in either
 direction without affecting these hypotheses. In particular an
 edge may have equal directions in its two lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,14 +96,6 @@ def tiles : Tiles G J where
   turn _ _ _ := D.turn
   polygon _ _ _ _ _ := D.polygon
   link _ _ _ := D.corner
-
-#print axioms Listing
-#print axioms used
-#print axioms turn
-#print axioms lift
-#print axioms polygon
-#print axioms corner
-#print axioms tiles
 
 end Listing
 end GNRS.Depth

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthFan
+module
+
+public import Proofs.Combinatorics.GNRSDepthFan
 
 /-!
 # Connected vertex links in a fan
@@ -7,6 +9,8 @@ At a rim vertex, every incident triangle also contains the pole.
 At the pole, consecutive rim positions are linked by their common
 triangle. Thus the triangles form a coherent family of faces.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -74,14 +78,6 @@ theorem faces [Finite A] : Faces (fan p L) := by
     exact le_rfl
   rintro a b _ _ ⟨⟨x,y⟩,h,rfl⟩ ⟨⟨u,v⟩,k,rfl⟩ e m
   exact unique nd off h k e m
-
-#print axioms corner
-#print axioms inc
-#print axioms neighbor
-#print axioms contact
-#print axioms rim_link
-#print axioms link
-#print axioms faces
 
 end Fan
 end GNRS.Depth

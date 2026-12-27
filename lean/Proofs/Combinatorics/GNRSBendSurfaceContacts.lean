@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceFront
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceFront
 
 /-!
 # One contact using two fresh patterns
@@ -8,6 +10,8 @@ moving only the prefix ending with i, then send the rim row
 to the position just before j. Neither move affects j. All
 previous contacts survive as the branches are only enlarged.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -93,12 +97,6 @@ theorem clique (A : Annulus G M q) (depth : p ≤ 2*q) (room : 2*(p*p) < t) :
   obtain ⟨_,B,F,h⟩ := L.contacts A depth R (fun _ he => (Finset.mem_filter.mp he).2) (by omega)
   exact ⟨B,F.conn,F.dis,fun i j ij => h (i,j)
     (Finset.mem_filter.mpr ⟨Finset.mem_univ _,ij.ne⟩)⟩
-
-#print axioms Front.ordered
-#print axioms Front.contact
-#print axioms Schedule
-#print axioms contacts
-#print axioms clique
 
 end Schedule
 end Surface

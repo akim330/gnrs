@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexForest
+module
+
+public import Proofs.Combinatorics.GNRSVortexForest
 
 /-!
 # Ambient geodesics supplied by the perimeter forest
@@ -9,6 +11,8 @@ actual mapped walk on the ambient graph and also for the walk on the
 base graph, which can be disconnected. The path from any vertex to
 its root contains just one perimeter vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Forest
@@ -93,15 +97,5 @@ theorem terminal_on_path (x : Y) {v : V} (hv : v ∈ (A.path x).support) (ht : v
     v = (A.tree.root x : V) := by
   obtain ⟨z, hz, rfl⟩ := (A.support x v).mp hv
   exact congrArg Subtype.val ((A.tree.follows x).fixed_end hz ((A.stop z).mpr ht))
-
-#print axioms path_cost
-#print axioms ambient_min
-#print axioms base_min
-#print axioms path_min
-#print axioms simple
-#print axioms root_distance
-#print axioms support
-#print axioms inside_path
-#print axioms terminal_on_path
 
 end GNRS.Vortex.Forest

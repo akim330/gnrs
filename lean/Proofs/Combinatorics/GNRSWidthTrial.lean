@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthJoin
+module
+
+public import Proofs.Combinatorics.GNRSWidthJoin
 
 /-!
 # Finite random assignments
@@ -9,6 +11,8 @@ coincide at different outcomes. Fresh draws are composed by the
 finite dependent sum formula. Every outcome is chosen with positive
 probability, so almost-sure conditions are ordinary universal ones.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -126,22 +130,6 @@ theorem bind_abs {Q : α → Trial β} {g : β → ℝ}
   intro i
   rw [← h i]
   exact (Q _).abs_le _
-
-#print axioms congr
-#print axioms mono
-#print axioms const
-#print axioms le
-#print axioms eq
-#print axioms plus
-#print axioms minus
-#print axioms smul
-#print axioms sum
-#print axioms abs_le
-#print axioms fixed_E
-#print axioms map_E
-#print axioms bind_E
-#print axioms bind_all
-#print axioms bind_abs
 
 end Trial
 end GNRS.Width

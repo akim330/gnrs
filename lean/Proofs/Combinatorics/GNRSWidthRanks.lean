@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthDictionary
-import Mathlib.Combinatorics.Pigeonhole
+module
+
+public import Proofs.Combinatorics.GNRSWidthDictionary
+public import Mathlib.Combinatorics.Pigeonhole
 
 /-!
 # Coding potential reversals by one rank per reference pair
@@ -9,6 +11,8 @@ The number of thresholds strictly below a scalar determines all
 the strict comparisons with that set, including the boundary
 case of a tie. Only the two shifted thresholds are needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,14 +122,6 @@ theorem same (eq : E.code A U = E.code A W) (hv : v ∈ A) (hw : w ∈ A)
     (t < (U r - H r) - (U s - H s) ↔ t < (W r - H r) - (W s - H s)) := by
   have e := congrArg Fin.val (congrFun eq ⟨(v,w,r,s), E.axes_mem hv hw hr hs⟩)
   exact rankAt_iff e ht
-
-#print axioms Station.book
-#print axioms rankAt_iff
-#print axioms axes_mem
-#print axioms axes_count
-#print axioms cuts_count
-#print axioms code_count
-#print axioms same
 
 end Book
 end GNRS.Width

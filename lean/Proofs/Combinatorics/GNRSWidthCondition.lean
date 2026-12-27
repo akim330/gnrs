@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPair
+module
+
+public import Proofs.Combinatorics.GNRSWidthPair
 
 /-!
 # Finite conditional estimates for a frozen slot
@@ -10,6 +12,8 @@ avoids regular conditional probabilities and keeps the statement
 valid when different descendant assignments have different sample
 spaces.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,12 +105,5 @@ theorem Centered.spread (h : Centered P i x m)
   intro j
   unfold rest total
   rw [add_assoc, sum_erase_add _ _ (mem_univ i)]
-
-#print axioms Centered.of_fixed
-#print axioms Centered.abs
-#print axioms Centered.gain
-#print axioms Spread
-#print axioms Separate
-#print axioms Centered.spread
 
 end GNRS.Width

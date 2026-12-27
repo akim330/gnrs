@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingChannel
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingChannel
 
 /-!
 # Carrying a radial window through row extensions
@@ -7,6 +9,8 @@ A new tile meets the old row only on the outgoing seam. Every
 radial interior misses this seam, so the original window remains
 available after adjoining the entire new tile.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Rails
 open SimpleGraph Set Disc List Flat
@@ -92,13 +96,6 @@ theorem append (tight : A.TightR ∨ B.TightL) :
         nodes (C.path i) = nodes (A.path i) ∪ nodes (B.path i) := by
   obtain ⟨C,l,r,h⟩ := A.append B meet tight
   exact ⟨C,W.carry B meet C h,l,r,rfl,rfl,rfl,rfl,h⟩
-
-#print axioms carry
-#print axioms append
 end Window
-
-#print axioms adapt
-#print axioms adapt_left
-#print axioms adapt_right
 
 end GNRS.Tiles.Rails

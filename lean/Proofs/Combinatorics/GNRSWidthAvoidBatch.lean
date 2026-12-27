@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthDuo
+module
+
+public import Proofs.Combinatorics.GNRSWidthDuo
 
 /-!
 # Simultaneous common-bag launches
@@ -9,6 +11,8 @@ other active names, including the temporary name when present. The new
 test reads fixed columns. Completed tests and all still-needed fixed
 columns persist through the remaining launches.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -60,7 +64,5 @@ theorem batch (P : Plot K C T)
       rw [face]
       exact test
     exact O.passes.earn (tests j h x y hx hy s p pos small test)
-
-#print axioms batch
 
 end GNRS.Width.Plot

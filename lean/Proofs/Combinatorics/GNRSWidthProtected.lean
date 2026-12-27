@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthOffer
+module
+
+public import Proofs.Combinatorics.GNRSWidthOffer
 
 /-!
 # Reservations protected through another launch
@@ -8,6 +10,8 @@ the new preparation, fresh refresh and lift all respect earlier
 frozen slots. Their conditional estimates therefore hold in the
 mixture over the incoming noise.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,13 +91,6 @@ theorem holds (hj : j ∈ locked) : P.Holds O.launch j := by
   refine ⟨O.marked Z f hj h.soft, ?_⟩
   rintro ⟨u,a⟩
   exact O.fixed_at Z f u hj h a
-
-#print axioms same_level
-#print axioms same_mass
-#print axioms marked
-#print axioms keeps
-#print axioms fixed_at
-#print axioms holds
 
 end Offer
 end Plot

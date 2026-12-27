@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthRanks
+module
+
+public import Proofs.Combinatorics.GNRSWidthRanks
 
 /-!
 # Simultaneous slot selection at an enlarged station
@@ -9,6 +11,8 @@ then puts every selected slot within the prescribed tolerance.
 The mean has the same tolerance as the slots, supplying both
 conditions of `Narrow` in the station comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,9 +112,5 @@ theorem narrow_of_selected {f : V → ℝ}
     (show u t q - u t p ≤ η * D (π p) (π q) by linarith only [(abs_le.mp (bound t ht)).1]))
   rw [sum_sub_distrib, mean q hq, mean p hp, sum_const, nsmul_eq_mul, ← mul_sub] at total
   exact le_of_mul_le_mul_left total pos
-
-#print axioms Book.control
-#print axioms select
-#print axioms narrow_of_selected
 
 end GNRS.Width

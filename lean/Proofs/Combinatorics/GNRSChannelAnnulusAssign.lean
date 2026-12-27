@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusReady
-import Mathlib.Data.Fin.Rev
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusReady
+public import Mathlib.Data.Fin.Rev
 
 /-!
 # Both orientations of an ordered bank
@@ -8,6 +10,8 @@ The pin and the original wheel block carrying it are prescribed,
 even when the whole bank is read backwards. The output retains
 each such block as an infix in the corresponding orientation.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Disc Set Strip List
@@ -73,8 +77,5 @@ theorem Ready.assign (h : C.Ready S a k) (hw : 0 < w) (sorted : Sorted o f rev)
     exact List.reverse_infix.mpr (Q.contains_block h (show w-1-i.val < w by omega))
   change (Q.wing h).flip.rim.reverse = _
   rw [Wing.flip_rim,List.reverse_reverse,Q.rim]
-
-#print axioms Assigned.sub
-#print axioms Ready.assign
 
 end GNRS.Flat.Channel

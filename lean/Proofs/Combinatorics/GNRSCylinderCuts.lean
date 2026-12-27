@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderSeams
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSeams
 
 /-!
 # Two prescribed columns define a cut
@@ -7,6 +9,8 @@ The endpoints on each rim specify the two complementary arcs.
 The internal vertices of the actual radial paths are off both
 rims, and stay in the corresponding column intervals.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -56,8 +60,6 @@ theorem cuts (ha : 1 ≤ a) (ab : a < b) (bd : b ≤ d) (ne : i ≠ j) :
     Sheet.radial_of_line m (top i) (low i) (mm.trans (loc i)) back front,
     Sheet.radial_of_line n (top j) (low j) (mn.trans (loc j)) back front,
     (U.columns bd ne).mono (mm.trans Set.sdiff_subset) (mn.trans Set.sdiff_subset)⟩,bm,bn⟩
-
-#print axioms cuts
 
 end Oriented
 end GNRS.Flat

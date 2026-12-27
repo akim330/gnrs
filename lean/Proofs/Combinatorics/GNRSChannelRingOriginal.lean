@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingSparse
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingSparse
 
 /-!
 # Reading a restricted arch in the original graph
@@ -7,6 +9,8 @@ The canonical graph change affects none of the traversed lists.
 Every rail therefore retains both its original column tracks and
 the exact run of original wheel blocks between those tracks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List
@@ -39,11 +43,5 @@ theorem Arch.original (h : U.thin.Arch o a r i j P) (pa : 1 ≤ a) (rd : a+r ≤
   rw [U.thin_track pa rd] at t
   rw [U.thin_run rd] at u v
   exact ⟨⟨p.first,p.last,p.chain.imp (fun _ _ e => e.1),p.nd⟩,Q,t,u,v⟩
-
-#print axioms thin_track
-#print axioms thin_run
-#print axioms thin_start
-#print axioms thin_mid
-#print axioms Arch.original
 
 end GNRS.Flat.Channel

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripJoint
-import Proofs.Combinatorics.GNRSStripRestricted
+module
+
+public import Proofs.Combinatorics.GNRSStripJoint
+public import Proofs.Combinatorics.GNRSStripRestricted
 
 /-!
 # The strip used to join two active holes
@@ -10,6 +12,8 @@ and no deletion touches the last prescribed rows or indeed any
 subsequent closed disk. The two original rim orders are stated
 in the convention used by handle insertion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -82,11 +86,5 @@ structure Bridge (b : ThreeCuts G Z K R D₀ U a c q)
   marked : ∃ (M : Belt (b.host ⊓ b'.host) (b.active.society ∩ b'.active.society) p w (2*q+1) q)
     (m : Marks M (nodes (U.wheel (a+c)).rim ∪ nodes (T.wheel (a'+c')).rim)),
     ∃ l x y, Chosen m t l x y deleted corners keep patch left right faces
-
-#print axioms Sheltered
-#print axioms sheltered
-#print axioms active_clear
-#print axioms agrees
-#print axioms Bridge
 end ThreeCuts
 end GNRS.Flat

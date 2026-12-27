@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGrowRelabel
+module
+
+public import Proofs.Combinatorics.GNRSGrowRelabel
 
 /-!
 # Leaps under relabelling and under enlarging the base
@@ -12,6 +14,8 @@ The distance also grows with the base family. Consequently extra
 parallel chords can be added to the base of a leap without checking
 the old jumps again.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -100,11 +104,5 @@ theorem Rides.leap (h : Rides (P ∪ Q) τ u v) (lp : Leap P Q k l) :
   rw [hs q₁ h₁,hs q₂ h₂,
     h.leapDistance_eq hP ⟨q₁,hQ h₁,ht q₁ h₁⟩ ⟨q₂,hQ h₂,ht q₂ h₂⟩]
   exact far q₁ h₁ q₂ h₂ fun e => ne (congrArg _ e)
-
-#print axioms leapDistance_mono
-#print axioms leapDistance_comm
-#print axioms Rides.separates
-#print axioms Rides.leapDistance_eq
-#print axioms Rides.leap
 
 end GNRS.Bend

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatRect
+module
+
+public import Proofs.Combinatorics.GNRSFlatRect
 
 /-!
 # A rectangular annulus is connected
@@ -7,6 +9,8 @@ The four strips comprising the difference of two nested rectangles
 are joined at the outer corners. The same argument applies to a
 one-cell-thick ring.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -66,7 +70,5 @@ theorem band_conn (rw : r < w) (bh : b < h) (lL : l < L) (LR : L ≤ R) (Rr : R 
   exact induce_union_connected acd.preconnected e.preconnected
     ⟨z,.inr (M.sub_rect (by omega) le_rfl (by omega) le_rfl hz),
       M.sub_rect (by omega) le_rfl (by omega) le_rfl hz⟩
-
-#print axioms band_conn
 
 end GNRS.Flat.Mesh

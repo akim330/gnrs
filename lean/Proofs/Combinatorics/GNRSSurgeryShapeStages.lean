@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeHalves
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeHalves
 
 /-!
 # The stages of a surgery
@@ -16,6 +18,8 @@ The parts can be proved independently.
 The parameters of a stage are chosen before those of all earlier
 stages, so the depth of the first channel is chosen last.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical

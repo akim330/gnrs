@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryClips
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryClips
 
 /-!
 # Packing and coins for all secondary clips
@@ -9,6 +11,8 @@ groups can be tested with one fixed field. This realizes the witnesses
 for the packing and persistence theorems without a global choice of a
 single old chart. The argument also applies after arbitrary thinning.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -137,16 +141,5 @@ lemma Suitable.incident (h : H.Suitable x) (c : H.Component S) (here : S.Here (.
     H.key x ∈ c.incident σ (vertex S x h.first) :=
   c.incident_mem (h.active here accepted) (h.domain c here accepted)
 
-
-#print axioms Active.witness
-#print axioms Active.padded
-#print axioms Active.distinct
-#print axioms Component.common
-#print axioms Component.surviving
-#print axioms Component.count
-#print axioms Component.incident_card
-#print axioms Component.incident_mem
-#print axioms Component.isolated
-#print axioms Suitable.incident
 
 end GNRS.Column.Root.Contour.Secondary

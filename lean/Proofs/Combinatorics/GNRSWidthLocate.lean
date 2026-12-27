@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthTicket
+module
+
+public import Proofs.Combinatorics.GNRSWidthTicket
 
 /-!
 # Entering the branch of the comparison point
@@ -9,6 +11,8 @@ At the first parent containing the occurrence, independence at the
 fork gives a pair test. The same argument applies before and after
 averaging at the launch, in either order along the path.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,11 +79,6 @@ theorem earn_root (ok : ∀ b, Done D localData F b (A b)) (hy : y ∈ D.bag j)
     | refl => exact h
     | @tail d e _ step ih => exact (ok e).pass.earn ((ok e).earn_up step hy ih)
   simpa only [locate,ite_eq_left (D.below_root j)] using go 0 (D.below_root c)
-
-#print axioms locate
-#print axioms Done.earn_up
-#print axioms Done.need_up
-#print axioms earn_root
 
 end Branch
 end GNRS.Width

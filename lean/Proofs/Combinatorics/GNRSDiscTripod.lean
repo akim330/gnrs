@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscOrder
+module
+
+public import Proofs.Combinatorics.GNRSDiscOrder
 
 /-!
 # A rooted tripod would force a cross
@@ -9,6 +11,8 @@ Using branch sets instead of parametrized paths makes the augmenting
 argument a finite maximization. This file deals with the terminal case
 where a center has already reached the rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -112,9 +116,4 @@ lemma off (p : Tripod G S (nodes L) A B C) (clear : Clear G S L) (nd : L.Nodup) 
     (fun e => distinct.2.1.1 (congrArg t e)))
 
 end Tripod
-
-#print axioms divide
-#print axioms Tripod.flip
-#print axioms Tripod.pair
-#print axioms Tripod.off
 end GNRS.Disc

@@ -1,6 +1,8 @@
-import Mathlib.InformationTheory.Hamming
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.InformationTheory.Hamming
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Antipodal scalar differences on a Boolean cube
@@ -12,6 +14,8 @@ The sum of the squares on two diagonals is at most the corresponding
 sum on four sides. Two sides are edges, and the others are antipodal
 pairs in smaller cubes. The argument also covers dimension zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Cube
@@ -104,12 +108,5 @@ theorem mean {n m : ℕ} (hm : 0 < m) (hn : n = m*m) (f : Point n → ℝ)
       have eq : (n : ℝ) = m * (m : ℝ) := by exact_mod_cast hn
       rw [eq] at bound
       linarith only [bound]
-
-#print axioms opposite
-#print axioms anti_front
-#print axioms dist_front
-#print axioms diagonals
-#print axioms mean_square
-#print axioms mean
 
 end GNRS.Assembly.Cube

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidRoutes
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidRoutes
 
 /-!
 # A uniform lower bound in every common bag
@@ -8,6 +10,8 @@ The temporary estimate determines the relative partition diameter at
 a run launch. The resulting factor depends on the bag size, order
 threshold, fresh amplitude and slot count, before choosing the graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Width.Display
@@ -54,7 +58,5 @@ theorem common (k : ℕ) (a α : ℝ) (N : ℕ)
     hg' (min_le_right _ _) R.nonneg R.triangle (P.upper_cost fit)
     temp run i x hx y hy
   exact bound.trans (max_le le_rfl le_rfl)
-
-#print axioms common
 
 end GNRS.Width.Display

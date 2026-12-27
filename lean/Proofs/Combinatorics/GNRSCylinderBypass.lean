@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderSide
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSide
 
 /-!
 # Two contacts through a single adjacent row
@@ -9,6 +11,8 @@ In particular a second pair of distinct columns on the other
 row uses disjoint vertices even if the cells have highly
 nontrivial internal graphs.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,12 +81,6 @@ theorem four {l : Fin n} {e : V} (a : i < j) (b : j < k) (c : k < l)
       (Ear.pair_indices W.neat).mp (W.before b yj zk),
       (Ear.pair_indices W.neat).mp (W.before c zk el)⟩
 
-
-#print axioms strip
-#print axioms strips
-#print axioms Contact.into
-#print axioms Traces.through
-#print axioms four
 
 end Drum
 end GNRS.Flat

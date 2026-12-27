@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSProblem
-import Mathlib.Combinatorics.SimpleGraph.Acyclic
+module
+
+public import Proofs.Combinatorics.GNRSProblem
+public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 
 /-!
 # Common root paths on weighted trees
@@ -13,6 +15,8 @@ We use Mathlib's `SimpleGraph.IsAcyclic.subsingleton_path` and
 `SimpleGraph.Walk.support_toPath_subset_support`. All length statements
 are about positive symmetric *real* edge weights as in `GNRSProblem`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -106,12 +110,5 @@ theorem min_product_le (tree : G.IsTree) (hl : Lengths G l) (o x y z : V) :
   rcases (Walk.mem_support_append_iff p q).mp hv with h | h
   · exact (min_le_left _ _).trans (product_le_of_visit tree.connected hl o hp h)
   · exact (min_le_right _ _).trans (product_le_of_visit tree.connected hl o hq h)
-
-#print axioms path_subset
-#print axioms tree_branch
-#print axioms split_at_visit
-#print axioms product_le_of_visit
-#print axioms product_attained
-#print axioms min_product_le
 
 end GNRS.Column

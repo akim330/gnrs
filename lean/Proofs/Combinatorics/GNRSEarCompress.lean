@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Lifting entire transactions across separations of order at most three
@@ -9,6 +11,8 @@ the expansions follows from the same four-attachment obstruction as
 in the two paths theorem. In the opposite direction a connected set
 projects to a connected set in the torso whenever a vertex survives.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -62,9 +66,4 @@ lemma project (sub : A ⊆ S) (conn : (G.induce A).Connected) (meet : (A ∩ K).
     ⟨hx.1,mem_part H hx⟩ ⟨hy.1,hy.2,off⟩ d cover
   have uv : H.Adj u v := ⟨fun e => nv (e ▸ du),w.mono (sdiff_subset_sdiff_left sub)⟩
   exact nv (part_closed du ⟨av,kv⟩ uv)
-
-#print axioms Route.lift
-#print axioms Routes.lift
-#print axioms Crooked.lift
-#print axioms project
 end GNRS.Ear

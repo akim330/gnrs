@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscLine
-import Proofs.Combinatorics.GNRSGridTarget
+module
+
+public import Proofs.Combinatorics.GNRSDiscLine
+public import Proofs.Combinatorics.GNRSGridTarget
 
 /-!
 # Rerouting one arm at a time
@@ -10,6 +12,8 @@ uses fresh vertices in its place. We track *all* vertices accessible
 from S in the complement of any attainable configuration. Outside
 this region every arm retains the same vertices in the same order.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,10 +110,6 @@ lemma invariant (h : Moves W Q) (j : ι) : W.fixed Q j = W.fixed W j := by
       rw [b,c,List.filter_append,List.filter_append,erase_zone b',erase_zone c']
     rw [same j ji]
 
-
-#print axioms suffix
-#print axioms erase_zone
-#print axioms invariant
 
 end Rack
 end GNRS.Route

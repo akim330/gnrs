@@ -1,4 +1,6 @@
-import Mathlib.Data.Finset.Card
+module
+
+public import Mathlib.Data.Finset.Card
 
 /-!
 # Separating the endpoints in a leap pattern
@@ -14,6 +16,8 @@ bit vectors. After at most `k + t` merges either no such pair remains
 or every vector is represented by a marked point. The original distance
 bound on pairs of marks then gives the required separation.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open Finset
@@ -227,24 +231,5 @@ theorem majority {I : Type*} {a b : I → T}
     (eq : ∀ i, color bit P (b i) = color bit P (a i)) (i j : I) :
     d bit P (b i) (b j) = d bit P (a i) (a j) :=
   d_congr (eq i) (eq j)
-
-#print axioms d
-#print axioms d_zero_iff_forall
-#print axioms d_symm
-#print axioms color
-#print axioms d_zero_iff
-#print axioms d_congr
-#print axioms d_le_add_deleted
-#print axioms far_after
-#print axioms classes
-#print axioms classes_card_le
-#print axioms merge_lt
-#print axioms Spaced
-#print axioms prune
-#print axioms spaced_of_marks
-#print axioms deletion_budget
-#print axioms partition
-#print axioms Spaced.of_ne
-#print axioms majority
 
 end GNRS.Augment

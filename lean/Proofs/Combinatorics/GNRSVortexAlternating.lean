@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexSlots
+module
+
+public import Proofs.Combinatorics.GNRSVortexSlots
 
 /-!
 # Alternation on one boundary circuit
@@ -11,6 +13,8 @@ two pairs alternating with those positions cannot have a common
 label. The labels may be arbitrary types, including new boundary
 components arising from another choice of edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -83,10 +87,5 @@ theorem alternating (hx : D.place R x = D.place R o) (hy : D.place R y = D.place
   exact D.jump_slot hx hc jump
     (front.symm.trans (back.symm.trans (ht'.trans
       (he.symm.trans (hy'.symm.trans inside.symm)))))
-
-#print axioms read_slot
-#print axioms jump_slot
-#print axioms read_interval
-#print axioms alternating
 
 end GNRS.Vortex.FlagMap

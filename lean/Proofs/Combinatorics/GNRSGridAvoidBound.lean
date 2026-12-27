@@ -1,5 +1,7 @@
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Fintype.Powerset
+module
+
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Data.Fintype.Powerset
 
 /-!
 # Counting columns that meet many paths
@@ -9,6 +11,8 @@ more than `2^t * (d*t)` columns each meet at least `r` paths, one
 pattern of size at least `r` occurs on more than `d*t` columns.
 Only the contact relation is needed for this counting step.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open Finset
@@ -42,7 +46,4 @@ lemma many_contacts {V : Type*} {h t r d : ℕ} (P : Fin t → Set V) (Q : Fin h
   intro i hi l hl
   rw [← (mem_filter.mp hl).2] at hi
   exact (mem_filter.mp hi).2
-
-#print axioms bad
-#print axioms many_contacts
 end GNRS.Grid

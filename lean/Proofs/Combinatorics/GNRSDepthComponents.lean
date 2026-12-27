@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthTorso
+module
+
+public import Proofs.Combinatorics.GNRSDepthTorso
 
 /-!
 # The exact attachments of omitted components
@@ -8,6 +10,8 @@ one small bag. Take the set of all its neighbors on the retained
 side. Any two such neighbors can be joined by an edge in the
 completed torso without violating edge coverage.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,17 +96,6 @@ theorem completion (h : G.Adj x y ∨ ∃ C, x ∈ U.boundary C ∧ y ∈ U.boun
   · exact U.edge hx hy e
   obtain ⟨i,_,sub⟩ := U.component W
   exact ⟨i,sub hx',sub hy'⟩
-
-#print axioms retained
-#print axioms interior
-#print axioms boundary
-#print axioms omitted
-#print axioms neighbor_mem
-#print axioms slot_eq
-#print axioms component
-#print axioms boundary_small
-#print axioms separates
-#print axioms completion
 
 end Torso
 end GNRS.Depth

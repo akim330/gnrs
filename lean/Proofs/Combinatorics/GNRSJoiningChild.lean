@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSJoiningState
-import Proofs.Combinatorics.GNRSJoiningNear
-import Proofs.Combinatorics.GNRSJoiningInside
-import Proofs.Combinatorics.GNRSJoiningRecord
+module
+
+public import Proofs.Combinatorics.GNRSJoiningState
+public import Proofs.Combinatorics.GNRSJoiningNear
+public import Proofs.Combinatorics.GNRSJoiningInside
+public import Proofs.Combinatorics.GNRSJoiningRecord
 
 /-!
 # The ring around the second strip is a child of the parent
@@ -13,6 +15,8 @@ the first ring leads on to the inner rim of the new ring and avoids all
 earlier rows. From the next row on, the column lies behind the inner cut
 of the first ring, where the new cell has only its inner rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -295,22 +299,5 @@ theorem inside (_og : Oriented a.U e g) (ed : e ≤ d)
   by_cases k : x ∈ nodes o.bare
   · exact Set.disjoint_left.mp (off i hi iq) (bare k) t
   exact Set.disjoint_left.mp (m.2.2 i iq) ⟨hB,k⟩ t
-
-#print axioms hub_connected
-#print axioms core_active
-#print axioms patch_keep
-#print axioms box_patch
-#print axioms outer_keep
-#print axioms rims_outer
-#print axioms core_keep
-#print axioms outer_loop
-#print axioms cell_loop
-#print axioms loop_parts
-#print axioms cores_society
-#print axioms cell_held
-#print axioms deep_bare
-#print axioms net_real
-#print axioms lead_out
-#print axioms inside
 end Tie
 end GNRS.Tiles

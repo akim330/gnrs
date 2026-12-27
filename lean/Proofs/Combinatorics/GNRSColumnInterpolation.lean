@@ -1,6 +1,8 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Algebra.Order.Group.MinMax
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Algebra.Order.Group.MinMax
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Portal interpolation on one band component
@@ -10,6 +12,8 @@ lines 105–221. A singleton portal can occupy both slots. Each node
 contributes three pairs of perturbed cones. The formulas preserve
 the parent near the portals and limit inheritance at distant nodes.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Interpolation
@@ -192,18 +196,5 @@ theorem obstruction {F : X → ℝ} (old : U.Accurate F) {v : X}
     linarith only [(abs_le.mp (A.lip (U.k i) v)).1, far i, A.pos, A.qpos, (U.range i 0).1]
   exact lt_min (lt_max_of_lt_right (by linarith only [(U.envelopes old far).1, A.tiny, A.pos]))
     (lt_max_of_lt_right (lt_min (coneBound _) (coneBound _)))
-
-#print axioms Data.qpos
-#print axioms Data.tiny
-#print axioms cone
-#print axioms short_tentative
-#print axioms short_next
-#print axioms collar
-#print axioms tentative_bounds
-#print axioms envelopes
-#print axioms error
-#print axioms layer
-#print axioms child
-#print axioms obstruction
 end Data.Node
 end GNRS.Column.Interpolation

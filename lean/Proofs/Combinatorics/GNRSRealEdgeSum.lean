@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSRealFine
-import Proofs.Combinatorics.GNRSRealMarginal
-import Proofs.Combinatorics.GNRSSelectedPotential
+module
+
+public import Proofs.Combinatorics.GNRSRealFine
+public import Proofs.Combinatorics.GNRSRealMarginal
+public import Proofs.Combinatorics.GNRSSelectedPotential
 
 /-!
 # A common finite refinement and the edge sum of shortened distances
@@ -12,6 +14,8 @@ endpoint. Summing the pointwise bound (18) twice proves the estimate.
 The distances in the sum are the actual shortest-path distances of
 `GNRS.Problem` with the integrated shorter edge lengths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Shifts
@@ -124,15 +128,6 @@ theorem edge_sum [Fintype V] (gc : G.Connected) {r : ℝ} (hr : 0 < r)
     rw [hd.dist_symm gc x y, N.symm _ _ e]
     exact (hd.dist_le_edge gc e.symm).trans (edge_integral N _ e.symm (fine y x e.symm j hj))
 
-#print axioms union_sum
-#print axioms edge_integral
-#print axioms density_pos
-#print axioms density_apply
-#print axioms active_sum
-#print axioms active_law
-#print axioms density_lengths
-#print axioms edge_sum
-
 end GNRS.Shifts
 
 namespace GNRS.Trace.Tight
@@ -157,7 +152,5 @@ theorem refine_edge_sum (W : Finset T.Point) (L : Finset ℕ) (centers : ℕ →
   intro M hM θ x y e
   exact edge_sum L centers b (T.subnetwork M) (T.sub_connected M fun v => hM (hv v)) hr
     (fun a z f j hj => hf M hM a z f ⟨j,hj⟩) θ e
-
-#print axioms refine_edge_sum
 
 end GNRS.Trace.Tight

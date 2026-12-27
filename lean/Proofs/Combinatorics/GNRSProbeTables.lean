@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSJoint
-import Proofs.Combinatorics.GNRSArclength
-import Proofs.Combinatorics.GNRSChoosing
+module
+
+public import Proofs.Combinatorics.GNRSJoint
+public import Proofs.Combinatorics.GNRSArclength
+public import Proofs.Combinatorics.GNRSChoosing
 
 /-!
 # Record tables from a finite mesh and padded partitions
@@ -11,6 +13,8 @@ The partition distributions and the mesh are fixed simultaneously for
 all walks. Neither the choice of sign nor the favorable orientation of
 an individual window changes the law used for demand selection.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing
@@ -229,18 +233,6 @@ theorem marks (hseg : WitnessTransfer.HasSegments X)
     obtain ⟨d, hd, hsel'⟩ := (hsel r hr x).mp hx
     obtain ⟨hv, hlo, hhi⟩ := hs r hr x d hd
     exact ⟨hv, d, hlo, hhi, hsel'⟩
-
-#print axioms radius_eq
-#print axioms q_pos
-#print axioms small
-#print axioms fits
-#print axioms parameters
-#print axioms table
-#print axioms table_weight
-#print axioms variation
-#print axioms experiments
-#print axioms select
-#print axioms marks
 
 end Setup
 end GNRS.Changing

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripOuterPath
+module
+
+public import Proofs.Combinatorics.GNRSStripOuterPath
 
 /-!
 # A path bypassing the chosen strip through each charged vertex
@@ -8,6 +10,8 @@ window. The two windows are disjoint, and neither contains a
 deleted vertex. The witness avoids every third window, and the
 terminal legs on both sides are preserved in the literal path.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -98,18 +102,5 @@ theorem line {r : ℕ} (room : t+r < c) :
   rw [nodes_reverse] at eq
   exact ⟨L,path,eq,(List.reverse_prefix.mpr (p.left.suffix room)).trans left,
     (p.right.suffix room).trans right⟩
-
-#print axioms start
-#print axioms finish
-#print axioms support
-#print axioms dis
-#print axioms mem
-#print axioms place
-#print axioms unique
-#print axioms ends
-#print axioms other
-#print axioms avoids
-#print axioms line
 end Bypass
-#print axioms Bypass
 end GNRS.Strip

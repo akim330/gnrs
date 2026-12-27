@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripCrossing
+module
+
+public import Proofs.Combinatorics.GNRSStripCrossing
 
 /-!
 # Strip selection with protected outer rows
@@ -10,6 +12,8 @@ On one wheel the bypass witnesses are supplied for every such
 vertex. In reverse order the gaps theorem places their ends on
 opposite complementary arcs of the active rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -76,7 +80,4 @@ theorem Survey.guarded_two [Finite V] (s : Survey U S K a c) (z : Survey T S J a
   obtain ⟨u,u'⟩ := upper.dry h.flanked first (by omega : a+Z.card+3+r₁ ≤ c)
   obtain ⟨v,v'⟩ := lower.dry h.flanked second (by omega : a'+Z.card+3+r₂ ≤ c')
   exact ⟨M,m,two,Z,i,x,d,A,E,X,Y,F,u,v,h,u',v'⟩
-
-#print axioms Survey.guarded_one
-#print axioms Survey.guarded_two
 end GNRS.Strip

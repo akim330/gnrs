@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteHot
+module
+
+public import Proofs.Combinatorics.GNRSRouteHot
 
 /-!
 # Hook labels and their protected targets
@@ -7,6 +9,8 @@ Use one label for each marked port. A matching supplies the unique
 owner chord of each label, and hence the core to be reached. The
 union of all cores is the target set for augmentation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,16 +82,5 @@ lemma Packing.select (w : Packing G H f M U) (i : Mark M) :
   exact ⟨z,w.own_target (mem i) (s (d a.line.start)) hz,
     ⟨a.tip,⟨i,tip.symm⟩,a.path,a.line,a.clean⟩,tip,d.trans s⟩
 
-
-#print axioms Mark
-#print axioms Mark.owner
-#print axioms Mark.mem
-#print axioms Mark.endpt
-#print axioms Mark.owns
-#print axioms Mark.partner
-#print axioms Mark.count
-#print axioms targets
-#print axioms Packing.own_target
-#print axioms Packing.select
 
 end GNRS.Route

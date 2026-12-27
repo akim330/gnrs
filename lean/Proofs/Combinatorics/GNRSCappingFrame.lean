@@ -1,10 +1,12 @@
-import Proofs.Combinatorics.GNRSCappingRim
-import Proofs.Combinatorics.GNRSGluingSpan
-import Proofs.Combinatorics.GNRSCylinderQuadrants
-import Proofs.Combinatorics.GNRSCylinderSheets
-import Proofs.Combinatorics.GNRSChannelRingSpacing
-import Proofs.Combinatorics.GNRSChannelRingRowChoice
-import Proofs.Combinatorics.GNRSTilesActiveCuts
+module
+
+public import Proofs.Combinatorics.GNRSCappingRim
+public import Proofs.Combinatorics.GNRSGluingSpan
+public import Proofs.Combinatorics.GNRSCylinderQuadrants
+public import Proofs.Combinatorics.GNRSCylinderSheets
+public import Proofs.Combinatorics.GNRSChannelRingSpacing
+public import Proofs.Combinatorics.GNRSChannelRingRowChoice
+public import Proofs.Combinatorics.GNRSTilesActiveCuts
 
 /-!
 # The four sectors around a crosscap strip
@@ -16,6 +18,8 @@ other two, together with the two outer pieces of the strip, will form
 the new protected ring. This file only collects the names of all parts
 and shows that they exist.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,6 +100,4 @@ theorem Extract.crown (x : Extract a h W K false k room) (u : a.Cuts D)
     v.quadrants u.nest o a.robust hc cb bd ij jk kt
   obtain ⟨B₀,B₁,D₀,D₁,e₁,e₂,rfl,rfl⟩ := x.cap_rim (by omega) (by omega) hk s F w.outer
   exact ⟨⟨A,C,B₀,B₁,D₀,D₁,X₁,X₂,X₃,X₄,P₁,P₂,P₃,P₄,e₁,e₂,w,p₁,p₂,p₃,p₄⟩⟩
-
-#print axioms Extract.crown
 end GNRS.Tiles

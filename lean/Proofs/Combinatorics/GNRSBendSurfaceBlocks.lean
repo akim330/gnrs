@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceTarget
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceTarget
 
 /-!
 # Changing the cyclic cut of a pattern
@@ -9,6 +11,8 @@ from o onward. Choose a half of each row avoiding this split.
 Since the two blocks of a row are separated, we pay this
 factor of two only once.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -107,22 +111,6 @@ theorem halve_row (o : Fin n) (A : Row M u k) (order : A.Up ∨ A.Down) (wide : 
   obtain ⟨i,h⟩ := all
   obtain ⟨f,inc,hx⟩ := halve u o A.x (.inl A.first) wide
   exact ⟨f,inc,hx,.inr (fun j => h.trans (A.apart i (f j)).le)⟩
-
-#print axioms Before
-#print axioms Early
-#print axioms Late
-#print axioms Whole
-#print axioms Before.trans
-#print axioms Before.early
-#print axioms Before.late
-#print axioms Before.rotate_early
-#print axioms Before.rotate_late
-#print axioms Late.before
-#print axioms Whole.rotate
-#print axioms Whole.mono
-#print axioms Whole.anti
-#print axioms halve
-#print axioms halve_row
 
 end Surface
 end GNRS.Bend

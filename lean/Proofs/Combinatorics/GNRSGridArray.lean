@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Passing from path arrays to linkages
@@ -8,6 +10,8 @@ chosen contacts. The order of the two contacts may vary by column.
 A grid found in a spanning subgraph lifts to the host graph with
 the identical branch sets.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -48,9 +52,5 @@ def Model.mono (M : Model G n) (le : G ≤ H) : Model H n where
   edge z t h := by
     obtain ⟨a, ha, b, hb, e⟩ := M.edge z t h
     exact ⟨a, ha, b, hb, le e⟩
-
-#print axioms PathSet.connect
-#print axioms ArrayPaths.linked
-#print axioms Model.mono
 
 end GNRS.Grid

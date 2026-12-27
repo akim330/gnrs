@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthInstall
-import Proofs.Combinatorics.GNRSDepthBiclique
+module
+
+public import Proofs.Combinatorics.GNRSDepthInstall
+public import Proofs.Combinatorics.GNRSDepthBiclique
 
 /-!
 # No additional graph edges from strip surgery
@@ -8,6 +10,8 @@ The graph behind a strip uses only genuine surviving edges.
 This controls both repeated surgeries on the same society and
 the excluded minor passed to a later local search.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -84,15 +88,6 @@ theorem Faithful.excludes {q : ℕ} {cell : Fin q → Set V} {vortex : Fin q →
     (h : Faithful G Z cell vortex) (no : NoBiclique G Z n) (i : Fin q) :
     ¬ Minor (⊤ : SimpleGraph (Fin (n+n))) ((vortex i).induce (cell i)) :=
   fun m => (h.narrow i).excludes no ((Lift.banks n).trans m)
-
-#print axioms Narrow
-#print axioms narrow_residual
-#print axioms Narrow.trans
-#print axioms Narrow.restrict
-#print axioms Narrow.minor
-#print axioms Narrow.excludes
-#print axioms Faithful.narrow
-#print axioms Faithful.excludes
 
 end Surface
 end GNRS.Depth

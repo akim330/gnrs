@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingWindow
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingWindow
 
 /-!
 # The lower and upper boundaries of an old sector
@@ -9,6 +11,8 @@ two spare columns outside the widest interval and a later
 wheel. Consequently it misses the entire sector reserved for
 the new channel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Tiles
@@ -100,17 +104,6 @@ theorem central (rd : r ≤ d) (p : U.Arch o a r (x r) (y r) P)
   intro z hz
   refine p.full.subset (Strip.arc_mem.mpr ⟨offset o i,by omega,by omega,?_⟩)
   rwa [spin_offset]
-
-#print axioms above_bottom
-#print axioms shores
-#print axioms central
 end Fan
-
-#print axioms sector_column
-#print axioms sector_above
-#print axioms sector_outside
-#print axioms sector_bottom
-#print axioms sector_rim
-#print axioms sector_top
 
 end GNRS.Flat.Channel

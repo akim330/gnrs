@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusRotate
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusRotate
 
 /-!
 # An oriented wheel interval with all intermediate columns
@@ -7,6 +9,8 @@ The two endpoints need not be the first or last vertices in
 their blocks. The pieces retained from their own blocks may
 therefore be much shorter than the full blocks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Wheel
 open SimpleGraph Set Disc List Strip
@@ -59,10 +63,5 @@ theorem across_blocks (lt : offset o x < offset o y) (hp : p ∈ W.block x)
   have nd := W.run_neat o (l := offset o x) (by omega) (offset_lt o y)
   exact ⟨Q,⟨⟨_,rfl⟩,⟨p :: (B ++ M ++ C),rfl⟩,chain.infix h,nd.sublist h.sublist⟩,h,
     p :: B,C ++ [q],by simp [Q,M]⟩
-
-#print axioms run_inside
-#print axioms run_list
-#print axioms run_mem
-#print axioms across_blocks
 
 end GNRS.Flat.Wheel

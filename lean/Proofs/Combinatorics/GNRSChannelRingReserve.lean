@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendES
+module
+
+public import Proofs.Combinatorics.GNRSBendES
 
 /-!
 # Reserving a prescribed window at either end of a row
@@ -9,6 +11,8 @@ choice of two facing pins then has at least t old columns in
 each of the two gaps, even when the quiet strip is the first
 or the last available one.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -87,18 +91,5 @@ theorem reserve_room : (A.reserve enough).Room t := by
   change clock o (A.y (Bend.middle enough j))+t < clock o (A.x (Bend.middle enough i))+n
   have := clock_range o (A.y (Bend.middle enough j)) (A.x k)
   omega
-
-#print axioms reserve
-#print axioms reserve_up
-#print axioms reserve_down
-#print axioms reserve_room
 end Row
-
-#print axioms fin_steps
-#print axioms fin_steps_anti
-#print axioms clock_range
-#print axioms middle
-#print axioms middle_mono
-#print axioms middle_inc
-#print axioms middle_dec
 end GNRS.Bend

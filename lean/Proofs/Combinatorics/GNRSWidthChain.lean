@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthLift
+module
+
+public import Proofs.Combinatorics.GNRSWidthLift
 
 /-!
 # Nested columns and their oriented traces
@@ -8,6 +10,8 @@ when the supports of its columns are totally ordered by inclusion
 on positive rows. Recording this property intrinsically lets us
 glue finite laws without introducing a continuous threshold space.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -130,15 +134,5 @@ theorem Chain.agree [Fintype V] (hL : Chain L X) (hM : Chain M X)
     have rest := ih _ (erase_ssubset hx)
       (fun _ hy => sub (mem_of_mem_erase hy)) _ read
     rw [peel hf riseL, peel hf riseM, rest, same x (sub hx)]
-
-#print axioms one_bounds
-#print axioms Rising.cost
-#print axioms Rising.mono
-#print axioms Chain.mono
-#print axioms Chain.transfer
-#print axioms Chain.ordered
-#print axioms sweep_chain
-#print axioms peel
-#print axioms Chain.agree
 
 end GNRS.Width

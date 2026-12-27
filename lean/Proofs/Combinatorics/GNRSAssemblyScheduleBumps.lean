@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyGrid
-import Mathlib.Data.Int.Interval
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyGrid
+public import Mathlib.Data.Int.Interval
 
 /-!
 # The simultaneous grid perturbation
@@ -11,6 +13,8 @@ one coefficient per (exponent, part label). The scalar is affine in
 each coordinate. Its Lipschitz bound is independent of the number of
 exponents because at most three bands can be nonzero at each endpoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -228,15 +232,4 @@ theorem noise_lip {h : V → ℝ} (lip : ∀ v w, |h v - h w| ≤ dist v w)
   rw [noise_eq,noise_eq,add_sub_add_comm]
   apply (abs_add_le ..).trans
   exact (add_le_add head sum).trans (by linarith)
-
-#print axioms bump_nonneg
-#print axioms bump_lip
-#print axioms part_lip
-#print axioms bands_card
-#print axioms bump_off
-#print axioms bumps_lip
-#print axioms grid_range
-#print axioms noise_eq
-#print axioms noise_zero
-#print axioms noise_lip
 end GNRS.Assembly.Schedule

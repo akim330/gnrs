@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPortal
-import Proofs.Combinatorics.GNRSColumnFresh
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPortal
+public import Proofs.Combinatorics.GNRSColumnFresh
 
 /-!
 # A component of an intrinsic band
@@ -9,6 +11,8 @@ for one band width. This gives a pseudometric on representatives,
 including representatives outside the chosen component. The layer
 construction only tests reachable points.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour
@@ -115,14 +119,5 @@ lemma vertical (x : S.Point) : dist (S.mid x.col) x ≤ S.a/2 := by
 lemma radial_lower (x : S.Point) : S.b x.col - S.a/2 ≤ dist (S.mid S.u) x := by
   rw [S.radial_dist]
   linarith only [dist_triangle_right (S.mid S.u) (S.mid x.col) x, S.vertical x]
-
-#print axioms region_exists
-#print axioms nonneg
-#print axioms triangle
-#print axioms radial_dist
-#print axioms cap
-#print axioms short_path
-#print axioms vertical
-#print axioms radial_lower
 end Region
 end GNRS.Column.Root.Contour

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWidthAvoidField
-import Proofs.Combinatorics.GNRSWidthRestriction
-import Proofs.Combinatorics.GNRSAssemblyScheduleActive
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidField
+public import Proofs.Combinatorics.GNRSWidthRestriction
+public import Proofs.Combinatorics.GNRSAssemblyScheduleActive
 
 /-!
 # Common-bag schedule interface
@@ -11,6 +13,8 @@ The same trial law and the same slot budget must realize every test
 throughout the tree. This is an intermediate proposition, quantified
 over the entire finite family of independent launch trials.
 -/
+
+@[expose] public section
 
 namespace GNRS.Width.Display
 open SimpleGraph Problem Assembly
@@ -32,7 +36,5 @@ def PairEngine (α : ℝ) (N R : ℕ) : Prop :=
           (∀ h0, Prepared P.D P.H h0 α → p ≤ (Q b e).chance
             (PairTest h0 α (P.record (T.input b)) (.inl x) (.inl y) s)) →
           p*s / (N:ℝ) ≤ L.cost (.inl x) (.inl y)
-
-#print axioms PairEngine
 
 end GNRS.Width.Display

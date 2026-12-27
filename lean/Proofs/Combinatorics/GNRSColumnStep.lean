@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSColumnAdaptive
-import Proofs.Combinatorics.GNRSColumnChartSample
-import Proofs.Combinatorics.GNRSColumnCoinGain
-import Proofs.Combinatorics.GNRSColumnGeometryMode
-import Proofs.Combinatorics.GNRSColumnInterior
+module
+
+public import Proofs.Combinatorics.GNRSColumnAdaptive
+public import Proofs.Combinatorics.GNRSColumnChartSample
+public import Proofs.Combinatorics.GNRSColumnCoinGain
+public import Proofs.Combinatorics.GNRSColumnGeometryMode
+public import Proofs.Combinatorics.GNRSColumnInterior
 
 /-!
 # Uniform payoff and persistence for a single distribution
@@ -16,6 +18,8 @@ coordinates, the idle mode suffices at every offset.
 The distribution itself makes no reference to a pair. The same finite
 draw gives the small-ball estimate simultaneously at all centers.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,11 +77,6 @@ theorem oneStep {η : ℝ} (hn : 10000 ≤ n) (fine : 1/(n : ℝ) ≤ η) :
   persistence _ _ ht rel same := Z.sample_bound ht rel fine same
   success _ _ lo hi same := Z.sample_gain hn lo hi same
 
-#print axioms gain_pos
-#print axioms eligible_gain
-#print axioms sample_gain
-#print axioms oneStep
-
 end GNRS.Column.Root.Contour.Stage
 
 namespace GNRS.Column.Root.Contour
@@ -97,6 +96,4 @@ def policy (D : R.Contour) {η : ℝ} (hη : 0 < η) :
     obtain ⟨count,large,fine⟩ := mesh_spec hη
     obtain ⟨M,⟨Z⟩⟩ := Stage.exists_stage ok hr hs gap count
     exact ⟨Z.sample,Z.oneStep large fine⟩
-
-#print axioms policy
 end GNRS.Column.Root.Contour

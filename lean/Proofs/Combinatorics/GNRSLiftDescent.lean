@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSLiftJump
-import Proofs.Combinatorics.GNRSLiftSwap
-import Proofs.Combinatorics.GNRSSurgeryDescent
+module
+
+public import Proofs.Combinatorics.GNRSLiftJump
+public import Proofs.Combinatorics.GNRSLiftSwap
+public import Proofs.Combinatorics.GNRSSurgeryDescent
 
 /-!
 # The bounds fall after every surgery
@@ -11,6 +13,8 @@ at most `descentSize` marked sites. The number s of spare rows must
 exceed the depth used to rotate that many sites, and the children need
 twice as many columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,8 +80,4 @@ theorem descent_exists (last : 1 ≤ L kmax) (step : ∀ k < kmax, 2*(k+1)*L (k+
     ∃ s₀ N₀, ∀ s ≥ s₀, ∀ n₀ ≥ N₀, ∀ h, Descent.{u} κ ℓ h s n₀ gmax umax kmax L :=
   ⟨rotateDepth (descentSize κ ℓ gmax umax kmax) + 1,2*descentSize κ ℓ gmax umax kmax + 1,
     fun _ hs _ hn _ => descent last step cap hs hn⟩
-
-#print axioms separation_pos
-#print axioms descent
-#print axioms descent_exists
 end GNRS.Tiles

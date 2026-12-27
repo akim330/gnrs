@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealTimed
-import Proofs.Combinatorics.GNRSWitnessTransfer
+module
+
+public import Proofs.Combinatorics.GNRSRealTimed
+public import Proofs.Combinatorics.GNRSWitnessTransfer
 
 /-!
 # The suffix condition on an actual simple graph path
@@ -14,6 +16,8 @@ The geometric exterior containing an initial vertex gives reachability
 in the induced subgraph of vertices outside any smaller shifted ball
 contained in the original one. In particular this applies to §8.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -107,11 +111,5 @@ theorem exterior_outside (hg : Geodesic N.Piece) {o : V} {x z : X} {R r : ℝ}
   exact ⟨sub o ho, sub v hy,
     N.induced_reachable hg (C := exterior (N.pt o) x R) (U := {w | r ≤ dist (N.pt w) z})
       isPreconnected_connectedComponentIn sub _ _ ho hy⟩
-
-#print axioms Timed.suffix_bound
-#print axioms SuffixBound.drop
-#print axioms SuffixBound.affine
-#print axioms read_test
-#print axioms exterior_outside
 
 end GNRS.Trace.Network

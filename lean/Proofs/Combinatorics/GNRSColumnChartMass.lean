@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartTransport
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartTransport
+public import Mathlib.MeasureTheory.Measure.Real
 
 /-!
 # Signed masses of vertical increments through repeated updates
@@ -13,6 +15,8 @@ A point's history records each field update in the preceding chart.
 Rebases disappear from this list by `Chart.record_test`. The original
 and final comparisons are allowed to use completely different charts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -237,20 +241,5 @@ theorem vertical (C : Chart μ)
   simpa using inc.nested asc
 
 end History
-
-#print axioms Increment.localize
-#print axioms Increment.trans
-#print axioms Increment.reverse
-#print axioms Increment.nested
-#print axioms Chart.measurable_below
-#print axioms Chart.gained
-#print axioms Chart.signed
-#print axioms Chart.increment
-#print axioms Chart.disagreement
-#print axioms Chart.distance
-#print axioms History.extend
-#print axioms History.record
-#print axioms History.balanced
-#print axioms History.vertical
 
 end GNRS.Column

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationGrid
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationGrid
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 
 /-!
 # Adaptive finite choices
@@ -11,6 +13,8 @@ even for hosts with vertices in a higher universe. We only sum real
 masses of finite events. No measurability of a map into a function
 space is required.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -165,21 +169,6 @@ lemma bind_compare {E F : Y → Prop} {p : ℝ}
   refine sum_le_sum fun a _ => ?_
   rw [mul_left_comm]
   exact mul_le_mul_of_nonneg_left (gain _) (A.pos a)
-
-#print axioms prob_ofWeights
-#print axioms prob_pure
-#print axioms prob_map
-#print axioms prob_nonneg
-#print axioms prob_le_one
-#print axioms prob_mono
-#print axioms prob_all
-#print axioms prob_none
-#print axioms bind
-#print axioms prob_bind
-#print axioms bind_upper
-#print axioms prob_bind_le
-#print axioms prob_bind_ge
-#print axioms bind_compare
 
 end Draw
 end GNRS.Column

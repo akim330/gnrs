@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartSphere
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSphere
 
 /-!
 # Secondary proposals and exact domain margins
@@ -10,6 +12,8 @@ independent additive offsets for the height shield and ordered support.
 The support is active only in ordinary charts. Its unused offset is
 allowed in the full table for ordered charts.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -39,8 +43,6 @@ lemma Listed.reserve (h : Listed x q η t S F N) (sub : S ⊆ T) (le : N ≤ M) 
   intro j
   obtain ⟨i,hi,test⟩ := A.own j
   exact ⟨i,sub hi,test⟩
-
-#print axioms Listed.reserve
 end Competition
 
 namespace Root.Contour.Region
@@ -225,14 +227,6 @@ theorem listed (vis : Views S view x ρ) (hr : 0 < r)
     refine list.reserve ?_ (by omega)
     rw [← Set.union_assoc,Set.union_comm {slots.height}]
     exact Set.Subset.refl _
-
-#print axioms create
-#print axioms formula
-#print axioms inactive_near
-#print axioms edge
-#print axioms ends
-#print axioms crossing
-#print axioms listed
 end SecondaryClip
 end Root.Contour.Region
 end GNRS.Column

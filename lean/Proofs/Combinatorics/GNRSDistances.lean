@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAvailable
+module
+
+public import Proofs.Combinatorics.GNRSAvailable
 
 /-!
 # Distance estimates at available demand endpoints on the actual graph
@@ -8,6 +10,8 @@ All original, shortened and directed distances use real edge costs
 minimized over graph walks. First give the estimates on each minimizing
 walk. Then pass to the original distance between the endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing.Picked
@@ -127,17 +131,5 @@ theorem potential (j : ℕ) :
         P w - P v ≤ 2001 * A.length N j v w / 1000 :=
   N.potential D gc hg A.sized A.selected (consecutive D j) A.absorb
     A.positive.le A.tol A.slow A.small A.rate.le
-
-#print axioms positive_density
-#print axioms lengths
-#print axioms short
-#print axioms original
-#print axioms lost_length
-#print axioms estimate
-#print axioms marked_walk
-#print axioms marked_dir_walk
-#print axioms marked
-#print axioms marked_dir
-#print axioms potential
 
 end GNRS.Changing.Picked

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
 
 /-!
 # A single reservation schedule on every branch
@@ -10,6 +12,8 @@ is selected. Show that any two paths meeting at a bag have identical
 prefixes through it. The prefix lemma for the deterministic schedule
 then supplies one set of reservations per bag, simultaneously.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Decomposition
@@ -144,12 +148,4 @@ theorem arrivals (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
   change ((D.route P gc hl (hv b) ho).P a : Set V) = _
   rw [D.route_launch P gc hl (hv b) ho (by omega),C.route_launch P gc hl hx ho
     (ha.le.trans ht),same a ha.le]
-
-#print axioms launch_small
-#print axioms launch_nonempty
-#print axioms Chain.align
-#print axioms Chain.depth_node
-#print axioms Chain.route_launch
-#print axioms Chain.route_member
-#print axioms arrivals
 end GNRS.Assembly.Decomposition

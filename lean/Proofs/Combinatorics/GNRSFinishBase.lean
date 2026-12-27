@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSurgeryState
-import Proofs.Combinatorics.GNRSFinishCross
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryState
+public import Proofs.Combinatorics.GNRSFinishCross
 
 /-!
 # The bounds that hold in every active cell
@@ -11,6 +13,8 @@ the order of the excluded biclique. The empty family realizes a
 pattern with no parts, and a cell without a cross has no crooked
 transaction at its outermost usable circuit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -142,20 +146,6 @@ theorem Turbulent.cross {k : ℕ} (hk : 4 ≤ k) (hn : 10 ≤ n) (hd : s+13 ≤ 
   intro p m
   have q := e.route p m
   exact ⟨q.sub,q.conn.mono fun x y adj => (show l.rest.Adj x.val y.val from adj).1.1,q.ends⟩
-
-#print axioms Free.mono
-#print axioms outer_routes
-#print axioms Routed.outer
-#print axioms free_thick
-#print axioms free_nested
-#print axioms free_leap
-#print axioms not_free_empty
-#print axioms thick_pos
-#print axioms nested_pos
-#print axioms leap_pos
-#print axioms GNRS.Ear.Crooked.lower
-#print axioms Turbulent.lower
-#print axioms Turbulent.cross
 
 end Active
 end GNRS.Tiles

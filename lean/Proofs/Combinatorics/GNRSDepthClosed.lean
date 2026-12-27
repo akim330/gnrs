@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthListing
-import Mathlib.Combinatorics.SimpleGraph.DegreeSum
+module
+
+public import Proofs.Combinatorics.GNRSDepthListing
+public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 
 /-!
 # Closing an oriented patch
@@ -10,6 +12,8 @@ are no extra directed edges on unused labels. The dart count uses
 Mathlib's handshaking lemma. The map thus preserves the number of
 listed faces and the Euler identity.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,13 +101,6 @@ theorem count [Finite V] : (darts F).ncard = 2 * G.edgeSet.ncard := by
     exact ⟨⟨(u,v),(D.uses u v).mp ⟨f,hf,h⟩⟩,Set.mem_univ _,rfl⟩
   rw [← bij.ncard_eq,Set.ncard_univ,Nat.card_eq_fintype_card,G.dart_card_eq_twice_card_edges,
     ← G.coe_edgeFinset,Set.ncard_coe_finset]
-
-#print axioms Closed
-#print axioms listed
-#print axioms edge
-#print axioms pair
-#print axioms listing
-#print axioms count
 
 end Closed
 end GNRS.Depth

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesBisection
+module
+
+public import Proofs.Combinatorics.GNRSTilesBisection
 
 /-!
 # Three tiles from two internal positions
@@ -8,6 +10,8 @@ complete bisections, making the exact path, order and intersection
 calculations reusable. The original flanks are the left side of
 the first tile and the right side of the third tile.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,33 +90,6 @@ theorem patches [Finite V] :
   obtain ⟨F₁,b⟩ := E.middle.patch
   obtain ⟨F₂,c⟩ := E.right.patch
   exact ⟨F₀,F₁,F₂,a,b,c⟩
-
-#print axioms Division
-#print axioms Ladder.divide
-#print axioms A
-#print axioms B
-#print axioms C
-#print axioms U₀
-#print axioms U₁
-#print axioms U₂
-#print axioms O₀
-#print axioms O₁
-#print axioms O₂
-#print axioms P
-#print axioms Q
-#print axioms leftPath
-#print axioms rightPath
-#print axioms leftBox
-#print axioms middleBox
-#print axioms rightBox
-#print axioms upper
-#print axioms lower
-#print axioms left
-#print axioms middle
-#print axioms right
-#print axioms left_line
-#print axioms right_line
-#print axioms patches
 
 end Division
 end GNRS.Tiles

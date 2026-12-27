@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexPolePaths
+module
+
+public import Proofs.Combinatorics.GNRSVortexPolePaths
 
 /-!
 # Retained spokes and the interval budget
@@ -11,6 +13,8 @@ together number at most q + 4(q - 1 + g') for q poles and g'
 residual edges. This count concerns the abstract index sets and does
 not depend on how they are placed around the new boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,12 +98,5 @@ theorem interval_bound (B : SimpleGraph (Y ⊕ P)) (J : Set (Sym2 (Y ⊕ P)))
     exact A.cut_count π B J ho ht
   dsimp only [U] at h hc ⊢
   omega
-
-#print axioms mem_tips
-#print axioms tips_count
-#print axioms tip_iff_edge
-#print axioms sum_spokes
-#print axioms sector_bound
-#print axioms interval_bound
 
 end GNRS.Vortex.Forest

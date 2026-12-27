@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexMerge
+module
+
+public import Proofs.Combinatorics.GNRSVortexMerge
 
 /-!
 # Ordered lists of face mergers
@@ -8,6 +10,8 @@ edge joins two distinct current classes. The primal representatives
 are then all different and avoid any edges already crossed. The
 quotient count drops by precisely the number of representatives.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,15 +71,6 @@ theorem count [Finite I] [Finite W] (h : D.Joins S L) :
   | @cons S i L hn h ih =>
     rw [D.selected_step, D.selected_cons, Set.ncard_insert_of_notMem h.fresh,
       ← add_assoc, ih, D.dual_join_count hn]
-
-#print axioms selected_nil
-#print axioms selected_cons
-#print axioms mem_selected
-#print axioms selected_step
-#print axioms disjoint
-#print axioms fresh
-#print axioms nodup
-#print axioms count
 
 end Joins
 end GNRS.Vortex.FlagMap

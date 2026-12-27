@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridInterior
+module
+
+public import Proofs.Combinatorics.GNRSGridInterior
 
 /-!
 # Discarding interfering paths
@@ -8,6 +10,8 @@ survivor. There are two uses. A single path must be avoided when
 routing different pairs. When choosing endpoints, all the other
 selected paths must be avoided at the same time.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph Finset
@@ -77,10 +81,4 @@ lemma exterior [Fintype I] (Q : I → Set V) (dis : ∀ i j, i ≠ j → Disjoin
   intro z hz hq
   exact hl (mem_biUnion.mpr ⟨t,mem_filter.mpr ⟨mem_univ _,ti.symm,tj.symm⟩,
     mem_filter.mpr ⟨mem_univ _,z,hz,hq⟩⟩)
-
-#print axioms Linkage.bundle
-#print axioms bundle_outside
-#print axioms Bundle.thin
-#print axioms miss_one
-#print axioms exterior
 end GNRS.Grid

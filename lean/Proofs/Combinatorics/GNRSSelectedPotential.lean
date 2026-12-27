@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSEdgeWalks
-import Proofs.Combinatorics.GNRSNetworkDensity
-import Proofs.Combinatorics.GNRSSelectedLoss
+module
+
+public import Proofs.Combinatorics.GNRSEdgeWalks
+public import Proofs.Combinatorics.GNRSNetworkDensity
+public import Proofs.Combinatorics.GNRSSelectedLoss
 
 /-!
 # From the selected demands to an uphill potential
@@ -12,6 +14,8 @@ estimate, walk integration law, or comparison of the two notions of
 minimality is assumed. The signed objective may use either orientation
 of the tight height independently of the height in the tests.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -120,11 +124,5 @@ theorem select_potential (hs : D.Sized demands) (absorb : 2 * D.C₄ ≤ D.H) :
   obtain ⟨C, hC⟩ := D.select hs
   exact ⟨C, hC, fun _ hu _ _ hτ hτ' hc small hc₀ _ _ _ N gc hg =>
     N.potential D gc hg hs hC hu absorb hτ hτ' hc small hc₀⟩
-
-#print axioms profile_nonneg
-#print axioms density_eq
-#print axioms loss_control
-#print axioms potential
-#print axioms select_potential
 
 end GNRS.Trace.Network

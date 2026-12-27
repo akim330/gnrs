@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSteinerCoverage
-import Proofs.Combinatorics.GNRSSteinerQuotient
+module
+
+public import Proofs.Combinatorics.GNRSSteinerCoverage
+public import Proofs.Combinatorics.GNRSSteinerQuotient
 
 /-!
 # Detours through one or two consecutive stages
@@ -11,6 +13,8 @@ They fit the next scale and start within four times that scale of the
 terminals. This allows a second scattering replacement whose vertices
 all receive their labels at that next stage.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -141,10 +145,5 @@ theorem Round.short (gc : G.Connected) (hl : Lengths G l) (hd : 0 < d)
     linarith only [bound, len, mul_pos hq hd]
   exact (H.two gc hl hd hr sc F agree one p inside cost bound).trans
     (mul_le_mul_of_nonneg_left hx P.C_nonneg)
-
-#print axioms Round.detour
-#print axioms Round.single
-#print axioms Round.two
-#print axioms Round.short
 
 end GNRS.Steiner

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesLadder
+module
+
+public import Proofs.Combinatorics.GNRSTilesLadder
 
 /-!
 # Exact separation by a stable bar
@@ -8,6 +10,8 @@ edge. This is stronger than an assertion about the locations of
 paths. It allows the two pieces to be used in different subsequent
 disk and surface constructions.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,15 +87,6 @@ theorem of_slice (s : Slice G S a c W O P) :
     exact .inr ⟨.inl m,.inr n⟩
   · exact .inl ⟨.inr m,Slice.closed m hy e⟩
   exact .inr ⟨.inr m,Slice.closed m hy e⟩
-
-#print axioms SplitAt
-#print axioms left
-#print axioms right
-#print axioms flip
-#print axioms stay
-#print axioms excluded
-#print axioms carry
-#print axioms of_slice
 
 end SplitAt
 end GNRS.Tiles

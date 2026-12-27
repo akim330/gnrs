@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatTarget
-import Proofs.Combinatorics.GNRSDiscPath
+module
+
+public import Proofs.Combinatorics.GNRSFlatTarget
+public import Proofs.Combinatorics.GNRSDiscPath
 
 /-!
 # Transferring the large side to a smaller grid
@@ -10,6 +12,8 @@ and a surviving original anchor column independently. The latter
 meets an original row known to lie on the required side. Connectivity
 then puts the whole surviving new cross on that side as well.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Grid Set
@@ -86,7 +90,5 @@ theorem track [Finite V] (M : Model G m) (N : Model G n)
   obtain ⟨v,hv⟩ := Disc.inhabited (N.connected (i,l))
   exact ⟨i,l,good,follow N sep (fun u => (u,l)) (fun _ _ h => boxProd_adj_left.mpr h)
     down (s := i) hv (good _ hv)⟩
-
-#print axioms track
 
 end GNRS.Flat

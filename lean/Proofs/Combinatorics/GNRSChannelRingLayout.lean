@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingSpan
-import Proofs.Combinatorics.GNRSChannelRingBoundaries
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingSpan
+public import Proofs.Combinatorics.GNRSChannelRingBoundaries
 
 /-!
 # Assigning the marked sites to the four sides of a sector
@@ -8,6 +10,8 @@ There is a spare column beyond each marked seam. Strict order
 on the old rim is the only requirement. In particular the selected
 columns need not be consecutive and their spacings may differ.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Depth.Strip
@@ -120,20 +124,6 @@ theorem seams (ab : a < b) (keep : ∀ v, offset o i < offset o v → offset o v
     (s.east outer) m
   exact ⟨keep v ((f.ig.trans (f.gh.trans f.hk)).trans_le l) (r.trans_lt f.tj)
     (.inr ⟨a,le_rfl,ab,.inl u⟩),(U.wheel a).sub v u⟩
-
-#print axioms order
-#print axioms gh
-#print axioms kt
-#print axioms ij
-#print axioms left
-#print axioms right
-#print axioms site
-#print axioms choose_span
-#print axioms first
-#print axioms last
-#print axioms low
-#print axioms contact
-#print axioms seams
 
 end Layout
 end Fan

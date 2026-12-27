@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidAction
-import Proofs.Combinatorics.GNRSWidthExtract
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidAction
+public import Proofs.Combinatorics.GNRSWidthExtract
 
 /-!
 # Realizing every run and temporary comparison on the recording tree
@@ -10,6 +12,8 @@ incoming recording station and execute the local launches. The source
 of a continuing run is found along the original tree, whose parent
 relation equals the one on the recording tree.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -56,7 +60,5 @@ theorem pair_engine (budget : R+1 ≤ r) : P.PairEngine C.a C.slots R := by
   exact follow (Q := Q) (B := fun i => P.record (T.input i))
     spec (fun j => (ok j).schedule) glue (mem_names.mpr live)
     (fixed i e x hx) (fixed i e y hy) pos margin bound
-
-#print axioms pair_engine
 
 end GNRS.Width.Display

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFinishQuiet
-import Proofs.Combinatorics.GNRSFinishWeight
+module
+
+public import Proofs.Combinatorics.GNRSFinishQuiet
+public import Proofs.Combinatorics.GNRSFinishWeight
 
 /-!
 # The state of the induction
@@ -10,6 +12,8 @@ one stage to the next. Each cell has a triple of bounds (g, u, k) for
 its own patterns. The largest triple is valid in every active cell, so
 the starting weight depends on the excluded biclique alone.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -146,17 +150,5 @@ theorem Advances.finish {c : Bounds} {t : ℕ} (h : Advances.{u} c t) (σ : ℕ)
     · exact stop hK x calm ((le_max_left _ _).trans hk) (by omega) (by omega) (by omega)
     exact back _ _ _ _ (by omega) (rest y a g p k ((le_max_right _ _).trans hk)
       (by omega) (by omega) (by omega))
-
-#print axioms Bounds.Valid
-#print axioms Bounds.top
-#print axioms Active.Held
-#print axioms Loaded
-#print axioms Loaded.mono
-#print axioms Active.held
-#print axioms Active.loaded
-#print axioms Calm.raise
-#print axioms Stage
-#print axioms Advances
-#print axioms Advances.finish
 
 end GNRS.Tiles

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSDrawCell
-import Proofs.Combinatorics.GNRSDrawCoin
-import Proofs.Combinatorics.GNRSDrawMixture
-import Proofs.Combinatorics.GNRSDrawSum
+module
+
+public import Proofs.Combinatorics.GNRSDrawCell
+public import Proofs.Combinatorics.GNRSDrawCoin
+public import Proofs.Combinatorics.GNRSDrawMixture
+public import Proofs.Combinatorics.GNRSDrawSum
 
 /-!
 # A centered random function on disjoint cells
@@ -12,6 +14,8 @@ bit estimates. Across its boundary the weight itself is bounded by the
 distance to the other vertex. One shared masking coin, followed by
 centering, gives the required term of (21).
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -124,10 +128,5 @@ theorem cells {V ι Λ : Type*} [Fintype V] [Fintype Λ]
     apply (Q.coin_gain (x i) (y i)).mono
     rw [hQ.within disj off hx hy]
     exact div_le_div_of_nonneg_right ((hp j).lower i hi) (by norm_num)
-
-#print axioms Adds.outside
-#print axioms Adds.inside
-#print axioms Adds.within
-#print axioms cells
 
 end GNRS.Draw

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderCord
+module
+
+public import Proofs.Combinatorics.GNRSCylinderCord
 
 /-!
 # Radial steps across successive intervals are disjoint
@@ -8,6 +10,8 @@ shared row's branch set. The circuit in that row separates their
 interiors. This supplies actual paths in place of formal branches,
 even in cells with no prescribed internal crossing.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,12 +77,6 @@ structure Follows (M : Drum H K f n d) (q : ℕ) (U : Channel H n q) : Prop wher
   link : ∀ r < q, ∀ j, M.Cord (U.wheel r) (U.wheel (r+1)) r j
     (U.start r j) (U.stop r j) (U.mid r j)
 
-
-#print axioms AtSide.stem
-#print axioms Cord.from_below
-#print axioms Cord.from_above
-#print axioms Cord.consecutive
-#print axioms Follows
 
 end Drum
 end GNRS.Flat

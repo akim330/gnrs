@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripHandle
+module
+
+public import Proofs.Combinatorics.GNRSStripHandle
 
 /-!
 # Separating the two remnant cells or completing the handle
@@ -9,6 +11,8 @@ there is an essential separator of size less than k outside both
 closed gate disks. Otherwise the two holes at the later active
 cuts can be joined by the marked disk patch.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -70,10 +74,5 @@ theorem biclique (dis : Disjoint K J)
     (no : Depth.Surface.NoBiclique G Z p) :
     (∃ D, b.Division b' f g D) ∨ Nonempty (b.Bridge b' (p+p) t w r r') :=
   b.alternative b' dis inj inj' ka ka' room hw large wide deep deep' (b.no_clique b' no)
-
-#print axioms Division
-#print axioms split
-#print axioms alternative
-#print axioms biclique
 end ThreeCuts
 end GNRS.Flat

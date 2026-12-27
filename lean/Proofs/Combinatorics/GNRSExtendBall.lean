@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendFraction
-import Mathlib.Topology.MetricSpace.HausdorffDistance
+module
+
+public import Proofs.Combinatorics.GNRSExtendFraction
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 
 /-!
 # One terminal ball for all changing rows
@@ -10,6 +12,8 @@ are small, the nearby active and inactive terminals for that row
 force the directed slack to be large. The row-specific witnesses
 are kept separate from the common choice of center.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -103,12 +107,6 @@ lemma uniform (x y : V) :
       linarith only [mul_le_mul_of_nonneg_left h₃ hr, P.small hx hy, hs]
     · linarith only [h₂, mul_le_mul_of_nonneg_right hy hp]
   · linarith only [h₁, mul_le_mul_of_nonneg_right hx hp]
-
-#print axioms radius_pos
-#print axioms nearest
-#print axioms varies
-#print axioms small
-#print axioms uniform
 
 end Row
 end GNRS.Extend

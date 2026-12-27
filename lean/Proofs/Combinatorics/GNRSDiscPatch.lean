@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscCuts
+module
+
+public import Proofs.Combinatorics.GNRSDiscCuts
 
 /-!
 # Oriented polygonal faces of an open disk
@@ -9,6 +11,8 @@ Incidences are recorded before a pole or another patch is attached.
 The displayed Euler equation counts darts, so it is additive when
 two disks are joined along a simple path in opposite directions.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -53,12 +57,4 @@ structure Patch (G : SimpleGraph V) (S : Set V) (L : List V) (F : Set (List V))
   access : Access G S (nodes L)
   uses : ∀ x y, Uses F x y ↔ Arrow G S L x y
   euler : 2 * S.ncard + 2 * F.ncard = (darts F).ncard + L.length + 2
-
-#print axioms Uses
-#print axioms darts
-#print axioms Corner
-#print axioms Joins
-#print axioms Faces
-#print axioms Arrow
-#print axioms Patch
 end GNRS.Disc

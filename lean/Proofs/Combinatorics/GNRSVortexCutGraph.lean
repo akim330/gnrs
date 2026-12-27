@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexParts
-import Proofs.Combinatorics.GNRSVortexSpokes
+module
+
+public import Proofs.Combinatorics.GNRSVortexParts
+public import Proofs.Combinatorics.GNRSVortexSpokes
 
 /-!
 # Identifying the cut graph before and after pruning
@@ -11,6 +13,8 @@ graph on retained vertices, including the isolated-pole case.
 Every link has two ordinary endpoints. The vertices of the host
 to be deleted are exactly the ordinary vertices of this graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Forest
@@ -92,11 +96,5 @@ theorem deleted (S : Finset Y) :
     exact hx
   · intro hv
     exact ⟨⟨v, A.cut_subset S hv⟩, hv, rfl⟩
-
-#print axioms link_ordinary
-#print axioms retained_visit
-#print axioms mem_gamma
-#print axioms gamma_subset
-#print axioms deleted
 
 end GNRS.Vortex.Forest

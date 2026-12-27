@@ -1,14 +1,16 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Group.Integral
-import Mathlib.MeasureTheory.Integral.DominatedConvergence
-import Mathlib.Topology.Order.Compact
-import Mathlib.Topology.Algebra.InfiniteSum.Real
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.FunProp
-import Mathlib.Tactic.GCongr
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Group.Integral
+public import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Algebra.InfiniteSum.Real
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.FunProp
+public import Mathlib.Tactic.GCongr
 
 /-!
 # Dyadic affine approximation along one walk
@@ -31,6 +33,8 @@ Mathlib supplies continuity of the maximum on a fixed compact set
 (`upperSemicontinuous_ciInf`), translation invariance for integrals, and
 Tonelli's theorem for series (`MeasureTheory.lintegral_tsum`).
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -498,14 +502,5 @@ theorem integral_affineError_sq (h : OnWalk F L) :
   simpa only [toReal_series] using hr
 
 end AllScales
-
-#print axioms energy_split
-#print axioms integral_energy_split
-#print axioms finite_chordError_sq
-#print axioms lintegral_chordError_sq
-#print axioms lintegral_affineError_sq
-#print axioms ae_summable_affineError_sq
-#print axioms integrable_affineError_sq_sum
-#print axioms integral_affineError_sq
 
 end GNRS.AffineEnergy

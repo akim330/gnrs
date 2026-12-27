@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexPrune
-import Mathlib.Data.Set.Card
+module
+
+public import Proofs.Combinatorics.GNRSVortexPrune
+public import Mathlib.Data.Set.Card
 
 /-!
 # Pruning removes one edge per discarded vertex
@@ -10,6 +12,8 @@ of the additional graph edges. A discarded edge is precisely the
 outgoing edge of a discarded vertex. The lower endpoint cannot point
 back, so each such edge is counted exactly once.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Descent
@@ -72,11 +76,6 @@ theorem discarded : H.edgeSet \ R = D.branch '' Kᶜ := by
 theorem count [Finite W] : Kᶜ.ncard + R.ncard = H.edgeSet.ncard := by
   have hc := Set.ncard_sdiff_add_ncard_of_subset (kept_subset kept)
   rwa [p.discarded kept, Set.ncard_image_of_injective _ D.branch_injective] at hc
-
-#print axioms branch_injective
-#print axioms kept_subset
-#print axioms discarded
-#print axioms count
 
 end Pruned
 end GNRS.Vortex.Descent

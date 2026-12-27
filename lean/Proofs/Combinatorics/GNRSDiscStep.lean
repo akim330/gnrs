@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscPolygon
+module
+
+public import Proofs.Combinatorics.GNRSDiscPolygon
 
 /-!
 # Splitting directed boundary edges between two arcs
@@ -7,6 +9,8 @@ Step omits the closing edge of a list. The edges of a simple cyclic
 list partition between either pair of complementary oriented arcs.
 We use uniqueness of the successor for the converse direction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -108,18 +112,4 @@ lemma next_arcs (nd : (a :: (M ++ c :: O)).Nodup) :
   have ne : a ≠ c := fun eq => (List.nodup_cons.mp nd).1 (by simp [eq])
   have k : ((a :: (M ++ [c])) ++ O).Nodup := by simpa using nd
   simpa using (next_split (x := x) (y := y) k ⟨_,rfl⟩ ⟨a :: M,rfl⟩ ne)
-
-#print axioms Step.next
-#print axioms Step.left
-#print axioms Step.right
-#print axioms Step.sublist
-#print axioms Step.rel
-#print axioms Step.reverse
-#print axioms Step.append_left
-#print axioms Step.append_right
-#print axioms Step.out
-#print axioms path_form
-#print axioms other_step
-#print axioms next_split
-#print axioms next_arcs
 end GNRS.Disc

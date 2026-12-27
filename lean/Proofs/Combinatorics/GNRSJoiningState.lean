@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSJoiningGap
-import Proofs.Combinatorics.GNRSJoiningBase
-import Proofs.Combinatorics.GNRSTilesInstall
+module
+
+public import Proofs.Combinatorics.GNRSJoiningGap
+public import Proofs.Combinatorics.GNRSJoiningBase
+public import Proofs.Combinatorics.GNRSTilesInstall
 
 /-!
 # The state after the second strip
@@ -10,6 +12,8 @@ the choices made on the strip: the two dividing bars, the later rows of
 both rings, the two forks, and the new ring with its channel. The rows
 of the new channel are the rows r+c₁ to r+c₁+δ of the first ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,9 +113,5 @@ abbrev paid (_ : Tie tw σ w δ) : Set V := tw.T₂ ∩ σ.dead
 def active (o : Tie tw σ w δ) {Z' : Set V} (meet : o.core ∩ o.loop = nodes o.outer)
     (clean : Disjoint o.loop Z') : Active o.net o.cell Z' o.bare w δ :=
   Active.install _ o.ring o.robust o.crossing meet clean
-
-#print axioms room₀
-#print axioms room₁
-#print axioms active
 end Tie
 end GNRS.Tiles

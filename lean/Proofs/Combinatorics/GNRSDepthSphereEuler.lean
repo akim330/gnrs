@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthRings
+module
+
+public import Proofs.Combinatorics.GNRSDepthRings
 
 /-!
 # Connectivity and Euler identity after closing a disk
@@ -8,6 +10,8 @@ has its own spoke to the new pole. On closing, exactly the rim
 length many new faces and three times as many darts are added.
 This changes the Euler characteristic from one to two.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -51,10 +55,6 @@ theorem corner [Finite V] (x y : S) (h : Next L x.val y.val) :
       (closed P).listing.tiles.side f (.inr 0) (.inl y) := by
   let f : capped L F := ⟨[pole,old y,old x],.inr (Fan.mem (h.map old))⟩
   exact ⟨f,.inr (Fan.last _ _ _),.inl (Fan.first _ _ _)⟩
-
-#print axioms connected
-#print axioms characteristic
-#print axioms corner
 
 end Circle
 end GNRS.Depth

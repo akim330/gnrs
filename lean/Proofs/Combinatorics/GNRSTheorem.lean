@@ -1,10 +1,12 @@
-import Proofs.Combinatorics.GNRSFinishConstants
-import Proofs.Combinatorics.GNRSExtractingTheorem
-import Proofs.Combinatorics.GNRSCappingStage
-import Proofs.Combinatorics.GNRSOpeningTwin
-import Proofs.Combinatorics.GNRSJoiningStage
-import Proofs.Combinatorics.GNRSPartingSides
-import Proofs.Combinatorics.GNRSClosingExitStage
+module
+
+public import Proofs.Combinatorics.GNRSFinishConstants
+public import Proofs.Combinatorics.GNRSExtractingTheorem
+public import Proofs.Combinatorics.GNRSCappingStage
+public import Proofs.Combinatorics.GNRSOpeningTwin
+public import Proofs.Combinatorics.GNRSJoiningStage
+public import Proofs.Combinatorics.GNRSPartingSides
+public import Proofs.Combinatorics.GNRSClosingExitStage
 
 /-!
 # The GNRS theorem
@@ -19,6 +21,8 @@ clique minor. It is proved by surgeries on a drawing with finitely many
 cells, and each surgery consists of the six stages combined here.
 -/
 
+@[expose] public section
+
 namespace GNRS
 
 universe u v
@@ -27,6 +31,4 @@ universe u v
 theorem gnrs : Problem.Conjecture.{u,v} :=
   Tiles.gnrs_of_stages Tiles.extracting Tiles.capping Tiles.opening
     (fun _ _ _ _ le => Tiles.joining le) Tiles.parting Tiles.closing
-
-#print axioms gnrs
 end GNRS

@@ -1,14 +1,16 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Finset.Powerset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Finset.Powerset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # A probe on a whole backward arc
@@ -22,6 +24,8 @@ This gives a packing bound in the parameter interval, including its endpoints.
 Throughout this file `Q v` denotes the graph point at backward displacement
 `v` from the center. No injectivity of the parametrization is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.ProbeCones
@@ -312,14 +316,3 @@ theorem probe_success_bound {V : Finset X} {part : X → ι} {p q : X}
     probe_le_of_off D (mul_pos hε hℓ).le hoff⟩
 
 end GNRS.ProbeCones
-
-#print axioms GNRS.ProbeCones.label_of_reaches
-#print axioms GNRS.ProbeCones.same_label_of_close
-#print axioms GNRS.ProbeCones.mem_largeLabels
-#print axioms GNRS.ProbeCones.card_largeLabels_le
-#print axioms GNRS.ProbeCones.fairProb_ge_of_forced
-#print axioms GNRS.ProbeCones.probe_le_of_off
-#print axioms GNRS.ProbeCones.probe_ge_of_on
-#print axioms GNRS.ProbeCones.forced_bits_bound
-#print axioms GNRS.ProbeCones.le_clippedHeight_of_padded
-#print axioms GNRS.ProbeCones.probe_success_bound

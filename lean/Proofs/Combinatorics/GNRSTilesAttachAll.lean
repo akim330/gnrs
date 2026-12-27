@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesAttach
+module
+
+public import Proofs.Combinatorics.GNRSTilesAttach
 
 /-!
 # Attaching an arbitrary finite family at once
@@ -7,6 +9,8 @@ Induct on the selected index set. The resulting drawing is
 certified as a retreat, so a system computed on it can be
 reinstalled on the original bare surface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -61,7 +65,5 @@ theorem attach (D : Surface S (Set.range f) m) (orders : Perimeters f)
   rw [eq] at done
   obtain ⟨B,h⟩ := done
   exact ⟨B,⟨orders,rfl,same,meet,apart,ring,fun x y => (h x y).mp⟩,h⟩
-
-#print axioms attach
 end Retreat
 end GNRS.Tiles

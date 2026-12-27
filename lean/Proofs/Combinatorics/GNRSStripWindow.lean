@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripGuard
+module
+
+public import Proofs.Combinatorics.GNRSStripGuard
 
 /-!
 # A candidate strip in a buffered mesh window
@@ -8,6 +10,8 @@ The first-buffer columns are the fringes. The original marked data
 can therefore be fixed before screening. Only the graph in which
 to test for a cross depends on the actual deletion set.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip.Belt
@@ -99,18 +103,4 @@ theorem Window.piece [Finite V] (q : M.Quiet U Z i) (v : M.Window U i d B X Y)
     (clear : Clear G (M.area U i Z) d.rim) :
     ∃ A T P Q F, Piece G (S \ Z) (M.area U i Z) d A T P Q F :=
   (v.wall_in q).piece (domain_sub _ _ _ _ _) (v.inside.trans q.has) v.nd clear (v.safe q clear)
-
-#print axioms markedArea
-#print axioms area
-#print axioms fringe
-#print axioms fringe_valid
-#print axioms fringe_conn
-#print axioms fringe_sub
-#print axioms available_cell
-#print axioms Window
-#print axioms Quiet.has
-#print axioms Window.wall_in
-#print axioms Window.guard
-#print axioms Window.safe
-#print axioms Window.piece
 end GNRS.Strip.Belt

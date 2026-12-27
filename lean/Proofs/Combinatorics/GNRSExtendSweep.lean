@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendBall
+module
+
+public import Proofs.Combinatorics.GNRSExtendBall
 
 /-!
 # Summing the terminal fractions with one common variation estimate
@@ -9,6 +11,8 @@ on terminals. For an ordered pair, only the rows that change in a single
 terminal ball of radius `16R` contribute. Their combined directed drop
 is at most `256 U` times the ambient slack.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,10 +125,6 @@ theorem swept [Fintype V] (hz : Z.Nonempty) :
     have hs := mul_nonneg (by norm_num : (0 : ℝ) ≤ 16) (slack_bounds hh x y).1
     apply (mul_le_mul_iff_right₀ hr).mp
     exact (ha.trans (mul_le_mul_of_nonneg_right hu hs)).trans_eq (by ring)
-
-#print axioms Law.sweep_drop
-#print axioms fraction
-#print axioms swept
 
 end Extend.Ordered
 end GNRS

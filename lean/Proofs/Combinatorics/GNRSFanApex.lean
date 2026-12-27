@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSFanDirect
-import Proofs.Combinatorics.GNRSFanLocal
-import Proofs.Combinatorics.GNRSFanMap
-import Proofs.Combinatorics.GNRSFanRestore
-import Proofs.Combinatorics.GNRSFanSeparator
+module
+
+public import Proofs.Combinatorics.GNRSFanDirect
+public import Proofs.Combinatorics.GNRSFanLocal
+public import Proofs.Combinatorics.GNRSFanMap
+public import Proofs.Combinatorics.GNRSFanRestore
+public import Proofs.Combinatorics.GNRSFanSeparator
 
 /-!
 # Applying the separator to the neighbors of a deleted apex
@@ -12,6 +14,8 @@ complement. This lets us use exactly the absence of a fan with
 m+1 arms. After putting z back, Step 14 excludes an empty cut.
 The layer argument then excludes the small-cut case of `sep1-2`.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -91,9 +95,4 @@ theorem full_cut [Fintype V] (layers : Layers G z Y J U (m+1))
     exact fun small => Set.disjoint_left.mp away hv.1 (small.2 hv)
   refine ⟨A,B,h,eq,?_,eq ▸ link,away⟩
   exact fun v hv => (loc hv.1).resolve_left (fun e => h.apex.2 (e ▸ hv.2))
-
-#print axioms Layers.off
-#print axioms ApexCut.hit
-#print axioms deleted
-#print axioms full_cut
 end GNRS.Fan

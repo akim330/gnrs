@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPolygonTree
-import Proofs.Combinatorics.GNRSAssemblyMetric
+module
+
+public import Proofs.Combinatorics.GNRSPolygonTree
+public import Proofs.Combinatorics.GNRSAssemblyMetric
 
 /-!
 # Replacing positions in a perimeter decomposition by vortex bags
@@ -13,6 +15,8 @@ must visit a common position of the child and its parent.
 This uses `GNRS.Assembly.Decomposition.visits` for the actual tree
 and Mathlib's induced subgraph homomorphism to lift the walk.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -113,11 +117,5 @@ theorem glued {F K : SimpleGraph V} (p : Fin (n+1) → V)
     · exact .inr (.inr ⟨lt,e.symm⟩)
   · obtain ⟨i,hx,hy⟩ := local_edges _ _ e
     exact ⟨i,i,hx,hy,.inl rfl⟩
-
-#print axioms Occurs
-#print axioms running
-#print axioms size
-#print axioms expanded
-#print axioms glued
 
 end GNRS.Polygon

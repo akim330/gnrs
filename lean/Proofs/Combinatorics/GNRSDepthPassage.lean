@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthBanksVisible
+module
+
+public import Proofs.Combinatorics.GNRSDepthBanksVisible
 
 /-!
 # Transporting a society through a strip
@@ -7,6 +9,8 @@ Allow any number of passive cells elsewhere. The two remaining
 holes from an untwisted strip can still form a single society.
 A further strip can then join them into a handle.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,11 +91,6 @@ theorem open_handle (A : Surface S ({two a U b M,two c O r N} ∪ H) d)
     patch sep ((w.inter sub).trans meet) (fun x y e h => w.off _ _ e (sub h))
   refine ⟨ok,⟨⟨B.reindex Set.singleton_union.symm,m.window w,?_⟩⟩⟩
   exact fit.advance w m (by rw [join_nodes]; exact Set.subset_union_left) patch sides
-
-#print axioms Passage
-#print axioms open_two
-#print axioms open_twist
-#print axioms open_handle
 
 end Surface
 end GNRS.Depth

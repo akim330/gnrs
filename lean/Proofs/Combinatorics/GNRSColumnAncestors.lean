@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnInterpolation
+module
+
+public import Proofs.Combinatorics.GNRSColumnInterpolation
 
 /-!
 # Names along a chain of interpolation nodes
@@ -9,6 +11,8 @@ retain the old name whenever its value is unchanged, including ties.
 The obstruction at depth n − M bounds the number of possible names
 even for a very long chain.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -191,14 +195,4 @@ theorem far_of_radial {o v k : X} {a : ℝ} (width : 3*a ≤ A.δ)
     linarith only [dist_triangle o k v, width, point, portal]
   exact (mul_le_mul_of_nonneg_right depth A.pos.le).trans
     (by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left bound A.slack.le)
-
-#print axioms short
-#print axioms atom_short
-#print axioms new_value
-#print axioms picked
-#print axioms collar_name
-#print axioms Spaced.accurate
-#print axioms Spaced.layer
-#print axioms Spaced.recent
-#print axioms far_of_radial
 end GNRS.Column.Interpolation

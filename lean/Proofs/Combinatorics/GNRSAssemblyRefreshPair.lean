@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyRefresh
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefresh
 
 /-!
 # Updating the two free indices at a station
@@ -9,6 +11,8 @@ The induction uses Mathlib's `Finset.induction_on_min_value` with the
 outgoing average as key. A new least vertex changes only the all-one
 pattern of the smaller station. This works with ties and empty stations.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -205,14 +209,5 @@ theorem pair_redraw {P : Finset V} {f u m n : V → ℝ} (h : Update P f u m n)
   exact h.trace g hf hu hm S
 
 end Grid
-
-#print axioms Update.least
-#print axioms Update.trace
-#print axioms Update.signed
-#print axioms redraw
-#print axioms Grid.same_row
-#print axioms Grid.interval_redraw
-#print axioms Grid.pair_mass
-#print axioms Grid.pair_redraw
 
 end GNRS.Assembly.Refresh

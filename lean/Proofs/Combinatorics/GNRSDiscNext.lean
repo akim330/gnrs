@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscPatch
+module
+
+public import Proofs.Combinatorics.GNRSDiscPatch
 
 /-!
 # Cyclic successors of rim and face lists
@@ -7,6 +9,8 @@ Mathlib's List.isRotated_next_eq gives uniqueness of the successor
 for a simple cyclic listing. We use a relation for the endpoints
 so the list can also be mapped between different vertex universes.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc.Next
@@ -97,19 +101,4 @@ lemma get (L : List V) (i j : Fin L.length) (h : i.val + 1 = j.val) :
     exact k.symm
   exact (open_arc _ _ _ _).rotate (show (L.take i.val ++ L.get i :: L.get j ::
     L.drop (j.val + 1)) ~r L from ⟨0,(List.rotate_zero _).trans e.symm⟩)
-
-#print axioms left
-#print axioms right
-#print axioms ne
-#print axioms rotate
-#print axioms reverse
-#print axioms eq_next
-#print axioms succ
-#print axioms pred
-#print axioms asymm
-#print axioms out
-#print axioms incoming
-#print axioms map
-#print axioms of_map
-#print axioms get
 end GNRS.Disc.Next

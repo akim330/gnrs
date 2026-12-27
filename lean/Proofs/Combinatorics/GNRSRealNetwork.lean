@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealMetric
-import Proofs.Combinatorics.GNRSEdgeWalks
+module
+
+public import Proofs.Combinatorics.GNRSRealMetric
+public import Proofs.Combinatorics.GNRSEdgeWalks
 
 /-!
 # A geodesic network from a finite connected tight graph
@@ -10,6 +12,8 @@ A route of minimum length supplies a finite concatenation of the very
 pieces used for the signed cost in §6 of `Research/GNRSChangingLengths.md`.
 No geodesic or metric realization hypothesis is imposed on the input.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -180,23 +184,5 @@ of points, with exactly the signed-cost walk system used by the selection
 and potential theorems. -/
 theorem geodesic : Geodesic T.network.Piece :=
   fun x y => T.trace_route (T.distance_route x y)
-
-#print axioms path_up
-#print axioms path_down
-#print axioms path_start
-#print axioms path_reverse
-#print axioms path_finish
-#print axioms path_interior
-#print axioms path_disjoint
-#print axioms path_slope
-#print axioms edge_proj
-#print axioms edge_lip
-#print axioms path_lip
-#print axioms network
-#print axioms lipschitz
-#print axioms vertex_dist
-#print axioms trace_step
-#print axioms trace_route
-#print axioms geodesic
 
 end GNRS.Trace.Tight

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSMarkedDrop
-import Proofs.Combinatorics.GNRSCellWeight
+module
+
+public import Proofs.Combinatorics.GNRSMarkedDrop
+public import Proofs.Combinatorics.GNRSCellWeight
 
 /-!
 # Jointly sampling one bit at every vertex of every disjoint cell
@@ -9,6 +11,8 @@ experiments are defined separately in each cell. Take a finite
 product, preserving both directed drops and therefore all within-cell
 disagreements. Vertices outside the cells can take arbitrary bits.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,11 +87,5 @@ theorem joint_all [Fintype ι] (P : Family V ι) (A : ι → Law V) (ha : ∀ i,
   intro i x hx y hy
   have hi := hd i (mem_univ i)
   exact ⟨hi x hx y hy, by rw [← Law.drop_add, ← Law.drop_add (A i), hi x hx y hy, hi y hy x hx]⟩
-
-#print axioms joint_mass
-#print axioms joint_left
-#print axioms joint_right
-#print axioms joint_on
-#print axioms joint_all
 
 end GNRS.Extend

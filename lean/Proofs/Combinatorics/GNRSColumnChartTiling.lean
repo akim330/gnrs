@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartTable
-import Proofs.Combinatorics.GNRSColumnChartPaths
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartTable
+public import Proofs.Combinatorics.GNRSColumnChartPaths
 
 /-!
 # Height tilings and the closed ball of all column representatives
@@ -9,6 +11,8 @@ band. If no endpoint is within the test radius of the center height,
 all representatives in the metric ball are strictly inside the same
 band. Their shortest routes from the center stay in that band.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,15 +85,6 @@ theorem estimate {I : Type*} [Fintype I] [DecidableEq I] (i : I) (m : ℕ)
       (2*ρ + step w m) / w := by
   rw [marginal]
   simpa only [period] using boundary_mass m h (positive hw m) hr
-
-#print axioms positive
-#print axioms period
-#print axioms edge_eq
-#print axioms next
-#print axioms index_iff
-#print axioms inside
-#print axioms covers
-#print axioms estimate
 end Tiling
 
 namespace Root
@@ -146,10 +141,6 @@ lemma disk_of_ball {x y : S.Point} (hy : y ∈ ball x ρ) :
     D.links.metric (point x) (point y) ≤ ρ := by
   obtain ⟨_,hr,p⟩ := hy
   exact (D.links.metric_le p.route).trans hr
-
-#print axioms Links.Route.in_band
-#print axioms disk_views
-#print axioms disk_of_ball
 end Contour.Region
 end Root
 end GNRS.Column

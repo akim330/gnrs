@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSStripFence
-import Proofs.Combinatorics.GNRSChannelAnnulusBelt
-import Proofs.Combinatorics.GNRSChannelAnnulusShift
-import Proofs.Combinatorics.GNRSDiscFlat
+module
+
+public import Proofs.Combinatorics.GNRSStripFence
+public import Proofs.Combinatorics.GNRSChannelAnnulusBelt
+public import Proofs.Combinatorics.GNRSChannelAnnulusShift
+public import Proofs.Combinatorics.GNRSDiscFlat
 
 /-!
 # The available rows of a planar collar
@@ -11,6 +13,8 @@ lies in the indicated planar side of the active circuit. A move
 out of that open part must step onto row t. Each open part lies
 in K, which is useful when two separate disks are in play.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -80,13 +84,4 @@ lemma localize {A : List V} {C O : Set V} {u v : V} (at' : a ≤ t) (tc : t < c)
   exact ⟨p.1,e.2.2,p.2⟩
 
 end Survey
-
-#print axioms Survey
-#print axioms Survey.side
-#print axioms Survey.used
-#print axioms Survey.located
-#print axioms Survey.interior
-#print axioms Survey.planar
-#print axioms Survey.wheel
-#print axioms Survey.localize
 end GNRS.Strip

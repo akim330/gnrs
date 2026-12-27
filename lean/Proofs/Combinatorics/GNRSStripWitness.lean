@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripBypass
+module
+
+public import Proofs.Combinatorics.GNRSStripBypass
 
 /-!
 # Common depth and bypass witnesses
@@ -8,6 +10,8 @@ When the two banks belong to one wheel, every vertex charged to
 the chosen window supplies a simple bypass with endpoints on
 other windows and the original terminal legs preserved.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -72,9 +76,4 @@ theorem witnesses (h : Charged m W Z i b v d₀ S₀ T₀ X Y F) (wheel : OnWhee
   exact ⟨t,g,fun _ x => u.bypass h.flanked wheel.receives rfl g x⟩
 
 end Charged
-#print axioms Dry
-#print axioms Dry.protected
-#print axioms Approach.dry
-#print axioms Approach.bypass
-#print axioms Charged.witnesses
 end GNRS.Strip

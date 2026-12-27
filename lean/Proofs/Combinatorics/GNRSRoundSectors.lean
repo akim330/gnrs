@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundRadial
+module
+
+public import Proofs.Combinatorics.GNRSRoundRadial
 
 /-!
 # Two actual sectors of the annulus
@@ -7,6 +9,8 @@ Their signed boundaries add to the oriented annular boundary.
 Use any third path avoiding one sector boundary to synchronize
 the two old orientations.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,14 +95,6 @@ theorem split (pass : Via G (S \ nodes (four a U b Q d X.reverse c P.reverse)) u
   obtain ⟨y,s⟩ := Step.out r.left.line.start r.left.line.last ne
   exact fun _ _ m _ _ => C.annular_sum H r.sheet r.flip.sheet r.loop_eq
     rfl rfl same (C.inside r.top) (r.seam_step s) m _
-
-#print axioms cycle
-#print axioms nodes_quad
-#print axioms subset
-#print axioms sheet
-#print axioms loop_eq
-#print axioms seam_step
-#print axioms split
 
 end Cuts
 end Sheet

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureSide
+module
+
+public import Proofs.Combinatorics.GNRSStructureSide
 
 /-!
 # The global excluded-clique decomposition from a local construction
@@ -8,6 +10,8 @@ well-linked set of arbitrarily large fixed size. It has only to find
 one central piece. Neither a tree nor an exact prescribed clique in
 that piece is required. All sizes are fixed before the instance.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -43,7 +47,5 @@ theorem from_local {t m q a g p w : ℕ}
   obtain ⟨T⟩ := global_tree conn (by omega : 0 < k) small solve
   exact ⟨_,T.decomposition,T.pieces,fun i =>
     Admissible.piece (T.piece_good i : Admissible _ _ _ _ _ _)⟩
-
-#print axioms from_local
 
 end GNRS.Structure

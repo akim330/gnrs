@@ -1,4 +1,6 @@
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Tactic.Linarith
 
 /-!
 # One number that falls in every surgery
@@ -9,6 +11,8 @@ the two later bounds may return to their largest values Q and K. When
 u falls, k may return to K. A split can produce two such cells. The
 number below exceeds the total afterwards in each of the three cases.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 
@@ -46,10 +50,5 @@ theorem weight_leap (hu : 1 ≤ u) :
   change 2*weight Q K (g+1) (u+2) k < weight Q K (g+1) (u+2) (k+1)
   rw [weight.eq_5 (g := g) (u := u) (k := k)]
   omega
-
-#print axioms weight
-#print axioms weight_one
-#print axioms weight_nested
-#print axioms weight_leap
 
 end GNRS.Tiles

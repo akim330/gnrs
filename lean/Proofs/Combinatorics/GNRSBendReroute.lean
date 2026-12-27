@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendMove
+module
+
+public import Proofs.Combinatorics.GNRSBendMove
 
 /-!
 # Rerouting one or two ends of a crooked transaction
@@ -10,6 +12,8 @@ cuts and are different chords. There is therefore only one possible
 target. Moving the two cuts separately allows both ports to be used
 at once, with either prescribed assignment to the two original ends.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -400,11 +404,5 @@ theorem fork_card (hp : p ∈ M) (hb : b ∈ p)
       simp [wb,wz] at ww
     exact hw ⟨_,(Finset.mem_erase.mp mem).2,by simp⟩
   rw [Finset.card_insert_of_notMem fresh,hit_card hp hz]
-
-#print axioms Crooked.reroute
-#print axioms Fails.unique
-#print axioms Fails.fork
-#print axioms hit_card
-#print axioms fork_card
 
 end GNRS.Bend

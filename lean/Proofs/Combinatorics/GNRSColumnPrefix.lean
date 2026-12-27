@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnFresh
+module
+
+public import Proofs.Combinatorics.GNRSColumnFresh
 
 /-!
 # Consistency of interpolated values and names
@@ -8,6 +10,8 @@ attaining cones. Agreement of these predicates preserves the name even
 when several cones tie. This applies both to common prefixes of chains
 and to different representatives of a point in the pseudometric space.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -70,8 +74,5 @@ theorem zero_eq (U : ℕ → A.Node) (n : ℕ) {v w : X} (zero : dist v w = 0) :
     sub_eq_zero.mp (abs_nonpos_iff.mp ((h v w).trans_eq zero))
   have vals (j : ℕ) := equal _ (short U j)
   exact ⟨vals n, names_eq (fun j _ => vals j) (fun j _ i => equal _ (atom_short U (j,i)))⟩
-
-#print axioms prefix_eq
-#print axioms zero_eq
 
 end GNRS.Column.Interpolation

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.CliqueAssembly
-import Mathlib.Data.Fintype.Sigma
+module
+
+public import Proofs.Combinatorics.CliqueAssembly
+public import Mathlib.Data.Fintype.Sigma
 
 /-!
 # Transferring local cut witnesses through random maps
@@ -8,6 +10,8 @@ The finite transfer below needs only bounds on expected image distances.
 Research/GNRSLocal.md constructs maps satisfying a stronger estimate for
 bounded-aspect-ratio metrics excluding a fixed minor.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Sampling
@@ -104,7 +108,3 @@ theorem transfer (d : V → V → ℝ) (mark : T → V) (trace : (T → Bool) �
       exact mul_le_mul_of_nonneg_left (pair i).2 (hp i)
 
 end GNRS.Sampling
-
-#print axioms GNRS.Sampling.cost_mixture
-#print axioms GNRS.Sampling.split_mixture
-#print axioms GNRS.Sampling.transfer

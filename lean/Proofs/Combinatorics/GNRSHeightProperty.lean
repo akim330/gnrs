@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRadialLaw
+module
+
+public import Proofs.Combinatorics.GNRSRadialLaw
 
 /-!
 # Prescribed heights and the GNRS target
@@ -9,6 +11,8 @@ range of a uniform factor outside the pointwise property to make
 weakening a factor straightforward. The connected and componentwise
 forms are separate so that no distances are taken between components.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Problem
@@ -72,15 +76,5 @@ theorem conjecture_of_height (h : ∀ k, UniformHeight.{u} k) : Conjecture.{u,v}
 exact graph and finite-dimensional metric formulation. -/
 theorem conjecture_of_planar_reduction (hp : PlanarHeight.{u}) (hr : PlanarReduction.{u}) :
     Conjecture.{u,v} := conjecture_of_height (hr hp)
-
-#print axioms Prescribed
-#print axioms Componentwise
-#print axioms PlanarHeight
-#print axioms UniformHeight
-#print axioms PlanarReduction
-#print axioms Prescribed.weaken
-#print axioms uniformCuts_of_height
-#print axioms conjecture_of_height
-#print axioms conjecture_of_planar_reduction
 
 end GNRS.Problem

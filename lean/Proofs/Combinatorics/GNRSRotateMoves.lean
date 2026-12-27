@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendES
-import Mathlib.Tactic.Ring
+module
+
+public import Proofs.Combinatorics.GNRSBendES
+public import Mathlib.Tactic.Ring
 
 /-!
 # Moving marked sites around a cycle in rounds
@@ -16,6 +18,8 @@ P (i+k) - k. If n is at least 2m, then every m rounds gain at least
 n/2 in the second term. Hence 8m rounds suffice for four full turns,
 independently of n.
 -/
+
+@[expose] public section
 
 namespace GNRS.Rotate
 
@@ -164,19 +168,5 @@ theorem unroll_near {n : ℕ} (u v : Fin n) (x y : Fin m → Fin n) (i : ℕ) :
     have f : n*(i/m+2) = n*(i/m+0)+2*n := by ring
     omega
   next => omega
-
-#print axioms Unrolled.le
-#print axioms Unrolled.turns
-#print axioms place_zero
-#print axioms place_mono
-#print axioms place_step
-#print axioms place_free
-#print axioms place_period
-#print axioms place_end
-#print axioms place_apart
-#print axioms clock_bounds
-#print axioms unroll_at
-#print axioms unrolled
-#print axioms unroll_near
 
 end GNRS.Rotate

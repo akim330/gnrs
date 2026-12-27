@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationIncrement
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationIncrement
 
 /-!
 # Actual cell keys and the main activation coins
@@ -8,6 +10,8 @@ There is no choice of a preferred vertex in the index. Two occupants
 of the same cell therefore always read the same coin, including at a
 layer boundary. A pair in the scale bin reads two distinct coins.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,14 +113,5 @@ theorem Eligible.distinct_keys [Fintype V] (E : D.Eligible F r x y)
     exact E.far
   exact Region.cell.elsewhere (x := vertex S x hx) (y := vertex S y hy) wide closed E.pos
     (by linarith only [E.pos,width]) here (Region.radialKey.self hr) far mem
-
-#print axioms Region.radialKey.self
-#print axioms Region.radialKey.eq
-#print axioms Region.radialKey.padded
-#print axioms Region.Available.identify
-#print axioms Region.covered
-#print axioms Region.suppressed
-#print axioms Region.disjoint
-#print axioms Eligible.distinct_keys
 
 end GNRS.Column.Root.Contour

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSTilesActiveCuts
-import Proofs.Combinatorics.GNRSTilesCross
-import Proofs.Combinatorics.GNRSTilesSlide
-import Proofs.Combinatorics.GNRSDiscEmbedding
+module
+
+public import Proofs.Combinatorics.GNRSTilesActiveCuts
+public import Proofs.Combinatorics.GNRSTilesCross
+public import Proofs.Combinatorics.GNRSTilesSlide
+public import Proofs.Combinatorics.GNRSDiscEmbedding
 
 /-!
 # A cross at the bare rim is also a cross inside every row
@@ -13,6 +15,8 @@ disk gives a drawing with the bare rim on the boundary. Hence there is no
 cross at the bare rim either: two disjoint connected sets of the cell
 leave disjoint connected traces on the drawn vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -49,8 +53,6 @@ theorem traced (c : (G.induce A).Connected) (meet : (A ∩ S).Nonempty)
       .inl rfl,w,.inr wb,sw⟩
   have start : P o := ⟨fun _ => Via.refl J ho,fun h => (h ho.2).elim⟩
   exact (propagate (P := P) c ho.1 start step hy.1).1 hy.2
-
-#print axioms traced
 end GNRS.Disc
 
 namespace GNRS.Tiles
@@ -124,7 +126,5 @@ theorem no_cross (b : a.Cuts D)
     dis.mono Set.inter_subset_left Set.inter_subset_left,
     ⟨pa,core p (on p (by simp))⟩,⟨ra,core r (on r (by simp))⟩,
     ⟨qb,core q (on q (by simp))⟩,⟨tb,core s (on s (by simp))⟩⟩
-
-#print axioms no_cross
 end Active
 end GNRS.Tiles

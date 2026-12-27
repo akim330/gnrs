@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthNetwork
+module
+
+public import Proofs.Combinatorics.GNRSDepthNetwork
 
 /-!
 # The small holes remain separate flaps
@@ -8,6 +10,8 @@ contact that union only at the base or at an apex. Both stay in
 the center, so no old flap merges with a trimmed region. The
 completed base clique already contains each non-apex attachment.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -80,12 +84,6 @@ theorem hole_bound [Finite V]
   refine ⟨fill_clique clique sub,?_⟩
   exact (Set.ncard_le_ncard sub).trans ((Set.ncard_union_le _ _).trans
     ((Nat.add_le_add small P.apices).trans_eq (Nat.add_comm _ _)))
-
-#print axioms retained
-#print axioms subset
-#print axioms persists
-#print axioms classify
-#print axioms hole_bound
 
 end Trim
 end Patch

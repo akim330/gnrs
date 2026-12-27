@@ -1,12 +1,14 @@
-import Mathlib.Topology.MetricSpace.Pseudo.Defs
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Semiring
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Logic.Relation
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
+module
+
+public import Mathlib.Topology.MetricSpace.Pseudo.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Semiring
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Logic.Relation
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
 
 /-!
 # Restricted packing of the surviving planar seed groups
@@ -28,6 +30,8 @@ paths, the barrier argument for skipped columns and the numerical bound.
 actual proposals. The shared old chart at the point of incidence makes
 one comparison field valid for the entire family.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation.Packing
@@ -325,20 +329,5 @@ theorem bound [Fintype W] : Fintype.card W ≤ 1600000002 := by
     exact card
 
 end Ball
-
-#print axioms Word.finish
-#print axioms Word.exit
-#print axioms Word.skip
-#print axioms chord
-#print axioms no_low
-#print axioms Ball.short
-#print axioms Ball.lower_endpoint
-#print axioms Ball.descent_hit
-#print axioms Ball.to_tip
-#print axioms Ball.partner_outside
-#print axioms Ball.skipped
-#print axioms Ball.two_paths
-#print axioms Ball.slot_close
-#print axioms Ball.bound
 
 end GNRS.Column.Separation.Packing

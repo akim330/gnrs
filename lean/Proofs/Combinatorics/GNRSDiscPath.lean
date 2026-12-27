@@ -1,6 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
-import Mathlib.Data.Set.Card
-import Mathlib.Data.Set.Finite.Lemmas
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+public import Mathlib.Data.Set.Card
+public import Mathlib.Data.Set.Finite.Lemmas
 
 /-!
 # Connections in one vertex universe for the two paths theorem
@@ -11,6 +13,8 @@ its ends. This convention lets two paths meet at a terminal without any
 choice of a parametrization. The underlying connectivity throughout is
 Mathlib's connectivity of the induced graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -134,25 +138,4 @@ def ports (G : SimpleGraph V) (S A : Set V) : Set V :=
 We also quantify over disconnected candidate interiors. -/
 def Robust (G : SimpleGraph V) (S R : Set V) : Prop :=
   ∀ A ⊆ S \ R, A.Nonempty → 3 < (ports G (S \ A) A).ncard
-
-#print axioms point
-#print axioms inhabited
-#print axioms Touch.symm
-#print axioms Touch.mono
-#print axioms Touch.join
-#print axioms insert_connected
-#print axioms propagate
-#print axioms Via.start
-#print axioms Via.finish
-#print axioms Via.refl
-#print axioms Via.mono
-#print axioms Via.symm
-#print axioms Via.trans
-#print axioms Via.step
-#print axioms Via.along
-#print axioms Via.gather
-#print axioms mem_part
-#print axioms part_sub
-#print axioms part_closed
-#print axioms part_connected
 end GNRS.Disc

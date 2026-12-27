@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripLinked
-import Proofs.Combinatorics.GNRSStripOutgoing
+module
+
+public import Proofs.Combinatorics.GNRSStripLinked
+public import Proofs.Combinatorics.GNRSStripOutgoing
 
 /-!
 # Launching a linkage across the first row
@@ -9,6 +11,8 @@ Every selected extension leaves it immediately at the outgoing
 gate, and first meets the later band at the incoming gate on
 row a+1. The extension uses only actual radial edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -47,10 +51,6 @@ lemma departure_band (ad : a < d) (i : Fin n) :
   · exact .inl ⟨a+1,by omega,le_rfl,(U.wheel _).sub i (U.last _ ad _)⟩
   · exact .inl ⟨s,h,t.le,(U.wheel _).sub i p⟩
   exact .inr ⟨s,h,t,i,p⟩
-
-#print axioms departure
-#print axioms departure_in
-#print axioms departure_band
 end Channel
 
 namespace Oriented
@@ -93,9 +93,5 @@ theorem launch (ha : 1 ≤ a) (ad : a+1+r ≤ d)
       Set.disjoint_left.mp (U.column_before ad _) p (late ⟨e,U.departure_band h _ m⟩)
   intro i j ne
   exact (U.private_dis (by omega) h (inj.ne ne)).mono (U.departure_in h _) (U.departure_in h _)
-
-#print axioms first_only
-#print axioms departs
-#print axioms launch
 end Oriented
 end GNRS.Flat

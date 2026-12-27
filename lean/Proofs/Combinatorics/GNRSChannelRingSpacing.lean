@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingRowChoice
-import Proofs.Combinatorics.GNRSChannelRingReserve
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRowChoice
+public import Proofs.Combinatorics.GNRSChannelRingReserve
 
 /-!
 # Window bounds on the two selected sectors
@@ -8,6 +10,8 @@ Reserve positions once before selecting a clean subinterval.
 These bounds apply uniformly to every subsequent choice of the
 four indices and to either orientation of the second bank.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open Bend
@@ -77,13 +81,5 @@ theorem single_dec_space {g : Fin N → Fin n} (room : w+2*width ≤ N)
   change clock o (f (s.slot l)) + width < clock o (g (Bend.middle room (s.slot r))) + n
   have := clock_range o (f (s.slot l)) (g i)
   omega
-
-#print axioms increasing_space
-#print axioms decreasing_space
-#print axioms single_inc_space
-#print axioms single_dec_space
 end Selection
-
-#print axioms space_of_order
-#print axioms space_of_wrap
 end GNRS.Flat.Channel.Fan

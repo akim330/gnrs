@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendSurfaceTarget
-import Proofs.Combinatorics.GNRSChordTarget
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceTarget
+public import Proofs.Combinatorics.GNRSChordTarget
 
 /-!
 # Relabelling the marked sites of a chord pattern
@@ -14,6 +16,8 @@ site after that cut has an image, and cutting the new rim there gives
 the same linear order (`Rides.recut`). Hence matchings, transactions and
 planar families are carried over, whatever cut they use.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -182,13 +186,6 @@ theorem transaction (tr : Transaction F) : Transaction (relabel τ F) := by
   obtain ⟨b,hb,rfl⟩ := Finset.mem_image.mp hb'
   have sp := split_clock.mp (banks p hp a ha b hb fun e => ne (congrArg τ e))
   exact (sp.mp (early a ⟨p,hp,ha⟩) (early b ⟨p,hp,hb⟩)).elim
-
-#print axioms of_strictMono
-#print axioms recut
-#print axioms card_relabel
-#print axioms matching
-#print axioms planar
-#print axioms transaction
 
 end Rides
 end GNRS.Bend

@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSTilesIndexedJoin
-import Proofs.Combinatorics.GNRSTilesSlide
-import Proofs.Combinatorics.GNRSTilesRead
-import Proofs.Combinatorics.GNRSTilesRing
+module
+
+public import Proofs.Combinatorics.GNRSTilesIndexedJoin
+public import Proofs.Combinatorics.GNRSTilesSlide
+public import Proofs.Combinatorics.GNRSTilesRead
+public import Proofs.Combinatorics.GNRSTilesRing
 
 /-!
 # Two annuli and a strip on a surface with two openings
@@ -10,6 +12,8 @@ Two disjoint annuli are absorbed at the two openings. A strip from one new
 rim to the other then leaves a single opening. The family of all other
 openings keeps its indices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,7 +110,4 @@ theorem pair_glue (s : Surface S (Set.range r ∪ others p i) m) (o : Perimeters
   obtain ⟨per,B,eb⟩ := A.join_indexed o legs left right meet
     (fun x y e t => win.off x y e (sub t)) w
   exact ⟨per,B,fun x y => (eb x y).trans (or_congr (ea x y) Iff.rfl)⟩
-
-#print axioms pair_slide
-#print axioms pair_glue
 end GNRS.Tiles

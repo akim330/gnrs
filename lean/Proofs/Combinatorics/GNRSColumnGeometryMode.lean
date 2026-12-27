@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPrescription
-import Proofs.Combinatorics.GNRSColumnSeparationDecision
-import Proofs.Combinatorics.GNRSColumnSeparationPadded
-import Proofs.Combinatorics.GNRSColumnMode
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPrescription
+public import Proofs.Combinatorics.GNRSColumnSeparationDecision
+public import Proofs.Combinatorics.GNRSColumnSeparationPadded
+public import Proofs.Combinatorics.GNRSColumnMode
 
 /-!
 # An effective mode of the actual simultaneous stage
@@ -12,6 +14,8 @@ cell. With both descents, either a surviving seed is admitted in
 one of the two secondary orientations or an ordered increment pays.
 All prescriptions apply to the actual kernels of the stage.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,7 +81,5 @@ theorem mode_success (k : (Z.broad h).Levels) (l : (Z.narrow h).Levels)
   · obtain ⟨S,v,size,works⟩ := Z.secondary_success h j σ l sub E.reverse w accept hx nx
     exact ⟨(2,σ),S,v,size,fun c ok a => (works c ok a).2⟩
   exact ⟨(3,σ),∅,fun _ => false,by simp,fun _ _ _ => gain⟩
-
-#print axioms mode_success
 
 end GNRS.Column.Root.Contour.Stage

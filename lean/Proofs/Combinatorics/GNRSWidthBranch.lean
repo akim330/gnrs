@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthDuo
-import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
+module
+
+public import Proofs.Combinatorics.GNRSWidthDuo
+public import Proofs.Combinatorics.GNRSAssemblyScheduleRoute
 
 /-!
 # Attaching children of a recording bag
@@ -9,6 +11,8 @@ already handled at its top bag. Distinct child subtrees have no
 common bag. If they share a recorded point, its occurrences straddle
 both adhesions and it occurs in the parent bag as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -104,22 +108,6 @@ theorem seen_all : Seen D b (children D b) j ↔ D.Below j b := by
 theorem partial_all (D : Decomposition G n) (b : Fin (n+1)) :
     partialRegion D b (children D b) = region D b := by
   simp only [partialRegion, seen_all, region]
-
-#print axioms Child
-#print axioms Child.lt
-#print axioms unique
-#print axioms region
-#print axioms Seen
-#print axioms partialRegion
-#print axioms seen_insert
-#print axioms partial_empty
-#print axioms partial_insert
-#print axioms outside
-#print axioms overlap
-#print axioms children
-#print axioms child_iff
-#print axioms seen_all
-#print axioms partial_all
 
 end Branch
 end GNRS.Width

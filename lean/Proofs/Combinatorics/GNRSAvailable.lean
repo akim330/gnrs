@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealEdgeSum
-import Proofs.Combinatorics.GNRSBridge
+module
+
+public import Proofs.Combinatorics.GNRSRealEdgeSum
+public import Proofs.Combinatorics.GNRSBridge
 
 /-!
 # Availability for the actual shortened lengths
@@ -9,6 +11,8 @@ level. A mark in the strict intermediate sum in (4) is a mark for the
 real scale list in the walk induction. No consecutiveness of the list
 of available levels is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing
@@ -118,13 +122,5 @@ theorem record {V : Type*} {G : SimpleGraph V} (N : Network X V G)
     A.sized A.selected (consecutive D j) rfl (A.profile j)
 
 end Picked
-
-#print axioms Picked.choose_centers
-#print axioms Picked.profile
-#print axioms Picked.weight_eq
-#print axioms Picked.radii_bound
-#print axioms Picked.consecutive
-#print axioms Picked.mark
-#print axioms Picked.record
 
 end GNRS.Changing

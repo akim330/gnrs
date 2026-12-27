@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthColor
-import Proofs.Combinatorics.GNRSChopLaw
+module
+
+public import Proofs.Combinatorics.GNRSWidthColor
+public import Proofs.Combinatorics.GNRSChopLaw
 
 /-!
 # Connected covers of bounded-treewidth graphs
@@ -11,6 +13,8 @@ cover with multiplicity at most the number of words. We use the
 excluded-clique consequence of the supplied decomposition, avoiding
 any external cover theorem.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -95,10 +99,5 @@ theorem connected_cover [Fintype V] (gc : G.Connected) (hl : Lengths G l)
     apply hw _ _ ((realized x y).prune_short (by unfold r; linarith only [hr, h]))
     unfold r
     linarith only [h]
-
-#print axioms cover_large
-#print axioms cover_pos
-#print axioms Cover
-#print axioms connected_cover
 
 end GNRS.Width

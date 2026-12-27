@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningTurn
-import Proofs.Combinatorics.GNRSTilesMeeting
+module
+
+public import Proofs.Combinatorics.GNRSJoiningTurn
+public import Proofs.Combinatorics.GNRSTilesMeeting
 
 /-!
 # The mouths of the three parts of a second strip
@@ -9,6 +11,8 @@ part. Each part meets the closed disk of each wheel exactly in one arc of
 that wheel. On the first wheel the arcs are read forwards. On the second
 wheel the direction depends on the type of the strip.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -138,16 +142,5 @@ theorem mouths (dis : Disjoint K J) (pos : 0 < k) :
   obtain ⟨w₁,v₁,u₁⟩ := lower_sub E pos
   exact ⟨split_mouth dis σ E.left_sub u u₀.sub u₁,split_mouth dis σ E.middle_sub v v₀.sub v₁,
     split_mouth dis σ E.right_sub w w₀.sub w₁⟩
-
-#print axioms patch_common
-#print axioms on_upper
-#print axioms on_lower
-#print axioms cores_apart
-#print axioms split_mouth
-#print axioms arcs_upper
-#print axioms arcs_lower
-#print axioms arcs_lower'
-#print axioms lower_sub
-#print axioms mouths
 end ThreeCuts.Second
 end GNRS.Flat

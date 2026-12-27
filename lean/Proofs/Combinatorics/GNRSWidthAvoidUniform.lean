@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidCombined
-import Proofs.Combinatorics.GNRSWidthTarget
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidCombined
+public import Proofs.Combinatorics.GNRSWidthTarget
 
 /-!
 # Passing to arbitrary tree decompositions
@@ -9,6 +11,8 @@ fixed true vertex to every bag and supply complete piece graphs. This
 costs one unit of the bag bound. The host graph, distances and height
 remain unchanged throughout, including for a singleton host.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,10 +91,5 @@ theorem Engines.width (schedules : Engines.{u}) : Extend.WidthTheorem.{u} := by
   obtain ⟨P⟩ := display gc hl lip ha small bound
   obtain ⟨pair,sep⟩ := run V G n _ l h P W
   exact law V G n _ l h P W pair sep
-
-#print axioms rootBags
-#print axioms rootPieces
-#print axioms Engines
-#print axioms Engines.width
 
 end GNRS.Width

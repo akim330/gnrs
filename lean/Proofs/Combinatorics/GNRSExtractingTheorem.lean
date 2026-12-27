@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtractingFirst
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSExtractingFirst
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # The first stage of a surgery
@@ -11,6 +13,8 @@ of the crooked transaction, are given by explicit formulas.
 
 The whole system is compressed at the same time. No other cell changes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -48,7 +52,5 @@ theorem extracting (t s : ℕ) : Extracting.{u} t s := by
     x.trim.base site.sys site.faith site.no site.clean ?_⟩,⟨x⟩⟩
   -- The bare rim of the cell lies in the core of every row.
   exact (u.layer (b+c) (by omega) (by omega) h).1.swap.inside.trans x.core
-
-#print axioms extracting
 
 end GNRS.Tiles

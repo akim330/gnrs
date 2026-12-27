@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthHoles
+module
+
+public import Proofs.Combinatorics.GNRSDepthHoles
 
 /-!
 # No new flap crosses cell boundaries
@@ -9,6 +11,8 @@ the local bag index across the entire flap. Its rim lies in the
 original trimmed bag together with the apices. The extra site used
 to connect the panels thus costs nothing at an adhesion.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,12 +103,6 @@ theorem flaps [Finite V] (C : Set V) (h : Flap G Set.univ U.center C) :
     exact ⟨clique,small.trans (Nat.add_le_add_left (le_max_left _ _) _),.inl hole⟩
   obtain ⟨clique,small,atCell⟩ := U.interior_bound h inner
   exact ⟨clique,small.trans (Nat.add_le_add_left (le_max_right _ _) _),.inr atCell⟩
-
-#print axioms interior_edge
-#print axioms exterior
-#print axioms locate
-#print axioms interior_bound
-#print axioms flaps
 
 end Trim
 end Patch

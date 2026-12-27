@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationDamage
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationDamage
 
 /-!
 # Clipping tests at one planar scale
@@ -11,6 +13,8 @@ requirement on the frontier. For secondary clipping, the branch estimates
 at admitted seeds and the margins at the boundaries are independent of
 the number of competing groups. See `secondary.tex`, lines 24–173.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation
@@ -125,12 +129,5 @@ theorem secondary_gain (C : Chart μ) (H K offset : ℝ) {κ a b new : ℝ}
   · refine ⟨new, by simp, field_mass _ _ _ _ _ (.inr ?_)⟩
     exact le_trans (by linarith only [mul_le_mul_of_nonneg_left h hk,
       mul_le_mul_of_nonneg_left raise hk,hk]) (le_abs_self _)
-
-#print axioms main_descent
-#print axioms main_gain
-#print axioms main_size
-#print axioms secondary_boundary
-#print axioms secondary_raise
-#print axioms secondary_gain
 
 end GNRS.Column.Separation

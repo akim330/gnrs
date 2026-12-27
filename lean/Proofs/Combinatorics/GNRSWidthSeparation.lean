@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthMetric
+module
+
+public import Proofs.Combinatorics.GNRSWidthMetric
 
 /-!
 # Separation and number of markers recorded together
@@ -7,6 +9,8 @@ Distinct indices at one scale and odd residues across scales give
 the same lower bound. The common-bag coloring is essential when the
 index and the scale agree.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -141,12 +145,5 @@ theorem offset [Fintype V] (hx : x ∈ P.cell p) :
     · linarith only [motion, nonneg, marks.1, abs_sub_le (P.H q) (h x) (h (P.foot q))]
     · rw [abs_sub_comm] at motion
       linarith only [motion, nonneg, marks.2, abs_sub_le (P.H q) (h (P.foot q)) (h x)]
-
-#print axioms same_cell
-#print axioms two_marks
-#print axioms apart
-#print axioms positive_mark
-#print axioms count
-#print axioms offset
 
 end GNRS.Width.Display

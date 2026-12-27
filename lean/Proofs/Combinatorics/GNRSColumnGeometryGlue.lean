@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometrySeam
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometrySeam
 
 /-!
 # Gluing flat rotations along a separator of size at most two
@@ -8,6 +10,8 @@ at the other, because every individual flux changes sign. Swap the two
 blocks at exactly one end. Both extra terms then cancel. The same
 construction works at separators of sizes zero and one.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,11 +133,5 @@ theorem glue (left : Nonempty (Rotation (panel G A C)))
   rw [D.flat _ _ (P.left.project hc) (P.left.project hd),
     E.flat _ _ (P.right.project hc) (P.right.project hd),zero _ _ hc hd]
   rfl
-
-#print axioms sum_two
-#print axioms choose_flip
-#print axioms joined_inj
-#print axioms joined_pair
-#print axioms glue
 
 end GNRS.Column.Seam

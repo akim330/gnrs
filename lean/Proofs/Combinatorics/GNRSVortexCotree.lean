@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexComplement
-import Proofs.Combinatorics.GNRSVortexJoinList
+module
+
+public import Proofs.Combinatorics.GNRSVortexComplement
+public import Proofs.Combinatorics.GNRSVortexJoinList
 
 /-!
 # Tree and cotree with primal representatives in deletion order
@@ -14,6 +16,8 @@ The numerical Euler identity is an explicit hypothesis of this
 combinatorial statement. Its genus parameter can be the Euler genus
 of either an orientable or a nonorientable cellular drawing.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -100,10 +104,5 @@ theorem cotree {g : ℕ} (ht : B.IsTree) (hb : B ≤ G)
     · rintro ⟨he, hn⟩
       by_contra h
       exact hn (.inr ⟨⟨he, fun h => hn (.inl h)⟩, h⟩)
-
-#print axioms available
-#print axioms finish
-#print axioms count_cotree
-#print axioms cotree
 
 end GNRS.Vortex.FlagMap

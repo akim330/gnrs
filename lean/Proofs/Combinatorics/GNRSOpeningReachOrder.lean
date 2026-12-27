@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSOpeningTrace
+module
+
+public import Proofs.Combinatorics.GNRSOpeningTrace
 
 /-!
 # The order of the gates on a cut rim
@@ -9,6 +11,8 @@ kept on every part of the rim containing both gates. We also turn a
 position outside a band, seen from v, into a position between the ends
 of a chord of the band, seen from the second end of the chord.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles.Reach
@@ -91,11 +95,4 @@ theorem swing (xy : clock v x < clock v y) (out : clock v p < clock v x ∨ cloc
   split_ifs at * <;> omega
 
 end Clocks
-
-#print axioms pair_restrict
-#print axioms pair_tail
-#print axioms gate_inj
-#print axioms gate_order
-#print axioms gate_arc
-#print axioms swing
 end GNRS.Tiles.Reach

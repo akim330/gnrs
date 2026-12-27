@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBagMinor
+module
+
+public import Proofs.Combinatorics.GNRSBagMinor
 
 /-!
 # Coloring connected sets through bags
@@ -9,6 +11,8 @@ bag is last in the parent-before-child order, all its neighbors among
 the remaining sets meet this first bag. Hence a bounded number of
 colors suffices even if the decomposition has arbitrarily many bags.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,9 +101,5 @@ theorem color_sets [Fintype V] (small : ∀ i, (T.bag i).ncard ≤ k)
       exact (fresh _ hd _ ei di eq.symm).symm
     exact good _ (mem_erase.mpr ⟨d, hd⟩) _ (mem_erase.mpr ⟨e, he⟩) i di ei
       (by simpa [χ', d, e] using eq)
-
-#print axioms bag_count
-#print axioms earlier_neighbor
-#print axioms color_sets
 
 end GNRS.Width

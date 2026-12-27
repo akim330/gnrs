@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripFlaps
-import Proofs.Combinatorics.GNRSEarCompress
+module
+
+public import Proofs.Combinatorics.GNRSStripFlaps
+public import Proofs.Combinatorics.GNRSEarCompress
 
 /-!
 # Preserving guarded access under local compression
@@ -10,6 +12,8 @@ the path reaches distinct retained vertices to the left and right.
 Consequently expanding a path which avoids the projected guards
 cannot meet one of the original guards, by the four-port obstruction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -64,7 +68,4 @@ lemma zone_lift [Finite V] (inside : K ⊆ D) (small : Small G D K)
   have off : Disjoint A (B i ∩ K) :=
     Set.disjoint_left.mpr fun _ m b => (s m).2 (Set.mem_iUnion.mpr ⟨i,b⟩)
   exact Set.disjoint_left.mp (small.separate sub inter_subset_right off) hu (full i bi)
-
-#print axioms line_expand
-#print axioms zone_lift
 end GNRS.Strip

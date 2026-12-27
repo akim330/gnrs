@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSEarExact
-import Proofs.Combinatorics.GNRSDepthCuts
-import Proofs.Combinatorics.GNRSSteinerScattering
+module
+
+public import Proofs.Combinatorics.GNRSEarExact
+public import Proofs.Combinatorics.GNRSDepthCuts
+public import Proofs.Combinatorics.GNRSSteinerScattering
 
 /-!
 # A cylindrical rendition by removing polygonal ears
@@ -11,6 +13,8 @@ The surviving society includes P and the old opposite arc O. A finite
 sequence of such replacements ends with bounded transactions across
 every cut of the final rim, in the sense of GNRS.Depth.Bounded.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -107,13 +111,4 @@ lemma next_robust [Finite V] (r : Robust G S (nodes L)) :
   · exact .inr he
 
 end Peel
-
-#print axioms Peel
-#print axioms Rendition
-#print axioms Peel.smaller
-#print axioms Peel.ne
-#print axioms Peel.next_long
-#print axioms Peel.next_nd
-#print axioms Peel.next_inside
-#print axioms Peel.next_robust
 end GNRS.Ear

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGrowCarry
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Proofs.Combinatorics.GNRSGrowCarry
+public import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Adding one surface pattern or one cross
@@ -17,6 +19,8 @@ then e₃, e₄, the second family, e₁, e₂. So the cross surrounds the
 other q ones and there are q+1 nested crosses. The cut from which the
 single cross was read originally does not matter.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -189,10 +193,5 @@ theorem Nested.join [DecidableEq (Chord n)] (h : Nested F₁ 1) (B : CrossPairs 
       simp only [A,Fin.cons_succ]
       have := nest i j (Fin.succ_lt_succ_iff.mp ij)
       omega
-
-#print axioms Successive.append
-#print axioms clock_cut
-#print axioms Nested.one_at
-#print axioms Nested.join
 
 end GNRS.Bend

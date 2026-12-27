@@ -1,5 +1,7 @@
-import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
-import Mathlib.Analysis.SpecialFunctions.Exp
+module
+
+public import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
+public import Mathlib.Analysis.SpecialFunctions.Exp
 
 /-!
 # Independent marking of finite atoms
@@ -10,6 +12,8 @@ diameter. A nonnegative atom of mass `t` is marked with probability
 and then the probability that exactly one of two events is missed.
 The latter uses the mass of their union, including common atoms once.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Marking
@@ -155,19 +159,5 @@ theorem miss_bounds (hw : ∀ i, 0 ≤ w i) (ha : mass w A ≤ 1) (hb : mass w B
   constructor
   · linarith only [la, lb]
   · linarith only [ua, ub]
-
-#print axioms miss_iff
-#print axioms miss_anti
-#print axioms miss_join
-#print axioms weight_nonneg
-#print axioms mass_nonneg
-#print axioms mass_mono
-#print axioms mass_join
-#print axioms weight_total
-#print axioms miss_prob
-#print axioms miss_cost
-#print axioms mass_join_le
-#print axioms exp_gap
-#print axioms miss_bounds
 
 end GNRS.Marking

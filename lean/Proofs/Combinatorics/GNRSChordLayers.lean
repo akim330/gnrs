@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChordPorts
-import Proofs.Combinatorics.GNRSGridRouteBlocks
+module
+
+public import Proofs.Combinatorics.GNRSChordPorts
+public import Proofs.Combinatorics.GNRSGridRouteBlocks
 
 /-!
 # Connecting the jump terminals to ordinary grid layers
@@ -12,6 +14,8 @@ horizontal travel. The earlier grid-routing lemma on consecutive
 blocks supplies connectivity and the horizontal edges.
 -/
 
+@[expose] public section
+
 namespace GNRS.Bend.JumpBlocks
 open SimpleGraph Grid.Route
 
@@ -20,7 +24,7 @@ variable {V : Type*} {G : SimpleGraph V} {n q h : ℕ} {M : Family n}
 
 /-- Top columns start at strips 0, 1, 3, 5, ... and bottom columns
 at 0, 2, 4, 6, ... . Omitting the very last top strip is harmless. -/
-private def cuts (q : ℕ) (u : Bool) : Blocks (2*q) (4*q) where
+def cuts (q : ℕ) (u : Bool) : Blocks (2*q) (4*q) where
   cut c := 2*c - (if u then 1 else 0)
   inc _ _ := by split <;> omega
   bound := by omega
@@ -128,22 +132,6 @@ lemma cell_horiz (u : Bool) (hc : c+1 < 2*q) (hr : r+1 ≤ 2*h) :
 lemma cell_vert (u : Bool) (hc : c < 2*q) (hr : r+1 < 2*h) :
     Touch G (P.cell u c r) (P.cell u c (r+1)) :=
   (S.layer_vert A u hc hr).mono (P.sub_layer _ _ _) (P.sub_layer _ _ _)
-
-#print axioms cuts
-#print axioms layer
-#print axioms layer_sub
-#print axioms chain
-#print axioms layer_conn
-#print axioms layer_horiz
-#print axioms layer_vert
-#print axioms layer_dis
-#print axioms cell
-#print axioms sub_layer
-#print axioms sub_port
-#print axioms cell_conn
-#print axioms cell_dis
-#print axioms cell_horiz
-#print axioms cell_vert
 
 end Ports
 end GNRS.Bend.JumpBlocks

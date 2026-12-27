@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStructureCenter
-import Proofs.Combinatorics.GNRSGridTarget
+module
+
+public import Proofs.Combinatorics.GNRSStructureCenter
+public import Proofs.Combinatorics.GNRSGridTarget
 
 /-!
 # Small centers at a separation of the prescribed set
@@ -12,6 +14,8 @@ of X on the left and the separator. Every new separator vertex is
 paid for by a prescribed vertex strictly on the right, so the
 adhesion bound does not grow during the recursion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure
@@ -130,15 +134,5 @@ theorem center (sub : X ⊆ W) (ne : X.Nonempty) (size : X.ncard ≤ k)
     Set.ssubset_of_subset_of_ssubset r s.flip.left_ssub⟩
 
 end Split
-
-#print axioms Split
-#print axioms Split.flip
-#print axioms Split.left_sub
-#print axioms Split.left_ssub
-#print axioms Split.restrict
-#print axioms Split.side
-#print axioms Split.bound
-#print axioms Split.rim_bound
-#print axioms Split.center
 
 end GNRS.Structure

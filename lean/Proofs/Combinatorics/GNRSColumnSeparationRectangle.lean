@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationArc
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationArc
 
 /-!
 # Excluding the zero set near two pairs of excursions
@@ -9,6 +11,8 @@ violates extremality. Any other point of the zero set there corresponds
 to a switch across the arcs. Both pairs of short paths must then reach
 its endpoints, providing a forbidden shortcut in the original metric.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -177,17 +181,6 @@ theorem rectangle {v : ℝ} (height : |t-x.2| ≤ 20*u)
   · exact T.no_cross ht height near sw l (le_of_not_gt fun h => ne (iff_of_true l h))
   · exact T.no_cross ht height near_j (D.links.reverse_switch sw)
       (lt_of_not_ge fun k => ne (iff_of_false r.not_gt k.not_gt)) r
-
-#print axioms Rays.start
-#print axioms left
-#print axioms right
-#print axioms far
-#print axioms apart
-#print axioms opposite
-#print axioms shift
-#print axioms interior
-#print axioms no_cross
-#print axioms rectangle
 
 end Test
 end GNRS.Column.Root.Contour.Arc

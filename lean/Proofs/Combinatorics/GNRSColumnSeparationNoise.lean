@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparation
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparation
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Interval.Finset.Fin
 
 /-!
 # One-step chart persistence from fresh finite noises
@@ -18,6 +20,8 @@ grid indices after fixing all other coordinates. For the clipped fields,
 `GNRSColumnChartCompetition` uses fresh coordinates for the candidate
 pairs, and `GNRSColumnChartPersistence` gives the whole-ball bounds.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation
@@ -191,12 +195,5 @@ theorem split_probability {J X : Type*} [Fintype J]
       simpa only [E,eq,ne_eq,not_false_eq_true,true_and] using h
   refine (union_mass (fun a => by unfold uniform; positivity) E cover est).trans_eq ?_
   rw [Fintype.card_prod, Nat.cast_mul, pow_two, mul_div_assoc]
-
-#print axioms grid_count
-#print axioms fresh_shift
-#print axioms near_tie
-#print axioms union_mass
-#print axioms changed
-#print axioms split_probability
 
 end GNRS.Column.Separation

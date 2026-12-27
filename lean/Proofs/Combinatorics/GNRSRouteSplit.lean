@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteJoin
+module
+
+public import Proofs.Combinatorics.GNRSRouteJoin
 
 /-!
 # Splitting a chord along its middle
@@ -7,6 +9,8 @@ When two spare contacts occur on the same middle, their order
 along the path specifies two disjoint retained segments. Even if
 the contacts are adjacent, each new middle omits the other segment.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,12 +119,6 @@ theorem no_two (w : Tight G H f M U) (big : 4 ≤ M.card) (s : Band G H I f)
   exact g.no_split w big s h avoid lr uv hb ha ne.symm r l d.symm c.reverse
     (nodes_reverse.trans k) (by simpa using o.reverse)
 
-#print axioms clear_other
-#print axioms apart
-#print axioms must_split
-#print axioms no_split
-#print axioms no_two
-
 end Tap
 
 /-- The entire union of the middles, including all contacts with
@@ -135,6 +133,4 @@ theorem Tight.separator (w : Tight G H f M U) (big : 4 ≤ M.card) (s : Band G H
     exact Nat.lt_of_not_ge fun small => no ⟨X,Y,h,left,right,small⟩
   obtain ⟨N,W,h,k,p,q,u,v,z,t,L,R,a,b,d,e⟩ := w.expose s (by omega) strong
   exact a.no_two h (by omega) s b d e
-
-#print axioms Tight.separator
 end GNRS.Route

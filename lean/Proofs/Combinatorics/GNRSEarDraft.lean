@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarThread
+module
+
+public import Proofs.Combinatorics.GNRSEarThread
 
 /-!
 # Packing indexed paths into an endpoint matching
@@ -7,6 +9,8 @@ Disjointness identifies a path by either endpoint. This supplies
 both the cardinality of the unordered matching and the inverse map
 needed to assign a private reserve to each chord.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -115,17 +119,4 @@ lemma crooked {s t : Fin n} (cuts : ∀ i, Bend.Split s t (a i) (b i))
   exact (ne rfl).elim
 
 end Draft
-
-#print axioms Draft
-#print axioms chords
-#print axioms mem_chords
-#print axioms Draft.unique
-#print axioms Draft.injective
-#print axioms Draft.injective_pair
-#print axioms Draft.card
-#print axioms Draft.matching
-#print axioms Draft.realize
-#print axioms Draft.marked
-#print axioms Draft.banks
-#print axioms Draft.crooked
 end GNRS.Ear

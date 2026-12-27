@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSGridArray
-import Proofs.Combinatorics.GNRSGridCorner
-import Proofs.Combinatorics.GNRSGridCross
-import Proofs.Combinatorics.GNRSGridMinimal
+module
+
+public import Proofs.Combinatorics.GNRSGridArray
+public import Proofs.Combinatorics.GNRSGridCorner
+public import Proofs.Combinatorics.GNRSGridCross
+public import Proofs.Combinatorics.GNRSGridMinimal
 
 /-!
 # Placing a grid relative to a given well-linked set
@@ -11,6 +13,8 @@ An edge-minimal spanning subgraph preserving well-linkedness of
 of the test separations. This argument uses the same model for all
 tests. A cross may be chosen separately for each test.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -73,10 +77,4 @@ theorem control_of_uncontrolled (grid : Uncontrolled.{u}) : Controlled.{u} := by
   intro r hr
   obtain ⟨k,force⟩ := control_at grid r (6*r) hr le_rfl
   exact ⟨k,fun linked size => ⟨6*r,by omega,force linked size⟩⟩
-
-#print axioms Separation.restrict
-#print axioms enlarge
-#print axioms Model.tracks_of_minimal
-#print axioms control_at
-#print axioms control_of_uncontrolled
 end GNRS.Grid

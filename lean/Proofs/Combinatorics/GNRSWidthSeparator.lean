@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthRoute
-import Proofs.Combinatorics.GNRSWidthAvoidEngine
+module
+
+public import Proofs.Combinatorics.GNRSWidthRoute
+public import Proofs.Combinatorics.GNRSWidthAvoidEngine
 
 /-!
 # The separator engine on the recording tree
@@ -10,6 +12,8 @@ Each launch uses the recording station of the incoming adhesion,
 with the designated singleton at the root. For a terminal singleton
 the actual column is already available in its final original bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,7 +93,5 @@ theorem separator_engine (budget : Schedule.capacity (max 1 k) ≤ r) :
   rw [← P.D_true p z]
   apply test 0
   exact root_test ok tickets step live atime tv named here there out lip pos size chance
-
-#print axioms separator_engine
 
 end GNRS.Width.Display

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthWindow
+module
+
+public import Proofs.Combinatorics.GNRSWidthWindow
 
 /-!
 # Forced motion of a refreshed threshold
@@ -8,6 +10,8 @@ threshold strictly in its interior. We express the resulting
 rounding directly as a lower bound against an arbitrary target
 mass. This form also handles any number of earlier refreshes.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,15 +111,5 @@ theorem Gap.bucket (gap : Gap L Y x g) (ch : Chain L (insert x Y)) (pos : 0 < g)
   cases b
   · exact gap.inactive ch
   · exact gap.active ch
-
-#print axioms Window.agree
-#print axioms slice_pos
-#print axioms exists_slice
-#print axioms Target
-#print axioms Target.transfer
-#print axioms Target.gap
-#print axioms Gap.split
-#print axioms Bucket.Good.rounded
-#print axioms Gap.bucket
 
 end GNRS.Width

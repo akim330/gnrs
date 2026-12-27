@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChopCollar
+module
+
+public import Proofs.Combinatorics.GNRSChopCollar
 
 /-!
 # The clique in a component surviving many chops
@@ -13,6 +15,8 @@ This is the mark argument for Klein–Plotkin–Rao chopping, in the form
 of §3 of `Research/GNRSTerminalFlow.md`, specialized to ordinary graph
 distances. The extra branch can always be taken to be one inner ball.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -158,11 +162,5 @@ lemma Steps.make_model (p : Steps G r n U W) (short : Short G r) (hr : 0 < r)
         linarith only [this, hr])
     exact D.lift_model short hr ha acc m (sub (hm 0)) apart
       { M with sub := fun i => (M.sub i).trans (cell_sub _ _ _) }
-
-#print axioms Steps.sub
-#print axioms Model.minor
-#print axioms Radial.lift_model
-#print axioms Radial.high
-#print axioms Steps.make_model
 
 end GNRS.Chop

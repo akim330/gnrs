@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSafe
+module
+
+public import Proofs.Combinatorics.GNRSEarSafe
 
 /-!
 # Extending a protected local compression to the whole society
@@ -9,6 +11,8 @@ the desired patch. The guard property shows that all their ports
 really are local. This gives the same torso edges at the patch in
 the ambient graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -104,13 +108,4 @@ theorem transfer [Finite V] (safe : Safe G S D C B) (sub : D ⊆ S)
   · exact torso_edge _ e
   obtain ⟨v,hv,r⟩ := c.left
   exact ⟨ne,.inr ⟨P,fun _ m => ⟨x,hx,v,r,Via.along c.conn p hv m⟩,c⟩⟩
-
-#print axioms removed
-#print axioms removed_sub
-#print axioms removed_step
-#print axioms removed_closed
-#print axioms removed_port
-#print axioms removed_small
-#print axioms Transfer
-#print axioms transfer
 end GNRS.Strip

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthTransport
+module
+
+public import Proofs.Combinatorics.GNRSDepthTransport
 
 /-!
 # Following one open society through consecutive surgeries
@@ -8,6 +10,8 @@ There is no requirement that these two cycles already lie in
 different components of the residual graph. A second strip can
 join the cycles before the result is assigned to one new cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,18 +100,6 @@ theorem enlarge (h : Advance A K G B C Y F) : S ∪ (T ∩ K) = T := by
   exact fun m => (h.support m).imp_right (fun z => ⟨m,z⟩)
 
 end Advance
-
-#print axioms exposed
-#print axioms exposed_one
-#print axioms exposed_two
-#print axioms Window
-#print axioms Window.rim
-#print axioms Window.inter
-#print axioms Advance
-#print axioms Advance.trans
-#print axioms Advance.same
-#print axioms Advance.reindex
-#print axioms Advance.enlarge
 
 end Surface
 end GNRS.Depth

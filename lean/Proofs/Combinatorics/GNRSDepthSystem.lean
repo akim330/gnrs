@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthEarCenter
+module
+
+public import Proofs.Combinatorics.GNRSDepthEarCenter
 
 /-!
 # Open societies on a surface
@@ -8,6 +10,8 @@ transactions or on the graph within a cell is imposed. A cell
 graph can omit edges covered by the base and can also contain
 extra edges from a previous compression.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -57,11 +61,6 @@ theorem System.inside (h : System G Z D cell vortex) (i : Fin q) :
 theorem System.base (h : System G Z D cell vortex) (i : Fin q) :
     nodes (L i) ⊆ S :=
   fun _ m => ((h.meet i).superset m).1
-
-#print axioms System
-#print axioms System.renditions
-#print axioms System.inside
-#print axioms System.base
 
 end Surface
 end GNRS.Depth

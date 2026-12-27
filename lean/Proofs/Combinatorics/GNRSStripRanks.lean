@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripMarks
+module
+
+public import Proofs.Combinatorics.GNRSStripMarks
 
 /-!
 # Ranks around a pair of straight banks
@@ -8,6 +10,8 @@ increasing order above and decreasing order below. Rank zero and
 the last rank are the two copies of the spare bar at l. Rank n+1
 is the spare bar at the opposite end.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -97,19 +101,4 @@ lemma gate_mem (room : l+n+1 < w) (i : Fin (2*n)) :
   exact .inr ⟨slot l i,b.1,b.2,m.point _ (by omega)⟩
 
 end Marks
-
-#print axioms ranks
-#print axioms column
-#print axioms col_bounds
-#print axioms col_up
-#print axioms col_down
-#print axioms upper_step
-#print axioms lower_step
-#print axioms slot
-#print axioms slot_in
-#print axioms slot_top
-#print axioms slot_bottom
-#print axioms col_same
-#print axioms Marks.gate
-#print axioms Marks.gate_mem
 end GNRS.Strip

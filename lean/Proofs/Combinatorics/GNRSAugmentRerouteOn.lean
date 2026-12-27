@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAugmentReroute
+module
+
+public import Proofs.Combinatorics.GNRSAugmentReroute
 
 /-!
 # Reroute only a chosen subfamily
@@ -9,6 +11,8 @@ The per-index containment in `reroute` makes the new paths disjoint
 from all inactive paths as well. Only the selected index sets have to
 be finite, and either index family may have unused labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,8 +105,5 @@ theorem reroute_on (P : Pairs G X Q major minor) (R : Arms G X Y A start)
   obtain ⟨Q',a,b,j,hj,q,tag,different,sub,away,_⟩ :=
     reroute_on_fixed P R D L size off color diff
   exact ⟨Q',a,b,j,hj,q,tag,different,sub,away⟩
-
-#print axioms reroute_on_fixed
-#print axioms reroute_on
 
 end GNRS.Augment

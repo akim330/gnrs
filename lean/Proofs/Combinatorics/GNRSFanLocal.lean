@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFanBasic
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
 
 /-!
 # Localizing the near side of an apex separation
@@ -9,6 +11,8 @@ layer and at least one spoke from the rim to that layer. Connectedness
 puts the whole layer strictly on the rim side. In the other direction,
 the connected near side stays strictly inside the missed layer.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -84,11 +88,5 @@ theorem Layers.localize [Fintype V] (L : Layers G z Y J U r)
   have strict := inside cut near clear zy zin.1
   exact ⟨strict.trans inner,Set.disjoint_left.mpr fun _ ha hy => (yout hy).2 (strict ha).1,
     fun _ ha _ e => closed (step cut (strict ha) e)⟩
-
-#print axioms misses
-#print axioms step
-#print axioms inside
-#print axioms spoke
-#print axioms Layers.localize
 
 end GNRS.Fan

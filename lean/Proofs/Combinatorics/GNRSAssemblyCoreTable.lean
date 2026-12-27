@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreScalar
-import Proofs.Combinatorics.GNRSAssemblyCoreSlots
-import Proofs.Combinatorics.GNRSAssemblyList
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreScalar
+public import Proofs.Combinatorics.GNRSAssemblyCoreSlots
+public import Proofs.Combinatorics.GNRSAssemblyList
 
 /-!
 # Choosing and bounding the block of slots at a core
@@ -12,6 +14,8 @@ bounds as the individual entries, uniformly in the depth. This file
 also records the cancellation for any affine expression in either
 the entries or their increments, used for heights and edge upper bounds.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -156,20 +160,5 @@ lemma affine {g : Fin (size k) → ℝ} {b : ℝ} (base slope : ℝ)
     ring
   rw [← group, sum_sdiff (subset_univ _), sum_add_distrib, sum_const,
     nsmul_eq_mul, card_univ, Fintype.card_fin, ← mul_sum, total, mul_zero, add_zero]
-
-#print axioms Setup.cutoff_nonneg
-#print axioms Setup.slope_bound
-#print axioms Setup.History.zero
-#print axioms Setup.History.bound
-#print axioms Setup.History.increment
-#print axioms Setup.History.room
-#print axioms select
-#print axioms card_pos
-#print axioms mean
-#print axioms magnitude
-#print axioms increment
-#print axioms lip
-#print axioms room
-#print axioms affine
 end Block
 end GNRS.Assembly.Core

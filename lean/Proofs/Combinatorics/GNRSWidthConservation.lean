@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthCondition
+module
+
+public import Proofs.Combinatorics.GNRSWidthCondition
 
 /-!
 # Carrying estimates through an upward transition
@@ -8,6 +10,8 @@ on its input. Jensen therefore preserves both the one-column and
 two-column estimates. The stronger centering identity must be
 carried only while the particular slot is frozen.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -106,17 +110,5 @@ theorem Separate.replace (lower : Separate P x y g)
   apply Trial.congr
   intro j
   rw [replace_conserves compare j x, replace_conserves compare j y]
-
-#print axioms PreservesSlot
-#print axioms Centered.bind
-#print axioms Centered.replace
-#print axioms Conserves
-#print axioms Conserves.mean
-#print axioms Spread.bind
-#print axioms Separate.bind
-#print axioms replace_conserves
-#print axioms replace_mean
-#print axioms Spread.replace
-#print axioms Separate.replace
 
 end GNRS.Width

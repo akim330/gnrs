@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripFirst
+module
+
+public import Proofs.Combinatorics.GNRSStripFirst
 
 /-!
 # Reaching a selected pin from a protected deleted vertex
@@ -9,6 +11,8 @@ necessarily on a bar in the second buffer. Its leg can be followed
 outward to a pin. The resulting route avoids all other windows'
 guard columns and all strictly deeper wheels.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -82,13 +86,4 @@ lemma Approach.land (u : Approach s m e o f rev B) (lo : a < t) (hi : t < c)
   intro v m
   refine ⟨?_,fun _ => .inr (b.whole M (u.here lo hi _ m))⟩
   exact .inr (U.leg_band (by omega) hi.le s.size (f j) m)
-
-#print axioms routeSet
-#print axioms Buffered
-#print axioms Landing
-#print axioms Receives
-#print axioms Buffered.whole
-#print axioms Buffered.locate
-#print axioms Approach.hit
-#print axioms Approach.land
 end GNRS.Strip

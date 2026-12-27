@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelRingLadderTurns
-import Proofs.Combinatorics.GNRSChannelRingIndices
-import Proofs.Combinatorics.GNRSChannelAnnulusAssign
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingLadderTurns
+public import Proofs.Combinatorics.GNRSChannelRingIndices
+public import Proofs.Combinatorics.GNRSChannelAnnulusAssign
 
 /-!
 # Reading the exposed ladders at the selected old columns
@@ -10,6 +12,8 @@ to identify every endpoint. The bars of a ladder may be chosen
 in either direction. No assumption is needed that the two banks
 belong to the same old channel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan.Selection
 open SimpleGraph Set Tiles
@@ -74,13 +78,4 @@ theorem right_out (h : Ladder H S c z r pin bar) :
   obtain ⟨P,t⟩ := h.right_out (down r) s.down_mem s.down_inj
   obtain ⟨R,z,_⟩ := P.endpoints (s.pin_late p) (s.pin_late q)
   exact ⟨R,z t⟩
-
-#print axioms choose
-#print axioms pin_at
-#print axioms pin_early
-#print axioms pin_late
-#print axioms left_in
-#print axioms left_out
-#print axioms right_in
-#print axioms right_out
 end GNRS.Flat.Channel.Fan.Selection

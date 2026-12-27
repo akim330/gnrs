@@ -1,6 +1,8 @@
-import Mathlib.Combinatorics.SimpleGraph.Hasse
-import Mathlib.Combinatorics.SimpleGraph.Prod
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Hasse
+public import Mathlib.Combinatorics.SimpleGraph.Prod
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Controlled grid minors for the unweighted GNRS structure problem
@@ -12,6 +14,8 @@ would supply no information about the part requiring decomposition.
 The well-linked condition is stated using cardinalities so that
 vertices on the separator are handled in both sides' inequalities.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Grid
@@ -59,13 +63,5 @@ def Controlled : Prop :=
     ∀ {V : Type u} [Fintype V] {G : SimpleGraph V} {X : Set V},
       WellLinked G X → k ≤ X.ncard →
       ∃ n ≥ r, ∃ M : Model G n, M.Tracks X r
-
-#print axioms Separation
-#print axioms WellLinked
-#print axioms square
-#print axioms Model
-#print axioms Model.minor
-#print axioms Model.Tracks
-#print axioms Controlled
 
 end GNRS.Grid

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthUpdate
+module
+
+public import Proofs.Combinatorics.GNRSWidthUpdate
 
 /-!
 # A complete station transition
@@ -7,6 +9,8 @@ The negative member of each distance pair supplies the charging
 threshold. Exact conservation in the selected block and unchanged
 fields outside it suffice for the whole upward lift.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -71,12 +75,6 @@ theorem canLift (hg : Free dist B g) {Y : Stage C.Index V (Deck.target C T)}
     exact (P.commit hg).agrees (P.frozen hg hi) _
   · intro i _
     exact sweep_chain (Z.sweep i) _
-
-#print axioms negative
-#print axioms mass
-#print axioms one
-#print axioms compare
-#print axioms canLift
 
 end Plan
 end GNRS.Width

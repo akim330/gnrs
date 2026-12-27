@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSTilesActiveSlide
-import Proofs.Combinatorics.GNRSCylinderHost
-import Proofs.Combinatorics.GNRSGrowRelabel
+module
+
+public import Proofs.Combinatorics.GNRSTilesActiveSlide
+public import Proofs.Combinatorics.GNRSCylinderHost
+public import Proofs.Combinatorics.GNRSGrowRelabel
 
 /-!
 # Extending routes along columns of a channel
@@ -15,6 +17,8 @@ the needed facts about columns are proved separately. The new reserves
 are given by an explicit formula, so later files can check which other
 sets they avoid.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -174,16 +178,4 @@ theorem route_cell (he : 1 ≤ e) (ed : e ≤ d) {S : Set V} {F : Family n} {B :
     (a.sub (a.gate_core l he ed i).1) fun _ _ _ _ _ h => h.2.2
 
 end Active
-
-#print axioms stay
-#print axioms attach
-#print axioms extended_image
-#print axioms extend
-#print axioms private_apart
-#print axioms private_first
-#print axioms private_gate
-#print axioms Active.arm_region
-#print axioms Active.arm_conn
-#print axioms Active.gate_core
-#print axioms Active.route_cell
 end GNRS.Tiles

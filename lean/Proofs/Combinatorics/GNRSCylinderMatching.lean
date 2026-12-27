@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSCylinderRooted
-import Proofs.Combinatorics.GNRSDepthNarrow
-import Proofs.Combinatorics.GNRSChannelAnnulus
-import Proofs.Combinatorics.GNRSBendSurfaceClique
+module
+
+public import Proofs.Combinatorics.GNRSCylinderRooted
+public import Proofs.Combinatorics.GNRSDepthNarrow
+public import Proofs.Combinatorics.GNRSChannelAnnulus
+public import Proofs.Combinatorics.GNRSBendSurfaceClique
 
 /-!
 # Chord obstructions at intermediate gates of a real disk
@@ -11,6 +13,8 @@ is separated from the annulus behind them. Thus the full clique
 exclusions apply to it. Nothing about the rest of the graph
 beyond the original perimeter is assumed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,12 +86,5 @@ theorem no_successive {k : ℕ} {z : Fin n}
   obtain ⟨A,_⟩ := o.realize u v ha gap bd m routes
   exact ⟨fun bad => h.excludes no (A.surface_clique bad (by omega) wide thick)⟩
 
-#print axioms realize
-#print axioms no_nested
-#print axioms no_successive
-
 end Oriented
-#print axioms Halo.narrow
-#print axioms Halo.excludes
-#print axioms Halo.on_rest
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPanels
+module
+
+public import Proofs.Combinatorics.GNRSDepthPanels
 
 /-!
 # The corner graph on the neighbors of one vertex
@@ -9,6 +11,8 @@ spokes. Here we use the single-orbit property of the flags at the
 vertex. Changing side stays at the same neighbor and changing
 corner gives an edge or keeps the same neighbor.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,12 +81,6 @@ theorem connected (h : (G.neighborSet o).Nonempty) : (D.old A.flag).Connected :=
   have : Nonempty (G.neighborSet o) := ⟨⟨x,hx⟩⟩
   exact ⟨fun t u => A.link (A.flag t) (A.flag u) (A.start t) (A.start u) t u
     (A.finish t) (A.finish u)⟩
-
-#print axioms Marks
-#print axioms marks
-#print axioms at_end
-#print axioms link
-#print axioms connected
 
 end Marks
 end Plain

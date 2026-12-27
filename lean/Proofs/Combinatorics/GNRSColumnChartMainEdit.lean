@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartMainBatch
-import Proofs.Combinatorics.GNRSColumnChartStops
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartMainBatch
+public import Proofs.Combinatorics.GNRSColumnChartStops
 
 /-!
 # Legality of simultaneous main clipping
@@ -8,6 +10,8 @@ The whole-cell height endpoints are protected by the ramp. A switch
 leaving an available cell creates a literal frontier witness, even
 where the two representatives have the same intrinsic distance.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -66,7 +70,4 @@ include hr tiny in
 theorem edit [Fintype B] : Plane.Edit D.links.metric Prod.snd r F
     ((M.award hk a).new A) ((M.award hk a).signal F κ) :=
   (M.tests hk a hr tiny).edit hk tiny hr
-
-#print axioms tests
-#print axioms edit
 end GNRS.Column.Root.Contour.Region.MainBatch

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarStep
+module
+
+public import Proofs.Combinatorics.GNRSEarStep
 
 /-!
 # Small separations cannot reach the protected region
@@ -10,6 +12,8 @@ of D outside K touching such a guard also has a port on that guard.
 Thus a component touching the guard-free region near C has no edge out
 of D. Robustness in the ambient graph now rules out the component.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -90,13 +94,4 @@ lemma zone_kept (inside : D ⊆ S) (core : C ⊆ K)
   apply propagate c ay (core cy) _ ax
   intro u au v av uv _
   exact edge u ⟨y,cy,Via.along c a au ay⟩ v (inside (a av).1) uv
-
-#print axioms zone
-#print axioms Safe
-#print axioms zone_sub
-#print axioms zone_starts
-#print axioms Safe.neighbor
-#print axioms guard_port
-#print axioms Safe.keeps_edge
-#print axioms zone_kept
 end GNRS.Ear

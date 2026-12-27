@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundFourContact
+module
+
+public import Proofs.Combinatorics.GNRSRoundFourContact
 
 /-!
 # Four radial cuts in cyclic order
@@ -7,6 +9,8 @@ The paths may be arbitrary subdivisions, and the same four paths
 are used for every division. Opposite arcs are allowed to have
 different lengths on the two circuits.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Round
@@ -78,14 +82,6 @@ theorem four_cover : C.Four H w.cut.sheet w.roll.cut.sheet w.roll.roll.cut.sheet
     w.roll.roll.roll.cut.sheet :=
   C.four_of_loops H _ _ _ _ w.loops rfl rfl rfl rfl w.sign w.split.sub
     w.roll.split.sub w.roll.roll.split.sub w.roll.roll.roll.split.sub w.split.deep_sub
-
-#print axioms roll_four
-#print axioms Sectors
-#print axioms roll
-#print axioms cut
-#print axioms split
-#print axioms loops
-#print axioms four_cover
 
 end Sectors
 end Sheet

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationProfile
-import Proofs.Combinatorics.GNRSColumnSeparationTransverse
-import Proofs.Combinatorics.GNRSColumnPlane
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationProfile
+public import Proofs.Combinatorics.GNRSColumnSeparationTransverse
+public import Proofs.Combinatorics.GNRSColumnPlane
 
 /-!
 # Metadata for numerical planes in the planar schedules
@@ -15,6 +17,8 @@ The conversion to threshold units uses one constant, one orientation,
 and κ. Keeping the orientation outside the raw formula also handles a
 negative winning ordered support without changing the stored arc.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -195,11 +199,4 @@ theorem Base.ordinary (B : Base D K) (plain : B.isOrdered = false)
     rw [raw,raw,abs_le]
     constructor <;> linarith only [a,b]
   | ordered => exact (Bool.false_ne_true plain.symm).elim
-
-#print axioms Valid.start
-#print axioms Corrections.lip
-#print axioms Base.ordered_error
-#print axioms Arc.travel
-#print axioms Base.slope
-#print axioms Base.ordinary
 end GNRS.Column.Root.Contour

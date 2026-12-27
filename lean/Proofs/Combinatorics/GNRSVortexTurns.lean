@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlagBoundary
-import Mathlib.Dynamics.PeriodicPts.Lemmas
+module
+
+public import Proofs.Combinatorics.GNRSFlagBoundary
+public import Mathlib.Dynamics.PeriodicPts.Lemmas
 
 /-!
 # Traversing a boundary by alternating matching steps
@@ -12,6 +14,8 @@ in this orbit, since a reversal would force a fixed point of one
 of the involutions. Mathlib's `Function.minimalPeriod` gives the
 length of the cyclic order.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -102,17 +106,5 @@ lemma visit_prev (o : I) (n : ℕ) :
     rw [D.visit_succ] at h
     exact (congrArg D.c h.symm).trans (D.cc _)
   | succ n => exact ⟨n, by rw [D.visit_succ, D.cc]⟩
-
-#print axioms turn_injective
-#print axioms no_reversal
-#print axioms directions
-#print axioms visit_zero
-#print axioms visit_succ
-#print axioms place_visit
-#print axioms span_period
-#print axioms visit_period
-#print axioms visit_mod
-#print axioms visit_inj
-#print axioms visit_prev
 
 end GNRS.Vortex.FlagMap

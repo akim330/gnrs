@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChordTarget
+module
+
+public import Proofs.Combinatorics.GNRSChordTarget
 
 /-!
 # Reassembling an indexed leap pattern
@@ -8,6 +10,8 @@ their major endpoints. To recover the unordered family in KTW's leap
 definition, check that no two indices yield the same chord and extend
 the major-endpoint map from those chords to all chords.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open Bend
@@ -118,12 +122,5 @@ theorem assemble (pm : Matching P) (pt : Transaction P) (pp : Planar P)
     obtain ⟨j,rfl⟩ := mem_chords.mp hq
     rw [pick,pick]
     exact far (fun eq => diff (congrArg c eq))
-
-#print axioms chords
-#print axioms mem_chords
-#print axioms chords_inj
-#print axioms reverse_distance
-#print axioms add_chords
-#print axioms assemble
 
 end GNRS.Augment

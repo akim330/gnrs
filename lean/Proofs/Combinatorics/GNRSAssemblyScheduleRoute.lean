@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblySchedule
-import Proofs.Combinatorics.GNRSAssemblyMetric
+module
+
+public import Proofs.Combinatorics.GNRSAssemblySchedule
+public import Proofs.Combinatorics.GNRSAssemblyMetric
 
 /-!
 # Station paths of an actual tree of pieces
@@ -11,6 +13,8 @@ final metric makes these stations a `Schedule.Route`. The key fact is
 that shortest paths to earlier stations meet each intermediate adhesion,
 even when joining edges have been deleted.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Decomposition
@@ -119,7 +123,7 @@ variable [Fintype V] (P : Pieces T k) (gc : G.Connected) (hl : Lengths G l)
 
 include P in
 omit [Fintype V] in
-private theorem size (x o : V) (t : ℕ) (ht : t ≤ C.depth+1) :
+theorem size (x o : V) (t : ℕ) (ht : t ≤ C.depth+1) :
     (C.station x o t).Nonempty ∧ (C.station x o t).ncard ≤ max 1 k := by
   rcases ht.eq_or_lt with eq | lt
   · simp [station,eq]
@@ -206,19 +210,6 @@ theorem route_root :
   change (C.station x o 0).toFinite.toFinset = _
   ext v
   simp [station]
-
-#print axioms chain
-#print axioms below
-#print axioms increasing
-#print axioms nonroot
-#print axioms occurs
-#print axioms internal
-#print axioms splits
-#print axioms nested
-#print axioms route
-#print axioms route_station
-#print axioms route_leaf
-#print axioms route_root
 
 end Chain
 end GNRS.Assembly.Decomposition

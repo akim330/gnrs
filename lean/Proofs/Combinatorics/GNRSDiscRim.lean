@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscInherit
-import Mathlib.Data.List.Cycle
+module
+
+public import Proofs.Combinatorics.GNRSDiscInherit
+public import Mathlib.Data.List.Cycle
 
 /-!
 # Choosing the two ends of the split
@@ -9,6 +11,8 @@ chord of the rim, or a component in the interior with four neighbors,
 supplies two ends with a vertex on each of the intervening open arcs.
 In the absence of such a choice, only the polygon remains.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -122,15 +126,4 @@ theorem Frame.find [Finite V] (h : Frame G S L) : Polygon G S L ∨ Choice G S L
   rcases pair_or (mem_nodes.mp (sub hx)) (mem_nodes.mp (sub hy)) e.ne with o|o
   · exact k (h.choose_edge o e bad.1 bad.2)
   · exact k (h.choose_edge o e.symm bad.2 bad.1)
-
-#print axioms Next.open_arc
-#print axioms Next.close_arc
-#print axioms rotated_nodes
-#print axioms Clear.rotated
-#print axioms Frame.rotate
-#print axioms Frame.choose
-#print axioms Frame.choose_four
-#print axioms Frame.choose_edge
-#print axioms Frame.choose_interior
-#print axioms Frame.find
 end GNRS.Disc

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCloseAll
+module
+
+public import Proofs.Combinatorics.GNRSDepthCloseAll
 
 /-!
 # Reading a closed mesh on the active vertex labels
@@ -8,6 +10,8 @@ and all angle witnesses occur on the range of the injection.
 Connectivity and Euler counting therefore pass to the actual
 graph on the active vertices alone.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,16 +112,6 @@ theorem euler [Finite V] : Nat.card V + Nat.card J + d = G.edgeSet.ncard + 2 := 
   have e := H.mesh.euler
   rw [← Set.image_univ,Set.ncard_image_of_injective _ H.inj,Set.ncard_univ,H.count] at e
   omega
-
-#print axioms count
-#print axioms euler
-#print axioms Whole
-#print axioms across
-#print axioms turn
-#print axioms polygon
-#print axioms link
-#print axioms connected
-#print axioms tiles
 
 end Whole
 end GNRS.Depth

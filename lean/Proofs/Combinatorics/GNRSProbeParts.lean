@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSProbePadding
-import Proofs.Combinatorics.GNRSCellDraw
+module
+
+public import Proofs.Combinatorics.GNRSProbePadding
+public import Proofs.Combinatorics.GNRSCellDraw
 
 /-!
 # Passing from the original sampled cells to a refined graph
@@ -12,6 +14,8 @@ of size at least one this preserves the part on the whole required ball.
 The original probe is kept, even when vertices have been added to realize
 its witness as a path.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -145,13 +149,6 @@ theorem first_weight {k : ℕ} (hJ : 100000 * D.A ≤ D.J * D.b)
     _ ≤ 100000 * d := mul_le_mul_of_nonneg_left (A.shorter gc hg j v w) (by norm_num)
     _ = Chop.alpha k * (D.A * d) := by rw [← mul_assoc, hk]
     _ ≤ _ := mul_le_mul_of_nonneg_left hp (Chop.alpha_pos k).le
-
-#print axioms Setup.success_part
-#print axioms Setup.chance_eq
-#print axioms test_part
-#print axioms shorter
-#print axioms ball_part
-#print axioms first_weight
 
 end Picked
 end GNRS.Changing

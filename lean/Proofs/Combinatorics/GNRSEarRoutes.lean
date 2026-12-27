@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBend
-import Proofs.Combinatorics.GNRSDiscEmbedding
+module
+
+public import Proofs.Combinatorics.GNRSBend
+public import Proofs.Combinatorics.GNRSDiscEmbedding
 
 /-!
 # Realizations of crooked transactions in a society
@@ -11,6 +13,8 @@ intersections between paths or extra rim vertices are not permitted.
 The main application is the disk peeling argument of Kawarabayashi,
 Thomas and Wollan, arXiv:2010.12397, "Excluding a crooked transaction".
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -52,11 +56,4 @@ lemma Crooked.reduce (h : Crooked G S f k.succ) (large : 5 ≤ k.succ) :
   obtain ⟨p,hp,d⟩ := c.erase (by omega)
   exact ⟨M.erase p,U,d,by rw [Finset.card_erase_of_mem hp,sz,Nat.succ_sub_one],
     r.mono (Finset.erase_subset _ _)⟩
-
-#print axioms Route
-#print axioms Routes
-#print axioms Crooked
-#print axioms Route.line
-#print axioms Routes.mono
-#print axioms Crooked.reduce
 end GNRS.Ear

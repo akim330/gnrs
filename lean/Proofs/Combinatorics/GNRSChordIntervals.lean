@@ -1,6 +1,8 @@
-import Mathlib.Data.Finset.Max
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fin.Tuple.Basic
+module
+
+public import Mathlib.Data.Finset.Max
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fin.Tuple.Basic
 
 /-!
 # Packing the rank intervals of long jumps
@@ -10,6 +12,8 @@ strictly to its right contain that point. If fewer than `b` intervals
 contain it, deleting those intervals leaves enough to continue the
 packing. Coincident endpoints and repeated intervals are allowed.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open Finset
@@ -75,8 +79,4 @@ theorem intervals {q b N : ℕ} (a z : Fin N → ℕ) (proper : ∀ i, a i < z i
   rcases pack a z proper qpos bpos univ size with ⟨f,_,order⟩ | overlap
   · exact Or.inl ⟨f,order⟩
   · exact Or.inr overlap
-
-#print axioms intervalBound
-#print axioms le_intervalBound
-#print axioms intervals
 end GNRS.Chord

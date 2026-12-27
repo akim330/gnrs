@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.SignedPotential
+module
+
+public import Proofs.Combinatorics.SignedPotential
 
 /-!
 # Points and finite routes on a tight weighted graph
@@ -12,6 +14,8 @@ traversed in either direction, will determine the metric.
 Mathlib's `SimpleGraph.Walk` records the vertex walks. Its graph distance
 counts edges, so we use `GNRS.Signed.cost` for the given real lengths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -164,22 +168,6 @@ lemma walk_route (p : G.Walk v w) :
   induction p with
   | nil => exact .stop _
   | cons e _ ih => exact (T.edge_route e).join ih
-
-#print axioms symm
-#print axioms rise
-#print axioms down
-#print axioms edge_inside
-#print axioms edge_left
-#print axioms edge_right
-#print axioms edge_height
-#print axioms Route.reverse
-#print axioms Route.height_le
-#print axioms Route.nonneg
-#print axioms Route.eq_of_zero
-#print axioms from_left
-#print axioms from_right
-#print axioms edge_route
-#print axioms walk_route
 
 end Tight
 end GNRS.Trace

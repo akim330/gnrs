@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingPins
-import Proofs.Combinatorics.GNRSDepthReorder
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingPins
+public import Proofs.Combinatorics.GNRSDepthReorder
 
 /-!
 # Arcs of a simple cyclic list
@@ -10,6 +12,8 @@ vertices. An arc is determined by its two ends and the direction of the
 rim. Hence pieces with equal ends are equal lists, and no order needs
 to be compared twice.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles
@@ -209,11 +213,4 @@ theorem same_forward (nd : R.Nodup) (h : Depth.Surface.Same R M) (e : R ~r L)
   refine h.resolve_right fun back => ?_
   refine turn_once (e.nodup_iff.mp nd) (M := M.reverse) ?_ x (by simpa using y.reverse)
   exact e.symm.trans (List.isRotated_reverse_comm_iff.mp back)
-
-#print axioms Arc.unique
-#print axioms Arc.reverse
-#print axioms Arc.parts
-#print axioms Arc.four
-#print axioms turn_once
-#print axioms same_forward
 end GNRS.Tiles

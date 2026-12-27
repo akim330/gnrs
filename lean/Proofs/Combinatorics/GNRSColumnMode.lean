@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationMainDraw
-import Proofs.Combinatorics.GNRSColumnChartSecondaryDraw
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationMainDraw
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryDraw
 
 /-!
 # A joint step of the two column systems
@@ -9,6 +11,8 @@ mode and one orientation are shared by the whole space. All activation
 coins are drawn before the independent interpolation tables. In
 particular the update does not depend on which pair will test it.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,13 +73,5 @@ theorem sample_valid : Z.sample.Every (D.Advances r s F) := by
   apply Draw.every_bind
   intro m
   exact Draw.every_bind _ _ (Z.mode_valid h j m)
-
-#print axioms modes
-#print axioms mode_mass
-#print axioms mode
-#print axioms fixed
-#print axioms sample
-#print axioms mode_valid
-#print axioms sample_valid
 
 end GNRS.Column.Root.Contour.Stage

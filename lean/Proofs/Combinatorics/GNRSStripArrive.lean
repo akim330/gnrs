@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripLanding
+module
+
+public import Proofs.Combinatorics.GNRSStripLanding
 
 /-!
 # A protected attachment reaches one of the two banks
@@ -7,6 +9,8 @@ Stay in the common planar side until hitting the chosen inner
 level. If that happens, the live row leads to a marked contact
 from which the appropriate leg takes the route back to the rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -67,8 +71,5 @@ theorem arrive (screen : M.Quiet W Z i) (free : Disjoint (nodes (U.wheel t).rim)
   rcases zs with rfl|y
   · exact (Set.disjoint_left.mp free m paid).elim
   exact u.arrive_row lo hi screen free test (p.mono ok) y m
-
-#print axioms arrive_row
-#print axioms arrive
 end Approach
 end GNRS.Strip

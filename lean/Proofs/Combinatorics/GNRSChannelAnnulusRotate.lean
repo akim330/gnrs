@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusBase
-import Proofs.Combinatorics.GNRSStripArcList
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusBase
+public import Proofs.Combinatorics.GNRSStripArcList
 
 /-!
 # Reading an entire channel from a chosen cut
@@ -8,6 +10,8 @@ The cut is specified by a column. At every depth the row of blocks
 starting there is an actual rotation of the original wheel. Arcs
 in this order retain all the vertices in the indicated blocks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set List Strip
@@ -103,10 +107,6 @@ theorem adjacent (li : l < i) (ir : i < r) (rn : r ≤ n) :
   rw [Nat.sub_add_cancel (show 1 ≤ i by omega)] at step
   exact ⟨_,W.contains o (show l ≤ i-1 by omega) (by omega) (W.line _).finish,
     _,W.contains o le_rfl ir (W.line _).start,W.join _ _ step⟩
-
-#print axioms rotation
-#print axioms run_chain
-#print axioms adjacent
 
 end Wheel
 end GNRS.Flat

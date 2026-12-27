@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripFunnel
+module
+
+public import Proofs.Combinatorics.GNRSStripFunnel
 
 /-!
 # Retaining each horizontal layer in the local graph
@@ -8,6 +10,8 @@ columns. These are in the marked area. Conversely the arc meets
 every intermediate column. So the whole arc is retained whenever
 its private reserve is undamaged.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -99,13 +103,5 @@ theorem horizontal (clean : Disjoint (heldPart U a c o f W i) Z) :
   have sub : L ⊆ M.area W i Z := domain_of_connected live (p.central lo hi r) conn hit
   exact ⟨fun _ m => ⟨sub m,(p.body lo hi r m).2⟩,
     conn.mono fun x y e => ⟨e,sub x.property,sub y.property⟩⟩
-
-#print axioms meets
-#print axioms retained
-#print axioms belongs
-#print axioms body
-#print axioms central
-#print axioms slot
-#print axioms horizontal
 end Approach
 end GNRS.Strip

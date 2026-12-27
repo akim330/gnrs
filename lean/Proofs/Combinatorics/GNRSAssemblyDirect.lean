@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyBands
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyBands
 
 /-!
 # From the core estimate to the direct law in all bags
@@ -8,6 +10,8 @@ the distance of one endpoint to the anchors. The two temporary laws
 handle every other direct test. As in §7, all constants are fixed
 before the number and sizes of the bags.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -99,8 +103,4 @@ theorem Decomposition.direct_of_local (T : Decomposition G n) (P : Pieces T k)
   · rw [hl.dist_symm gc x y,L.symm x y]
     rw [hl.dist_symm gc x y] at hd ay
     exact ordered y hy x hx hd ay
-
-#print axioms Decomposition.LocalCore
-#print axioms directFactor_pos
-#print axioms Decomposition.direct_of_local
 end GNRS.Assembly

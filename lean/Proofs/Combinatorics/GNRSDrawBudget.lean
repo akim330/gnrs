@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSDrawAffine
-import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Tactic.Choose
-import Mathlib.Tactic.Positivity
+module
+
+public import Proofs.Combinatorics.GNRSDrawAffine
+public import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+public import Mathlib.Tactic.Choose
+public import Mathlib.Tactic.Positivity
 
 /-!
 # The scale and band budget at one shift
@@ -13,6 +15,8 @@ at most ten bands at a level. Each band charges at most three times the
 shortened distance, and only if it sees an endpoint. A coefficient
 `1 / (60 K)` therefore suffices when (19) has constant `K`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,9 +107,5 @@ theorem fixed_shift (G : SimpleGraph V) (h : V → ℝ)
   have h := within i hi ha
   obtain ⟨hj, hn⟩ := mem_product.mp h
   exact hgain a h _ _ _ (hg _ hj _ hn i hi ha)
-
-#print axioms level_charge
-#print axioms charge_budget
-#print axioms fixed_shift
 
 end GNRS.Draw

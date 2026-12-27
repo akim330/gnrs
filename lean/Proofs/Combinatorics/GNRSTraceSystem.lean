@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTrace
+module
+
+public import Proofs.Combinatorics.GNRSTrace
 
 /-!
 # The abstract walk laws for finite concatenations
@@ -9,6 +11,8 @@ walk. Replacing a subwalk preserves the prefix and suffix data and
 therefore changes the signed functional by the difference on the
 replaced portion even when some costs are negative.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -116,10 +120,5 @@ theorem parametrize (h : ∀ p, E p → Bounds H p) (hg : Geodesic E)
   · intro f
     exact (hQ.ds f).trans (MeasureTheory.setIntegral_congr_fun measurableSet_Icc
       fun t ht => congrArg f (agree t ht).symm)
-
-#print axioms Bounds.join
-#print axioms Valid.bounds
-#print axioms walks
-#print axioms parametrize
 
 end GNRS.Trace

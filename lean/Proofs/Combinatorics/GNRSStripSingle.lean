@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripOrders
+module
+
+public import Proofs.Combinatorics.GNRSStripOrders
 
 /-!
 # Strip extraction from a monotone rooted transaction
@@ -7,6 +9,8 @@ The transaction is given at row a, and every reserve meets
 the band only at its assigned roots. At the active wheel c both
 the rim order and every extended bar are retained in the output.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -63,9 +67,4 @@ theorem Survey.one [Finite V] (s : Survey U S K a c) (h : U.Ready S c k)
       OnWheel s m A B₀ rev ∧ ∃ l x r Z d A T X Y F, Chosen m t l x r Z d A T X Y F := by
   obtain ⟨M,m,r⟩ := s.single h room hw A sorted routes sub cut edge
   exact ⟨M,m,r,r.joined.choose t wide excluded⟩
-
-#print axioms OnWheel
-#print axioms OnWheel.joined
-#print axioms Survey.single
-#print axioms Survey.one
 end GNRS.Strip

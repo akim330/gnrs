@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthComponents
+module
+
+public import Proofs.Combinatorics.GNRSDepthComponents
 
 /-!
 # Connected occurrences in every compatible order graph
@@ -9,6 +11,8 @@ an arbitrary graph preserves this conclusion when it carries
 successive pairs to adjacent vertices. This permits different
 poles to use disjoint orders in a common graph of flags.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -66,10 +70,6 @@ theorem mapped {Y : Type*} (J : SimpleGraph Y) (site : Fin n → Y)
   apply connected.map map
   rintro ⟨_,i,hi,rfl⟩
   exact ⟨⟨i,hi⟩,rfl⟩
-
-#print axioms forward
-#print axioms occurs
-#print axioms mapped
 
 end Torso
 end GNRS.Depth

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartLocal
-import Mathlib.Algebra.Order.Group.MinMax
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartLocal
+public import Mathlib.Algebra.Order.Group.MinMax
 
 /-!
 # Vertical gluing in transient chart coordinates
@@ -11,6 +13,8 @@ slope bound even though its unscaled slope depends on the band width.
 The closed-domain gluing proof does not require the intersection
 of a proposal domain with the vertical line to be connected.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -146,17 +150,5 @@ lemma combine (old : Vertical I f) (proposals : List (ℝ → ℝ))
       (ih (fun h hh => good h (List.mem_cons_of_mem _ hh)))
 
 end Vertical
-
-#print axioms shield_slope
-#print axioms shieldBranch
-#print axioms Vertical.shield_bound
-#print axioms Vertical.spatial
-#print axioms Vertical.orient
-#print axioms Vertical.minimum
-#print axioms Vertical.maximum
-#print axioms Vertical.restrict
-#print axioms Vertical.seam
-#print axioms Vertical.clip
-#print axioms Vertical.combine
 
 end GNRS.Column

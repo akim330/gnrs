@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Path families in a prescribed vertex set
@@ -7,6 +9,8 @@ The vertices eligible for one passage lie in `W`. Starting and ending
 sets may intersect, so a one-vertex passage is permitted. The bundle
 requires vertex-disjointness only within this family.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -38,12 +42,4 @@ lemma Passage.pathSet (p : Passage G W S T C) : PathSet G C := by
 /-- Enlarging the available vertex set keeps every passage. -/
 lemma Passage.mono (p : Passage G W S T C) (le : W ⊆ W') : Passage G W' S T C :=
   ⟨p.1.trans le,p.2⟩
-
-#print axioms Passage
-#print axioms Bundle
-#print axioms Outside
-#print axioms Near
-#print axioms Touch
-#print axioms Passage.pathSet
-#print axioms Passage.mono
 end GNRS.Grid

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnIntrinsic
-import Proofs.Combinatorics.GNRSColumnSeparationOverlap
+module
+
+public import Proofs.Combinatorics.GNRSColumnIntrinsic
+public import Proofs.Combinatorics.GNRSColumnSeparationOverlap
 
 /-!
 # The geometry of shifted radial cells
@@ -15,6 +17,8 @@ the two different portals if neither single portal suffices. Thus the
 diameter is measured intrinsically in the band, allowing paths that leave
 the cell. No attainment assumption on the band is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Region
@@ -233,26 +237,5 @@ theorem padded.margin (h : S.padded q δ (δ/50) i) (thin : 1000*S.a ≤ δ) :
 theorem padded.member (h : S.padded q δ ρ i) (nonneg : 0 ≤ ρ) :
     i ∈ S.cell q δ i :=
   cell.self ⟨by linarith only [h.1,nonneg],by linarith only [h.2,nonneg]⟩
-
-#print axioms adjacent_dist
-#print axioms adjacent_here
-#print axioms cell.self
-#print axioms cell.layer
-#print axioms cell.closed
-#print axioms cell.eq
-#print axioms cell.here
-#print axioms cell.word
-#print axioms cell.shared
-#print axioms cell.cover
-#print axioms cell.middle
-#print axioms cell.diameter
-#print axioms ball_word
-#print axioms ball_frontier
-#print axioms spread_dist
-#print axioms padded.inside
-#print axioms padded.frontier_dist
-#print axioms padded.separated
-#print axioms padded.margin
-#print axioms padded.member
 
 end GNRS.Column.Root.Contour.Region

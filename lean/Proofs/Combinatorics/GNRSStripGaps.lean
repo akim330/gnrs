@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripWitness
+module
+
+public import Proofs.Combinatorics.GNRSStripWitness
 
 /-!
 # The two opposite gaps in the untwisted order
@@ -8,6 +10,8 @@ window lie in the first gap, and all pins of a later window in
 the other. This identifies the ends of a bypass in the complete
 old rim, with unused rim vertices included.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -89,7 +93,4 @@ theorem gaps {L : List V} (order : L ~r (arc (m.block true) 0 w ++
   exact List.mem_append_left _ (after j t u b)
 
 end Charged
-#print axioms Gaps
-#print axioms Charged.edges
-#print axioms Charged.gaps
 end GNRS.Strip

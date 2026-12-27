@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningEnds
-import Proofs.Combinatorics.GNRSChannelRingAround
+module
+
+public import Proofs.Combinatorics.GNRSJoiningEnds
+public import Proofs.Combinatorics.GNRSChannelRingAround
 
 /-!
 # One ring around a second strip
@@ -10,6 +12,8 @@ parts of the strip. Its columns are consecutive columns of the first
 annulus, with their old rows. The same statement holds for a compatible
 and for a reversed strip.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -190,12 +194,5 @@ theorem loop (dis : Disjoint K J) (s : Selection σ.w σ.l i j (σ.l+k+1) N)
   refine ⟨x,y,C,z,s₁.trans st,s₂.trans sp,s₃.trans md,
     fun v hv => ⟨fun t vt tr u => ?_,fun u => bl v hv u ▸ (l v hv).2 u⟩⟩
   exact (clear v hv t vt tr u).mono_right (l v hv).1.subset
-
-#print axioms rest_core
-#print axioms rest_core'
-#print axioms corners_left
-#print axioms corners_right
-#print axioms path_off
-#print axioms loop
 end ThreeCuts.Second
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexCoreHeight
+module
+
+public import Proofs.Combinatorics.GNRSVortexCoreHeight
 
 /-!
 # The unweighted structure input for the GNRS argument
@@ -15,6 +17,8 @@ of the host, or any choices dependent on edge lengths.
 `StructureTheorem` is an explicit hypothesis. Here we prove the
 metric result for the class on its right-hand side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,12 +77,6 @@ theorem StructureAt.uniform {r : ℕ} (structure_input : StructureAt.{u} r)
   obtain ⟨k,a,g,p,w,cover⟩ := structure_input
   obtain ⟨β,hb,_,h⟩ := Vortex.completed_height planar width g p w
   exact assm.on_class r k a hb (@Vortex.Completed g p w) h cover
-
-#print axioms Vortex.Completed
-#print axioms Vortex.completed_height
-#print axioms StructureAt
-#print axioms StructureTheorem
-#print axioms StructureAt.uniform
 
 end Problem
 end GNRS

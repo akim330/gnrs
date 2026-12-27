@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSOpeningTrace
+module
+
+public import Proofs.Combinatorics.GNRSOpeningTrace
 
 /-!
 # Routes confined between two bars
@@ -9,6 +11,8 @@ has all its ends between these bars. Outside the strip there is only one
 way around, a single edge of the protected ring, and that edge would
 separate the columns at the ends of a bar.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -151,8 +155,4 @@ theorem confined (del : W = ∅) (u : a.Cuts D) (o : Oriented a.U c h) (ok : Nar
   exact bad (mid (all ⟨(rt.ends i).mpr hi,x.core (gK i)⟩))
 
 end Extract
-
-#print axioms kept_conn
-#print axioms Extract.route_step
-#print axioms Extract.confined
 end GNRS.Tiles

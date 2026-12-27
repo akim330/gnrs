@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesMiddle
+module
+
+public import Proofs.Combinatorics.GNRSTilesMiddle
 
 /-!
 # An insertion at the two new cuts
@@ -7,6 +9,8 @@ Keep the very same paid set and compressed torso. The middle
 piece is itself admissible for strip surgery, while both discarded
 flanks are present as separate rectangular disk patches.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -59,10 +63,5 @@ theorem protected_middle
   intro t it tj
   rw [E.trace_eq t it tj,E.fronts]
   exact ⟨E.middle.thread t it tj,E.intact (E.li.trans it) (tj.trans E.jr) it.ne' tj.ne⟩
-
-#print axioms carve
-#print axioms insert
-#print axioms trace_eq
-#print axioms protected_middle
 
 end GNRS.Tiles.Division

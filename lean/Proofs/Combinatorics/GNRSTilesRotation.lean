@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesSurface
-import Proofs.Combinatorics.GNRSRoundCircuit
+module
+
+public import Proofs.Combinatorics.GNRSTilesSurface
+public import Proofs.Combinatorics.GNRSRoundCircuit
 
 /-!
 # Prescribed circuits of the capped and uncapped tilings
@@ -8,6 +10,8 @@ The same vertex type is used for each original label. In the
 capped graph use the left injection for old labels and the right
 injection for the poles.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -57,14 +61,5 @@ theorem Ring.rotation (D : Ring G S L M) : Nonempty (Column.Rotation G) :=
 theorem Ring.capped_rotation (D : Ring G S L M) :
     Nonempty (Column.Rotation (capped G (rims L M))) :=
   Column.rotation_of_excluded D.planar
-
-#print axioms Disk.circuit
-#print axioms Ring.circuit
-#print axioms Ring.circuits
-#print axioms on_cap
-#print axioms Ring.capped_circuits
-#print axioms Disk.rotation
-#print axioms Ring.rotation
-#print axioms Ring.capped_rotation
 
 end GNRS.Tiles

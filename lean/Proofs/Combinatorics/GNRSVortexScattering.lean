@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexInstall
+module
+
+public import Proofs.Combinatorics.GNRSVortexInstall
 
 /-!
 # Reinstallation from connected scattering
@@ -8,6 +10,8 @@ to each component of the base with the same parameters. The resulting
 global stretch is uniform over the number of components, all their
 edge weights, and the vortex edges reinstalled in `lem:sphere`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -45,9 +49,5 @@ theorem of_scattering (b : ℝ) (hb : 1 ≤ b) (t : ℕ) :
   apply D.install gc hl hB
   intro C
   exact H _ _ C.connected_toSimpleGraph _ (D.lengths hl C) (sc C) _ (D.meets gc hz C)
-
-#print axioms Scattered
-#print axioms Base.of_parameters
-#print axioms of_scattering
 
 end GNRS.Vortex

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendSurfaceContacts
-import Proofs.Combinatorics.GNRSBendSurfaceRoll
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceContacts
+public import Proofs.Combinatorics.GNRSBendSurfaceRoll
 
 /-!
 # A clique minor from successive thick handles and crosscaps
@@ -10,6 +12,8 @@ later pattern can perform both required kinds of prefix moves,
 so the contact construction applies unchanged to mixed sequences.
 The annulus need only have enough rows for the desired branches.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -60,9 +64,5 @@ theorem Annulus.surface_clique (A : Annulus G M q) (S : Successive M o t k)
   · exact ⟨fun _ => ∅,fun i => Fin.elim0 i,fun i => Fin.elim0 i,fun i => Fin.elim0 i⟩
   obtain ⟨L⟩ := S.schedule (Nat.succ_pos p) thick
   exact L.clique A depth room
-
-#print axioms Successive.last
-#print axioms Successive.schedule
-#print axioms Annulus.surface_clique
 
 end GNRS.Bend

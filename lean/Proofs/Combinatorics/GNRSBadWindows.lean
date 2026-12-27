@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAffineEnergy
-import Proofs.Combinatorics.GNRSRecordBlocks
-import Mathlib.Analysis.SpecificLimits.Normed
+module
+
+public import Proofs.Combinatorics.GNRSAffineEnergy
+public import Proofs.Combinatorics.GNRSRecordBlocks
+public import Mathlib.Analysis.SpecificLimits.Normed
 
 /-!
 # Charging failures of the affine tests on a walk
@@ -17,6 +19,8 @@ the reciprocal squared tolerance contributes two further powers. The
 geometric bin weights make this cubic loss summable.
 -/
 
+@[expose] public section
+
 noncomputable section
 
 open MeasureTheory Finset
@@ -32,7 +36,7 @@ def Good (F : ℝ → ℝ) (K j n : ℕ) (γ t : ℝ) : Prop :=
     chordError F ((2 : ℝ) ^ ((j : ℤ) + 5 - k)) t ≤ γ / (↑(K + n + 1 : ℕ) : ℝ)
 
 /-- The bin weight divided by the square of the test tolerance. -/
-private def weight (K n : ℕ) (γ : ℝ) : ℝ :=
+def weight (K n : ℕ) (γ : ℝ) : ℝ :=
   decay n / (γ / (↑(K + n + 1 : ℕ) : ℝ)) ^ 2
 
 private lemma weight_nonneg (K n : ℕ) (γ : ℝ) : 0 ≤ weight K n γ :=
@@ -86,7 +90,7 @@ private lemma shifted_sum (h : OnWalk F L) (J : Finset ℕ) (k : ℕ) :
   exact hs
 
 /-- Cost per unit length of all scales in one bin. -/
-private def binCost (K : ℕ) (γ : ℝ) (n : ℕ) : ℝ :=
+def binCost (K : ℕ) (γ : ℝ) (n : ℕ) : ℝ :=
   weight K n γ * ((↑(K + n + 1 : ℕ) : ℝ) * 12)
 
 private lemma binCost_nonneg (K : ℕ) (γ : ℝ) (n : ℕ) : 0 ≤ binCost K γ n :=
@@ -139,11 +143,5 @@ theorem sum_integral_penalty_le (h : OnWalk F L) (K : ℕ) (hγ : 0 < γ)
   exact mul_le_mul_of_nonneg_right
     ((summable_binCost K hγ).sum_le_tsum N fun n _ => binCost_nonneg K γ n)
     h.length_nonneg
-
-#print axioms decay_le_penalty
-#print axioms penalty_nonneg
-#print axioms integrable_penalty
-#print axioms budget_nonneg
-#print axioms sum_integral_penalty_le
 
 end GNRS.Windows

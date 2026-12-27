@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripTurn
+module
+
+public import Proofs.Combinatorics.GNRSStripTurn
 
 /-!
 # A crossing between opposite banks of a window
@@ -8,6 +10,8 @@ actual edge to its corresponding outer grid cell. The two disjoint
 reserves still lie in the prescribed support D of the window. Hence
 the construction can be carried out independently in disjoint windows.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -100,11 +104,4 @@ theorem swap (sub : H ≤ G) (inj : Function.Injective g)
     N.mono Subset.rfl (T.right hd)⟩⟩
 
 end Access
-
-#print axioms Swap
-#print axioms Access
-#print axioms Access.subset
-#print axioms Access.left
-#print axioms Access.right
-#print axioms Access.swap
 end GNRS.Strip

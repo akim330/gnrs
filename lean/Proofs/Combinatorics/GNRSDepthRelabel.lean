@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexCore
+module
+
+public import Proofs.Combinatorics.GNRSVortexCore
 
 /-!
 # Relabeling a capped flag map
@@ -8,6 +10,8 @@ used for ordinary vertices. A graph isomorphism transports the
 tails of the flags. The three flag involutions, the facial
 equivalence relation and the corner relation stay unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -55,9 +59,5 @@ theorem euler {g : ℕ} (h : Nat.card V + Nat.card (D.faces ∅) + g = G.edgeSet
     Nat.card W + Nat.card ((relabel D e).faces ∅) + g = H.edgeSet.ncard + 2 := by
   rw [faces,← Nat.card_congr e.toEquiv,h,← Nat.card_coe_set_eq,← Nat.card_coe_set_eq,
     Nat.card_congr e.mapEdgeSet]
-
-#print axioms relabel
-#print axioms faces
-#print axioms euler
 
 end GNRS.Depth

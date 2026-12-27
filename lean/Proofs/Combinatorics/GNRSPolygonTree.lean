@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPolygon
-import Mathlib.Data.Fin.Tuple.Sort
+module
+
+public import Proofs.Combinatorics.GNRSPolygon
+public import Mathlib.Data.Fin.Tuple.Sort
 
 /-!
 # Ordering the triangles of a polygon
@@ -11,6 +13,8 @@ other triangle that uses it. Mathlib's `Tuple.sortDesc` on this
 priority puts both boundary bags first and makes an incoming
 edge for every later triangle available in an earlier bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -192,22 +196,5 @@ theorem tree (ok : Compatible E) : ∃ T : Decomposition (rim n) n,
   intro i j lt e
   obtain ⟨z, hz⟩ := D.edge_bag lt (sub e)
   exact ⟨D.index.symm z, by dsimp [T]; rw [Equiv.apply_symm_apply]; exact hz⟩
-
-#print axioms Complete.mem
-#print axioms Complete.root_lo
-#print axioms Complete.root_hi
-#print axioms Complete.end_lo
-#print axioms Complete.end_hi
-#print axioms Complete.below_root
-#print axioms Complete.span_le
-#print axioms Complete.endpoint_priority
-#print axioms Complete.elsewhere
-#print axioms Complete.edge_bag
-#print axioms Complete.parent_exists
-#print axioms Complete.decreasing
-#print axioms Complete.index_zero
-#print axioms Complete.numbered
-#print axioms Complete.covers_rim
-#print axioms tree
 
 end GNRS.Polygon

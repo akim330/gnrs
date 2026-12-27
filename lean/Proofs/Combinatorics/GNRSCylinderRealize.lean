@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderRungs
+module
+
+public import Proofs.Combinatorics.GNRSCylinderRungs
 
 /-!
 # Realizing an entire cylindrical grid by circuits and paths
@@ -7,6 +9,8 @@ The real paths inside the cells are chosen independently. Their
 compatibility at a shared layer follows from the separation
 theorem, so the same width and all the requested rows survive.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -65,8 +69,6 @@ theorem channel (M : Drum H K f n d) (D : Column.Rotation H) (wide : 4 ≤ n)
     fun r h j => (paths r j h).first,fun r h j => (paths r j h).last,
     fun r h j => (paths r j h).path,off,diff⟩,room,mark,fun r h j => paths r j h⟩
 
-
-#print axioms channel
 
 end Drum
 end GNRS.Flat

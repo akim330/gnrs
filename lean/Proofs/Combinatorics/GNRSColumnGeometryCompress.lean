@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnRootedClusters
+module
+
+public import Proofs.Combinatorics.GNRSColumnRootedClusters
 
 /-!
 # Minor lifting with isolated labels
@@ -8,6 +10,8 @@ is isolated, so its corresponding branch may be empty. Every branch
 of a forbidden model touches another branch. This ensures nonemptiness
 after expansion and permits the usual composition argument.
 -/
+
+@[expose] public section
 
 namespace GNRS.Column
 open SimpleGraph Problem Trace
@@ -155,14 +159,5 @@ lemma excluded_absorb (ex : TwoExcluded G) (S W : Set V) (x : V)
       · exact ⟨w,by simpa [B] using hw,j,hj,h⟩
       · exact ⟨i,hi,w,by simpa [B] using hw,h.symm⟩
   exact P.excluded ex
-
-#print axioms Compression.contain
-#print axioms Compression.disjoint
-#print axioms Compression.touches
-#print axioms Compression.lift
-#print axioms Compression.minor
-#print axioms Compression.excluded
-#print axioms excluded_subgraph
-#print axioms excluded_absorb
 
 end GNRS.Column

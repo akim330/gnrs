@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarPeel
+module
+
+public import Proofs.Combinatorics.GNRSEarPeel
 
 /-!
 # A safe step of the cylindrical rendition
@@ -8,6 +10,8 @@ Its disk can be fitted along the ambient rim, and no crooked transaction
 of the specified order can appear on the remaining rim unless one
 already existed. The recursion uses only the strict loss of vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -58,8 +62,4 @@ theorem by_steps [Finite V] {S : Set V} {L : List V}
     cut.next_nd cut.next_long cut.next_inside (cut.next_robust robust) (fun p => absent (lift p)))
 termination_by S.ncard
 decreasing_by exact Set.ncard_lt_ncard cut.smaller
-
-#print axioms Step
-#print axioms Gate.step
-#print axioms by_steps
 end GNRS.Ear

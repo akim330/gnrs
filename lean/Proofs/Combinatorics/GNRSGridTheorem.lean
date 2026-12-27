@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSGridBramble
-import Proofs.Combinatorics.GNRSGridControl
-import Proofs.Combinatorics.GNRSGridMenger
-import Proofs.Combinatorics.GNRSGridRoute
-import Proofs.Combinatorics.GNRSGridSelection
+module
+
+public import Proofs.Combinatorics.GNRSGridBramble
+public import Proofs.Combinatorics.GNRSGridControl
+public import Proofs.Combinatorics.GNRSGridMenger
+public import Proofs.Combinatorics.GNRSGridRoute
+public import Proofs.Combinatorics.GNRSGridSelection
 
 /-!
 # The grid minor theorem with control by a well-linked set
@@ -14,6 +16,8 @@ A critical array gives a grid via ordered contacts. In its absence
 one can route the required passages simultaneously. Finally choose
 the model inside a minimal spanning subgraph to obtain control.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid
 open SimpleGraph
@@ -105,12 +109,4 @@ works for all the low-order separations with few points of `X`
 on the first side, including points on the separator. -/
 theorem controlled : Controlled.{u} :=
   control_of_uncontrolled uncontrolled
-
-#print axioms linked_grid
-#print axioms array_routing
-#print axioms array_selection
-#print axioms uncontrolled
-#print axioms grid_minor
-#print axioms controlled_at_size
-#print axioms controlled
 end GNRS.Grid

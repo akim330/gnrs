@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesReturn
+module
+
+public import Proofs.Combinatorics.GNRSTilesReturn
 
 /-!
 # Ordinary cell arrays after returning the rings
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSTilesReturn
 The old indices and graphs are unchanged. At each new index
 the cell and its graph pick up exactly the matching ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -53,10 +57,6 @@ include w sys
 theorem revised_meet (j : Fin n) : block j ∩ Y j = nodes (l₀ j) := by
   have h := w.common sys (used (I := I) j)
   rwa [value,entry,value] at h
-
-#print axioms revised_cells
-#print axioms revised_graphs
-#print axioms revised_meet
 
 end Retreat
 end GNRS.Tiles

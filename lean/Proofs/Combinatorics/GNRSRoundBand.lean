@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundJordan
-import Proofs.Combinatorics.GNRSRouteRing
+module
+
+public import Proofs.Combinatorics.GNRSRoundJordan
+public import Proofs.Combinatorics.GNRSRouteRing
 
 /-!
 # A usable annulus on the side of a circuit
@@ -10,6 +12,8 @@ If two alternating terminals both reach the exterior while
 avoiding a barrier, stop at the frontier and connect there. This
 would violate the side's no-cross condition.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,13 +97,5 @@ theorem band (inj : Function.Injective f) (off : ∀ i, f i ∉ I)
     fun q => bad (u.through dis (off _) (off _) q.1 q.2)⟩
 
 
-#print axioms inside
-#print axioms stop
-#print axioms through
-#print axioms transfer
-#print axioms alternate
-#print axioms band
-
 end Frontier
-#print axioms Frontier
 end GNRS.Round

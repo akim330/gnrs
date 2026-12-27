@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTrace
-import Proofs.Combinatorics.SignedPotential
+module
+
+public import Proofs.Combinatorics.GNRSTrace
+public import Proofs.Combinatorics.SignedPotential
 
 /-!
 # Metric realization of a tight finite graph
@@ -9,6 +11,8 @@ metric space. Both orientations are specified so every subarc can
 be read in its direction of travel. The graph distance property
 will be used via existence of shortest concatenations of such arcs.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -53,8 +57,6 @@ def length (f : C(X, ℝ)) (v w : V) : ℝ :=
 
 lemma symm (v w : V) (e : G.Adj v w) : N.len v w = N.len w v := by
   rw [N.tight v w e, N.tight w v e.symm, abs_sub_comm]
-
-#print axioms symm
 
 end Network
 end GNRS.Trace

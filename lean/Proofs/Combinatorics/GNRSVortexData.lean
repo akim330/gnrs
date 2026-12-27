@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerContraction
+module
+
+public import Proofs.Combinatorics.GNRSSteinerContraction
 
 /-!
 # The base graph and its component terminal sets
@@ -10,6 +12,8 @@ in the vortex region `Z`. The connected components of this base
 need separate terminal contractions, since their intrinsic distances
 can differ from distances after reinstalling the vortex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex
@@ -111,12 +115,5 @@ theorem reinstall_eq (H : Labeled F Z ∅ f) :
         (H.fixed a).2, (H.fixed b).2, e⟩
 
 end Base
-
-#print axioms name_injective
-#print axioms Base.reaches
-#print axioms Base.meets
-#print axioms Base.lengths
-#print axioms Base.labeled
-#print axioms Base.reinstall_eq
 
 end GNRS.Vortex

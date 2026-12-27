@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtractingApex
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSExtractingApex
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # Compressing one cell of a system
@@ -9,6 +11,8 @@ global compression of all cells is applied with every other cell kept
 entirely. It changes nothing there, since a torso over an empty set is
 the graph itself. In cell i it gives the graph `pressed`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -114,11 +118,5 @@ theorem Shrink.base [Fintype V] (h : Shrink (net i) (cell i) W K)
     supp := fun _ _ e => e.2.1
     no := ex
     back := Returns.of_actual sys' t' }
-
-#print axioms torso_empty
-#print axioms live_body
-#print axioms pressed_iff
-#print axioms Shrink.trimming
-#print axioms Shrink.base
 
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderContact
+module
+
+public import Proofs.Combinatorics.GNRSCylinderContact
 
 /-!
 # The side of a row contact
@@ -8,6 +10,8 @@ All its edges lie on that side. This remains true after putting
 back a chosen incident vertex of the circuit. In particular the
 side of a contact is exactly the side of the adjacent row.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,17 +86,6 @@ lemma hook : ∃ v ∈ M.level s, Via (I.bank σ) (insert x A) x v := by
     (ok.edge hu e.symm).symm,.inl rfl,.inr hv⟩
 
 
-#print axioms transfer
-#print axioms sign
-#print axioms hook
-
 end Contact
-#print axioms AtSide
-#print axioms AtSide.exists_side
-#print axioms AtSide.same
-#print axioms AtSide.edge
-#print axioms AtSide.smaller
-#print axioms AtSide.connected
-#print axioms AtSide.sign
 end Drum
 end GNRS.Flat

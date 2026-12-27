@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryLoop
-import Proofs.Combinatorics.GNRSColumnGeometryContour
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryLoop
+public import Proofs.Combinatorics.GNRSColumnGeometryContour
 
 /-!
 # Flat rotations supply the full rooted contour
@@ -10,6 +12,8 @@ fork. There the comparison is exactly the comparison in leaf order.
 Consequently two fundamental cycles with alternating ends would
 have intersection sum two, contradicting flatness.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,12 +111,5 @@ theorem contour_of_rotation : Nonempty (Rotation G) → Nonempty R.Contour := by
     omega
   · rw [sign_lt ((left.trans right).trans hi), sign_lt hi] at zero
     omega
-
-#print axioms port_later
-#print axioms turn_pair
-#print axioms turn_pair_zero
-#print axioms turn_total
-#print axioms tip_identity
-#print axioms contour_of_rotation
 
 end GNRS.Column.Root

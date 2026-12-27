@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripPreserve
+module
+
+public import Proofs.Combinatorics.GNRSStripPreserve
 
 /-!
 # Tracking the projected reserves inside the strip disk
@@ -7,6 +9,8 @@ A protected bar keeps exactly its trace on the final disk. This
 trace is connected in the ambient torso, reaches both original pins,
 meets no other rim vertex and avoids both new side paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -62,10 +66,4 @@ lemma reserve_guide (rim : nodes d.rim ⊆ K)
   obtain ⟨j,h⟩ := Set.mem_iUnion.mp m
   have r := thread_proj (bars j) rim
   exact ⟨a j,start j,Via.along r.conn (Set.subset_iUnion (fun i => E i ∩ K) j) h r.left⟩
-
-#print axioms Transfer.thread
-#print axioms reserve
-#print axioms reserve_le
-#print axioms reserve_dis
-#print axioms reserve_guide
 end GNRS.Strip

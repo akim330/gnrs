@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSChannelRingRetain
-import Proofs.Combinatorics.GNRSChannelRingLength
-import Proofs.Combinatorics.GNRSChannelRingRowChoice
-import Proofs.Combinatorics.GNRSChannelRingSpacing
-import Proofs.Combinatorics.GNRSCylinderDirection
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRetain
+public import Proofs.Combinatorics.GNRSChannelRingLength
+public import Proofs.Combinatorics.GNRSChannelRingRowChoice
+public import Proofs.Combinatorics.GNRSChannelRingSpacing
+public import Proofs.Combinatorics.GNRSCylinderDirection
 
 /-!
 # The long sector of an annulus
@@ -16,6 +18,8 @@ new ring, and also the columns of the new channel.
 The first annulus supplies rails with a window of columns. The second one
 supplies rails only.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,9 +97,5 @@ theorem second : ∃ T : Tiles.Traversal s.graph s.face
       (U.stop (a-1) ∘ X.rail) (U.stop (a-1) ∘ Y.rail),
       ∀ v ≤ q, U.Arch o a v (X.rail v) (Y.rail v) (T.rails.path v) :=
   s.banks.traversal s.cuts s.span s.split s.fit s.low s.high.le s.west s.east conn
-
-#print axioms Oriented.lune
-#print axioms first
-#print axioms second
 end Lune
 end GNRS.Flat

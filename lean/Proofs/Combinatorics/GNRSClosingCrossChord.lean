@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBendPlanar
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSBendPlanar
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # Two crossing chords on each side of a planar band
@@ -11,6 +13,8 @@ band next to that side. It cuts off marked sites, since no chord of a
 crooked matching is peripheral. A chord there is not crossed at all and
 again cuts off marked sites, and so on.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -159,10 +163,4 @@ theorem before_iff (x : Fin n) : Before v R x ↔
   exact (StrictAnti.antitone down (Fin.mk_le_mk.mpr (Nat.zero_le _))).trans_lt f
 
 end Band
-
-#print axioms Crosses
-#print axioms Matching.crossed
-#print axioms Crooked.side_cross
-#print axioms amid_iff
-#print axioms before_iff
 end GNRS.Bend

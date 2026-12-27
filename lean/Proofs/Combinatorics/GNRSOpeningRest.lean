@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSOpeningAside
-import Proofs.Combinatorics.GNRSOpeningMeet
-import Proofs.Combinatorics.GNRSClosingCrossChord
-import Proofs.Combinatorics.GNRSSurgeryShapeTwin
+module
+
+public import Proofs.Combinatorics.GNRSOpeningAside
+public import Proofs.Combinatorics.GNRSOpeningMeet
+public import Proofs.Combinatorics.GNRSClosingCrossChord
+public import Proofs.Combinatorics.GNRSSurgeryShapeTwin
 
 /-!
 # Routes with an end off the band
@@ -13,6 +15,8 @@ of the strip. The rest of the new surface meets the society of row c
 only in that piece. So the kept part of the route lies in the common
 society of the two rings, away from the new surface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -146,11 +150,4 @@ theorem rest (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented a.U b g) (ok : 
   exact ⟨((y.covers cb bd.le wK).resolve_left fun r => r.elim core mid),new⟩
 
 end Crest
-
-#print axioms Reach.nest_turn
-#print axioms Reach.block_turn
-#print axioms Reach.blocks_turn
-#print axioms Extract.off_band
-#print axioms Crest.mid_society
-#print axioms Crest.rest
 end GNRS.Tiles

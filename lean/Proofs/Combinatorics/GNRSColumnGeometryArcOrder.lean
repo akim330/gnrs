@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRotation
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRotation
 
 /-!
 # Finding two complementary arcs of a cyclic order
@@ -9,6 +11,8 @@ cut and a possible reflection put the first family before the second,
 with a shared mark allowed at either end. The mark at the cut is
 emitted as p so that its two copies can later be separated.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -163,14 +167,5 @@ lemma arrange (D : Rotation G) : ∃ (E : Rotation G) (p : V),
   exact ⟨E,x,fun a ha b hb _ _ => (h a ha b hb).le,.inr rfl,fun _ _ _ => .inr rfl⟩
 
 end Marks
-
-#print axioms Rotation.rev_lt
-#print axioms Rotation.rev_sign
-#print axioms Rotation.reflect
-#print axioms Rotation.start_lt
-#print axioms Rotation.restart
-#print axioms Marks.orient
-#print axioms Marks.separate
-#print axioms Marks.arrange
 
 end GNRS.Column

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthJoin
+module
+
+public import Proofs.Combinatorics.GNRSDepthJoin
 
 /-!
 # Subdividing an edge in all its incident polygons
@@ -9,6 +11,8 @@ the new copy as a genuine edge. This avoids identifying the two
 sides of distinct occurrences of the edge. At an old endpoint,
 the operation replaces its former neighbor by a fresh vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,19 +107,6 @@ theorem sides : Side (splitEdge P x y z) u v ↔ Split (Side P) x y z u v := by
   rintro (⟨⟨i,e⟩,m⟩ | ⟨⟨i,e⟩,m⟩)
   · exact ⟨i,.inl ⟨e,m⟩⟩
   exact ⟨i,.inr ⟨e,m⟩⟩
-
-#print axioms Ends.flip
-#print axioms Ends.symm
-#print axioms Ends.first
-#print axioms Ends.unique
-#print axioms Split
-#print axioms splitEdge
-#print axioms redirect
-#print axioms redirect_inj
-#print axioms symm
-#print axioms both
-#print axioms middle
-#print axioms sides
 
 end Split
 end GNRS.Depth

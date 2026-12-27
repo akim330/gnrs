@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidStation
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidStation
 
 /-!
 # Avoiding moving marker levels
@@ -8,6 +10,8 @@ The near part of the second gap test in `sub:widthsep` of
 anchors. At smaller scales the anchors cover their markers. At larger
 scales the offset alone separates a marker from the test level.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,7 +79,5 @@ theorem near (hn : P.n₀ ≤ n) (hl : 0 < l) (hM : 0 < M) (hL : 0 ≤ L)
   have big := (div_lt_iff₀ (by positivity : 0 < 10*M)).mp (lt_of_not_ge hr)
   rw [abs_sub_comm] at bad
   linarith only [big,lo,bad,large,hl,close u hu _ ht,abs_sub_le (f u y) (v u) (f u (π y))]
-
-#print axioms near
 
 end GNRS.Width.Avoid.Parameters

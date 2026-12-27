@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagEdges
+module
+
+public import Proofs.Combinatorics.GNRSFlagEdges
 
 /-!
 # Selecting one flag witness per unoriented edge
@@ -8,6 +10,8 @@ each contracted vertex. Choose one edge for each pair required by
 a simple graph on distinct such vertices. The chosen edges are
 unused, are pairwise different and have the prescribed labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -180,21 +184,5 @@ theorem bipartite_edges (gc : G.Connected)
   rwa [A.count,Set.ncard_range_of_injective A.inj] at h
 
 end Drawn
-
-#print axioms Plane.ends_same
-#print axioms Drawn
-#print axioms Drawn.available
-#print axioms Drawn.picked
-#print axioms Drawn.distinct
-#print axioms Drawn.labels
-#print axioms Drawn.oriented
-#print axioms Drawn.fresh
-#print axioms Drawn.new_eq
-#print axioms Drawn.count
-#print axioms Drawn.see
-#print axioms Drawn.realize
-#print axioms Drawn.web
-#print axioms Drawn.edges
-#print axioms Drawn.bipartite_edges
 
 end GNRS.Vortex.FlagMap

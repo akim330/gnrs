@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSLocalExterior
-import Proofs.Combinatorics.GNRSLocalRows
+module
+
+public import Proofs.Combinatorics.GNRSLocalExterior
+public import Proofs.Combinatorics.GNRSLocalRows
 
 /-!
 # From the radial walk criterion to the local law
@@ -11,6 +13,8 @@ The predicate is an explicit hypothesis here. The argument below uses
 the changed metric and its remote connected set to obtain the law in
 §8 of `Research/GNRSChangingLengths.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -137,12 +141,6 @@ theorem law (rad : SuffixInput G (A.a / 16) θ c) (hc : 0 ≤ c)
     refine ⟨L.flipRows, L.flipRows_rises hm, ?_, ?_⟩
     · simpa only [L.flipRows_cost] using hu
     · simpa only [L.flipRows_cost] using hl
-
-#print axioms local_empty
-#print axioms tests_of_network
-#print axioms access
-#print axioms signed_law
-#print axioms law
 
 end Patch.Zone
 end GNRS.Trace

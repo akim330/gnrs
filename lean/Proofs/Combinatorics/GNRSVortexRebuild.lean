@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSVortexRemainder
-import Proofs.Combinatorics.GNRSVortexRepair
-import Proofs.Combinatorics.GNRSVortexPlacement
+module
+
+public import Proofs.Combinatorics.GNRSVortexRemainder
+public import Proofs.Combinatorics.GNRSVortexRepair
+public import Proofs.Combinatorics.GNRSVortexPlacement
 
 /-!
 # Constructing the ordered vortex remaining after the cut
@@ -12,6 +14,8 @@ bag size is bounded by (m + 1)w for m deleted perimeter indices.
 The geometric inputs here are one shared boundary component and
 the obstruction to disjoint alternating connections on that component.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Forest
@@ -66,7 +70,5 @@ def rebuilt (C : Parts G F Y T π)
     rw [D.postPos_eq _ _ _ _ x hm]
     exact ⟨⟨x, hm⟩, site _, .inr rfl⟩
   clean := remaining_clean clean
-
-#print axioms rebuilt
 
 end GNRS.Vortex.Forest

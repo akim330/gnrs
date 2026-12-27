@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningMouth
-import Proofs.Combinatorics.GNRSGluingNarrow
+module
+
+public import Proofs.Combinatorics.GNRSJoiningMouth
+public import Proofs.Combinatorics.GNRSGluingNarrow
 
 /-!
 # A second strip whose two ends are paths
@@ -8,6 +10,8 @@ The outermost two bars of the second strip are given up. The ends of the
 remaining strip are then paths of the compressed graph between the two
 rings. The chosen chords and the kept and deleted vertices do not change.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,7 +72,5 @@ theorem inner (σ : b.Second b' (k+2) w₀) : ∃ σ' : b.Second b' k w₀, σ'.
   have := List.isRotated_append (l := σ.box.c :: O₂)
     (l' := s'.box.c :: (s'.box.O ++ s'.box.r :: (O₀ ++ σ.box.r :: N)))
   simpa [Depth.Strip.two] using this
-
-#print axioms inner
 end ThreeCuts.Second
 end GNRS.Flat

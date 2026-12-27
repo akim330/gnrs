@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChordChoice
-import Proofs.Combinatorics.GNRSChordPacking
-import Proofs.Combinatorics.GNRSChordTwist
+module
+
+public import Proofs.Combinatorics.GNRSChordChoice
+public import Proofs.Combinatorics.GNRSChordPacking
+public import Proofs.Combinatorics.GNRSChordTwist
 
 /-!
 # A sufficiently large leap forces a clique minor
@@ -15,6 +17,8 @@ eight allows one to select these sites, or to pair jumps through
 a crowded remote interval. In particular the required separation
 does not grow with the order of the clique.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord
 open SimpleGraph Bend Finset
@@ -126,15 +130,4 @@ theorem family_obstruction : FamilyObstruction.{u} := by
   refine ⟨t+1,jumpBound t,8,Nat.succ_pos _,jumpBound_pos _,by decide,?_⟩
   intro V _ G n h k l M P Q depth many gap A hp hq leap
   exact family_clique A hp hq leap depth many gap
-
-#print axioms jumpBound
-#print axioms jumpBound_pos
-#print axioms clustered
-#print axioms jumps_clique
-#print axioms leap_clique
-#print axioms ordinary_clique
-#print axioms twisted_clique
-#print axioms family_clique
-#print axioms leap_obstruction
-#print axioms family_obstruction
 end GNRS.Chord

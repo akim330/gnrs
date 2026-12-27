@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesDivision
+module
+
+public import Proofs.Combinatorics.GNRSTilesDivision
 
 /-!
 # Coverage and seam intersections of the three pieces
@@ -8,6 +10,8 @@ The second cut leaves that entire flank on its left, so the two
 outer pieces are disjoint. In particular the central piece is
 the unique one meeting both new cut paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,20 +80,6 @@ theorem intact (lt : l < t) (tr : t < r) (ti : t ≠ i) (tj : t ≠ j) :
   rcases lt_or_gt_of_ne ti with h|h
   · exact E.right_only.mono_right (E.left.thread t lt h).sub
   exact E.second.intact t h tr tj
-
-#print axioms joined
-#print axioms cover
-#print axioms left_sub
-#print axioms middle_sub
-#print axioms right_sub
-#print axioms left_only
-#print axioms apart
-#print axioms one
-#print axioms two
-#print axioms right_only
-#print axioms separate
-#print axioms edges
-#print axioms intact
 
 end Division
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSingle
+module
+
+public import Proofs.Combinatorics.GNRSDepthSingle
 
 /-!
 # Cellular graphs are completed cores
@@ -8,6 +10,8 @@ explicit genus-zero witness whenever the graph is a singleton.
 When there is an edge, retain the graph itself as host. No order
 bound, extra apex, or positive lower bound on p is necessary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -49,10 +53,6 @@ theorem cellular [Finite V] (D : FlagMap G (Fin r)) (conn : G.Connected) (le : m
   obtain ⟨x⟩ := conn.nonempty
   obtain ⟨y,e⟩ := conn.preconnected.exists_adj_of_nontrivial x
   exact completed_of_core (of_edge D conn e le eq size)
-
-#print axioms liftEdge
-#print axioms isolated
-#print axioms cellular
 
 end Plain
 end GNRS.Depth

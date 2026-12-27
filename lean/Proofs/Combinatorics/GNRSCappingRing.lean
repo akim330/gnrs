@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCappingMeet
-import Proofs.Combinatorics.GNRSChannelRingAround
+module
+
+public import Proofs.Combinatorics.GNRSCappingMeet
+public import Proofs.Combinatorics.GNRSChannelRingAround
 
 /-!
 # The new protected ring of a crosscap
@@ -10,6 +12,8 @@ taken from the old channel, together with the old columns between the
 two sides of the strip. These columns are the columns of the new
 channel.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -165,6 +169,4 @@ theorem ring {width l : ℕ} (u : a.Cuts D) (o : Oriented a.U c h) (v : Oriented
     (L.rails.sub i hi)) (Q.rails.sub i hi)) (J.rails.sub i hi)
 
 end Crown
-
-#print axioms Crown.ring
 end GNRS.Tiles

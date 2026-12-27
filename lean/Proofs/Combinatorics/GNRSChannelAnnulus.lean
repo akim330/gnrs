@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusBase
-import Proofs.Combinatorics.GNRSChannelAnnulusAttach
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusBase
+public import Proofs.Combinatorics.GNRSChannelAnnulusAttach
 
 /-!
 # A channel and private matching routes give an annulus
@@ -9,6 +11,8 @@ in the target graph. All chord interiors are absorbed at row zero.
 The resulting model includes every original retained block and is
 contained in the union of the channel band and the society.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Disc Set Bend
@@ -112,11 +116,5 @@ theorem annulus (ha : 1 ≤ a) (hd : a+2*p ≤ d) (matching : Matching M)
     Nonempty (Annulus H M p) := by
   obtain ⟨A,_⟩ := C.realize ha hd matching routes off (fun _ _ _ _ e => e)
   exact ⟨A⟩
-
-#print axioms branches_sub
-#print axioms branches_conn
-#print axioms branches_dis
-#print axioms realize
-#print axioms annulus
 
 end GNRS.Flat.Channel

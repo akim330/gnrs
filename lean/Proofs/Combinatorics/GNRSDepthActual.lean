@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthSystemCentral
-import Proofs.Combinatorics.GNRSLiftClique
+module
+
+public import Proofs.Combinatorics.GNRSDepthSystemCentral
+public import Proofs.Combinatorics.GNRSLiftClique
 
 /-!
 # The actual torso after cell compression
@@ -10,6 +12,8 @@ no part in the graph passed to the next stage of the excluded
 minor argument. Every discarded component sees at most three
 retained vertices away from the apices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,12 +82,6 @@ theorem actual_small [Finite V] : Disc.Small G Zᶜ (R \ Z) := by
   have contacts : Disc.ports G (R \ Z) C ⊆ Structure.rim G R C \ Z :=
     fun _ m => ⟨⟨m.1.1,m.2⟩,m.1.2⟩
   exact (Set.ncard_le_ncard contacts).trans (h.deleted t off conn).2
-
-#print axioms actual
-#print axioms Faithful
-#print axioms actual_compression
-#print axioms actual_system
-#print axioms actual_small
 
 end System
 end Surface

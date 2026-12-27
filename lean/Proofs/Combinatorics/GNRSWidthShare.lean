@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPool
+module
+
+public import Proofs.Combinatorics.GNRSWidthPool
 
 /-!
 # Splitting an incoming station trace back into slots
@@ -8,6 +10,8 @@ the slot proportions of each station pattern to split every row
 lying above it. No division by a positive constant is assumed for
 an absent pattern. Its total and every requested share vanish.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -80,11 +84,5 @@ theorem share_pool (agree : N.AgreeOn (pool s A) X) :
   apply sum_congr rfl
   intro j _
   rw [← sum_mul, share_sum agree]
-
-#print axioms share_pattern
-#print axioms share_exact
-#print axioms share_agree
-#print axioms share_sum
-#print axioms share_pool
 
 end GNRS.Width

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidCount
-import Proofs.Combinatorics.GNRSWidthAvoidParameters
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidCount
+public import Proofs.Combinatorics.GNRSWidthAvoidParameters
 
 /-!
 # Avoiding fixed levels of an arbitrarily large station
@@ -10,6 +12,8 @@ remaining markers retain only those which could possibly fail. Their
 displayed levels are confined to a controlled interval, so the estimate
 `Station.interval_count` applies without reference to the number of scales.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -113,8 +117,5 @@ theorem station (hn : P.n₀ ≤ n) (hl : 0 < l) (hM : 0 < M) (hL : 0 ≤ L)
     safe _ (Or.inl (S.anchor _ hy))]
 
 end Avoid.Parameters
-
-#print axioms Station.test_size
-#print axioms Avoid.Parameters.station
 
 end GNRS.Width

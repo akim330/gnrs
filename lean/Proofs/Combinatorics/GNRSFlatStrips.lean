@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatLinks
+module
+
+public import Proofs.Combinatorics.GNRSFlatLinks
 
 /-!
 # Pairing along an ordered coordinate
@@ -7,6 +9,8 @@ For strictly monotone or antitone remote coordinates, the intervals
 spanned by successive pairs do not overlap. This argument works along
 rows and columns as well as along one simple path in a single cell.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -91,8 +95,5 @@ theorem pair_line (pos : 0 < q) (f : Fin (2*q) → α) (mem : ∀ i, f i ∈ S)
   rintro v ⟨i,hi,li,ir,rfl⟩ ⟨j,hj,lj,jr,eq⟩
   have := simple.getElem_inj_iff.mp eq
   omega
-
-#print axioms pair_strips
-#print axioms pair_line
 
 end GNRS.Flat.Mesh

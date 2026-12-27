@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesRotation
-import Mathlib.Tactic.FinCases
+module
+
+public import Proofs.Combinatorics.GNRSTilesRotation
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Five branch sets of a forbidden crossing
@@ -8,6 +10,8 @@ A cross supplies all pairwise contacts between four disjoint
 parts of the boundary. A single pole adjacent to all four parts
 provides the final branch.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,12 +81,5 @@ theorem avoids (sub : P ⊆ A ∪ (B \ R)) (rim : C ⊆ R)
   apply Set.disjoint_left.mpr
   intro x hx hy
   exact (sub hx).elim (fun h => Set.disjoint_left.mp sep h hy) (fun h => h.2 (rim hy))
-
-#print axioms Joint
-#print axioms Joint.symm
-#print axioms five
-#print axioms pole
-#print axioms grow
-#print axioms avoids
 
 end GNRS.Tiles

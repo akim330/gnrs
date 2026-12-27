@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSClosingExitRooms
-import Proofs.Combinatorics.GNRSFanStep15
-import Proofs.Combinatorics.GNRSFanCuts
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitRooms
+public import Proofs.Combinatorics.GNRSFanStep15
+public import Proofs.Combinatorics.GNRSFanCuts
 
 /-!
 # A cut of prescribed order around one vertex of an active cell
@@ -15,6 +17,8 @@ Only one edge at the deleted vertex z is used, the edge to y. All other
 neighbours of z are irrelevant. In particular there is no fan with two
 arms, and the argument of Step 15 always gives a cut.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -126,8 +130,4 @@ theorem rim_reach (hr : 1 ≤ r) (rd : r ≤ d) (pos : 0 < n) {z y u : V} (hu : 
   exact first.trans (second.trans third)
 
 end Active
-
-#print axioms search_tail
-#print axioms Active.outer_stay
-#print axioms Active.rim_reach
 end GNRS.Tiles

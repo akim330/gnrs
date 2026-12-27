@@ -1,5 +1,7 @@
-import Mathlib.Data.Nat.Dist
-import Proofs.Combinatorics.GNRSBendBank
+module
+
+public import Mathlib.Data.Nat.Dist
+public import Proofs.Combinatorics.GNRSBendBank
 
 /-!
 # Leap patterns on an annulus
@@ -15,6 +17,8 @@ second ends come in reverse order after the possible flip, exactly
 the noncrossing condition. Only the specified chords are used.
 The host may have additional contacts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chord
@@ -88,15 +92,6 @@ def LeapObstruction : Prop :=
     ∀ {V : Type u} {G : SimpleGraph V} {n h k l : ℕ} {M : Family n} {twisted : Bool},
       h₀ ≤ h → k₀ ≤ k → l₀ ≤ l → Annulus G M h → Leap M twisted k l →
         Problem.Minor (⊤ : SimpleGraph (Fin t)) G
-
-#print axioms Rungs
-#print axioms Rungs.position
-#print axioms Rungs.inside
-#print axioms Rungs.distance
-#print axioms Rungs.free
-#print axioms Jumps
-#print axioms Leap
-#print axioms LeapObstruction
 end GNRS.Chord
 end
 
@@ -140,12 +135,6 @@ just before `o`. Both families are transported by the same flip. -/
 def TwistedLeap (P Q : Family n) (k l : ℕ) : Prop :=
   ∃ (o c : Fin n) (σ : Equiv.Perm (Fin n)), Banks P o c ∧ BankFlip o c σ ∧
     Leap (P.image fun p => p.image σ) (Q.image fun q => q.image σ) k l
-
-#print axioms Separates
-#print axioms leapDistance
-#print axioms Leap
-#print axioms BankFlip
-#print axioms TwistedLeap
 end GNRS.Bend
 end
 
@@ -160,6 +149,4 @@ def FamilyObstruction : Prop :=
     ∀ {V : Type u} [Fintype V] {G : SimpleGraph V} {n h k l : ℕ} {M P Q : Family n},
       h₀ ≤ h → k₀ ≤ k → l₀ ≤ l → Annulus G M h → P ⊆ M → Q ⊆ M →
         (Bend.Leap P Q k l ∨ TwistedLeap P Q k l) → Problem.Minor (⊤ : SimpleGraph (Fin t)) G
-
-#print axioms FamilyObstruction
 end GNRS.Chord

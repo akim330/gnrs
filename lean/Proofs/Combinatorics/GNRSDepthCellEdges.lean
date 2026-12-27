@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDepthSystem
-import Proofs.Combinatorics.GNRSDepthRestore
-import Proofs.Combinatorics.GNRSEarComplete
+module
+
+public import Proofs.Combinatorics.GNRSDepthSystem
+public import Proofs.Combinatorics.GNRSDepthRestore
+public import Proofs.Combinatorics.GNRSEarComplete
 
 /-!
 # Compressing each cell before assembling its rendition
@@ -11,6 +13,8 @@ an old residual component only sees the surface, and the other
 cells are disjoint. Thus its deleted part has the same attachment
 bound in the full graph as in the cell, apart from the apices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,15 +95,6 @@ lemma live_edges (hx : x ∈ unionCells S K \ Z) (hy : y ∈ unionCells S K \ Z)
   exact .inr ⟨i,h.retained t hx.1 u,h.retained t hy.1 v,Disc.torso_edge _ b⟩
 
 
-#print axioms unique
-#print axioms internal
-#print axioms overlap
-#print axioms retained
-#print axioms live_edges
-
 end System
-#print axioms combined
-#print axioms Trimming
-#print axioms reduced
 end Surface
 end GNRS.Depth

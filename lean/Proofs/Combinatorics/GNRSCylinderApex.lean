@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSCylinderSphere
-import Proofs.Combinatorics.GNRSFlatTarget
-import Proofs.Combinatorics.GNRSColumnGeometryPlanar
-import Proofs.Combinatorics.GNRSColumnGeometryCross
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSphere
+public import Proofs.Combinatorics.GNRSFlatTarget
+public import Proofs.Combinatorics.GNRSColumnGeometryPlanar
+public import Proofs.Combinatorics.GNRSColumnGeometryCross
 
 /-!
 # Cyclic order at the boundary of any connected subgraph of a disk
@@ -12,6 +14,8 @@ form vanishes. Two disjoint paths alternating in the rotation at
 the contracted vertex would have nonzero intersection there and
 zero elsewhere. Sorting the neighbors yields the desired order.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,11 +100,5 @@ theorem Patch.around [Finite V] (h : Disc.Patch G S L F) (sub : O ⊆ S)
   obtain ⟨z,hz⟩ := Disc.inhabited connected
   exact cone_order (z := z) (T := S \ O) (fun m => m.2 hz) (cone_planar h.planar sub connected hz) (fun _ m => m.1)
 
-
-#print axioms by_rank
-#print axioms cone
-#print axioms cone_order
-#print axioms cone_planar
-#print axioms Patch.around
 
 end GNRS.Disc

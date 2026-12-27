@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryGroups
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryGroups
 
 /-!
 # Constructing the secondary clips
@@ -9,6 +11,8 @@ the fixed group center by a very short path through its nearest
 seed. This controls both old chart names, the sign-adjusted
 comparison, and the fields needed for packing.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -177,20 +181,5 @@ theorem elsewhere (hy : S.Here (.inl y)) (hxy : D.Survives F r J T x y A) :
   (h.active here accepted).off c h rfl hxy.second hy hxy.pair.far
 
 end Suitable
-
-#print axioms Active.seeds
-#print axioms Active.clip
-#print axioms Active.boundary
-#print axioms Active.visit
-#print axioms Active.close
-#print axioms Active.names
-#print axioms Active.eligible
-#print axioms Active.band
-#print axioms Active.outside
-#print axioms Active.off
-#print axioms Suitable.seed
-#print axioms Suitable.domain
-#print axioms Suitable.raised_data
-#print axioms Suitable.elsewhere
 
 end GNRS.Column.Root.Contour.Secondary

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesTurn
+module
+
+public import Proofs.Combinatorics.GNRSTilesTurn
 
 /-!
 # A strip spanning two rectangular sectors
@@ -7,6 +9,8 @@ Join the actual strip to its two flanking rectangles. This makes
 a single disk whose banks lie on the original bare surface. Each
 new flank traverses a seam, a side of the strip and another seam.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -62,12 +66,6 @@ theorem twisted (left : Row G S a U b I f W.reverse e J)
       a U b (rail I f X h J'.reverse) r O.reverse c (rail I'.reverse g Y e J) := by
   apply left.bridge strip right.reflect one _ sep
   rw [← Strip.reverse,nodes_reverse,two]
-
-#print axioms rail
-#print axioms rail_long
-#print axioms rail_reverse
-#print axioms bridge
-#print axioms twisted
 
 end Row
 end GNRS.Tiles

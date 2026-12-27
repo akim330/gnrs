@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSClosingExitCells
-import Proofs.Combinatorics.GNRSPartingInside
-import Proofs.Combinatorics.GNRSLiftNormal
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitCells
+public import Proofs.Combinatorics.GNRSPartingInside
+public import Proofs.Combinatorics.GNRSLiftNormal
 
 /-!
 # Deleting one more set from each cell
@@ -10,6 +12,8 @@ deleted. The first r rows are dropped, so the closed part of the ring
 that remains is untouched. The result is again a pair of cells of the
 twin state, with the same columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -142,8 +146,4 @@ def result (ed : e ≤ d) (hr : 1 ≤ r) (hp : 1 ≤ p) (room : ∀ j, r+p < v.d
 
 end Prune
 end Rooms
-
-#print axioms Rooms.Prune.cropped
-#print axioms Rooms.Prune.clear
-#print axioms Rooms.Prune.result
 end GNRS.Tiles

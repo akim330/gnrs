@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthFanLinks
+module
+
+public import Proofs.Combinatorics.GNRSDepthFanLinks
 
 /-!
 # Counting the new faces and darts
@@ -7,6 +9,8 @@ A fan adds one triangle per perimeter step. Its directed sides
 consist of the reverse perimeter together with the two directions
 of the spokes. These three sets are disjoint for a fresh pole.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -66,10 +70,6 @@ theorem dart_count [Finite A] : (darts (fan p L)).ncard = 3 * L.length := by
   have rc : R.ncard = L.length := backwards nd long
   rw [eq,Set.ncard_union_eq one,Set.ncard_union_eq two,pc,qc,rc]
   omega
-
-#print axioms count
-#print axioms backwards
-#print axioms dart_count
 
 end Fan
 end GNRS.Depth

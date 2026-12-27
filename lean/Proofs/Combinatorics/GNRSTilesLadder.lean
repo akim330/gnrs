@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSStripCorners
-import Proofs.Combinatorics.GNRSEarSplit
-import Proofs.Combinatorics.GNRSDiscEmbedding
+module
+
+public import Proofs.Combinatorics.GNRSStripCorners
+public import Proofs.Combinatorics.GNRSEarSplit
+public import Proofs.Combinatorics.GNRSDiscEmbedding
 
 /-!
 # Ordered bars crossing a robust rectangular disk
@@ -10,6 +12,8 @@ retain the original indices and the original reserves at all
 unselected positions. The top pins occur in increasing order,
 the bottom pins in decreasing order on the listed boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -65,11 +69,6 @@ theorem line (lt : l < t) (tr : t < r) :
   rcases h.ends x (sub (List.mem_cons_of_mem _ (mem_append_left _ hx))) m with eq|eq
   · exact first (eq ▸ mem_append_left _ hx)
   exact second hx (List.mem_singleton.mpr eq)
-
-#print axioms Ladder
-#print axioms patch
-#print axioms distinct
-#print axioms line
 
 end Ladder
 end GNRS.Tiles

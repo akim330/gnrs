@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCircle
+module
+
+public import Proofs.Combinatorics.GNRSDepthCircle
 
 /-!
 # The fan gives exactly the darts of the capped graph
@@ -7,6 +9,8 @@ The old polygons supply all base darts except the reverse rim
 darts. The fan supplies those missing darts and both directions
 of each spoke. No other ambient vertex label is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,16 +92,6 @@ theorem uses (u v : S ⊕ Fin 1) :
 
 theorem closed [Finite V] : Closed (graph G S L) label (capped L F) :=
   ⟨faces P,inj,fun _ _ => active P,uses P⟩
-
-#print axioms old_next
-#print axioms ordinary
-#print axioms depart
-#print axioms arrive
-#print axioms distinct
-#print axioms active
-#print axioms ground
-#print axioms uses
-#print axioms closed
 
 end Circle
 end GNRS.Depth

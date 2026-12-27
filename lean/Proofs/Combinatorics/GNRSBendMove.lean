@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSBend
-import Mathlib.Data.Nat.Find
+module
+
+public import Proofs.Combinatorics.GNRSBend
+public import Mathlib.Data.Nat.Find
 
 /-!
 # Moving a single endpoint within its gap
@@ -8,6 +10,8 @@ First place each bank cut immediately before a marked point.
 Transporting the cyclic order on the marked points then moves the
 cuts as well, even when the replaced endpoint was itself at a cut.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -186,9 +190,6 @@ theorem Crooked.move_of_no_alternation (h : Crooked M) (hp : {u,v} ∈ M)
   intro b hb wbv
   exact gap (fun a ha vaw => clear a b ha hb vaw wbv)
 
-#print axioms Crooked.move
-#print axioms Crooked.move_of_no_alternation
-
 end Motion
 
 section Reindex
@@ -263,8 +264,6 @@ theorem Crooked.reindex (h : Crooked M) (hn : ∃ x, Marked M x)
   refine ⟨f z,?_,order _ _ _ ⟨p,hp,hx⟩ hz ⟨p,hp,hy⟩ arc⟩
   obtain ⟨a,ha,hz⟩ := hz
   exact ⟨_, Finset.mem_image_of_mem (fun p : Chord n => p.image f) ha, Finset.mem_image_of_mem f hz⟩
-
-#print axioms Crooked.reindex
 
 end Reindex
 end GNRS.Bend

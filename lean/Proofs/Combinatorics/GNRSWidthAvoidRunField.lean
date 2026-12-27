@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthAvoidDistance
-import Proofs.Combinatorics.GNRSAssemblyScheduleBumps
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidDistance
+public import Proofs.Combinatorics.GNRSAssemblyScheduleBumps
 
 /-!
 # A perturbation for a run of active scales
@@ -9,6 +11,8 @@ Use the smaller of station distance and capped clearance in a part.
 Multiply by an independent unit-interval draw indexed by the part
 label. No station or vertex count occurs in the Lipschitz bound.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,14 +111,5 @@ theorem band_free [Nonempty X] (B : Set X) (label : X → X) (hr : 0 ≤ r)
   have lower := (le y).trans (amplitude_cross B r (Ne.symm eq))
   rw [dist_comm y x] at lower
   exact abs_le.mpr ⟨by linarith only [nn x,lower], by linarith only [nn y,upper]⟩
-
-#print axioms amplitude_nonneg
-#print axioms amplitude_le
-#print axioms amplitude_zero
-#print axioms amplitude_ge
-#print axioms amplitude_lip
-#print axioms amplitude_cross
-#print axioms band_zero
-#print axioms band_free
 
 end GNRS.Width.Avoid

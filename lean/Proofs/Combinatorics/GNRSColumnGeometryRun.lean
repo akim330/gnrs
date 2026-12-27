@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSColumnChartSecondaryEdit
-import Proofs.Combinatorics.GNRSColumnGeometryBatch
-import Proofs.Combinatorics.GNRSColumnTiles
-import Proofs.Combinatorics.GNRSColumnJoint
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryEdit
+public import Proofs.Combinatorics.GNRSColumnGeometryBatch
+public import Proofs.Combinatorics.GNRSColumnTiles
+public import Proofs.Combinatorics.GNRSColumnJoint
 
 /-!
 # Running the secondary clipping rule across the tiling
@@ -12,6 +14,8 @@ broad component is the one containing the narrow component's origin.
 In particular, the groups, targets, and eligibility tests do not depend
 on a later choice of representative within the narrow component.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -178,18 +182,6 @@ theorem joint (s : ℝ) (a : ∀ z, Noises (H.I z) n) :
     exact h
   edit z := (H.plan z).batch.edit (by norm_num) (a z) H.pos (by norm_num)
 
-
-#print axioms outer
-#print axioms broad
-#print axioms frame
-#print axioms component
-#print axioms active
-#print axioms empty
-#print axioms plan
-#print axioms award
-#print axioms persistence
-#print axioms located
-#print axioms joint
 
 end SecondaryRun
 end GNRS.Column.Root.Contour

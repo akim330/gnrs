@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSClosingExitCut
-import Proofs.Combinatorics.GNRSClosingExitPrune
+module
+
+public import Proofs.Combinatorics.GNRSClosingExitCut
+public import Proofs.Combinatorics.GNRSClosingExitPrune
 
 /-!
 # The connecting set through the deleted vertex
@@ -14,6 +16,8 @@ Then the whole set is lifted at once.
 In both cases the connecting set misses the lift of every kept set
 disjoint from the near sides and z.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -126,6 +130,4 @@ theorem near : ∃ J : Set V, ((internal E T).induce J).Connected ∧ F.z ∈ J 
       Set.disjoint_insert_right.mpr ⟨hz,(tw.aside 0).cell p hp _ (F.near_society 1)⟩⟩
 
 end Fans
-
-#print axioms Fans.near
 end GNRS.Tiles

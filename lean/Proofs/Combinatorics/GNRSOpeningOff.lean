@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSOpeningPlace
+module
+
+public import Proofs.Combinatorics.GNRSOpeningPlace
 
 /-!
 # The middle bars are off the common society
@@ -8,6 +10,8 @@ of the strip. The columns at its ends run through the two short sectors.
 All of these belong to the new surface and miss its two rims. So they are
 free to serve as arms for both rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -142,8 +146,4 @@ theorem bar_free {t : ℕ} (mt : m+1 < t) (tz : t < z-1) (tw : t < x.w) :
   exact q (F.middle_sub inB)
 
 end Crest
-
-#print axioms Crest.top_free
-#print axioms Crest.low_free
-#print axioms Crest.bar_free
 end GNRS.Tiles

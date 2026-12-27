@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCappingPattern
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSCappingPattern
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # The capping stage
@@ -10,6 +12,8 @@ and two sectors of an annulus of the parent form the ring of the new
 cell. The new channel uses the unused columns between the two ends of
 the strip, and the middle bars are recorded as a crosscap.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,6 +105,4 @@ theorem capping (t κ s : ℕ) : Capping.{u} t κ s := by
     no := base.no
     back := fun _ _ _ _ le p => base.back le (p.restrict more) },
     pick x.o l₀,c,e-1,D,l,by omega,u,z,inside,pattern⟩
-
-#print axioms capping
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripCollars
+module
+
+public import Proofs.Combinatorics.GNRSStripCollars
 
 /-!
 # Attaching one family of radial paths to a marked belt
@@ -7,6 +9,8 @@ The matching of the two banks can have either orientation.
 A bar occupies its assigned leg in the relevant sectors of this
 channel. Reversal of the other bank makes no difference here.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -79,11 +83,5 @@ lemma trace_on {E W : Set V} {x y : V} {A B L : List V}
   have sub : nodes A.reverse ⊆ nodes L := fun _ m => v.upper.sublist.subset m
   rw [nodes_reverse] at sub
   exact ⟨sub,fun _ m => v.lower.sublist.subset m,v.on_band.le⟩
-
-#print axioms read_order
-#print axioms attach
-#print axioms sector_band
-#print axioms sector_off
-#print axioms trace_on
 end Approach
 end GNRS.Strip

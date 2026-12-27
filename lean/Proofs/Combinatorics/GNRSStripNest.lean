@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripSurvey
+module
+
+public import Proofs.Combinatorics.GNRSStripSurvey
 
 /-!
 # A survey from the oriented nested circuits
@@ -8,6 +10,8 @@ outside bank of the active cycle as a common planar graph. No
 edge based inside the open part can leave the disk, and while
 it is in the society it belongs to this common bank.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -77,9 +81,5 @@ theorem survey (pos : 1 ≤ a) (space : a+8 ≤ c) (size : c ≤ q) (depth : u+c
     Nonempty (Survey T S K a c) := by
   obtain ⟨v,_⟩ := s.survey_exact pos space size depth rim mid use edge
   exact ⟨v⟩
-
-#print axioms survey_exact
-#print axioms gap
-#print axioms survey
 end Nest
 end GNRS.Flat

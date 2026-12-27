@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSVortexRestrict
-import Proofs.Combinatorics.GNRSVortexPrescribed
-import Proofs.Combinatorics.GNRSSteinerScattering
-import Proofs.Combinatorics.GNRSWidthTarget
-import Proofs.Combinatorics.GNRSApplyAssembly
+module
+
+public import Proofs.Combinatorics.GNRSVortexRestrict
+public import Proofs.Combinatorics.GNRSVortexPrescribed
+public import Proofs.Combinatorics.GNRSSteinerScattering
+public import Proofs.Combinatorics.GNRSWidthTarget
+public import Proofs.Combinatorics.GNRSApplyAssembly
 
 /-!
 # One ordered vortex over a base with prescribed heights
@@ -18,6 +20,8 @@ can be any graph with the componentwise height property, clique exclusion
 and the indicated order obstruction. No separate terminal contraction,
 host padding or host excluded-minor theorem is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,10 +92,5 @@ theorem sphere (planar : PlanarHeight.{u}) (width : WidthTheorem.{u}) (w : ℕ) 
   refine ⟨b,pos,le.trans hb',?_⟩
   rintro V _ G ⟨F,Z,n,ex,⟨D⟩⟩
   exact applyV D ex.1 (base ex)
-
-#print axioms Base.scattered
-#print axioms upgrade
-#print axioms Sphere
-#print axioms sphere
 
 end GNRS.Vortex

@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSBendPlanar
-import Mathlib.Data.Fin.Tuple.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Nat.Find
+module
+
+public import Proofs.Combinatorics.GNRSBendPlanar
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Nat.Find
 
 /-!
 # Ordered subtransactions at the Erdős–Szekeres threshold
@@ -14,6 +16,8 @@ theorem. The infinitary Mathlib result
 the required finite bound. The witnesses below are the original chords
 and give the actual order along each bank.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 
@@ -118,8 +122,6 @@ theorem finite_es [Fintype α] (x y : α → ℕ) (ix : Function.Injective x)
   have upper := Fintype.card_le_of_injective pair inj
   rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_fin] at upper
   exact large.not_ge upper
-
-#print axioms finite_es
 
 end Selection
 
@@ -327,10 +329,6 @@ theorem transES (hm : Matching M) (tr : Transaction M) (hk : 1 ≤ k) (hl : 1 �
   rcases tr.es hm hk hl large with cap | ⟨o,A,down⟩
   · exact .inl cap
   exact .inr ⟨A.family,A.sub,A.size,hm.mono A.sub,tr.mono A.sub,A.planar down⟩
-
-#print axioms ordered_es
-#print axioms Transaction.es
-#print axioms transES
 
 end Extraction
 end GNRS.Bend

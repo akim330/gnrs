@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthOrbit
+module
+
+public import Proofs.Combinatorics.GNRSDepthOrbit
 
 /-!
 # The cellular map of a closed tiling
@@ -9,6 +11,8 @@ flags can be marked. Two distinct neighbors on the same polygon
 at a vertex are consecutive in the corresponding corner graph,
 independently of which marks were selected.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -95,13 +99,6 @@ theorem angle {x y z : V} {f : J} (hy : T.side f x y) (hz : T.side f x z)
     (a.same_mark b rfl rfl).resolve_left (fun h => ne (congrArg Flag.head h.symm))
   exact ⟨e a,e b,T.allowed e i a it ih,T.allowed e j b jt jh,
     (T.encode e _ a).trans (congrArg e eq.symm)⟩
-
-#print axioms perm
-#print axioms other_end
-#print axioms onto
-#print axioms drawing
-#print axioms allowed
-#print axioms angle
 
 end Tiles
 end GNRS.Depth

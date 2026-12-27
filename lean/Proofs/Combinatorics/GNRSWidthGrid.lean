@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthCover
-import Proofs.Combinatorics.GNRSWidthStation
+module
+
+public import Proofs.Combinatorics.GNRSWidthCover
+public import Proofs.Combinatorics.GNRSWidthStation
 
 /-!
 # A common dyadic grid of marker levels
@@ -9,6 +11,8 @@ scales are separated by parity after factoring out the smaller scale.
 The spacing is chosen directly from the order threshold. No dyadic
 restriction on that common spacing is needed for the parity argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,13 +105,5 @@ theorem finer_apart (ha : 0 < a) (hz : z < z') (h : Index k c i) (j : ℤ) :
   apply index_apart (mul_pos (unit_pos k ha) (by positivity))
   obtain ⟨u, hu⟩ := h
   omega
-
-#print axioms colors_pos
-#print axioms unit_pos
-#print axioms unit_spacing
-#print axioms Index.unique
-#print axioms index_below
-#print axioms index_apart
-#print axioms finer_apart
 
 end GNRS.Width

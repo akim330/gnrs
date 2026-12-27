@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAssemblyApices
-import Proofs.Combinatorics.GNRSAssemblyProduct
-import Proofs.Combinatorics.GNRSAssemblyTheorem
-import Proofs.Combinatorics.GNRSCliqueTree
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyApices
+public import Proofs.Combinatorics.GNRSAssemblyProduct
+public import Proofs.Combinatorics.GNRSAssemblyTheorem
+public import Proofs.Combinatorics.GNRSCliqueTree
 
 /-!
 # Prescribed heights under repeated assembly
@@ -16,6 +18,8 @@ This is a corollary of `assembly`. The original theorem still permits
 using better numerical bounds on the adhesions and on the padding of a
 particular metric.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -64,11 +68,6 @@ theorem Cores.excludes [Fintype V] (cores : P.Cores b β)
     (hb : 0 < β) (large : 3 < β * m) :
     ¬ Minor (⊤ : SimpleGraph (Fin (Cube.order m + b))) G :=
   P.excludes (cores.pieces_exclude hb large)
-
-#print axioms input_minor
-#print axioms input_bound
-#print axioms Cores.pieces_exclude
-#print axioms Cores.excludes
 
 end Pieces
 
@@ -125,8 +124,4 @@ theorem bounded_pieces (b : ℕ) :
   intro C
   obtain ⟨x⟩ := C.connected_toSimpleGraph.nonempty
   exact (x.val.property (Set.mem_univ _)).elim
-
-#print axioms assembly_prescribed
-#print axioms clique_sums
-#print axioms bounded_pieces
 end GNRS.Assembly

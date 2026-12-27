@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLink
+module
+
+public import Proofs.Combinatorics.GNRSDepthLink
 
 /-!
 # Turning one vertex into a pole
@@ -8,6 +10,8 @@ one site at each former neighbor. The capped graph is isomorphic
 to the original graph, so no new cellular embedding is needed.
 Every bag has just the pole and the current neighbor.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -111,17 +115,6 @@ theorem occurs (L : SimpleGraph (G.neighborSet o)) (conn : L.Connected)
     exact site t
   rw [eq]
   exact ⟨Preconnected.of_subsingleton⟩
-
-#print axioms rest
-#print axioms index
-#print axioms inside
-#print axioms forget
-#print axioms parts
-#print axioms bag
-#print axioms small
-#print axioms site
-#print axioms extra
-#print axioms occurs
 
 end Plain
 end GNRS.Depth

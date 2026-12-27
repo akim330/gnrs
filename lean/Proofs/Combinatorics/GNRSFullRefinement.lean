@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCombined
-import Proofs.Combinatorics.GNRSRealRefinement
-import Proofs.Combinatorics.GNRSStage
+module
+
+public import Proofs.Combinatorics.GNRSCombined
+public import Proofs.Combinatorics.GNRSRealRefinement
+public import Proofs.Combinatorics.GNRSStage
 
 /-!
 # Simultaneous realization of all original probe tests
@@ -12,6 +14,8 @@ handles the true instances, including every visit of the final graph
 walk. Put the marks needed for the edge budget into the starting mesh,
 before realizing these witnesses.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,10 +107,5 @@ theorem tests_ready (A : Picked B.setup) (ha : A.toRates = B.rates)
     rad := rad }⟩
 
 end Stage
-
-#print axioms Setup.ready_refinement
-#print axioms Setup.full_refinement
-#print axioms Stage.projection
-#print axioms Stage.tests_ready
 
 end GNRS.Changing

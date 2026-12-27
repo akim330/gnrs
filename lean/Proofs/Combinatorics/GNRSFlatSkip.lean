@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatSwitch
+module
+
+public import Proofs.Combinatorics.GNRSFlatSwitch
 
 /-!
 # Using a long jump as a crossing
@@ -9,6 +11,8 @@ The other arm follows column l+1 straight through the gap. On the upper
 side use l and l+1 as the selected positions, and on the lower side use
 l+1 and r. Thus the two connections are in the crossed order.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -56,7 +60,7 @@ theorem full : A.one ∪ A.two ⊆ A.support := by
   · exact (M.rect_mono (by omega) le_rfl (by omega) le_rfl).trans Set.subset_union_left
   exact (M.rect_mono (by omega) (by omega) le_rfl le_rfl).trans Set.subset_union_left
 
-private theorem conn1 : (G.induce A.one).Connected := by
+theorem conn1 : (G.induce A.one).Connected := by
   have := A.span
   have := A.rows
   have := F.height
@@ -72,7 +76,7 @@ private theorem conn1 : (G.induce A.one).Connected := by
   exact induce_union_connected join.preconnected last.preconnected
     ⟨y,.inr v,M.sub_rect le_rfl le_rfl le_rfl (by omega) hy⟩
 
-private theorem apart : Disjoint A.one A.two := by
+theorem apart : Disjoint A.one A.two := by
   have := A.width
   have := F.height
   have := A.span
@@ -86,7 +90,7 @@ private theorem apart : Disjoint A.one A.two := by
   exact M.rect_dis (by omega) (by omega) (by omega) (by omega) (by omega)
 
 /-- The two horizontal rail bands are left untouched. -/
-private theorem rails {t b : ℕ} (lo : F.t-2*p ≤ t) (hi : b ≤ F.b+2*p)
+theorem rails {t b : ℕ} (lo : F.t-2*p ≤ t) (hi : b ≤ F.b+2*p)
     (side : b ≤ F.t ∨ F.b ≤ t) : Disjoint (A.one ∪ A.two) (M.rect F.l F.r t b) := by
   have := A.rows
   have := F.height
@@ -160,9 +164,6 @@ theorem clique (S : Fin q → Skip M F)
   refine (Switch.assemble R above below ?_).clique large
   intro i j ne
   exact (lt_or_gt_of_ne ne).elim (sorted i j) (fun ji => (sorted j i ji).symm)
-
-#print axioms switch
-#print axioms clique
 
 end Skip
 end GNRS.Flat.Mesh

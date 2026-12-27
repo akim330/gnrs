@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealGaps
+module
+
+public import Proofs.Combinatorics.GNRSRealGaps
 
 /-!
 # The charts of a finite subdivision
@@ -8,6 +10,8 @@ corresponding interval of an old chart, in the direction given by
 the traversal. In particular the lengths of the new edges are the
 actual distances between the consecutive points in the old space.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -108,14 +112,5 @@ def subnetwork (S : Finset T.Point) : Network T.Point S (T.subdivision S) where
     rw [T.subpath_up a, T.subpath_up b] at he
     exact a.disjoint b hs ht he
   slope _ _ e _ ht := T.subpath_slope e ht
-
-#print axioms subpath_up
-#print axioms subpath_down
-#print axioms subpath_start
-#print axioms subpath_reverse
-#print axioms subpath_lip
-#print axioms subpath_interior
-#print axioms subpath_slope
-#print axioms subnetwork
 
 end GNRS.Trace.Tight

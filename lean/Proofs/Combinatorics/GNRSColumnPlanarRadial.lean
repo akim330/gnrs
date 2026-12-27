@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPlanar
-import Proofs.Combinatorics.GNRSColumnStep
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPlanar
+public import Proofs.Combinatorics.GNRSColumnStep
 
 /-!
 # The directed planar radial law
@@ -14,6 +16,8 @@ The final theorem uses the exact `GNRS.Trace.PlanarRadial` interface.
 In particular the directed estimate sums a row only once if it has
 any drop in the directed ball. Its witness may depend on the row.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -46,10 +50,5 @@ theorem radialLaw_six :
 and K₃,₃, positive symmetric edge lengths, and choices of root. -/
 theorem planarRadial : GNRS.Trace.PlanarRadial.{u} :=
   planarRadial_of_local localConstruction
-
-#check planarRadial
-#print axioms localConstruction
-#print axioms radialLaw_six
-#print axioms planarRadial
 
 end GNRS.Column

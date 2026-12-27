@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPolygons
+module
+
+public import Proofs.Combinatorics.GNRSDepthPolygons
 
 /-!
 # A disk is a layer of Euler parameter one
@@ -8,6 +10,8 @@ Interior access and the cyclic perimeter supply connectivity.
 Thus any disk produced by the two-path theorem can be used as the
 initial layer or as an incoming piece of a larger surface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -100,13 +104,6 @@ def initial [Finite V] : Surface S {L} 1 where
   border x y := by
     simp only [border D,rim_one,id]
     exact ⟨fun m => ⟨x,y,rfl,rfl,m⟩,by rintro ⟨_,_,rfl,rfl,m⟩; exact m⟩
-
-#print axioms complete
-#print axioms euler
-#print axioms reach
-#print axioms connected
-#print axioms mesh
-#print axioms initial
 
 end Polygons
 end GNRS.Depth

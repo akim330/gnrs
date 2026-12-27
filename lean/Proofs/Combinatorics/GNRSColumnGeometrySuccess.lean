@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRun
-import Proofs.Combinatorics.GNRSColumnSeparationBatch
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRun
+public import Proofs.Combinatorics.GNRSColumnSeparationBatch
 
 /-!
 # Actual payment on the designated secondary coin event
@@ -10,6 +12,8 @@ other coin incident to the partner off. The resulting signal moves
 at the admitted endpoint and stays fixed at the partner, for every
 realization of the interpolation table.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -112,15 +116,6 @@ theorem pays (E : D.Eligible F r x y)
   rw [field]
   exact H.untouched draw k sub h.first hy flat E.far _ h.member off
 
-
-#print axioms broad_slot
-#print axioms broad_here
-#print axioms read
-#print axioms signal
-#print axioms location
-#print axioms moved
-#print axioms untouched
-#print axioms pays
 
 end SecondaryRun
 end GNRS.Column.Root.Contour

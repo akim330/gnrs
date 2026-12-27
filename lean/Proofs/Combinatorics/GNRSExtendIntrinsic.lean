@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSHereditary
+module
+
+public import Proofs.Combinatorics.GNRSHereditary
 
 /-!
 # Element of the component law used by a small cell
@@ -9,6 +11,8 @@ the terminals and induces a connected subgraph. All shortest walks
 between cell vertices stay in this ball. Heredity on connected
 subgraphs therefore gives a law on the cell in the original metric.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,12 +112,5 @@ theorem inside_of_components (hh : ∀ x y, |h x - h y| ≤ distance G l x y)
   intro z hz
   change distance G l o z ≤ 2 * R
   linarith only [hl.triangle gc o x z, diam o ho x hx, diam x hx y hy, prefix_le gc hl hmin hz]
-
-#print axioms Inside
-#print axioms cost_induce
-#print axioms prefix_le
-#print axioms ball_connected
-#print axioms inside_of_subgraph
-#print axioms inside_of_components
 
 end GNRS.Extend

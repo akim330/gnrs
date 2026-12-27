@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthTiles
+module
+
+public import Proofs.Combinatorics.GNRSDepthTiles
 
 /-!
 # Flags of a polygon tiling
@@ -7,6 +9,8 @@ The data of a flag consist of an initial and a final endpoint
 and the incident face. Moving to another endpoint, another face,
 or another edge produces the three fixed-point-free involutions.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,22 +90,6 @@ theorem twice_around : i.around.around = i :=
 theorem commute : i.change.across = i.across.change :=
   (i.across.same_tail i.change.across rfl rfl).resolve_left
     (fun e => by have h := congrArg mark e; exact i.mark_ne h)
-
-#print axioms Flag
-#print axioms across
-#print axioms change
-#print axioms around
-#print axioms mark_ne
-#print axioms head_ne
-#print axioms same_tail
-#print axioms same_mark
-#print axioms across_ne
-#print axioms change_ne
-#print axioms around_ne
-#print axioms twice_across
-#print axioms twice_change
-#print axioms twice_around
-#print axioms commute
 
 end Flag
 end Tiles

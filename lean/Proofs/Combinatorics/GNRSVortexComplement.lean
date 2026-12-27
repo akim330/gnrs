@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexBoundaryParity
+module
+
+public import Proofs.Combinatorics.GNRSVortexBoundaryParity
 
 /-!
 # A primal forest cannot separate the dual
@@ -9,6 +11,8 @@ of faces remained, the primal edges separating distinct classes
 would be a nonempty forest. A longest path in this forest has
 a leaf at its start, contradicting the flag parity argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.FlagMap
@@ -79,12 +83,5 @@ forest. Neither orientability nor a simple dual graph is assumed. -/
 theorem complementary (gc : G.Connected) (h : B.IsAcyclic) (i j : I) :
     D.dual (G.edgeSet \ B.edgeSet) i j :=
   D.all_faces gc (D.cross h) i j
-
-#print axioms other_end
-#print axioms separating
-#print axioms separating_le
-#print axioms leaf
-#print axioms cross
-#print axioms complementary
 
 end GNRS.Vortex.FlagMap

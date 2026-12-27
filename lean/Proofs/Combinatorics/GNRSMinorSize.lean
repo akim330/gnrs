@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Counting selected branches in a clique model
@@ -8,6 +10,8 @@ subfamilies of the original branch sets. An embedding of the vertex
 indices selects the branches, with no condition on the numbering of
 the original model.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Problem.Minor
@@ -50,10 +54,5 @@ theorem card_lt (hm : Minor (⊤ : SimpleGraph W) G) [Finite W]
 theorem exclude_larger {r : ℕ} (ex : ¬ Minor (⊤ : SimpleGraph (Fin k)) G)
     (le : k ≤ r) : ¬ Minor (⊤ : SimpleGraph (Fin r)) G :=
   fun m => ex (m.restrict (Fin.castLEEmb le) (Fin.castLEEmb le).injective)
-
-#print axioms card_le
-#print axioms restrict
-#print axioms card_lt
-#print axioms exclude_larger
 
 end GNRS.Problem.Minor

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusExtend
-import Proofs.Combinatorics.GNRSChannelAnnulusBelt
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusExtend
+public import Proofs.Combinatorics.GNRSChannelAnnulusBelt
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # A marked belt from an ordered subtransaction at the inner roots
@@ -10,6 +12,8 @@ for the belt. It suffices that the edges in the reserves are still
 available, and that their original domain meets the reserved band
 only at the prescribed roots.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Strip
@@ -87,9 +91,5 @@ theorem Ready.pair (h : U.Ready S c k) (h' : T.Ready S c' k)
     ha' ac' (by have := h'.room; omega) sub dis
   obtain ⟨N,m,l,t,b,rot,rot'⟩ := h.two h' room hw off up down bars
   exact ⟨N,m,l,t,fun i => by rw [b i]; exact trace i,rot,rot'⟩
-
-#print axioms Across.of_routes
-#print axioms Ready.row
-#print axioms Ready.pair
 
 end GNRS.Flat.Channel

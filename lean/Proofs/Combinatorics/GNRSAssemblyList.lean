@@ -1,8 +1,10 @@
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Topology.MetricSpace.Lipschitz
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Topology.MetricSpace.Lipschitz
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
 
 /-!
 # The repeated-averaging bound for slots
@@ -13,6 +15,8 @@ sum by a quadratic in its size. The curvature pays for the errors on
 a proper subset of the updated slots. The entire updated set has
 unchanged sum. This works at zero error and at distance zero as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -75,8 +79,6 @@ theorem Bound.step (hf : Bound a f) (ha : 0 ≤ a) (step : Step a f g) : Bound a
   apply add_le_add le_rfl
   simpa only [sum_const,nsmul_eq_mul] using
     (sum_le_sum (s := S ∩ U) (fun i hi => near i (mem_inter.mp hi).2))
-
-#print axioms Bound.step
 
 /-- Every coordinate is bounded in absolute value. Apply the invariant
 to the singleton and its complement and use vanishing total sum. -/
@@ -146,8 +148,4 @@ theorem list_bound (ha : 0 ≤ a) (hA : 0 ≤ A) (steps : ReflTransGen (Update a
       linarith only [(abs_le.mp (slope j hj x y)).2]
   rw [mul_assoc]
   exact (repeated (mul_nonneg ha dist_nonneg) inc).entry i
-
-#print axioms Bound.entry
-#print axioms repeated
-#print axioms list_bound
 end GNRS.Assembly.Slots

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyMetric
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyMetric
 
 /-!
 # Reweighting a core after receipt of a scalar
@@ -10,6 +12,8 @@ dominates both the absolute scalar increment and a fixed multiple of
 ambient distance. No contraction of the scalar in the old metric is
 needed for this step.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -84,9 +88,6 @@ theorem reweight [Fintype V] [Fintype W] (gc : G.Connected) (hl : Lengths G l)
     rw [left x,left y]
     exact (hd x y).2.trans (hw.dist_le_edge hp.1 e)
 
-#print axioms Law.columns
-#print axioms reweight
-
 /-- Pointwise form of a prescribed-height estimate, used on subsets. -/
 structure PairEstimate (d : V → V → ℝ) (u : V → ℝ) (β : ℝ) (L : Law V)
     (x y : V) : Prop where
@@ -135,6 +136,4 @@ theorem Pieces.whole [Fintype V] (P : Pieces T k) (hc : P.Cores 0 β)
   · obtain ⟨p,hp⟩ := P.inside gc hl a b
     exact (along_walk (d := fun v w : T.bag i => L.cost v.val w.val)
       (fun _ => L.cost_self _) (fun _ _ _ => L.triangle _ _ _) edge p).trans hp
-
-#print axioms Pieces.whole
 end GNRS.Assembly

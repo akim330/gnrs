@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthAlong
+module
+
+public import Proofs.Combinatorics.GNRSDepthAlong
 
 /-!
 # Replacing an open interval of a boundary
@@ -9,6 +11,8 @@ The resulting hole follows P and the unchanged opposite arc O.
 The proof records the common sides and both directions of the
 boundary update.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,21 +105,6 @@ theorem update : Border (P ++ O) x y ↔
   have a₃ : ¬ (Along P x y ∧ Along (segment a U c) x y) :=
     fun e => Along.apart h.incoming h.occupied e.1.reverse e.2
   tauto
-
-#print axioms segment
-#print axioms segment_length
-#print axioms Along.middle
-#print axioms Along.apart
-#print axioms border_split
-#print axioms Interval
-#print axioms neat
-#print axioms simple
-#print axioms ne
-#print axioms old
-#print axioms added
-#print axioms new
-#print axioms shared
-#print axioms update
 
 end Interval
 end GNRS.Depth

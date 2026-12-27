@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripRoot
-import Proofs.Combinatorics.GNRSCylinderNest
+module
+
+public import Proofs.Combinatorics.GNRSStripRoot
+public import Proofs.Combinatorics.GNRSCylinderNest
 
 /-!
 # Trapping a local rim arc between two spare paths
@@ -10,6 +12,8 @@ near side of the inner row, work in the planar graph. The spare
 paths themselves are absent from the local graph. Consequently
 every first contact with the row is between the spare paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -131,17 +135,4 @@ lemma Barrier.flip {L : Set V} (b : Barrier X I A L) : Barrier X I A.reverse L :
   unfold Barrier
   rw [nodes_reverse]
   exact b
-
-#print axioms Fence
-#print axioms Fence.between
-#print axioms BendSide
-#print axioms BendSide.region
-#print axioms BendSide.inside
-#print axioms BendSide.source
-#print axioms BendSide.closed
-#print axioms BendSide.no_return
-#print axioms BendSide.barrier
-#print axioms BendSide.frontier
-#print axioms Frontier.flip
-#print axioms Barrier.flip
 end GNRS.Strip

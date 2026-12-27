@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationRun
-import Proofs.Combinatorics.GNRSColumnChartMainEdit
-import Proofs.Combinatorics.GNRSColumnTileLaw
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationRun
+public import Proofs.Combinatorics.GNRSColumnChartMainEdit
+public import Proofs.Combinatorics.GNRSColumnTileLaw
 
 /-!
 # Gluing the entire main run
@@ -10,6 +12,8 @@ interval. The location of a successful proposal is therefore canonical.
 For a metric ball avoiding the height boundaries the same site works for
 all representatives, so the component estimate transfers unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -47,8 +51,5 @@ theorem stability {t : ℝ} (ht : 0 ≤ t) (rad : t ≤ r/10^58)
       ((1 : ℝ) * (6*(Region.generations (1/10^26)+1)+1 : ℕ) + 1)^2 *
         (4*(t/(1/10^70)) + r/n) / (r/10^56) :=
   T.persistence A H.award avoid same (fun z => H.persistence z _ ht rad same)
-
-#print axioms joint
-#print axioms stability
 
 end GNRS.Column.Root.Contour.MainRun

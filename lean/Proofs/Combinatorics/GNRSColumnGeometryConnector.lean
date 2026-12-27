@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryCone
-import Proofs.Combinatorics.GNRSColumnGeometryOuter
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryCone
+public import Proofs.Combinatorics.GNRSColumnGeometryOuter
 
 /-!
 # Three separated connectors force a forbidden minor
@@ -11,6 +13,8 @@ C for the first time, the accumulated interior is nonempty because
 the two sets cannot touch. Three disjoint such interiors give the
 three vertices on the larger side of K₂,₃.
 -/
+
+@[expose] public section
 
 namespace GNRS.Column
 open SimpleGraph Problem Separation.Packing
@@ -117,10 +121,6 @@ theorem minor (inner : (G.induce L).Connected) (outer : (G.induce C).Connected)
     · exact touch i j
     · exact (touch j i).symm
     · simp at e
-
-#print axioms singleton
-#print axioms connector
-#print axioms minor
 
 end Portal
 end GNRS.Column

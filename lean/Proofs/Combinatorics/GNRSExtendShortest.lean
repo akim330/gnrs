@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendPaths
+module
+
+public import Proofs.Combinatorics.GNRSExtendPaths
 
 /-!
 # Realizing the path condition with actual minimizing walks
@@ -9,6 +11,8 @@ their intrinsic separation along the walk to be the difference of
 their two ambient distances to its start. This proves the input to
 `sub:paths` for a union of geodesic vertex sets.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -58,9 +62,5 @@ theorem shortest_paths (hs : 0 < s)
   exact paths hs hh (fun i => {x | x ∈ (p i).support}) a
     (fun i _ hx _ hy => shortest_line gc hl (hp i) hx hy)
     (fun x hx => Set.mem_iUnion.mpr (cover x hx))
-
-#print axioms ordered_distance
-#print axioms shortest_line
-#print axioms shortest_paths
 
 end GNRS.Extend

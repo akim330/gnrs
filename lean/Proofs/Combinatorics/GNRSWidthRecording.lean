@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAttachment
+module
+
+public import Proofs.Combinatorics.GNRSWidthAttachment
 
 /-!
 # The tree of recording bags
@@ -9,6 +11,8 @@ The metric used throughout is the pendant metric `D`, independent of
 this auxiliary graph. A recorded point crossing a tree edge has
 a true incidence on the adhesion itself.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,12 +98,5 @@ theorem to_true [Fintype V] {B : Set V} (hp : p ∈ P.record B) (x : V) :
     exact ⟨x, P.true_mem.mp hp, (P.D_true x x).symm.le⟩
   obtain ⟨y, hy, mem⟩ := hp
   exact ⟨y, hy, P.project (p := .inl x) (Set.mem_singleton x) mem e⟩
-
-#print axioms straddling
-#print axioms together
-#print axioms shadow
-#print axioms tree
-#print axioms input
-#print axioms to_true
 
 end GNRS.Width.Display

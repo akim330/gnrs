@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerAssignment
+module
+
+public import Proofs.Combinatorics.GNRSSteinerAssignment
 
 /-!
 # Deterministic terminal contractions from connected scattering
@@ -13,6 +15,8 @@ The proof follows the annuli and detours of
 loose. In particular the potential argument charges a cluster twice,
 which changes only the uniform constant.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -128,12 +132,5 @@ theorem terminal_contractions (b : ℝ) (hb : 1 ≤ b) (t : ℕ) :
       ∀ K : Set V, K.Nonempty → ∃ f : V → K, Contracts G l K B f := by
   obtain ⟨P⟩ := Parameters.feasible hb t
   exact ⟨P.stretch, P.stretch_ge, fun _ _ _ gc _ hl sc _ hk => contract gc hl hk P sc⟩
-
-#print axioms Nearest.zero_block
-#print axioms Final.block
-#print axioms Final.leaving
-#print axioms Final.contracts
-#print axioms contract
-#print axioms terminal_contractions
 
 end GNRS.Steiner

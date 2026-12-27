@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationSurvives
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationSurvives
 
 /-!
 # A low separating tip pays in the idle mode
@@ -13,6 +15,8 @@ This checks the data of `Region.Seed` for the actual pairs surviving
 the geometric tests. It also constructs their old comparison field from
 the original chart, ruling out a constant chart by descent.
 -/
+
+@[expose] public section
 
 noncomputable section
 -- Physical constants include powers of ten up to 160.
@@ -140,12 +144,5 @@ lemma common {v w : V} (other : D.Survives F r J S v w A) {z : R.Index × ℝ}
   congrArg A.model ((other.pair.left 0 z right).symm.trans (H.pair.left 0 z left))
 
 end Survives
-
-#print axioms Valid.oriented
-#print axioms Eligible.old_band
-#print axioms Eligible.no_low
-#print axioms Survives.exists_old
-#print axioms Survives.seed
-#print axioms Survives.common
 
 end GNRS.Column.Root.Contour

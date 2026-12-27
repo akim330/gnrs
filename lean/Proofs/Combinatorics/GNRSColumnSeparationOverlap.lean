@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationPacking
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationPacking
 
 /-!
 # Disjoint short traversals cannot overlap on an ordered arc
@@ -12,6 +14,8 @@ parametrization or intermediate value theorem is needed. The final
 lemma obtains the four observations from overlapping profile ranges
 and bounded jumps at switches.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation.Packing.Word
@@ -142,13 +146,5 @@ theorem overlap (nc : Noncrossing link) (symm : ∀ i j, E i j → E j i)
   exact interlace nc symm links apart p r mono left.1.1 hj.1 hl.1 right.finish.1
     s left.1.2 hj.2 hl.2 right.finish.2
     (by linarith) (by linarith [jump i j e]) (by linarith [jump k l f])
-
-#print axioms Packing.Word.reverse
-#print axioms Packing.Word.join
-#print axioms Packing.Word.weaken
-#print axioms Packing.Word.stop
-#print axioms alternate
-#print axioms interlace
-#print axioms overlap
 
 end GNRS.Column.Separation.Ordered

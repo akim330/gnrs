@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagGrowth
+module
+
+public import Proofs.Combinatorics.GNRSFlagGrowth
 
 /-!
 # Euler inequality with an arbitrary number of connected pieces
@@ -10,6 +12,8 @@ relative to the maximum possible increase in boundary count.
 This supplies the Euler bound also when the selected subgraph has
 many isolated vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,13 +125,5 @@ theorem euler_bound (gc : G.Connected) (sub : R ⊆ G.edgeSet) (r : D.Respects R
     have drop := (D.insert_switch out).merge m
     rw [Set.ncard_insert_of_notMem out] at sum
     omega
-
-#print axioms Respects.stable
-#print axioms Respects.same
-#print axioms Respects.all_same
-#print axioms Respects.attach
-#print axioms Respects.map
-#print axioms recolor
-#print axioms euler_bound
 
 end GNRS.Vortex.FlagMap

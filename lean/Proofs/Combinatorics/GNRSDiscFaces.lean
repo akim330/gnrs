@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscStep
+module
+
+public import Proofs.Combinatorics.GNRSDiscStep
 
 /-!
 # Gluing families of oriented faces
@@ -7,6 +9,8 @@ No directed edge is used twice across the join. At any vertex shared
 by the families, a common incident edge witnesses that their vertex
 links meet. The lemma applies to a path or to a more general seam.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -79,13 +83,4 @@ lemma union (a : Faces F) (b : Faces K) (sep : Disjoint (darts F) (darts K))
     · exact (b.vertex u v).mono subset_union_right
 
 end Faces
-
-#print axioms Uses.mono
-#print axioms uses_union
-#print axioms darts_union
-#print axioms inc_union
-#print axioms Joins.mono
-#print axioms Faces.separate
-#print axioms Faces.cross
-#print axioms Faces.union
 end GNRS.Disc

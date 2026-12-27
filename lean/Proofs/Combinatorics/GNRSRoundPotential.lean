@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderApex
+module
+
+public import Proofs.Combinatorics.GNRSCylinderApex
 
 /-!
 # An integer potential from the vanishing intersection form
@@ -10,6 +12,8 @@ edges integrate to an integer potential. Indeed two unit flows
 between the same vertices differ by a circulation. No embedding
 theorem for continuous curves is used.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,16 +107,5 @@ theorem primitive (D : Rotation G) (c : Circulation G M₀) (h : V → ℤ) :
   rw [independent D c (ok y) s,cost_step]
   omega
 
-
-#print axioms UnitFlow
-#print axioms UnitFlow.zero
-#print axioms UnitFlow.step
-#print axioms UnitFlow.between
-#print axioms UnitFlow.difference
-#print axioms cost
-#print axioms independent
-#print axioms single
-#print axioms cost_step
-#print axioms primitive
 
 end GNRS.Round

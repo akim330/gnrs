@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealSubdivision
+module
+
+public import Proofs.Combinatorics.GNRSRealSubdivision
 
 /-!
 # Splitting a prescribed subset of the edges
@@ -10,6 +12,8 @@ a subdivision. Put one new point on each edge specified by a predicate
 on the uphill endpoints. The chart coordinate of a new point will have
 no bearing on the lengths subsequently assigned to the two new edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -131,14 +135,5 @@ lemma cut_gap {P : T.cutMesh R → T.cutMesh R → Prop}
       rw [xeq, yeq]
       exact (halves v w e up h).2
     · exact (hst.ne' (T.cut_interior R e up ⟨h0.trans hst, h1⟩ hy').1).elim
-
-#print axioms half_inside
-#print axioms edge_half
-#print axioms cut_mem
-#print axioms cutVertex_injective
-#print axioms cut_interior
-#print axioms cut_whole
-#print axioms cut_halves
-#print axioms cut_gap
 
 end GNRS.Trace.Tight

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGridRouteAligned
-import Proofs.Combinatorics.GNRSGridRouteSelection
+module
+
+public import Proofs.Combinatorics.GNRSGridRouteAligned
+public import Proofs.Combinatorics.GNRSGridRouteSelection
 
 /-!
 # Routing a square grid through a critical path array
@@ -12,6 +14,8 @@ the first visits on each row separately. Every column together with
 its reserved row segments now forms a band disjoint from all the
 other bands, so the grid routing of Lemma 8 applies.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -129,12 +133,6 @@ theorem align [Fintype V] (hr : 0 < r) (hd : 0 < d)
   · exact ne (own a b)
   · exact ne (row_dis a b).2
 
-#print axioms divide
-#print axioms pointAt
-#print axioms point_connected
-#print axioms point_step
-#print axioms align
-
 end Route
 
 /-- Qualitative routing bound for a critical array. All choices of
@@ -149,6 +147,4 @@ theorem routing : TightRouting.{u} := by
   intro V _ G tight
   obtain ⟨A⟩ := Route.align hr hd tight
   exact A.model hn le_rfl le_rfl
-
-#print axioms routing
 end GNRS.Grid

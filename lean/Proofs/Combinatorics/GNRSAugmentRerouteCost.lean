@@ -1,6 +1,8 @@
-import Mathlib.Data.Nat.Find
-import Mathlib.Data.List.Basic
-import Mathlib.Data.Set.Disjoint
+module
+
+public import Mathlib.Data.Nat.Find
+public import Mathlib.Data.List.Basic
+public import Mathlib.Data.Set.Disjoint
 
 /-!
 # A decreasing cost for rerouting through fixed arms
@@ -12,6 +14,8 @@ starting in an arm and ending outside that arm is charged positively,
 because the arms are pairwise disjoint. This works for arbitrary
 connected reserves, allowing any number of edges inside an arm.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,14 +122,5 @@ lemma minimize {T : Type*} (f : T → ℕ) [Nonempty T] : ∃ x, ∀ y, f x ≤ 
   have witness : ∃ n, ∃ t, f t = n := ⟨_,Classical.arbitrary T,rfl⟩
   obtain ⟨x,hx⟩ := Nat.find_spec witness
   exact ⟨x,fun y => hx.trans_le (Nat.find_min' witness ⟨y,rfl⟩)⟩
-
-#print axioms toll_symm
-#print axioms split
-#print axioms reverse
-#print axioms free
-#print axioms stays
-#print axioms cheaper
-#print axioms last_contact
-#print axioms minimize
 
 end GNRS.Augment.Reroute

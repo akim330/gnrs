@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryParallel
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryParallel
 
 /-!
 # Undoing a contraction in the flat rotation system
@@ -9,6 +11,8 @@ old order of the remaining neighbors, with x and y in opposite order
 to their separated copies at the merged vertex. Thus the corrections
 from the duplicated edges cancel in the sum.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -182,14 +186,5 @@ theorem Layout.unfold_rotation (L : Layout G x y) (ne : x ≠ y) : Nonempty (Rot
   rw [zero,zero_add] at total
   simp_rw [L.local_pair ne hc hd,Finset.sum_sub_distrib]
   exact sub_eq_zero.mpr total
-
-#print axioms head_sign
-#print axioms head_inj
-#print axioms pair_two
-#print axioms Layout.rank_inj
-#print axioms Layout.local_pair
-#print axioms Layout.old_local
-#print axioms sum_replace
-#print axioms Layout.unfold_rotation
 
 end GNRS.Column.Fold

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarExact
+module
+
+public import Proofs.Combinatorics.GNRSEarExact
 
 /-!
 # Retained and discarded segments of a route
@@ -8,6 +10,8 @@ In either case the discarded segment, with the attachment vertices
 included, overlaps each retained piece at only one vertex. Pruning
 inside the segment therefore preserves the pieces that are kept.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -93,8 +97,4 @@ lemma double_cut (p : Line G a b P) (order : [x,y] <+ P) :
       by simp [J],Set.subsingleton_singleton.anti two⟩,
     sep,sd,chain_connected v.chain.right_of_append.left_of_append (by simp [D]),
     by simp [D],by simp [D]⟩
-
-#print axioms Segment
-#print axioms single_cut
-#print axioms double_cut
 end GNRS.Ear

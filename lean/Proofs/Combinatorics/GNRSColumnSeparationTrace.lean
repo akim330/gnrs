@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationMain
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationMain
 
 /-!
 # Arclength on band words
@@ -10,6 +12,8 @@ difference in absolute value. This also works on nonsimple paths or
 paths with instantaneous switches. Projecting away the time after the
 proof lets the packing argument choose any one time per representative.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Region
@@ -142,14 +146,5 @@ theorem Descends.word {s : S.Point → ℝ} (p : Descends r s x) :
   obtain ⟨z,l,u,fall,path⟩ := p
   obtain ⟨t⟩ := timed (x := x) (y := z) (Set.Subset.refl _) path
   exact ⟨z,l,u,fall,t.geodesic⟩
-
-#print axioms step.reverse
-#print axioms step.zero
-#print axioms Timed.start
-#print axioms Timed.append
-#print axioms Timed.geodesic
-#print axioms Timed.forget
-#print axioms timed
-#print axioms Descends.word
 
 end GNRS.Column.Root.Contour.Region

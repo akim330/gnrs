@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDraw
+module
+
+public import Proofs.Combinatorics.GNRSDraw
 
 /-!
 # Adding independent scalar functions
@@ -9,6 +11,8 @@ each lower bound in the sense of `Draw.Gain` survives the sum unchanged.
 If one summand is constant on the chosen pair, even the expected
 absolute difference of the other summand survives exactly.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -84,14 +88,5 @@ lemma variation_left (h : ∀ i, Q.f i v = Q.f i z) :
 lemma variation_right (h : ∀ i, P.f i v = P.f i z) :
     (P.plus Q).variation v z = Q.variation v z := by
   simp only [variation, spread_right, h, sub_self, add_zero, ← sum_mul, P.total, one_mul]
-
-#print axioms plus
-#print axioms plus_mean
-#print axioms spread_left
-#print axioms spread_right
-#print axioms gain_left
-#print axioms gain_right
-#print axioms variation_left
-#print axioms variation_right
 
 end GNRS.Draw

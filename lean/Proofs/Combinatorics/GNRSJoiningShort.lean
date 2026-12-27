@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSJoiningFork
-import Proofs.Combinatorics.GNRSOpeningFar
+module
+
+public import Proofs.Combinatorics.GNRSJoiningFork
+public import Proofs.Combinatorics.GNRSOpeningFar
 
 /-!
 # Columns in the short sector of an annulus
@@ -9,6 +11,8 @@ misses the long sector. From any vertex of the long sector one can follow
 a connected set of the strip, here a column, until the new inner boundary
 is reached.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,8 +91,4 @@ theorem _root_.GNRS.Tiles.Fork.reach_far {D : Column.Rotation P} {S : Set V} {L 
         far.mono (Set.inter_subset_inter_left _ (Set.subset_insert _ _))⟩
       exact insert_connected c hy edge
   exact go _ _ w deep m
-
-#print axioms Lune.short_column
-#print axioms column_strip
-#print axioms GNRS.Tiles.Fork.reach_far
 end GNRS.Flat

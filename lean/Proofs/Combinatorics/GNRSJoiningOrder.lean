@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSBendHandle
-import Proofs.Combinatorics.GNRSGrowJump
-import Proofs.Combinatorics.GNRSChannelAnnulusAssign
+module
+
+public import Proofs.Combinatorics.GNRSBendHandle
+public import Proofs.Combinatorics.GNRSGrowJump
+public import Proofs.Combinatorics.GNRSChannelAnnulusAssign
 
 /-!
 # The order type of two strips between the same pair of rims
@@ -18,6 +20,8 @@ The columns of the child lie in the first ring, on one side of all X. If
 they come after X, move the cut to the first of them. Then the gates X
 come last, and again all marks of the pattern come after the child.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open Function
@@ -151,10 +155,5 @@ theorem recorded_cut {c : Fin l → Fin n} (inc : StrictMono (clock v ∘ c))
   · exact .inr fun i => (ca i j).trans (ay j j)
   · exact .inr fun i => ca i j
   exact .inr fun i => ((ca i j).trans (ay j j)).trans (yb j j)
-
-#print axioms paired_matching
-#print axioms recorded_pattern
-#print axioms fresh_cut
-#print axioms recorded_cut
 
 end GNRS.Bend

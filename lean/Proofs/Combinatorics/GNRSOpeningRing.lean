@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSOpeningCrest
-import Proofs.Combinatorics.GNRSCappingMeet
-import Proofs.Combinatorics.GNRSChannelRingAround
-import Proofs.Combinatorics.GNRSOpeningFar
+module
+
+public import Proofs.Combinatorics.GNRSOpeningCrest
+public import Proofs.Combinatorics.GNRSCappingMeet
+public import Proofs.Combinatorics.GNRSChannelRingAround
+public import Proofs.Combinatorics.GNRSOpeningFar
 
 /-!
 # The two new rings of a planar strip
@@ -11,6 +13,8 @@ the gap and of the outer piece of the strip next to it. The columns of
 the parent in the gap are the columns of the new channel, starting at
 row c. The two rings are disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -238,8 +242,4 @@ theorem outRing (lo : offset (x.row.y (s.slot (m+1))) (x.row.y (s.slot x.l)) < l
 
 end Build
 end Crest
-
-#print axioms Crest.rings_apart
-#print axioms Crest.inRing
-#print axioms Crest.outRing
 end GNRS.Tiles

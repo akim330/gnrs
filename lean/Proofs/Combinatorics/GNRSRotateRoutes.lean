@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRotateCore
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSRotateCore
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Moving the ends of a system of routes
@@ -9,6 +11,8 @@ connected sets of `Rotate.shift`. The result is attached at the
 prescribed gates of row b and nowhere else on that row. The reserves
 may live in another graph, provided it contains the edges of the band.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -153,10 +157,5 @@ theorem move (U : Channel G n d) (r : Ear.Routes H S (U.stop (a-1)) F B) (h : Ma
     exact ⟨subset_union_left,side hp⟩
   intro p hp z m l
   exact rim hp (eq hp ▸ m) l
-
-#print axioms mem_sites
-#print axioms rename_inj
-#print axioms rename_matching
-#print axioms move
 
 end GNRS.Rotate

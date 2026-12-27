@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
-import Mathlib.Combinatorics.SimpleGraph.Clique
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
+public import Mathlib.Combinatorics.SimpleGraph.Clique
 
 /-!
 # Rooted decompositions of subregions
@@ -15,6 +17,8 @@ Every piece can be required to satisfy any fixed predicate `Good`.
 In particular we can require small bags or boundedly many exceptions
 with the completion property of the graph structure problem.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure
@@ -149,18 +153,6 @@ def pieces : Assembly.Pieces T.decomposition k where
 /-- Preserve the piece predicate when forgetting the auxiliary data. -/
 lemma piece_good (i : Fin (T.size-1+1)) :
     Good (T.decomposition.bag i) (T.graph i) := T.good i (T.valid i)
-
-#print axioms Joint
-#print axioms Tree
-#print axioms Accepts
-#print axioms one
-#print axioms decomposition
-#print axioms valid
-#print axioms parent_eq
-#print axioms input_eq
-#print axioms joint_at
-#print axioms pieces
-#print axioms piece_good
 
 end Tree
 end GNRS.Structure

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGluingCollar
+module
+
+public import Proofs.Combinatorics.GNRSGluingCollar
 
 /-!
 # The system after cutting at a row and after gluing one strip
@@ -7,6 +9,8 @@ First the whole disk outside one row is given to the surface. Then a
 strip is glued to the new rim, and what remains of the cell becomes one
 new cell. No vertex is deleted in these two steps.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -152,9 +156,4 @@ theorem strip_system [Finite V] (h : Surface.System G Z D cell net) (ok : Faithf
   exact .inr v
 
 end Strip
-
-#print axioms revise_update
-#print axioms slide_row
-#print axioms strip_advance
-#print axioms strip_system
 end GNRS.Tiles

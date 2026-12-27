@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRead
+module
+
+public import Proofs.Combinatorics.GNRSTilesRead
 
 /-!
 # Indexed handle across the two current holes
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSTilesRead
 The original passive indices stay exactly the same throughout
 both cuts, even when the intermediate rims must be reordered.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -58,8 +62,5 @@ theorem join_indexed (s : Surface S (Set.range (revise J₀ p (both L Z))) d)
   rw [Assignment.range_one,join_nodes]
   exact (Set.disjoint_union_right.mpr ⟨clear,o.clear off⟩).mono_right
     (contained (flat_sub.trans w.inside))
-
-#print axioms initial_pair
-#print axioms join_indexed
 end Surface
 end GNRS.Depth

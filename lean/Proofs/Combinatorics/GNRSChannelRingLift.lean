@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingGuard
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingGuard
 
 /-!
 # Keeping rails when the tile graph changes
@@ -8,6 +10,8 @@ the new patch keeps only one sector. First build the rails on
 the portion missing the opposite sector, then use graph and
 support inclusion to restore the seams of the patch.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List
@@ -88,12 +92,5 @@ theorem local_subset (inside : nodes P ⊆ S) (other : nodes Q ⊆ T)
       fun z => w.2 (tile_vertex other z)
   have s := tile_vertex inside p.symm
   exact ⟨s,fun t => Set.disjoint_left.mp miss hy ⟨s,t⟩⟩
-
-#print axioms Rails.lift
-#print axioms Rails.Window.lift
-#print axioms Guard.lift
-#print axioms tile_vertex
-#print axioms local_tile
-#print axioms local_subset
 
 end GNRS.Tiles

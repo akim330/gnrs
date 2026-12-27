@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSJoiningSystem
-import Proofs.Combinatorics.GNRSJoiningChild
-import Proofs.Combinatorics.GNRSJoiningPattern
-import Proofs.Combinatorics.GNRSJoiningTie
+module
+
+public import Proofs.Combinatorics.GNRSJoiningSystem
+public import Proofs.Combinatorics.GNRSJoiningChild
+public import Proofs.Combinatorics.GNRSJoiningPattern
+public import Proofs.Combinatorics.GNRSJoiningTie
 
 /-!
 # The joining stage
@@ -11,6 +13,8 @@ between the rings adds a handle or a crosscap. The two rings are replaced
 by a single ring around the second strip. This is the first outcome of a
 surgery step, with the surface parameter increased by two.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -84,7 +88,4 @@ theorem joining {t κ ℓ s : ℕ} (le : κ ≤ ℓ) : Joining.{u} t κ ℓ s :=
     wide deep few st hx hy link
   obtain ⟨σ,o,many⟩ := build tw D₀ D₁ b b' x y wide deep st.base hx hy link
   exact o.one st u₀ u₁ le many few (by omega) (by omega)
-
-#print axioms Tie.one
-#print axioms joining
 end GNRS.Tiles

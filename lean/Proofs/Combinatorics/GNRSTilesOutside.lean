@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesSheet
+module
+
+public import Proofs.Combinatorics.GNRSTilesSheet
 
 /-!
 # Moving the inner rim outwards
@@ -7,6 +9,8 @@ Use the same annulus with its boundary roles exchanged. Writing
 the complement sheet with the opposite sign keeps its incidences
 at each rim vertex and changes the side of every interior edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -100,14 +104,6 @@ theorem Cuts.outside_collar (r : C.Cuts H a b c d U W X Y P Q)
     (s : C.Split H r.sheet r.flip.sheet) (conn : Tiles.Biconnected G S) :
     Collar H.back.graph H.back.face O (C.strip H) (C.zone H) L C.back.graph C.back.face :=
   Sheet.outside_collar s.nested (r.ring s conn).1
-
-#print axioms back
-#print axioms back_mem
-#print axioms back_edge
-#print axioms outside_clear
-#print axioms outside_edge
-#print axioms outside_collar
-#print axioms Cuts.outside_collar
 
 end Sheet
 end GNRS.Round

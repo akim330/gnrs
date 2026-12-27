@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSJoiningState
-import Proofs.Combinatorics.GNRSJoiningNear
-import Proofs.Combinatorics.GNRSGluingReturn
+module
+
+public import Proofs.Combinatorics.GNRSJoiningState
+public import Proofs.Combinatorics.GNRSJoiningNear
+public import Proofs.Combinatorics.GNRSGluingReturn
 
 /-!
 # The system after the second strip
@@ -10,6 +12,8 @@ disks and the strip. Then the ring around the strip is returned to the
 cell. The surface left over consists of the disks beyond two later rows
 and the prolonged middle part of the strip.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -181,6 +185,4 @@ theorem system (base : Base t G S Z A cell net i W K H)
     fun _ _ _ _ le p => back le (p.restrict more),got.2.2.2,clean.2⟩
 
 end Tie
-
-#print axioms Tie.system
 end GNRS.Tiles

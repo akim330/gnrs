@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSCellWeight
-import Mathlib.Algebra.Order.Archimedean.Basic
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Ring
+module
+
+public import Proofs.Combinatorics.GNRSCellWeight
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Ring
 
 /-!
 # Dyadic bands for the changing-lengths cells
@@ -12,6 +14,8 @@ partition at one sixteenth of the lower radius. A vertex of positive
 weight always has a suitable parity and band with room for an entire
 padded ball. These facts only use the second, shortened metric.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Cells
@@ -141,19 +145,6 @@ lemma fits_pair {x y : X} (hp : 0 < P.weight x) {α : ℝ} (ha : 0 < α)
     dist x y ≤ α * Cells.size (P.index x) / 2 := by
   unfold Cells.size
   linarith only [h, mul_le_mul_of_nonneg_left (P.index_spec hp).2 ha.le, dist_nonneg (x := x) (y := y)]
-
-#print axioms rad_pos
-#print axioms size_pos
-#print axioms next
-#print axioms same
-#print axioms middle
-#print axioms index_spec
-#print axioms band_in
-#print axioms band_size
-#print axioms band_diam
-#print axioms band_cover
-#print axioms pair_pad
-#print axioms fits_pair
 
 end Family
 end GNRS.Cells

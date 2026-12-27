@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesOpen
-import Proofs.Combinatorics.GNRSDepthAssignment
+module
+
+public import Proofs.Combinatorics.GNRSTilesOpen
+public import Proofs.Combinatorics.GNRSDepthAssignment
 
 /-!
 # Perimeters after surgery on selected holes
@@ -9,6 +11,8 @@ them because the surviving old vertices lie on selected rims and
 the inserted part meets no passive rim. The original selected
 indices can be used for both strips in a handle.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -77,11 +81,6 @@ theorem revised (a : Perimeters u) (off : ∀ x y, Rim (p '' J₀ᶜ) x y → x 
     Perimeters (revise J₀ p u) :=
   s.install a ((Set.disjoint_union_right.mpr ⟨s.outside J₀,s.clear off⟩).mono_right sub)
 
-#print axioms clear
-#print axioms outside
-#print axioms install
-#print axioms revised
-
 end Perimeters
 
 namespace Surface
@@ -90,8 +89,6 @@ namespace Surface
 def updated (s : Surface S (F ∪ p '' J₀ᶜ) d) (eq : Set.range u = F) :
     Surface S (Set.range (revise J₀ p u)) d :=
   s.reindex (by rw [range_eq,eq])
-
-#print axioms updated
 
 end Surface
 end GNRS.Depth

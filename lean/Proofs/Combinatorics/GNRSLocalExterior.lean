@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLocalSuffix
+module
+
+public import Proofs.Combinatorics.GNRSLocalSuffix
 
 /-!
 # The remote connected set for the local law
@@ -9,6 +11,8 @@ The root component outside the old ball of radius `R / 3` is then remote
 even in the shortened metric. Every geodesic for the new tight lengths
 between vertices of the small set avoids this component.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Patch
@@ -135,18 +139,6 @@ theorem avoids (hv : v ∈ T) (hw : w ∈ T) {p : G.Walk v w}
   rw [distance_eq hp, ← p.take_spec hz, Signed.cost_append] at hs
   exact hs.not_ge ((A.ell_lengths.dist_le A.connected _).trans
     (le_add_of_nonneg_right (A.ell_lengths.cost_nonneg _)))
-
-#print axioms far_of_mem
-#print axioms root_mem
-#print axioms connected
-#print axioms mem_of_outside
-#print axioms original_bound
-#print axioms old_diam
-#print axioms shift
-#print axioms separate
-#print axioms disjoint
-#print axioms closer
-#print axioms avoids
 
 end Zone
 end GNRS.Trace.Patch

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCorners
+module
+
+public import Proofs.Combinatorics.GNRSDepthCorners
 
 /-!
 # Simultaneously nested minimum separations
@@ -9,6 +11,8 @@ two corners are feasible at their respective demands. Equality
 in the order sum forces each corner to be optimal. The tie break
 therefore forces containment of both closed sides.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,10 +73,5 @@ theorem Least.nested (h : Least G S T A B) (g : Least G X Y C D)
     rw [eq,ac] at new
     omega
   exact ⟨ac.symm.subset.trans Set.inter_subset_right, Set.subset_union_right.trans bd.symm.subset⟩
-
-#print axioms Fits
-#print axioms Least
-#print axioms least
-#print axioms Least.nested
 
 end GNRS.Depth

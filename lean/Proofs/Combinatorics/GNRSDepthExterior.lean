@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthOutside
+module
+
+public import Proofs.Combinatorics.GNRSDepthOutside
 
 /-!
 # Sealing the remaining graph as one vortex
@@ -8,6 +10,8 @@ Only the resulting polygonal disk, its edge boundary, and the
 small attachment property of the removed components enter the
 argument. No global no-cross hypothesis is needed here.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,12 +86,6 @@ def realize [Finite V] (s : S ⊆ D) (small : Disc.Small H D S)
   holes _ h := by
     obtain ⟨sub,count,clique⟩ := b.holes (ports P) small h
     exact ⟨sub,count,fun _ hx _ hy ne => Circle.base P (clique hx hy ne)⟩
-
-#print axioms conn
-#print axioms contacts
-#print axioms holes
-#print axioms ports
-#print axioms realize
 
 end Boundary
 end GNRS.Depth

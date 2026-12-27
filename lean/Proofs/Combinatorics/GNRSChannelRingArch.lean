@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingArc
-import Proofs.Combinatorics.GNRSChannelAnnulusArm
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingArc
+public import Proofs.Combinatorics.GNRSChannelAnnulusArm
 
 /-!
 # Rising across an old sector and returning to its gate row
@@ -9,6 +11,8 @@ the wheel in the chosen direction, and return down the second
 column. The flanks omit their final gate so each shared vertex
 occurs exactly once. At r = 0 both flanks are empty.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Set Disc List Strip
@@ -90,10 +94,5 @@ theorem full : (U.wheel (a+r)).run o (offset o x+1) (offset o y) <:+: P := by
   exact all.trans ⟨_,_,e.symm⟩
 
 end Arch
-
-#print axioms arch_exists
-#print axioms track_base
-#print axioms Arch.locate
-#print axioms Arch.full
 
 end GNRS.Flat.Channel

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartVertical
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartVertical
 
 /-!
 # The ordered increment has a uniform Lipschitz bound
@@ -9,6 +11,8 @@ transverse magnitude on its steep initial ramp. The transverse field
 remains fixed during the life of one ordered identifier, so at a pair
 of points at most two scheduled scales can contribute to the difference.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Ordered
@@ -210,16 +214,5 @@ theorem factor_lip (nonneg : ∀ x y, 0 ≤ d x y) (symm : ∀ x y, d x y = d y 
     (factor_step nonneg tri E hs y x).trans_eq (symm y x)⟩
 
 end Factor
-
-#print axioms cutoff
-#print axioms size
-#print axioms shape_lip
-#print axioms one
-#print axioms support_card
-#print axioms total_lip
-#print axioms field
-#print axioms factor_bounds
-#print axioms factor_step
-#print axioms factor_lip
 
 end GNRS.Column.Ordered

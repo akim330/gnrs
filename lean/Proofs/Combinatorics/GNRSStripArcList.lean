@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripWindow
+module
+
+public import Proofs.Combinatorics.GNRSStripWindow
 
 /-!
 # Contiguous runs of rim blocks
@@ -8,6 +10,8 @@ the rim concatenates the blocks in these columns. We isolate a
 subarc between two interior pins without losing the outer blocks,
 whose complete lists will supply the order of the guard endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -83,16 +87,4 @@ theorem between_pins (li : l ≤ i) (ij : i < j) (jr : j < r)
   intro v m
   simp only [mem_nodes,Depth.segment,List.mem_cons,List.mem_append,List.not_mem_nil,or_false] at m ⊢
   tauto
-
-#print axioms indices
-#print axioms mem_indices
-#print axioms indices_add
-#print axioms arc
-#print axioms arc_mem
-#print axioms arc_add
-#print axioms arc_single
-#print axioms arc_split
-#print axioms arc_pair
-#print axioms arc_neat
-#print axioms between_pins
 end GNRS.Strip

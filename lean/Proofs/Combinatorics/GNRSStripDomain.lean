@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripBlocks
+module
+
+public import Proofs.Combinatorics.GNRSStripBlocks
 
 /-!
 # Local domains after screening jumps
@@ -10,6 +12,8 @@ vertices of the host graph need not belong to any window. A connected
 set in one domain touching only its core marks cannot send an edge
 outside that domain.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -94,13 +98,4 @@ lemma domain_closed (h : F.Clean G Z i) (sub : A ⊆ domain G S Z F i)
   rintro _ ⟨(rfl|v),k⟩
   · exact .inr rfl
   exact .inl (core ⟨v,k⟩)
-
-#print axioms no_jump
-#print axioms domain
-#print axioms domain_sub
-#print axioms domain_mark
-#print axioms domain_of_mem
-#print axioms domain_of_connected
-#print axioms domain_disjoint
-#print axioms domain_closed
 end GNRS.Strip

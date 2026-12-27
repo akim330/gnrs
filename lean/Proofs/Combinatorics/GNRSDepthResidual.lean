@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthAdvance
+module
+
+public import Proofs.Combinatorics.GNRSDepthAdvance
 
 /-!
 # The graph left behind an inserted disk
@@ -8,6 +10,8 @@ rim. Edges internal to the inserted part become surface edges.
 Every other surviving edge remains a genuine graph edge on the
 residual vertices. Paid vertices on the rim are isolated there.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,16 +103,6 @@ theorem advance {I : Set (List V)}
   exact .inr ⟨rx,ry,adj,⟨rx,u.2⟩,⟨ry,v.2⟩⟩
 
 end BanksFit
-
-#print axioms survivors
-#print axioms residual
-#print axioms Margin
-#print axioms Margin.inside
-#print axioms Margin.sub_res
-#print axioms Margin.window
-#print axioms BanksFit
-#print axioms BanksFit.retain
-#print axioms BanksFit.advance
 
 end Surface
 end GNRS.Depth

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartCandidates
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartCandidates
 
 /-!
 # Clipping proposals with spatial domains
@@ -9,6 +11,8 @@ field there. We can then ignore that proposal in the list of possible
 winners. This avoids paying a probability for each crossed cell.
 Only proposals defined on the whole ball enter the candidate count.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -116,10 +120,4 @@ theorem persist [Fintype I] [DecidableEq I] [Fintype (Full dom)]
   refine div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_right ?_ (by positivity)) hq.le
   apply pow_le_pow_left₀ (by positivity)
   exact add_le_add_left (by exact_mod_cast number) _
-
-#print axioms exists_maximum
-#print axioms peak_spec
-#print axioms selected
-#print axioms peak_close
-#print axioms persist
 end GNRS.Column.Competition

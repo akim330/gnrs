@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesCuts
+module
+
+public import Proofs.Combinatorics.GNRSTilesCuts
 
 /-!
 # Applying a channel cut at one specified index
@@ -9,6 +11,8 @@ Only genuine graph edges away from the apex set can occur in the
 new active cell. The ambient graph and the excluded minor remain
 unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -58,9 +62,6 @@ theorem slide_halo (h : Halo G Z K R D N) (conn : Biconnected P K)
       Faithful G Z (update cell k (cell k ∩ h.society)) (update net k h.rest) ∧
       NoBiclique G Z t ∧ ∀ x y, B.Edge x y ↔ A.Edge x y ∨ (h.sheet conn).graph.Adj x y :=
   a.slide_genuine ok no (h.collar conn ring sub (ok k)) (fun _ _ _ _ e => h.rest_real _ _ e)
-
-#print axioms slide_genuine
-#print axioms slide_halo
 
 end Depth.Surface.System
 end GNRS

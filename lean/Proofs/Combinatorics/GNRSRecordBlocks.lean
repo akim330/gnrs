@@ -1,10 +1,12 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
 
 /-!
 # The pointwise record count for the change of lengths
@@ -31,6 +33,8 @@ keeps every block below `H/2`. The geometric construction of nearby
 centers and the transfer of walk witnesses enter as hypotheses in
 `Covered` and `Selected`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.RecordBlocks
@@ -574,18 +578,5 @@ theorem pointwise_record_bound (bd : Bounds D) (marks : Covered D)
   refine total.trans ?_
   rw [div_eq_mul_inv, one_div]
   linarith only [bd.cost_nonneg]
-
-#print axioms scale_pos
-#print axioms decay_pos
-#print axioms exists_bin
-#print axioms recordBand_card
-#print axioms selectionBand_card
-#print axioms band_subset
-#print axioms dyadic_sum
-#print axioms consecutive_self
-#print axioms Consecutive.initial
-#print axioms sum_of_block_bound
-#print axioms block_bound
-#print axioms pointwise_record_bound
 
 end GNRS.RecordBlocks

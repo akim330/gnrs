@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSDepth
-import Proofs.Combinatorics.GNRSDepthRelabel
-import Proofs.Combinatorics.GNRSStructureAdmissible
+module
+
+public import Proofs.Combinatorics.GNRSDepth
+public import Proofs.Combinatorics.GNRSDepthRelabel
+public import Proofs.Combinatorics.GNRSStructureAdmissible
 
 /-!
 # Incidence data for a cellular patch with ordered vortices
@@ -12,6 +14,8 @@ map. The auxiliary graph may be connected through the poles. Empty
 perimeters are discarded. A dummy one-point perimeter is permitted
 when there are no genuine vortices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,9 +77,5 @@ structure Patch (G : SimpleGraph V) (a g p k : ℕ) extends Cap V g p where
   holes : ∀ C, Structure.Flap G Set.univ (unionCells Y cell ∪ Z) C →
     let S := Structure.rim G (unionCells Y cell) C \ Z
     S ⊆ Y ∧ S.ncard ≤ 3 ∧ F.IsClique S
-
-#print axioms Cap
-#print axioms unionCells
-#print axioms Patch
 
 end GNRS.Depth

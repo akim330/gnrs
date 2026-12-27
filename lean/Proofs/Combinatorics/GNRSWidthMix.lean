@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthLaunch
+module
+
+public import Proofs.Combinatorics.GNRSWidthLaunch
 
 /-!
 # Mixing prepared stages at a common incoming interface
@@ -9,6 +11,8 @@ preparation coefficients right there. A column retains its mark if
 it had one for every coefficient choice. Certified implications are
 retained by the same intersection rule.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -51,10 +55,6 @@ theorem chance_pay (Q : Trial α) {p : ℝ} {E : α → Prop} (chance : p ≤ Q.
     exact event i h
   · rw [zero_mul]
     exact base i
-
-#print axioms indices
-#print axioms inhabited
-#print axioms chance_pay
 
 end Trial
 
@@ -114,10 +114,6 @@ theorem mix_center (h : ∀ u, Centered (S u).trial i x r) :
   dsimp only [mix]
   rw [Trial.bind_E]
   exact Trial.eq _ (fun u => h u F free)
-
-#print axioms Interface
-#print axioms mix
-#print axioms mix_center
 
 end Stage
 end GNRS.Width

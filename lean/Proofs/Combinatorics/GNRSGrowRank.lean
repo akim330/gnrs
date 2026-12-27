@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGrowLine
+module
+
+public import Proofs.Combinatorics.GNRSGrowLine
 
 /-!
 # Leaps with a small base
@@ -9,6 +11,8 @@ chords whose index lies between their numbers. So for each site it is
 enough to keep the next l chords. Taking these for the lower end of
 every jump and for every major end leaves at most 2kl base chords.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -177,10 +181,5 @@ theorem Leap.small (lp : Leap P Q k l) :
   calc P'.card ≤ Q.card * (2*l) := Finset.card_biUnion_le_card_mul _ _ _ fun q _ =>
         (Finset.card_union_le _ _).trans (by have := (hC (low q)).2; have := (hC (t q)).2; omega)
     _ = 2*k*l := by rw [lp.card]; ring
-
-#print axioms separates_clock
-#print axioms Lined.blocks
-#print axioms Leap.free
-#print axioms Leap.small
 
 end GNRS.Bend

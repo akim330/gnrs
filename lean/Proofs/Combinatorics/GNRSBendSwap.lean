@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendGrid
+module
+
+public import Proofs.Combinatorics.GNRSBendGrid
 
 /-!
 # An adjacent transposition and a prescribed contact
@@ -9,6 +11,8 @@ them, follow the two diagonal edges, reopen the gap and translate back.
 Every previous contact is preserved. The branches being swapped also
 become adjacent at the closed gap.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend.CrossGrid
 open SimpleGraph Grid.Route
@@ -168,8 +172,5 @@ theorem Front.contact (F : A.Front c (row π 0) B) (ne : i ≠ j)
   · exact F.right lt p (by omega) room
   obtain ⟨d,bd,τ,C,last,sub,touch⟩ := F.right lt p (by omega) room
   exact ⟨d,bd,τ,C,last,sub,touch.symm⟩
-
-#print axioms Front.transpose
-#print axioms Front.contact
 
 end GNRS.Bend.CrossGrid

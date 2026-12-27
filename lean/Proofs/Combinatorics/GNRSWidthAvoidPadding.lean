@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSWidthAvoidEvents
-import Proofs.Combinatorics.GNRSWidthRecording
-import Proofs.Combinatorics.GNRSChopGraph
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidEvents
+public import Proofs.Combinatorics.GNRSWidthRecording
+public import Proofs.Combinatorics.GNRSChopGraph
 
 /-!
 # Padded partitions on the pendant metric
@@ -11,6 +13,8 @@ Stems of length at most a quarter diameter join their bases. All
 longer stems are isolated. Any ball of the new padding radius
 containing distinct points has only short stems.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -92,9 +96,5 @@ theorem padded (hr : 0 < r) :
   simp only [lift,ite_eq_left tx,ite_eq_left ty,hi _ close]
 
 end Display
-
-#print axioms radius_pos
-#print axioms radius_le
-#print axioms Display.padded
 
 end GNRS.Width

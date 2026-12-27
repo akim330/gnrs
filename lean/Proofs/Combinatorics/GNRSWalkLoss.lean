@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWalkEstimate
-import Proofs.Combinatorics.GNRSScaleInduction
+module
+
+public import Proofs.Combinatorics.GNRSWalkEstimate
+public import Proofs.Combinatorics.GNRSScaleInduction
 
 /-!
 # Passing from record tables to signed-walk loss
@@ -14,6 +16,8 @@ The data are local to each walk and prefix. The constants in the record
 estimate must work simultaneously for all of them. No existence of a
 minimizer, or choice of a common table for different walks, is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -103,11 +107,5 @@ theorem total_loss_of_tables (hγ : 0 < γ) (hC : 0 ≤ C)
     (hp : G.Minimizes S p) (hR : 0 ≤ R) (hmax : ∀ r ∈ S.radii, r ≤ R) :
     G.loss S S.radii p ≤ S.τ * (G.len p + R) :=
   G.total_loss S hH absorb small (G.recordEstimate_of_tables S hγ hC tables) hp hR hmax
-
-#print axioms Represents.of_path
-#print axioms Represents.through
-#print axioms Represents.mass
-#print axioms recordEstimate_of_tables
-#print axioms total_loss_of_tables
 
 end GNRS.Changing.Walks

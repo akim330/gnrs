@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatScreen
-import Proofs.Combinatorics.GNRSBendPairGrid
+module
+
+public import Proofs.Combinatorics.GNRSFlatScreen
+public import Proofs.Combinatorics.GNRSBendPairGrid
 
 /-!
 # Rectangular mesh and window parameters
@@ -11,6 +13,8 @@ root in each original grid branch and joining it to one endpoint of each
 of the at most four required grid edges. This protects against a large
 number of jump endpoints landing in a single cell.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc

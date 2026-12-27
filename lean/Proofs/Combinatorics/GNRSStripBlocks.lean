@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatLayers
-import Proofs.Combinatorics.GNRSFlatMesh
-import Proofs.Combinatorics.GNRSStripClique
+module
+
+public import Proofs.Combinatorics.GNRSFlatLayers
+public import Proofs.Combinatorics.GNRSFlatMesh
+public import Proofs.Combinatorics.GNRSStripClique
 
 /-!
 # Buffered windows in a mesh with the transaction as central row
@@ -10,6 +12,8 @@ crosses disjoint. The inner one prevents anything leaving a candidate
 band without first meeting the guard bars. Both windows are aligned in
 the mesh, so a large packing in either one gives a clique.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -110,11 +114,4 @@ theorem aligned (hl : l < 2) :
   refine ⟨a,ha,b,hb,r,by omega,by omega,?_,?_⟩ <;> rw [Nat.succ_mul] <;> omega
 
 end Belt
-#print axioms Blocks
-#print axioms blocks
-#print axioms Belt
-#print axioms Belt.zone
-#print axioms Belt.coord
-#print axioms Belt.layers
-#print axioms Belt.aligned
 end GNRS.Strip

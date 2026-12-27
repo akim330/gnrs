@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRadialLaw
-import Mathlib.MeasureTheory.Measure.Real
+module
+
+public import Proofs.Combinatorics.GNRSRadialLaw
+public import Mathlib.MeasureTheory.Measure.Real
 
 /-!
 # From measured components to a finite law
@@ -13,6 +15,8 @@ We use Mathlib's `measureReal_biUnion_finset` only on subsets of a
 finite-measure event. The label space itself may have infinite measure.
 The final indices are in Type 0 even when the vertex universe is larger.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -132,13 +136,6 @@ theorem law_loss (x : V) (S : Set V) (hf : A.μ (A.loss x S) ≠ ⊤) :
   change _ = ∑ t ∈ univ.filter good, _
   rw [sum_filter]
   exact Fintype.sum_equiv (Fintype.equivFin (V → Bool)).symm _ _ (fun _ => rfl)
-
-#print axioms row_true
-#print axioms row_false
-#print axioms row_eq
-#print axioms occurs_eq
-#print axioms measurable_row
-#print axioms law_loss
 
 end System
 end GNRS.Column

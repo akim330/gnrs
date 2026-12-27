@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnInterpolationLaw
+module
+
+public import Proofs.Combinatorics.GNRSColumnInterpolationLaw
 
 /-!
 # Removing the auxiliary cap from a band component
@@ -9,6 +11,8 @@ the constant value at the source. No regularity outside the component
 is needed. This permits the use of the shared finite table for inputs
 specified by their variation along band paths alone.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,9 +103,4 @@ theorem Wide.input (w : S.Wide) (p : S.Point → ℝ) {δ ζ : ℝ}
     exact mixed y x hy hx
   · rw [sub_self,abs_zero]
     exact mul_nonneg scale.le dist_nonneg
-
-#print axioms wide_exists
-#print axioms Wide.exact_dist
-#print axioms outside
-#print axioms Wide.input
 end GNRS.Column.Root.Contour.Region

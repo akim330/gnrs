@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundSheet
-import Proofs.Combinatorics.GNRSColumnGeometrySpin
+module
+
+public import Proofs.Combinatorics.GNRSRoundSheet
+public import Proofs.Combinatorics.GNRSColumnGeometrySpin
 
 /-!
 # Linearity of directed counts up to an additive constant
@@ -9,6 +11,8 @@ testing circulation. Comparing different sums of circuits thus
 leaves a constant on each connected component. One common edge
 on a proposed cut determines the constant on every edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -99,14 +103,6 @@ lemma sum_four (eq : loop L + loop O = loop M + loop N) (e : E.sign = C.sign)
   have b := congrFun (congrFun eq u) v
   simp only [count,e,f,h,Pi.add_apply] at r a b ⊢
   linear_combination C.sign * r + a - b
-
-#print axioms Potential
-#print axioms Potential.add
-#print axioms Potential.compare
-#print axioms Potential.from_index
-#print axioms potential
-#print axioms sum
-#print axioms sum_four
 
 end Sheet
 end GNRS.Round

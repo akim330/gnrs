@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelRingRow
-import Proofs.Combinatorics.GNRSChannelRingGuard
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingRow
+public import Proofs.Combinatorics.GNRSChannelRingGuard
 
 /-!
 # Attaching tiles with both horizontal sides protected
@@ -8,6 +10,8 @@ The only additional geometric check on a new tile is that its
 positive-index paths miss both horizontal sides. Agreement on
 the shared seams follows from simplicity of the boundary lists.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Tiled
 open SimpleGraph Set Disc List Depth Depth.Strip Flat
@@ -75,8 +79,5 @@ theorem close_safe (safe : A.Protected)
   intro u t
   simp only [mem_nodes,Depth.segment,two,List.mem_cons,List.mem_append] at t ⊢
   tauto
-
-#print axioms extend_safe
-#print axioms close_safe
 
 end GNRS.Tiles.Tiled

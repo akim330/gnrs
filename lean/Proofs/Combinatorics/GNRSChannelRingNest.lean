@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusBase
-import Proofs.Combinatorics.GNRSCylinderNest
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusBase
+public import Proofs.Combinatorics.GNRSCylinderNest
 
 /-!
 # Nesting every channel on a planar graph
@@ -10,6 +12,8 @@ so no condition on the exterior order is needed for this step.
 One contact with a connected old rim then determines the sign
 at every nonterminal row.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel
 open SimpleGraph Disc Round Set
@@ -63,10 +67,5 @@ theorem nest_of_contact (D₀ : Column.Rotation P) (b : Casing G P Z K R)
     Set.disjoint_right.mpr fun _ t => (near r hr rd.le t).2
   have shore := (left 0 hr).same b.outer dis contact
   exact ⟨⟨b,(U.wheel r).circuit,I,σ,m,shore⟩,left,right⟩
-
-#print axioms drum
-#print axioms traces
-#print axioms nested
-#print axioms nest_of_contact
 
 end GNRS.Flat.Channel

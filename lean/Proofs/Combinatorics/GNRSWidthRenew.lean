@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthGlue
+module
+
+public import Proofs.Combinatorics.GNRSWidthGlue
 
 /-!
 # Station refreshes for separator tests
@@ -8,6 +10,8 @@ retires. A single refresh gives the uniform-offset estimate
 simultaneously for every centered marked column in the slot. The
 conditional mass identity persists even in that same slot.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,12 +77,6 @@ theorem renew_many (P : Plot K C T) (live : Finset K) :
     · rw [← face]
       exact renew_need ((keep _).soft hx)
     · exact (Q.renew_keeps i j).need (test _ hj _ hx)
-
-#print axioms renew
-#print axioms renew_passes
-#print axioms renew_keeps
-#print axioms renew_need
-#print axioms renew_many
 
 end Plot
 end GNRS.Width

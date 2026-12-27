@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChopGrid
+module
+
+public import Proofs.Combinatorics.GNRSChopGrid
 
 /-!
 # A common finite family of partitions
@@ -8,6 +10,8 @@ across every piece. To prove padding at a fixed center, follow the
 component containing that center, choosing one favorable bit at each
 step. Every short trip starting there stays inside the component.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -121,10 +125,5 @@ lemma Trip.prune_short {l : ℝ} (p : Trip G U x y l) (h : l ≤ r) :
     have ha := dist_nonneg.trans p.chord
     exact .step hx ⟨e, by linarith only [ha, h]⟩
       (ih (by linarith only [dist_nonneg (x := x) (y := y), h]))
-
-#print axioms pieces
-#print axioms short_pieces
-#print axioms prune_excludes
-#print axioms Trip.prune_short
 
 end GNRS.Chop

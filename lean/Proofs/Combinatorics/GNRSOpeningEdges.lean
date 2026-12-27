@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSOpeningMeet
-import Proofs.Combinatorics.GNRSCappingEdges
+module
+
+public import Proofs.Combinatorics.GNRSOpeningMeet
+public import Proofs.Combinatorics.GNRSCappingEdges
 
 /-!
 # The common society uses only edges of the compressed cell
@@ -8,6 +10,8 @@ A side of a piece of the strip is a bar, one end of the strip, or an arc
 of row c. All its edges are real. Hence the strip has no exceptional
 vertex, and both rings are subgraphs of the compressed cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -180,8 +184,4 @@ theorem graph_le (fr : x.Framed) (hc : 1 ≤ c) (cb : c < b) (bd : b ≤ d) (hk 
   exact ring (.inr e)
 
 end Crest
-
-#print axioms Extract.strip_live
-#print axioms Crest.ring_edge
-#print axioms Crest.graph_le
 end GNRS.Tiles

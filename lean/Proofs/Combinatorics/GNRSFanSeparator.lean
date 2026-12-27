@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFanChoice
+module
+
+public import Proofs.Combinatorics.GNRSFanChoice
 
 /-!
 # KTW's separation lemma
@@ -9,6 +11,8 @@ unused unit of capacity would let us include one more neighbor. Thus
 a cut smaller than k consists of targets. Menger in the far side
 gives disjoint paths from all cut vertices simultaneously.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open Set SimpleGraph Disc
@@ -141,11 +145,4 @@ theorem sep1_2 [Fintype V] (no : ¬ Grid.Linkage G X Y (k+1)) :
   have via : (G.induce A).Reachable ⟨v,hv.1⟩ ⟨x,h.left hx⟩ :=
     (conn ⟨v,cv⟩ ⟨x,cx⟩).map (G.induceHomOfLE sub).toHom
   exact ⟨_,hx,via.exists_isPath⟩
-
-#print axioms Optimal.neighbor
-#print axioms Optimal.small
-#print axioms Optimal.glue
-#print axioms Optimal.linked
-#print axioms sep1_2_rooted
-#print axioms sep1_2
 end GNRS.Fan

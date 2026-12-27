@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAugmentLinkage
-import Proofs.Combinatorics.GNRSChordTarget
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSAugmentLinkage
+public import Proofs.Combinatorics.GNRSChordTarget
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Leap augmentation in a prescribed region
@@ -11,6 +13,8 @@ chords we keep must retain their given reserves. Only the jump paths
 may be rerouted. The spare is a simple path, possibly a single vertex
 if the target meets the rim.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph
@@ -35,7 +39,4 @@ def LeapAugmentation : Prop :=
     Ear.Routes G S f (P ∪ Q) U →
     Grid.Linkage (G.induce S) (Subtype.val ⁻¹' Set.range f) (Subtype.val ⁻¹' Z) (2*k - 1) →
     Augmented G S f Z P U k l
-
-#print axioms Augmented
-#print axioms LeapAugmentation
 end GNRS.Augment

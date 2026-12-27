@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundGlue
-import Proofs.Combinatorics.GNRSTilesBiconnected
+module
+
+public import Proofs.Combinatorics.GNRSRoundGlue
+public import Proofs.Combinatorics.GNRSTilesBiconnected
 
 /-!
 # Finding an interior path in any nonempty side of a circuit
@@ -9,6 +11,8 @@ Deletion of one of its attachments leaves a path to a second
 attachment. Connecting their neighbors through the component
 gives a legal seam, even if the attachments are consecutive.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -81,11 +85,6 @@ lemma path_line (C : Sheet D S L)
   have b0 : b ∉ P := fun m => (sub m).2 mb
   rw [Depth.segment,nodup_cons,nodup_append']
   exact ⟨by simp [a0,ne],p.nd,by simp,by simpa using b0⟩
-
-#print axioms ends
-#print axioms contact
-#print axioms component
-#print axioms path_line
 
 end Sheet
 end GNRS.Round

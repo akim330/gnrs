@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscLine
-import Proofs.Combinatorics.GNRSGridMenger
+module
+
+public import Proofs.Combinatorics.GNRSDiscLine
+public import Proofs.Combinatorics.GNRSGridMenger
 
 /-!
 # A cut with a witness through each removed vertex
@@ -8,6 +10,8 @@ Use the finite vertex version of Menger, then minimize the
 number of deleted vertices. Each deleted vertex can be restored
 individually to obtain a simple path between prescribed gates.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -112,13 +116,4 @@ theorem necessary_of_few [Fintype V] (few : ¬ Grid.Linkage G S T k) :
   intro x m y n p
   apply no x m y n
   exact p.mono fun _ v => or_iff_not_imp_left.mpr fun a b => v ⟨b,a⟩
-
-#print axioms Stops
-#print axioms Stops.symm
-#print axioms Stops.from_cut
-#print axioms Stops.separation
-#print axioms Necessary
-#print axioms Necessary.symm
-#print axioms Necessary.path
-#print axioms necessary_of_few
 end GNRS.Strip

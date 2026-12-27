@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthResidual
+module
+
+public import Proofs.Combinatorics.GNRSWidthResidual
 
 /-!
 # Finite sweep intervals
@@ -10,6 +12,8 @@ and an inactive level at least `lo`, its mass is bounded by the
 interval length `hi-lo`. This is the finite form of the threshold
 integration estimates in the station comparison.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -109,14 +113,6 @@ theorem between [Fintype V] (h : Threshold L B u) {lo hi : ℝ} (order : lo ≤ 
       · rfl
     rw [zero]
     exact sub_nonneg.mpr order
-
-#print axioms Threshold
-#print axioms amount_nonneg
-#print axioms amount_mono
-#print axioms of_sweep
-#print axioms strict
-#print axioms interval
-#print axioms between
 
 end Threshold
 end GNRS.Width

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthEdges
+module
+
+public import Proofs.Combinatorics.GNRSDepthEdges
 
 /-!
 # Trimming each bag to its two adhesions and prescribed rim site
@@ -8,6 +10,8 @@ of the vortex. A retained point in a raw bag is either that
 site's rim point or belongs to one of the two adjacent adhesions.
 Every omitted vertex occurs in just one raw bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,18 +90,6 @@ theorem attach (hx : x ∉ U.core) (hy : y ∈ U.core) (e : G.Adj x y) :
   obtain ⟨i,xi,yi⟩ := U.edge e
   rw [U.unique hx xi]
   exact ⟨hy,yi⟩
-
-#print axioms core
-#print axioms bag
-#print axioms kept
-#print axioms inside
-#print axioms carried
-#print axioms trimmed
-#print axioms width
-#print axioms contiguous
-#print axioms unique
-#print axioms same
-#print axioms attach
 
 end Sequence
 end GNRS.Depth

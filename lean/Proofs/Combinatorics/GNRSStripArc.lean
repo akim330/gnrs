@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripTwo
+module
+
+public import Proofs.Combinatorics.GNRSStripTwo
 
 /-!
 # Attaching crossed paths to a pair of exterior grids
@@ -9,6 +11,8 @@ of the two banks allows a path to turn around that end. We include
 both copies of the left spare bar in the numbering, as ranks zero and
 last, and only use mutually disjoint intervals of the resulting cycle.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -162,19 +166,4 @@ lemma lift_dis (p : Thread G (J ∪ Set.range g) (Set.range g) (g i) (g k) P)
       T.strip_dis z s d⟩⟩
 
 end Rail
-
-#print axioms Ranks
-#print axioms Span.holds
-#print axioms Span.Apart
-#print axioms Span.Apart.symm
-#print axioms Rail
-#print axioms segment
-#print axioms segment_conn
-#print axioms Rail.strip
-#print axioms Rail.strip_dis
-#print axioms Rail.strip_sub
-#print axioms Rail.thread_dis
-#print axioms Rail.lift
-#print axioms Rail.lift_good
-#print axioms Rail.lift_dis
 end GNRS.Strip

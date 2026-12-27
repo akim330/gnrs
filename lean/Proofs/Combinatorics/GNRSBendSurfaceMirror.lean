@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendSurfaceRotate
+module
+
+public import Proofs.Combinatorics.GNRSBendSurfaceRotate
 
 /-!
 # Legal moves from oriented patterns
@@ -9,6 +11,8 @@ For a handle choose an initial block of a chords from the first
 strand and k-a from the second. The resulting permutation exchanges
 the two blocks without changing the order within either one.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Bend
@@ -95,14 +99,6 @@ theorem crosscap_moves (h : Crosscap N k) (sub : N ⊆ M) (place : Within N o c 
     exact ⟨_,crosscap_jump A up sub place hr rp,by unfold mirror; split <;> omega⟩
   intro r hr rp
   exact ⟨_,crosscap_jump A up sub place hr rp,by unfold mirror; split <;> omega⟩
-
-#print axioms Reorder
-#print axioms extendList
-#print axioms build
-#print axioms mirror
-#print axioms mirror_rule
-#print axioms crosscap_jump
-#print axioms crosscap_moves
 
 end Surface
 end GNRS.Bend

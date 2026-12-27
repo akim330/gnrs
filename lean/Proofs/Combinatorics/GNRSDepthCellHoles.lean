@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthCellEdges
+module
+
+public import Proofs.Combinatorics.GNRSDepthCellEdges
 
 /-!
 # The attachment of each deleted component in all cells at once
@@ -8,6 +10,8 @@ outside the new retained set is either in the deleted part of one
 cell or in an old flap of the surface system. In both cases all
 nonapex neighbors form a clique of size at most three.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -82,10 +86,6 @@ lemma deleted [Finite V] (dis : Disjoint C (R ∪ Z)) (conn : (G.induce C).Conne
     exact .inr ⟨i,(b l).1,(b r).1,ne,.inr ⟨C,s,c,(b l).2,(b r).2⟩⟩
   exact h.old_deleted t dis conn hit
 
-
-#print axioms cell_deleted
-#print axioms old_deleted
-#print axioms deleted
 
 end System
 end Surface

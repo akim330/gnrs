@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderDirection
-import Proofs.Combinatorics.GNRSChannelRingSeparated
+module
+
+public import Proofs.Combinatorics.GNRSCylinderDirection
+public import Proofs.Combinatorics.GNRSChannelRingSeparated
 
 /-!
 # An active channel inside an annular interval
@@ -8,6 +10,8 @@ Use every row except the terminal one as an active channel.
 One final connection to the omitted wheel certifies which side
 of the last active row contains the far boundary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,9 +77,6 @@ theorem crossing (sub : U.band a (q+1) ⊆ S) :
   · exact Set.disjoint_left.mp (U.apart (a+q) (by omega) (a+i) (by omega) (by omega)) first t
   · exact Set.disjoint_left.mp (U.apart (a+q+1) (by omega) (a+i) (by omega) (by omega)) last t
   exact Set.disjoint_left.mp (U.clear (a+q) (by omega) j (a+i) (by omega)) m t
-
-#print axioms shorter
-#print axioms crossing
 
 end Channel.Available
 end GNRS.Flat

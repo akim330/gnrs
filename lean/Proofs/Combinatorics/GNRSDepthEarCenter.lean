@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthAllEars
+module
+
+public import Proofs.Combinatorics.GNRSDepthAllEars
 
 /-!
 # A central piece from cylindrical renditions
@@ -10,6 +12,8 @@ transaction estimate is needed as separate input. An outside
 component remains confined either to one of the original cells
 or to a single small residual flap.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,10 +87,6 @@ theorem center [Finite V] (apices : Z.ncard ≤ a) (poles : q ≤ max 1 p) (genu
   rcases loc with m|⟨i,u⟩
   · exact .inl (by rwa [D.cover] at m)
   exact .inr ⟨i,fun _ h => ⟨D.sub i (u h).1,fun v => (u h).2 (D.old v)⟩⟩
-
-#print axioms Renditions
-#print axioms habitat
-#print axioms center
 
 end Renditions
 end Surface

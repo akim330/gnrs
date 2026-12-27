@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometryFrontier
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryFrontier
 
 /-!
 # The first separation of two rooted leaves
@@ -9,6 +11,8 @@ edge from x towards the leaf. The vertex column at x itself uses x
 as a separate symbol. Two different leaves have just one common
 ancestor at which their ports differ.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -176,18 +180,5 @@ theorem fork_exists (ne : a ≠ b) : ∃ x, R.Fork a b x := by
   rw [pz] at lt
   exact lt.not_ge (highest _ ((mem _).mpr ⟨anc,anc'⟩))
 
-
-#print axioms child_exists
-#print axioms child_unique
-#print axioms port_child
-#print axioms port_eq
-#print axioms port_base
-#print axioms tip_edge
-#print axioms tip_inj
-#print axioms port_terminal
-#print axioms port_edge
-#print axioms port_shared
-#print axioms fork_unique
-#print axioms fork_exists
 
 end GNRS.Column.Root

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscExterior
+module
+
+public import Proofs.Combinatorics.GNRSDiscExterior
 
 /-!
 # A side inherits the hypotheses of the disk theorem
@@ -7,6 +9,8 @@ Separate the possibilities according to how many of the four
 terminals occur on the splitting path. Each link between nonconsecutive
 path vertices has a genuine interior because the path is induced.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc.Side
@@ -57,8 +61,4 @@ theorem inherit_robust (old : nodes L ∩ D ⊆ nodes O)
   refine (h.robust A away n).trans_le (ncard_le_ncard ?_)
   rintro x ⟨⟨sx,nx⟩,u,hu,e⟩
   exact ⟨⟨closed u (d hu) x sx e.symm,nx⟩,u,hu,e⟩
-
-#print axioms blocked
-#print axioms inherit_clear
-#print axioms inherit_robust
 end GNRS.Disc.Side

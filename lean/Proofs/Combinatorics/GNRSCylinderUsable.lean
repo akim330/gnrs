@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderColumn
-import Proofs.Combinatorics.GNRSRouteScreen
+module
+
+public import Proofs.Combinatorics.GNRSCylinderColumn
+public import Proofs.Combinatorics.GNRSRouteScreen
 
 /-!
 # Real radial paths on the exterior side
@@ -8,6 +10,8 @@ Every path stops at its first vertex on the terminal circuit.
 All earlier blocks and intervening radial interiors are strictly
 on the exterior side. No virtual rim edges are used.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,16 +89,6 @@ lemma band_core (hb : 1 ≤ b) (bd : b+q ≤ d) : U.band b q ⊆ h.core := by
   rintro x (⟨r,l,s,m⟩|⟨r,l,s,j,m⟩)
   · exact o.behind u hb l (by omega) m
   exact o.mid_core u hb l (by omega) j m
-
-#print axioms contained
-#print axioms toward
-#print axioms after_core
-#print axioms column_edge
-#print axioms usable
-#print axioms path_conn
-#print axioms ring_conn
-#print axioms band_edge
-#print axioms band_core
 
 end Oriented
 end GNRS.Flat

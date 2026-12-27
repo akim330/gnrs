@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnAction
-import Proofs.Combinatorics.GNRSColumnConstruction
+module
+
+public import Proofs.Combinatorics.GNRSColumnAction
+public import Proofs.Combinatorics.GNRSColumnConstruction
 
 /-!
 # From numerical histories to the two actual schedules
@@ -9,6 +11,8 @@ input frame n, followed by frames n-1 through 0. Prepending one choice
 therefore keeps the entire finer history at its previous indices.
 A run of N+1 steps uses a tape of depth N+1 in each system.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Links
@@ -89,12 +93,5 @@ theorem hit {x y : V} {b : ℝ} (hb : 0 ≤ b) (hj : j ≤ N)
     exact ⟨s, Schedule.gap_hit _ (L.recorded hj s) same large⟩
   | tip q bar same name σ high =>
     exact ⟨0, Schedule.barrier_hit (L.recorded hj 0) hb bar same name σ high⟩
-
-#print axioms done
-#print axioms prepend
-#print axioms depth
-#print axioms recorded
-#print axioms schedule
-#print axioms hit
 end Story
 end GNRS.Column.Root.Links

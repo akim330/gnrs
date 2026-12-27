@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Absorbing a matching into the starting blocks
@@ -9,6 +11,8 @@ private route, to the lower endpoint. That component has an actual
 edge to the higher endpoint. This works directly with connected
 reserves, without having to choose paths in them.
 -/
+
+@[expose] public section
 
 namespace GNRS.Ear
 open SimpleGraph Disc Set Bend
@@ -88,11 +92,6 @@ theorem fringe_edge (matching : Matching M) (mem : ({i,j} : Chord n) ∈ M) :
     simp at size
   rw [Finset.pair_comm] at mem
   exact (routes.forward inj gt mem).symm
-
-#print axioms fringe_conn
-#print axioms fringe_pin
-#print axioms fringe_dis
-#print axioms fringe_edge
 
 end Routes
 end GNRS.Ear

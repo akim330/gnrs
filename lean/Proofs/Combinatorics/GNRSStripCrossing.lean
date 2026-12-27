@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripGaps
+module
+
+public import Proofs.Combinatorics.GNRSStripGaps
 
 /-!
 # Reinstating a charged vertex reconnects the opposite gaps
@@ -9,6 +11,8 @@ compression, avoid its patch, and avoid every deleted vertex.
 The approach to each endpoint contains the complete prescribed
 terminal leg, so the witness works on all of the protected rows.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -44,6 +48,4 @@ theorem Charged.crossing (h : Charged m W Z i t v d₀ D T X Y F) (g : Gaps m W 
   have live : y ∉ M.pay W Z i := fun a => e (uniq.subset ⟨hy,a⟩)
   have gone := Set.disjoint_left.mp off hy
   exact .inr ⟨by_contra fun a => gone (.inr ⟨⟨b.place hy,live⟩,a⟩),fun a => gone (.inl a)⟩
-
-#print axioms Charged.crossing
 end GNRS.Strip

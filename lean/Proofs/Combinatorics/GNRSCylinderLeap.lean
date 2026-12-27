@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCylinderHost
-import Proofs.Combinatorics.GNRSChordTheorem
+module
+
+public import Proofs.Combinatorics.GNRSCylinderHost
+public import Proofs.Combinatorics.GNRSChordTheorem
 
 /-!
 # Excluding both kinds of leap on a protected disk
@@ -9,6 +11,8 @@ either side may have unused gates. Realize the entire matching
 before passing to the obstruction. In this way all intervening
 row edges use the actual host of the society.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -64,10 +68,6 @@ theorem envelope_no_leap (no : Surface.NoBiclique G Z t)
     (jumps : Chord.jumpBound (t+t) ≤ k) (space : 8 ≤ m) :
     ¬ (Leap A B k m ∨ TwistedLeap A B k m) :=
   o.no_leap u w no hc gap bd matchng (o.recover u v (by omega) ab bd e) left right jumps space
-
-#print axioms no_leap
-#print axioms recover
-#print axioms envelope_no_leap
 
 end Oriented
 end GNRS.Flat

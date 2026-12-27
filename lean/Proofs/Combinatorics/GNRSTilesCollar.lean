@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesSlide
-import Proofs.Combinatorics.GNRSDepthBiclique
+module
+
+public import Proofs.Combinatorics.GNRSTilesSlide
+public import Proofs.Combinatorics.GNRSDepthBiclique
 
 /-!
 # A collar inside one active society
@@ -8,6 +10,8 @@ The closed annulus and the remaining society share precisely the
 new boundary. Edges between vertices of the new boundary may be
 assigned to either piece. No additional apices are necessary.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,16 +98,6 @@ theorem faithful (ok : Faithful G Z cell E)
     exact fun x hx y hy e => ok i x (b.rest hx) y (b.rest hy) (real _ hx _ hy e)
   rw [update_of_ne eq,update_of_ne eq]
   exact ok j
-
-#print axioms Collar
-#print axioms layer
-#print axioms rest
-#print axioms touch
-#print axioms next
-#print axioms keep
-#print axioms shrink
-#print axioms area
-#print axioms faithful
 
 end Collar
 end Surface

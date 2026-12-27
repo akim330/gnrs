@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRadialLaw
-import Proofs.Combinatorics.HeightErosion
+module
+
+public import Proofs.Combinatorics.GNRSRadialLaw
+public import Proofs.Combinatorics.HeightErosion
 
 /-!
 # From a directed variation bound to eroded scalar rows
@@ -10,6 +12,8 @@ type and take the minimum only over inactive vertices of this set.
 An all-one row there is simply replaced by zero. The directed variation
 hypothesis controls the union of drops without counting their witnesses.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -189,14 +193,5 @@ theorem erosion_cost (geo : Geometry T d H h) (var : DirectedVariation L d H T K
   have atY : (∑ i, bad L T d H y (3 * (H y - h y)) i) ≤ K * (3 * (H y - h y)) :=
     var y hy _ (mul_nonneg (by norm_num) (sub_nonneg.mpr (geo.major _ hy)))
   linarith only [point, atX, atY]
-
-#print axioms restrict_variation
-#print axioms depth_spec
-#print axioms depth_bad
-#print axioms depth_sub
-#print axioms erosion_drop
-#print axioms eroded_off
-#print axioms eroded_on
-#print axioms erosion_cost
 
 end GNRS.Trace.Radial

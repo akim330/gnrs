@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRetreat
+module
+
+public import Proofs.Combinatorics.GNRSTilesRetreat
 
 /-!
 # Checking cell and rim intersections after returning the annuli
@@ -7,6 +9,8 @@ An old cell meeting a selected annulus does so on its own near
 rim. For another selected cell, that rim is inside its separate
 annulus. For a passive cell it is already a rim of the bare surface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,12 +73,6 @@ theorem footprint (k : Fin q) : S ∩ cells I Y cell k = nodes (f k) := by
   exact Set.Subset.antisymm
     (fun _ u => eq.subset ⟨r.base u.1,u.2⟩)
     (fun _ u => ⟨r.rim_bare k u,(eq.superset u).2⟩)
-
-#print axioms rim_bare
-#print axioms common
-#print axioms separate
-#print axioms disjoint
-#print axioms footprint
 
 end Retreat
 end GNRS.Tiles

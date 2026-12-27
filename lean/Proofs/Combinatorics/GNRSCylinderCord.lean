@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCylinderNested
-import Proofs.Combinatorics.GNRSCylinderChannel
-import Proofs.Combinatorics.GNRSDepthStrands
+module
+
+public import Proofs.Combinatorics.GNRSCylinderNested
+public import Proofs.Combinatorics.GNRSCylinderChannel
+public import Proofs.Combinatorics.GNRSDepthStrands
 
 /-!
 # A simple radial connection between adjacent cyclic rows
@@ -10,6 +12,8 @@ from the last visit of the first rim to the first visit of the
 second. The two ends of the new path still belong to the designated
 blocks, and its interior is disjoint from both rims.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,12 +82,6 @@ lemma separate {P : Wheel H n} (o : M.Cord P Q s j a b O) (hd : r+1 < d) (hs : s
   exact Set.disjoint_left.mp (M.sep u (by omega) w (by omega) i j (by omega)) v y
 
 
-#print axioms free
-#print axioms localize
-#print axioms separate
-
 end Cord
-#print axioms Cord
-#print axioms Traces.cord
 end Drum
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStructureJoin
+module
+
+public import Proofs.Combinatorics.GNRSStructureJoin
 
 /-!
 # Components outside a central bag
@@ -11,6 +13,8 @@ flap together with its rim is connected in the original graph.
 These facts ensure that subsequent clique completions do not enter
 the graph on which the recursion tests for excluded minors.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Structure
@@ -104,17 +108,5 @@ theorem child (h : Flap G W B C) : (G.induce (C ∪ rim G B C)).Connected := by
   exact ((h.conn.preconnected ⟨x,hx⟩ ⟨y,hy⟩).map f).trans (Adj.reachable e.symm)
 
 end Flap
-
-#print axioms propagate
-#print axioms Flap
-#print axioms rim
-#print axioms rim_sub
-#print axioms Flap.exists_mem
-#print axioms Flap.nonempty
-#print axioms Flap.subset
-#print axioms Flap.disjoint
-#print axioms Flap.exit
-#print axioms Flap.meets
-#print axioms Flap.child
 
 end GNRS.Structure

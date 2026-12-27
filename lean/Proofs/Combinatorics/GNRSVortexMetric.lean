@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSVortexLabels
-import Proofs.Combinatorics.GNRSHereditary
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Proofs.Combinatorics.GNRSVortexLabels
+public import Proofs.Combinatorics.GNRSHereditary
+public import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
 # The terminal estimate on one base component
@@ -13,6 +15,8 @@ on the terminals of any one base component for its intrinsic metric.
 Extend these scalar functions using Mathlib's
 `LipschitzOnWith.extend_real`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -96,10 +100,6 @@ theorem component_potential (hb : 1 ≤ B) (b : Z) (C : F.ConnectedComponent) :
   have h := hu.dist_le_mul x y
   rw [Real.dist_eq] at h
   exact h
-
-#print axioms ambient_le
-#print axioms component_bound
-#print axioms component_potential
 
 end Base
 end GNRS.Vortex

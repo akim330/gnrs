@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteInitial
+module
+
+public import Proofs.Combinatorics.GNRSRouteInitial
 
 /-!
 # Reaching the interior without any other fixed label
@@ -8,6 +10,8 @@ otherwise the two arms and that path would contradict hotness.
 Deleting the final vertex of a simple such path gives the protected
 continuation needed in the cyclic-order argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,13 +92,6 @@ theorem tails (A : Initial H f M U r) (w : Packing G H f M U)
   change x = r i at eq'
   exact off ((w.holds _ (mem j)).inside (eq' ▸ h.1))
 
-
-#print axioms off
-#print axioms feet
-#print axioms separate
-#print axioms must_enter
-#print axioms reach
-#print axioms tails
 
 end Initial
 end GNRS.Route

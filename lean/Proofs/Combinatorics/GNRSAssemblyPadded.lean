@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyRuns
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRuns
 
 /-!
 # Finite simultaneous draws for the active runs of §7
@@ -10,6 +12,8 @@ without dividing by them. A side consists of the parts with bit false.
 Distance to its union with the launch input is a contraction on the
 whole host and vanishes on that input.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly
@@ -92,11 +96,6 @@ lemma coins_pair {m : ℕ} (i j : Fin m) (ne : i ≠ j) :
     norm_num [p,ht.1,ht.2]),prod_pair ne]
   norm_num [p,ne,ne.symm]
 
-#print axioms Fits.average
-#print axioms product
-#print axioms coins_one
-#print axioms coins_pair
-
 /-- A successful row for the ordered pair covers the second endpoint
 and avoids the closed ball about the first. -/
 def Hit (d : V → V → ℝ) (r : ℝ) (x y : V) (Z : Set V) : Prop :=
@@ -159,9 +158,6 @@ theorem simultaneous [Fintype V] (pad : Padding d α π) (J : Finset ℤ)
   simp only [Z,dite_eq_left hz]
   exact (good j x y far).trans e.ge
 
-#print axioms marked
-#print axioms simultaneous
-
 /-- Distance to the union of the marked side and the input. Using
 the whole union avoids any special case for an empty marked side. -/
 lemma hit_gap [PseudoMetricSpace V] {S Z : Set V} {x y : V}
@@ -174,8 +170,6 @@ lemma hit_gap [PseudoMetricSpace V] {S Z : Set V} {x y : V}
   rcases hz with hs | hz
   · exact away z hs
   · exact le_of_not_gt fun lt => hit.2 z lt.le hz
-
-#print axioms hit_gap
 end Draws
 
 namespace Slots
@@ -274,8 +268,5 @@ theorem frozen [Fintype V] {G : SimpleGraph V} {l : V → V → ℝ} {k n : ℕ}
   · rw [hl.dist_symm gc x y,Law.symm _ x y]
     rw [hl.dist_symm gc x y] at lo hi
     exact ordered y hy x hx lo hi ay
-
-#print axioms runFactor_pos
-#print axioms frozen
 end Slots
 end GNRS.Assembly

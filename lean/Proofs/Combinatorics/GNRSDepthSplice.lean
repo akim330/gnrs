@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthTwinSeam
+module
+
+public import Proofs.Combinatorics.GNRSDepthTwinSeam
 
 /-!
 # Simplicity of the new perimeters after a strip surgery
@@ -8,6 +10,8 @@ gluing. If it occurs on both sides, at least one occurrence is
 consumed at a seam. Counting positions works for twisted and
 untwisted gluings alike, even with empty interiors of the paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,15 +107,6 @@ theorem join_simple (old : Separate (two a U b M) (two c O r N))
     omega
   rw [nodes_append]
   exact Set.union_subset left other
-
-#print axioms listed
-#print axioms length_four
-#print axioms Separate.nd
-#print axioms Separate.of_nd
-#print axioms splice
-#print axioms split_simple
-#print axioms twist_simple
-#print axioms join_simple
 
 end Strip
 end GNRS.Depth

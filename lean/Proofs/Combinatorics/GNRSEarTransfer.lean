@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEarOrder
-import Proofs.Combinatorics.GNRSBendMove
+module
+
+public import Proofs.Combinatorics.GNRSEarOrder
+public import Proofs.Combinatorics.GNRSBendMove
 
 /-!
 # Carrying a transaction from one rim to another
@@ -9,6 +11,8 @@ rims have identical intersections with those reserves, and the cyclic
 orders agree there. In particular the unused part of either rim can
 be replaced without changing the transaction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -80,9 +84,4 @@ lemma Crooked.rotate (h : Crooked G S L.get k) (pos : 0 < k) (nd : L.Nodup)
   obtain ⟨M,U,c,sz,r⟩ := h
   exact r.transfer c sz pos nd (rot.nodup_iff.mp nd) Subset.rfl
     (fun _ _ => rot.mem_iff) (fun _ _ _ _ _ _ sub => sub.rotated rot)
-
-#print axioms Routes.mark
-#print axioms Routes.reindex
-#print axioms Routes.transfer
-#print axioms Crooked.rotate
 end GNRS.Ear

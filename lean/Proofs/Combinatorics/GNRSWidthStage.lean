@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAverage
+module
+
+public import Proofs.Combinatorics.GNRSWidthAverage
 
 /-!
 # Assignments returned by a prepared subtree
@@ -10,6 +12,8 @@ interface. The target mass is the *unnormalized* value, fixed once
 for the whole tree. The operations in this file initialize a bag,
 restrict its interface, and refresh one slot.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,15 +119,6 @@ theorem initial_total {r : ℝ} {H : V → ℝ} {F : I → V → ℝ}
   unfold total
   simp only [(sweep _).oneMass, ← add_assoc, sum_add_distrib, zero, add_zero,
     sum_const, card_univ, nsmul_eq_mul, mul_add]
-
-#print axioms Stage
-#print axioms start
-#print axioms narrow
-#print axioms fixed
-#print axioms center
-#print axioms refresh
-#print axioms initial_rising
-#print axioms initial_total
 
 end Stage
 end GNRS.Width

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendPerturb
+module
+
+public import Proofs.Combinatorics.GNRSExtendPerturb
 
 /-!
 # The local lower estimate in a padded cell
@@ -9,6 +11,8 @@ in the perturbation alone. Bound that gap by the sum of the absolute
 differences of the preliminary field and of the height. After correction
 the first is paid with factor one quarter and the second in full.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -87,10 +91,5 @@ theorem near_law [Fintype V] [Fintype ι] (hh : ∀ x y, |h x - h y| ≤ dist x 
     field_simp
     ring
   linarith only [he, heq]
-
-#print axioms detect
-#print axioms detected
-#print axioms nearFactor_pos
-#print axioms near_law
 
 end GNRS.Extend

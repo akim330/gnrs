@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthRenew
+module
+
+public import Proofs.Combinatorics.GNRSWidthRenew
 
 /-!
 # A fresh reservation on a subtree
@@ -9,6 +11,8 @@ direction we refresh the designated plus slot, lift the selected
 block, and average these lifted assignments. The resulting
 procedure has the original deterministic interface.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,22 +98,6 @@ theorem passes : P.Passes O.launch := by
     intro u
     apply Estimate.lift _ (O.legal Z f u).compare_all
     exact (h.2 (O.child Z f u) (O.names Z f)).bind (fresh_conserves _ _ _)
-
-#print axioms Offer
-#print axioms select
-#print axioms unselected
-#print axioms distinct
-#print axioms names
-#print axioms here
-#print axioms there
-#print axioms child
-#print axioms result
-#print axioms tested
-#print axioms legal
-#print axioms lifted
-#print axioms restored
-#print axioms launch
-#print axioms passes
 
 end Offer
 end Plot

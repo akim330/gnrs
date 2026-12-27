@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnExecution
-import Proofs.Combinatorics.GNRSColumnSeparation
-import Proofs.Combinatorics.SampledExtension
+module
+
+public import Proofs.Combinatorics.GNRSColumnExecution
+public import Proofs.Combinatorics.GNRSColumnSeparation
+public import Proofs.Combinatorics.SampledExtension
 
 /-!
 # Averaging the two systems over the finite execution trees
@@ -9,6 +11,8 @@ This is the averaging step in §3.2 and in the pinned `assembly.tex`.
 The same law handles all ordered pairs. The schedule witnessing a
 particular pair may vary, but the mixture is fixed before choosing it.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -140,13 +144,6 @@ theorem lower {p b C M : ℝ} (S : Separation.Spacing m b C M) (hp : 0 < p)
   rw [cost]
   refine le_trans ?_ (div_le_div_of_nonneg_right h (by norm_num : (0 : ℝ) ≤ 2))
   exact le_of_eq (by ring)
-
-#print axioms Controlled.average_of
-#print axioms Controlled.uniform_of
-#print axioms uniform_cost
-#print axioms controlled
-#print axioms cost
-#print axioms lower
 
 end Batch
 end GNRS.Column

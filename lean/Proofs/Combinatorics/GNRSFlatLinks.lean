@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatJumps
+module
+
+public import Proofs.Combinatorics.GNRSFlatJumps
 
 /-!
 # Pairing jumps in a reserve
@@ -8,6 +10,8 @@ working rectangle. No other jump of the selection can touch this
 connector, since a jump has no internal marked vertex and every far
 end lies on its own connector.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -128,9 +132,6 @@ theorem clique (large : Bend.PairGrid.needed p ≤ q) :
   rcases lt_or_gt_of_ne ne with lt | gt
   · exact L.free F inside marked away _ _ lt
   exact (L.free F inside marked away _ _ gt).symm
-
-#print axioms skip
-#print axioms clique
 
 end Links
 end GNRS.Flat.Mesh

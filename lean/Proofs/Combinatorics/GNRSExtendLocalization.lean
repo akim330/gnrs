@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendThree
+module
+
+public import Proofs.Combinatorics.GNRSExtendThree
 
 /-!
 # Localization away from terminals
@@ -9,6 +11,8 @@ The metric version first separates the role of padding from the
 intrinsic component argument. The explicit positive factor depends
 only on the two input factors and the order of the excluded clique.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -84,11 +88,5 @@ theorem localize {G : SimpleGraph V} {l : V → V → ℝ}
   exact metric_localize (Chop.alpha_pos k) ((Chop.alpha_le k).trans (by norm_num))
     (graph_partitions gc hl ex) (div_pos (Chop.prob_pos k) (by norm_num)) (total k)
     hz hh hg hg' laws ambient
-
-#print axioms rate_pos
-#print axioms factor_pos
-#print axioms factor_le
-#print axioms metric_localize
-#print axioms localize
 
 end GNRS.Extend

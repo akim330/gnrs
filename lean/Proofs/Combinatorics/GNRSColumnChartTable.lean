@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartSecondaryLaw
-import Mathlib.Logic.Embedding.Basic
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryLaw
+public import Mathlib.Logic.Embedding.Basic
 
 /-!
 # A joint finite table for all clipping proposals at one scale
@@ -11,6 +13,8 @@ in the main update does not affect any formula. Different proposals are
 assigned disjoint blocks before drawing values, with no bound required
 on the total number of groups in a processed band.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -45,10 +49,6 @@ lemma normalized (I : Type*) [Fintype I] [DecidableEq I] (m : ℕ) :
     (∑ a : Noises I m, Separation.uniform a) = 1 := by
   have ne : (Fintype.card (Noises I m) : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   simp only [Separation.uniform,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,mul_inv_cancel₀ ne]
-
-#print axioms block_disjoint
-#print axioms enumerate
-#print axioms normalized
 end Competition
 
 namespace Root.Contour.Region
@@ -105,10 +105,5 @@ lemma independent (A : B → Data S.Point) (embed : Blocks (fun b => Key (A b)) 
     Disjoint (allocate A embed spatial extra b).used (allocate A embed spatial extra c).used := by
   rw [allocate,allocate,assign_used,assign_used]
   exact block_disjoint embed ne
-
-#print axioms assign
-#print axioms assign_used
-#print axioms allocate
-#print axioms independent
 end Root.Contour.Region
 end GNRS.Column

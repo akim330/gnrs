@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartPaths
-import Proofs.Combinatorics.GNRSColumnChartVertical
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartPaths
+public import Proofs.Combinatorics.GNRSColumnChartVertical
 
 /-!
 # The transient slope on closed balls
@@ -10,6 +12,8 @@ point visited stays inside the prescribed closed ball. In particular no
 assumption about nearby points *outside* the ball, including chart seams,
 is needed. This proves the first bound in Appendix A of the article.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Links
@@ -79,10 +83,6 @@ theorem update (h : Pieces D F P) {s : ℝ} (hs : 0 < s)
     (records : ∀ v, Recording Prod.snd F G P v) :
     Update D.metric Prod.snd s F G P :=
   Update.ofLocal hs D.metric_triangle moves records (fun x v _ => h.slope x v)
-
-#print axioms along
-#print axioms slope
-#print axioms update
 
 end Pieces
 end GNRS.Column.Root.Links

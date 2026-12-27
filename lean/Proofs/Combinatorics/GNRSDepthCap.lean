@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthSphereEuler
+module
+
+public import Proofs.Combinatorics.GNRSDepthSphereEuler
 
 /-!
 # The one-pole cap of a polygonal disk
@@ -8,6 +10,8 @@ vortex transaction test will therefore use precisely the original
 linear order and the original vertices. The base adds only cyclic
 rim edges to the graph supplied by the disk.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -83,17 +87,6 @@ theorem ports : (cap P).T = Set.range f := nodes_eq f
 theorem entry (i : Fin 1) (b : Fin n) : ((cap P).site i b : V) = f b := rfl
 
 theorem base : G ≤ (cap P).F := contains
-
-#print axioms nodes_eq
-#print axioms succ
-#print axioms site
-#print axioms exactSite
-#print axioms rings
-#print axioms aligned
-#print axioms cap
-#print axioms ports
-#print axioms entry
-#print axioms base
 
 end Circle
 end GNRS.Depth

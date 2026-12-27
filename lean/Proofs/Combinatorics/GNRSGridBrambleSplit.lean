@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridBramblePath
+module
+
+public import Proofs.Combinatorics.GNRSGridBramblePath
 
 /-!
 # Splitting a path into high-order pieces
@@ -8,6 +10,8 @@ when a vertex is added. Remove a shortest suffix attaining the desired
 order. Covering that suffix costs exactly the desired order, so the
 remainder still has enough order for all the other pieces.
 -/
+
+@[expose] public section
 
 namespace GNRS.Grid.Bramble
 open SimpleGraph
@@ -142,15 +146,5 @@ lemma split (hk : 0 < k) (hp : P = ∅ ∨ PathSet G P) (h : OrderAtLeast F P (r
         exact hdis _
       · rw [Fin.cons_succ, Fin.cons_succ]
         exact hd _ _ fun h ↦ hij (congrArg Fin.succ h)
-
-#print axioms Covers
-#print axioms OrderAtLeast
-#print axioms cover_insert
-#print axioms order_sdiff
-#print axioms Starts
-#print axioms prepend
-#print axioms peel
-#print axioms path_of_positive
-#print axioms split
 
 end GNRS.Grid.Bramble

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidDistance
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidDistance
 
 /-!
 # Temporary common-bag pair
@@ -8,6 +10,8 @@ uniformly and use the distance to its union with the incoming recording
 station. This expression applies to the empty incoming station at the
 root as well. An empty bag needs no tests and may choose any true vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -132,10 +136,5 @@ theorem temporary (cfg : Parameters k (perScale k a) (α/16) 1 (1/2)) (ha : 0 < 
   exact ((far ⟨q,hq⟩).trans (P.toBag_le x hq)).trans bound
 
 end Display
-
-#print axioms Trial.choose_vertex
-#print axioms Avoid.temp_free
-#print axioms Avoid.temp_pair
-#print axioms Display.temporary
 
 end GNRS.Width

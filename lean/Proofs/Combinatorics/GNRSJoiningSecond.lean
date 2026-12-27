@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSStripHandle
-import Proofs.Combinatorics.GNRSTilesMarks
-import Proofs.Combinatorics.GNRSTilesStrip
+module
+
+public import Proofs.Combinatorics.GNRSStripHandle
+public import Proofs.Combinatorics.GNRSTilesMarks
+public import Proofs.Combinatorics.GNRSTilesStrip
 
 /-!
 # A second strip between two channels, with its columns
@@ -15,6 +17,8 @@ columns f and g. The columns f are increasing. The columns g decrease if
 the strip is compatible with the orders of the two channels, and increase
 if it is reversed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -227,9 +231,4 @@ theorem second_of_linked (b : ThreeCuts G Z K R D₀ U a c q)
   exact ⟨actual.disk.frame,thread,lad.apart,lad.high,lad.low,lad.asc,lad.desc⟩
 
 end ThreeCuts
-
-#print axioms halved
-#print axioms intact_agree
-#print axioms assigned_shift
-#print axioms ThreeCuts.second_of_linked
 end GNRS.Flat

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnSeparationOverlap
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationOverlap
 
 /-!
 # Excursions on disjoint column paths force opposite arcs
@@ -10,6 +12,8 @@ less than one unit. Use the narrower strip [-150,150] in these units.
 We trim **finite words** before the first exit in place of continuous
 path reparametrization. The subsequent tests use just their columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation.Ordered
@@ -173,13 +177,5 @@ theorem strip_of_profiles (nc : Noncrossing link) (symm : ∀ i j, E i j → E j
     simp only [side,decide_eq_decide]
     exact ⟨fun l => lt_of_not_ge (no i j e hi l),
       fun l => lt_of_not_ge (no j i (symm i j e) hj l)⟩
-
-#print axioms encounter
-#print axioms strip_of_profiles
-#print axioms Strip.fixed
-#print axioms Strip.full
-#print axioms Strip.initial
-#print axioms Strip.different
-#print axioms Strip.opposite
 
 end GNRS.Column.Separation.Ordered

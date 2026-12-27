@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagSides
+module
+
+public import Proofs.Combinatorics.GNRSFlagSides
 
 /-!
 # At least three sides, or four in the bipartite case
@@ -9,6 +11,8 @@ at least two such flags. Find three distinct vertices from two
 consecutive sides. A two-coloring forces another vertex by also
 looking past the other end of the first side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -111,13 +115,5 @@ lemma four (hz : z ∈ D.touched S K)
   exact c ▸ card_le_card sub
 
 end Web
-
-#print axioms mem_added
-#print axioms mem_side
-#print axioms side_ends
-#print axioms Web.double
-#print axioms Web.third
-#print axioms Web.three
-#print axioms Web.four
 
 end GNRS.Vortex.FlagMap

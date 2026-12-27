@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnMass
-import Proofs.Combinatorics.GNRSColumnChartMass
-import Proofs.Combinatorics.GNRSColumnSeparationPacking
+module
+
+public import Proofs.Combinatorics.GNRSColumnMass
+public import Proofs.Combinatorics.GNRSColumnChartMass
+public import Proofs.Combinatorics.GNRSColumnSeparationPacking
 
 /-!
 # Survival of ordinary and component separation certificates
@@ -12,6 +14,8 @@ at the two endpoints and at the separating tip. For ordinary separation
 the tip can be the empty event. All comparisons are on the original
 label space, which can have infinite measure.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Separation
@@ -160,14 +164,5 @@ theorem certificate (refined : Bool) (n : ℕ) (x y t : ℕ → Set Ω)
     exact (measureReal_mono
       (inter_subset_right.trans (final_cover A a b refined (t n) barrier))
       (measure_union_ne_top fab fba)).trans (measureReal_union_le _ _)
-
-#print axioms field_mass
-#print axioms tip_mass
-#print axioms tip_gap
-#print axioms active_tip
-#print axioms test_change
-#print axioms damage
-#print axioms final_cover
-#print axioms certificate
 
 end GNRS.Column.Separation

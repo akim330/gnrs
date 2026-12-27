@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyMetric
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyMetric
 
 /-!
 # Sampling finite transition matrices on a tree of pieces
@@ -11,6 +13,8 @@ attachment must preserve the conditional expectation for
 *every* parent-side occurrence, including ones sampled later on another
 branch. All measures here are finite and unnormalized.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -239,15 +243,6 @@ theorem exists_joint (T : Decomposition G n) (K : Fin (n+1) → Kernel w)
   | succ d ih =>
     obtain ⟨R,old⟩ := ih (by omega)
     exact ⟨_, extend (i := ⟨d+1, by omega⟩) old rfl⟩
-
-#print axioms Kernel.mono
-#print axioms Kernel.nonneg
-#print axioms Kernel.integral
-#print axioms Kernel.chain
-#print axioms Kernel.chain_act
-#print axioms Kernel.commute
-#print axioms mono
-#print axioms exists_joint
 
 end Joint
 end GNRS.Assembly.Refresh

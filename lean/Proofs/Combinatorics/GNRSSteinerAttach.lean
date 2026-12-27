@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerData
+module
+
+public import Proofs.Combinatorics.GNRSSteinerData
 
 /-!
 # Synchronous attachment in a scattering partition
@@ -11,6 +13,8 @@ and increases by at most one along each eligible transition. These two
 facts will force coverage using only the number of distinct clusters
 visited by replacement walks.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,8 +102,5 @@ theorem Labeled.extend {W' : Set V} {g' : V → K}
     · exact hq a ha
   · rw [old x h]
     exact reuse x h
-
-#print axioms Ready.start
-#print axioms Labeled.extend
 
 end GNRS.Steiner

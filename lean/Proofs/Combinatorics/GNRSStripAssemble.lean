@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripPositions
+module
+
+public import Proofs.Combinatorics.GNRSStripPositions
 
 /-!
 # Realizing a guarded window in the marked transaction
@@ -8,6 +10,8 @@ the four outer core bars on either side as guards. All necessary
 orders follow from the labels of the window and hold at arbitrary
 numbers of extra vertices between the transaction pins.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -94,10 +98,4 @@ theorem window :
   exact M.core_cell U (by omega) (by omega) c
 
 end Label
-#print axioms Label.inside
-#print axioms Label.seeds
-#print axioms Label.guard_order
-#print axioms Label.brackets
-#print axioms Label.wall
-#print axioms Label.window
 end GNRS.Strip

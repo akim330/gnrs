@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentRerouteCost
-import Proofs.Combinatorics.GNRSDiscLine
+module
+
+public import Proofs.Combinatorics.GNRSAugmentRerouteCost
+public import Proofs.Combinatorics.GNRSDiscLine
 
 /-!
 # Splicing at the first visit to a linkage
@@ -9,6 +11,8 @@ If the endpoint being replaced belongs to another arm or to no arm,
 the replacement strictly decreases the linkage cost. The hypotheses
 also ensure the replacement has no repeated vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Augment.Reroute
@@ -72,9 +76,5 @@ theorem splice (line : Line G a b P) (contact : z ∈ P)
   · intro h
     exact (List.mem_append.mp h).elim (fun h => line.nd.disjoint h hb)
       (fun h => outside (inside h))
-
-#print axioms suffix
-#print axioms contact
-#print axioms splice
 
 end GNRS.Augment.Reroute

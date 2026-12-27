@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSteinerShortcuts
-import Proofs.Combinatorics.GNRSSteinerContraction
+module
+
+public import Proofs.Combinatorics.GNRSSteinerShortcuts
+public import Proofs.Combinatorics.GNRSSteinerContraction
 
 /-!
 # Deterministic Steiner point removal in graphs excluding a clique
@@ -14,6 +16,8 @@ weights every surviving edge by its original terminal distance. This is
 the version used for a component of the planar base in §11 of
 `Papers/gnrs-article.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -111,13 +115,5 @@ theorem excluded_removal {W : Type*} [Fintype W] (H : SimpleGraph W) :
         ∃ f : V → K, Contracts G l K B f := by
   obtain ⟨B, hb, contract⟩ := steiner_removal.{u} (Fintype.card W)
   exact ⟨B, hb, fun V _ G gc ex => contract V G gc (fun m => ex (minor_of_clique m))⟩
-
-#print axioms internal_excludes
-#print axioms internal_lengths
-#print axioms Inside.internal_walk
-#print axioms external_walk
-#print axioms scattering
-#print axioms steiner_removal
-#print axioms excluded_removal
 
 end GNRS.Steiner

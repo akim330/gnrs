@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreSweep
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Data.Fintype.Perm
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreSweep
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Data.Fin.Tuple.Sort
+public import Mathlib.Data.Fintype.Perm
 
 /-!
 # Selecting free slots and averaging their traces
@@ -15,6 +17,8 @@ The selected sweeps then have the same summed trace on the station as
 copies of the mean sweep. We prove the identity on arbitrary tests of
 the station bits, retaining both constant rows and allowing ties.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -158,9 +162,5 @@ theorem average_trace {r : ℝ} (s : Finset I) (f : I → V → ℝ) (u : V → 
           sum_const, nsmul_eq_mul]
         unfold c
         ring
-
-#print axioms select_slots
-#print axioms common_order
-#print axioms average_trace
 
 end GNRS.Assembly.Law

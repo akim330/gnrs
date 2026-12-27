@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSFlatPacked
-import Proofs.Combinatorics.GNRSFlatCorners
-import Proofs.Combinatorics.GNRSGridRouteTuple
+module
+
+public import Proofs.Combinatorics.GNRSFlatPacked
+public import Proofs.Combinatorics.GNRSFlatCorners
+public import Proofs.Combinatorics.GNRSGridRouteTuple
 
 /-!
 # Finding a clean window with no corner cross
@@ -10,6 +12,8 @@ remaining windows can be used independently, since even their hulls
 are disjoint. If all their four-terminal tests fail, the resulting
 switches supply a clique minor.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Layout
 open SimpleGraph
@@ -65,7 +69,5 @@ theorem screened (large : count p ≤ N)
   have diff := e.injective.ne ne
   exact ((clean i).apart diff (show 7 < 8 by decide)).mono (sub i)
     ((sub j).trans (hull_mono _ _ _ ((L.layers M).mono (by decide) le_rfl _)))
-
-#print axioms screened
 
 end GNRS.Flat.Layout

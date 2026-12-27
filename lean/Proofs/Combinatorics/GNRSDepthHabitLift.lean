@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthHabitat
+module
+
+public import Proofs.Combinatorics.GNRSDepthHabitat
 
 /-!
 # Lifting the incidences to the drawing
@@ -7,6 +9,8 @@ The isolated extra labels have no graph adjacencies. In particular
 a flap without an original vertex has empty rim. All other flaps
 come directly from the original graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,12 +92,6 @@ theorem lifted_holes [Finite V] (D : Set A.W)
     exact has ⟨v,hy⟩
   rw [empty,Set.empty_sdiff]
   exact ⟨Set.empty_subset _,by simp,fun _ m => m.elim⟩
-
-#print axioms apart
-#print axioms port
-#print axioms contact
-#print axioms lifted_edges
-#print axioms lifted_holes
 
 end Surface.Habitat
 end GNRS.Depth

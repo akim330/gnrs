@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyAuxiliary
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyAuxiliary
 
 /-!
 # Choosing and updating the temporary pair in every bag
@@ -9,6 +11,8 @@ compatible orders for both signs before reading the perturbation. The
 same list bounds work after the update and each child receives its own
 copy. A temporary pair only needs to be visible in the current bag.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Slots
@@ -112,9 +116,6 @@ theorem reserve (small : X.ncard ≤ k) (free : Finset (Fin m))
       simp [minus,left,vanish x hx,c]
       ring
 
-#print axioms room_of_history
-#print axioms reserve
-
 end
 
 variable {G : SimpleGraph V} {l : V → V → ℝ}
@@ -156,8 +157,6 @@ theorem temporary (T : Decomposition G n) (small : ∀ b, (T.input b).ncard ≤ 
   obtain ⟨i,j,ne,pair⟩ := (F b).property.2
   exact keep b i j ne (u b) pair
 
-#print axioms temporary
-
 /-- One arbitrary ambient contraction per bag, vanishing at the input,
 gives a global law at a cost depending only on the slot count. One may
 take `m = (k!)² + 1` even when the tree branches or has large depth. -/
@@ -192,6 +191,4 @@ theorem temporary_contractions (T : Decomposition G n) (small : ∀ b, (T.input 
   have e := keep b x hx y hy
   rw [inc,← mul_div_assoc,div_div,mul_comm B] at e
   exact e
-
-#print axioms temporary_contractions
 end GNRS.Assembly.Slots

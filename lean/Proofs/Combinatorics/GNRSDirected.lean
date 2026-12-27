@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Directed distances after changing edge lengths
@@ -10,6 +12,8 @@ nonnegative cost. The finite minimization lemma `GNRS.Signed.has_min`
 still applies when some walks cost zero. No symmetry of the resulting
 directed distance is asserted.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Network
@@ -85,18 +89,5 @@ theorem directed_triangle (h : V → ℝ) (x y z : V) :
   obtain ⟨q, hq⟩ := directed_shortest gc hm h y z
   rw [Problem.distance_eq hp, Problem.distance_eq hq, ← Signed.cost_append]
   exact directed_dist_le gc hm h _
-
-#print axioms directed_up
-#print axioms directed_back
-#print axioms directed_nonneg
-#print axioms directed_cost_nonneg
-#print axioms directed_shortest
-#print axioms directed_dist_le
-#print axioms directed_dist_nonneg
-#print axioms directed_dist_self
-#print axioms directed_dist_edge
-#print axioms directed_dist_up
-#print axioms directed_dist_back
-#print axioms directed_triangle
 
 end GNRS.Trace.Network

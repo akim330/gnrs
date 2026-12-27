@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnCatalog
-import Proofs.Combinatorics.GNRSColumnGeometrySupport
-import Proofs.Combinatorics.GNRSColumnSeparationPayment
+module
+
+public import Proofs.Combinatorics.GNRSColumnCatalog
+public import Proofs.Combinatorics.GNRSColumnGeometrySupport
+public import Proofs.Combinatorics.GNRSColumnSeparationPayment
 
 /-!
 # Secondary groups from actual surviving pairs
@@ -12,6 +14,8 @@ the actual set of columns in their layer component. This is done
 so the chart, support target and group identity are shared by all the
 resulting clips. See the pinned `secondary.tex`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -227,33 +231,6 @@ def Suitable.active (h : H.Suitable x) (here : S.Here (.inl x))
     (accepted : (oldAt B x).Accepts h.group.raw r (vertex S x h.first) σ) : H.Active S σ :=
   ⟨h.group,vertex S x h.first,x,h.has,rfl,here,h.has.model ▸ accepted⟩
 
-
-#print axioms closed
-#print axioms closed'
-#print axioms thin
-#print axioms short
-#print axioms Suitable.first
-#print axioms Suitable.member
-#print axioms layer_eq
-#print axioms key_eq
-#print axioms Group.chosen
-#print axioms Group.shape
-#print axioms Group.Has.mem
-#print axioms Group.Has.layer
-#print axioms Group.Has.visit
-#print axioms Group.Has.close
-#print axioms Group.Has.same
-#print axioms Group.Has.model
-#print axioms Group.band
-#print axioms Group.Has.near
-#print axioms Group.Has.support
-#print axioms Group.finite
-#print axioms component
-#print axioms Component.thin
-#print axioms Suitable.group
-#print axioms Suitable.has
-#print axioms Suitable.near
-#print axioms Suitable.active
 
 end Secondary
 end GNRS.Column.Root.Contour

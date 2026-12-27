@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthSeparation
+module
+
+public import Proofs.Combinatorics.GNRSWidthSeparation
 
 /-!
 # Verifying the station contract
@@ -8,6 +10,8 @@ incidence for every recorded marker. The metric stays the original
 pendant metric. These temporary choices give a retraction onto
 the true station and need not be consistent between stations.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,10 +79,5 @@ theorem station [Fintype V] (sub : B ⊆ T.bag i) :
     rintro p ⟨hp, eq, scale⟩
     have e : P.attach B p = x := Sum.inl.inj eq
     exact ⟨e ▸ (P.attach_mem hp).2, scale⟩
-
-#print axioms record_mono
-#print axioms attach_mem
-#print axioms fixes
-#print axioms station
 
 end GNRS.Width.Display

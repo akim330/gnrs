@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthParts
+module
+
+public import Proofs.Combinatorics.GNRSDepthParts
 
 /-!
 # Bags indexed by marked perimeter vertices
@@ -8,6 +10,8 @@ panels back to the retained subtype. On each cell the occurrence
 set of a vertex is the image of one interval in that cell's list,
 with all successive pairs witnessed by corners of the flag map.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,16 +111,6 @@ def core [Finite V] (hq : 0 < P.q) : Core U.host g p (2*(k-1)+2) where
   site := U.site
   occurs := U.occurs
   extra := U.extra
-
-#print axioms bags
-#print axioms bags_at
-#print axioms port_at
-#print axioms site
-#print axioms small
-#print axioms extra
-#print axioms occurrence_set
-#print axioms occurs
-#print axioms core
 
 end Trim
 end Patch

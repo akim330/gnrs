@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesLinks
+module
+
+public import Proofs.Combinatorics.GNRSTilesLinks
 
 /-!
 # Biconnectivity along the seams of a tile ring
@@ -7,6 +9,8 @@ The endpoints of even the shortest seam are two different
 vertices. The overlap need not consist solely of the seam for
 this part of the argument.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -39,10 +43,6 @@ theorem close (h : Biconnected G S) (D : Disc.Patch H T (four b X a L.reverse d 
   refine h.along D ?_ (Set.subset_union_left.trans meet.symm.subset)
   intro eq
   exact (List.nodup_cons.mp D.nd).1 (by simp [eq])
-
-#print axioms along
-#print axioms extend
-#print axioms close
 
 end Biconnected
 end GNRS.Tiles

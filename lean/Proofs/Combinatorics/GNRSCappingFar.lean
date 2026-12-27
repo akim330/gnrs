@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCappingSurface
+module
+
+public import Proofs.Combinatorics.GNRSCappingSurface
 
 /-!
 # The surface under the new ring
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSCappingSurface
 Glue only the long strip to the surface that ends at row b. The one new
 rim is the far circuit of the new ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,7 +105,4 @@ theorem far_surface {S : Set V} {q e : ℕ} {f : Fin q → List V} {i : Fin q}
   exact ⟨same_perimeters per' same,C',fun p r => (ed' p r).trans (ed p r)⟩
 
 end Crown
-
-#print axioms Crown.strip_core
-#print axioms Crown.far_surface
 end GNRS.Tiles

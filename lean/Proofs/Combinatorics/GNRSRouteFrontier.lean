@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteSplice
+module
+
+public import Proofs.Combinatorics.GNRSRouteSplice
 
 /-!
 # The frontier of the attainable free region
@@ -9,6 +11,8 @@ that vertex the last permanent vertex of its arm. This charges the
 entire frontier to a single fixed list of arm labels, even though
 different witnesses may require different configurations.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,11 +92,5 @@ theorem blocked [Finite ι] (fail : Disjoint P.zone Y) :
     rw [eq]
     exact order fail
 
-
-#print axioms frontier
-#print axioms approach
-#print axioms last
-#print axioms order
-#print axioms blocked
 
 end GNRS.Route.Rack

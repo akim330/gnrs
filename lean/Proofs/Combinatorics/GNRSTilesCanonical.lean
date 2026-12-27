@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesInsert
+module
+
+public import Proofs.Combinatorics.GNRSTilesInsert
 
 /-!
 # The new central strip has the canonical corner label
@@ -7,6 +9,8 @@ Pin labels determine the four open intervals uniquely on a
 simple cycle. Thus the inherited central order is exactly the
 one obtained by choosing these pins at the outset.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,10 +95,5 @@ theorem Division.label
   have eq := fixed_corners (rot.nodup_iff.mpr (m.rim_nd _ n.2.2.2))
     (rot.trans h.rim.symm) h.a.symm h.b.symm h.c.symm h.low.symm
   rwa [eq]
-
-#print axioms fixed_start
-#print axioms fixed_split
-#print axioms fixed_corners
-#print axioms Division.label
 
 end GNRS.Tiles

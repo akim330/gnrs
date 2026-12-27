@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagBoundary
+module
+
+public import Proofs.Combinatorics.GNRSFlagBoundary
 
 /-!
 # Counting boundary components by labels
@@ -9,6 +11,8 @@ strict inequality if some label occurs on distinct components.
 If invariance requires identifying two labels the bound loses at
 most one. This last estimate works for a twist as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,10 +77,5 @@ lemma read_one {f : I → L} (hf : Function.Surjective f) (a b : L)
   let := Fintype.ofFinite (D.boundary R)
   simpa only [Nat.card_eq_fintype_card, Fintype.card_option] using
     Nat.card_le_card_of_surjective h onto
-
-#print axioms read_onto
-#print axioms read_le
-#print axioms read_exact
-#print axioms read_one
 
 end GNRS.Vortex.FlagMap

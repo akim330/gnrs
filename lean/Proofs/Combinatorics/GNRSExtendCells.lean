@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSCellBands
-import Proofs.Combinatorics.GNRSChopGraph
+module
+
+public import Proofs.Combinatorics.GNRSCellBands
+public import Proofs.Combinatorics.GNRSChopGraph
 
 /-!
 # Padded cells at a variable radius
@@ -11,6 +13,8 @@ use the same finite set of partition words. One favorable word and
 parity at each vertex suffice, so independence across scales is
 unnecessary. Only finitely many dyadic bands need to be kept.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,12 +123,5 @@ theorem graph_partitions [Fintype V] {G : SimpleGraph V} {l : V → V → ℝ} {
     Partitions V (Word k) (alpha k) := by
   let := hl.metric gc
   exact fun _ hr => hl.partition gc ex hr
-
-#print axioms bands
-#print axioms bands_small
-#print axioms bands_good
-#print axioms cells
-#print axioms total
-#print axioms graph_partitions
 
 end GNRS.Extend

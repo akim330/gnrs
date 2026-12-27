@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # Cutting a compressed cell at a row
@@ -10,6 +12,8 @@ the row is the compression of the old graph inside the row. A completed
 edge comes from a dropped piece. That piece misses the kept disk, so it
 lies inside the row together with both ends of the edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -122,10 +126,4 @@ theorem Active.inner_le
   Tiles.inner_le fun _ _ e => ((a.rest_le l) e).1
 
 end Active
-
-#print axioms inner_le
-#print axioms collar_press
-#print axioms core_mono
-#print axioms Active.Cuts.pressed_collar
-#print axioms Active.inner_le
 end GNRS.Tiles

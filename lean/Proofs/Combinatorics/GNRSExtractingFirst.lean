@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtractingGaps
-import Proofs.Combinatorics.GNRSStripInner
-import Proofs.Combinatorics.GNRSChannelAnnulusTransfer
+module
+
+public import Proofs.Combinatorics.GNRSExtractingGaps
+public import Proofs.Combinatorics.GNRSStripInner
+public import Proofs.Combinatorics.GNRSChannelAnnulusTransfer
 
 /-!
 # The first strip of a turbulent cell
@@ -12,6 +14,8 @@ gives a strip with the required number of bars, a bounded set of deleted
 vertices, and a circuit that no deleted vertex touches. Thus the core of
 row b+c is not damaged. All data are then read in the compressed cell.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -159,10 +163,6 @@ theorem first_strip (u : a.Cuts D) (o : Oriented a.U (b+c+q+1) l)
   obtain ⟨before,after⟩ := places planar
   exact hosts.bypass (congrArg nodes rim) ins charged.inside y
     (by have := dry.space; omega) before after
-
-#print axioms assigned_back
-#print axioms extended_id
-#print axioms first_strip
 
 end Active
 end GNRS.Tiles

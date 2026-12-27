@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleSlots
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleSlots
 
 /-!
 # Tracking a selected pair through its retirement
@@ -9,6 +11,8 @@ is still alive, its slots are excluded from every later update up to
 and including retirement. Thus the frozen threshold estimate can be
 read at the original scalar, including its value beyond retirement.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule.Plan
@@ -123,9 +127,4 @@ theorem refresh (carry : Carries T M h (D.table v) (D.changed v) L)
   dsimp only at result
   rw [fixed,station] at result
   exact result
-
-#print axioms recorded
-#print axioms untouched
-#print axioms frozen
-#print axioms refresh
 end GNRS.Assembly.Schedule.Plan

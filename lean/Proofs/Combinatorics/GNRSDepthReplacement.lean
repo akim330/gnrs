@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthRenumber
+module
+
+public import Proofs.Combinatorics.GNRSDepthRenumber
 
 /-!
 # The local conditions for replacing open cells
@@ -8,6 +10,8 @@ selected cells need to be accounted for. The old base remains in
 place, every new cell is made of old selected vertices, and any
 deleted vertices are explicitly charged to the new exceptional set.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -105,12 +109,6 @@ theorem boundaries : Perimeters (revise U L M) := by
   by_contra ne
   exact Set.disjoint_left.mp (w.distinct h i j ne)
     (((w.overlap h i).superset hx).2) (((w.overlap h j).superset hy).2)
-
-#print axioms Replacement
-#print axioms anew
-#print axioms distinct
-#print axioms overlap
-#print axioms boundaries
 
 end Replacement
 end System

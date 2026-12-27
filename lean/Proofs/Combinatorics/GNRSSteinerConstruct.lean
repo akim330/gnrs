@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSSteinerBirth
-import Proofs.Combinatorics.GNRSSteinerGuard
+module
+
+public import Proofs.Combinatorics.GNRSSteinerBirth
+public import Proofs.Combinatorics.GNRSSteinerGuard
 
 /-!
 # Completing the buffered construction
@@ -9,6 +11,8 @@ In the exceptional case of an empty buffer, the same free component
 has a strictly smaller bag. These two finite inductions avoid a bound
 on the number of recursive calls in different connected components.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,10 +89,5 @@ theorem construct (hl : Lengths G l) (hd : 0 < d)
     (ex : ¬ Minor (⊤ : SimpleGraph (Fin h)) G) :
     ∃ s : Stage V, Full G l h d s :=
   (empty_buffered G l h d).complete hl hd ex
-
-#print axioms empty_buffered
-#print axioms Zone.progress
-#print axioms Buffered.complete
-#print axioms construct
 
 end GNRS.Steiner

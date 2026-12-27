@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeStrip
-import Proofs.Combinatorics.GNRSTilesMeeting
-import Proofs.Combinatorics.GNRSTilesCoverage
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeStrip
+public import Proofs.Combinatorics.GNRSTilesMeeting
+public import Proofs.Combinatorics.GNRSTilesCoverage
 
 /-!
 # Narrowing the first strip by one bar on each side
@@ -10,6 +12,8 @@ rim of the narrower rectangle therefore uses only edges of that graph.
 All other data of the extraction are inherited. The pieces cut off are
 returned to the cell, and the gaps of the rim become larger.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -143,8 +147,4 @@ theorem Extract.inner (x : Extract a h W K rev (k+2) room) :
       bypass := fun r => by simp at r },⟨right,left⟩,sub,rfl,rfl,rfl⟩
 
 end Extract
-
-#print axioms Rung.middle
-#print axioms Rung.inner
-#print axioms Extract.inner
 end GNRS.Tiles

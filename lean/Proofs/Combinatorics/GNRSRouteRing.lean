@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRouteTwo
-import Proofs.Combinatorics.GNRSBend
+module
+
+public import Proofs.Combinatorics.GNRSRouteTwo
+public import Proofs.Combinatorics.GNRSBend
 
 /-!
 # Single-arm moves in an annulus
@@ -10,6 +12,8 @@ ports and avoiding I blocks alternating paths, and blocks access
 to I from one of the two open arcs. The smaller graph H consists
 of the edges available to the rerouting operation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,17 +102,6 @@ lemma no_jump (b : Band G H I f) (t : Tails G I Y r)
   exact (b.block h u C (c.mono fun _ _ e => b.sub e) (b.off c a) a d).2
     ⟨access b t ij (same _ ij.symm),access b t ik (same _ ik.symm)⟩
 
-
-#print axioms GNRS.Route.Access
-#print axioms Band
-#print axioms Tails
-#print axioms Band.off
-#print axioms foot
-#print axioms foot_eq
-#print axioms foot_mem
-#print axioms foot_inj
-#print axioms access
-#print axioms no_jump
 
 end Rack
 end GNRS.Route

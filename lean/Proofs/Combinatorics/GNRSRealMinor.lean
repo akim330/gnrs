@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRealIncident
-import Proofs.Combinatorics.GNRSRealSuppression
+module
+
+public import Proofs.Combinatorics.GNRSRealIncident
+public import Proofs.Combinatorics.GNRSRealSuppression
 
 /-!
 # Finite subdivisions preserve exclusions of minors of minimum degree at least three
@@ -13,6 +15,8 @@ injective map preserving every remaining edge.
 The argument even permits omission of original vertices from the marked
 set. No connectedness of the subdivision is needed for minor exclusion.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Tight
@@ -83,11 +87,5 @@ arbitrary finite refinements of the metric graph. -/
 theorem sub_excludes {k : ℕ} (hk : 4 ≤ k) (h : ¬ Minor (⊤ : SimpleGraph (Fin k)) G) :
     ¬ Minor (⊤ : SimpleGraph (Fin k)) (T.subdivision S) :=
   fun hm => h (T.sub_clique S hk hm)
-
-#print axioms minor_vertices
-#print axioms erase_interior
-#print axioms sub_three
-#print axioms sub_clique
-#print axioms sub_excludes
 
 end GNRS.Trace.Tight

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnAdaptive
-import Proofs.Combinatorics.GNRSColumnChartTable
-import Mathlib.Algebra.BigOperators.Ring.Finset
+module
+
+public import Proofs.Combinatorics.GNRSColumnAdaptive
+public import Proofs.Combinatorics.GNRSColumnChartTable
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-!
 # Finite products of component laws
@@ -10,6 +12,8 @@ Each component keeps its own finite outcome type. The marginal proof
 inserts one event factor in Mathlib's `Fintype.prod_sum`. This avoids
 a factor counting all components in the failure probability.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,16 +119,4 @@ lemma bind_lower (B : Y → Draw Z) {E : Z → Prop} {t : ℝ}
   calc
     t = ∑ a, A.w a * t := by rw [← sum_mul,A.norm,one_mul]
     _ ≤ _ := sum_le_sum fun a _ => mul_le_mul_of_nonneg_left (bound _) (A.pos a)
-
-#print axioms prod_nonneg
-#print axioms prod_total
-#print axioms product
-#print axioms product_out
-#print axioms marginal
-#print axioms noise_prob
-#print axioms coin_event
-#print axioms prob_out
-#print axioms prob_not
-#print axioms prob_union
-#print axioms bind_lower
 end GNRS.Column.Draw

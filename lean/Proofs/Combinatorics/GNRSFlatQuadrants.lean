@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlatContact
-import Proofs.Combinatorics.GNRSFlatRect
+module
+
+public import Proofs.Combinatorics.GNRSFlatContact
+public import Proofs.Combinatorics.GNRSFlatRect
 
 /-!
 # Four disjoint routes from an interior cell
@@ -9,6 +11,8 @@ around it, each containing one corner. Each touches the omitted
 cell. If that cell had been discarded in its entirety, its component
 would have distinct neighbors in the four disjoint rectangles.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc Set
@@ -68,7 +72,5 @@ theorem kept (rw : r < w) (bh : b < h) (lx : l < x) (xr : x < r)
   all_goals
     dsimp only [A,B,C,D]
     exact M.rect_dis (by omega) (by omega) (by omega) (by omega) (by omega)
-
-#print axioms kept
 
 end GNRS.Flat.Mesh

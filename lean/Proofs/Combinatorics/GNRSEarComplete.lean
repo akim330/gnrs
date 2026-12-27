@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarOpposed
+module
+
+public import Proofs.Combinatorics.GNRSEarOpposed
 
 /-!
 # Cylindrical rendition when large crooked transactions are absent
@@ -8,6 +10,8 @@ paths. One end has no cross. Its guarded disk gives a safe peel, so
 induction yields a final society of depth less than 8k+10. All faces
 removed along the way are recorded explicitly by the rendition.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -75,9 +79,4 @@ theorem on_ports [Finite V] {n : ℕ} {f : Fin n → V}
   subst f
   rw [← nodes_range] at inside ⊢
   exact rendition inj.nodup long inside hk absent
-
-#print axioms planar_step
-#print axioms robust_rendition
-#print axioms rendition
-#print axioms on_ports
 end GNRS.Ear

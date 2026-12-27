@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSCylinderSphere
-import Proofs.Combinatorics.GNRSCylinderRealize
-import Proofs.Combinatorics.GNRSColumnGeometryPlanar
-import Proofs.Combinatorics.GNRSDepthBiclique
-import Proofs.Combinatorics.GNRSDepthQuiet
+module
+
+public import Proofs.Combinatorics.GNRSCylinderSphere
+public import Proofs.Combinatorics.GNRSCylinderRealize
+public import Proofs.Combinatorics.GNRSColumnGeometryPlanar
+public import Proofs.Combinatorics.GNRSDepthBiclique
+public import Proofs.Combinatorics.GNRSDepthQuiet
 
 /-!
 # A flat part of the actual compressed graph
@@ -12,6 +14,8 @@ graph P on K. These extra edges certify access and separation
 but must never be used as real edges when building minors. Away
 from the old perimeter P and the nonexceptional graph agree.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -130,16 +134,5 @@ theorem protect [Finite V] (apex : Z.ncard ≤ a) (absent : ¬ Problem.Minor (�
   rw [← eq]
   exact ⟨h.actual_compression u apex,h.actual_excludes u (.of_clique absent Z)⟩
 
-#print axioms saved
-#print axioms host
-#print axioms planeGraph
-#print axioms host_edge
-#print axioms rim_circuit
-#print axioms edge
-#print axioms casing
-#print axioms rotation
-#print axioms protect
-
 end Disk
-#print axioms Casing
 end GNRS.Flat

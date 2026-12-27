@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesActiveSlide
+module
+
+public import Proofs.Combinatorics.GNRSTilesActiveSlide
 
 /-!
 # Reinstalling several disjoint active rings
@@ -8,6 +10,8 @@ At each chosen index the entire intervening annulus is returned
 to its society, and only its actual edges enter the new net.
 No renumbering or arbitrary choice of ordering is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -85,16 +89,6 @@ theorem region (cell : Fin q → Set V) :
 theorem supported (sup : Supported G (unionCells T cell ∪ Z)) :
     Supported G (unionCells S (cells I Y cell) ∪ Z) := by
   rwa [r.region]
-
-#print axioms Retreat
-#print axioms cells
-#print axioms graphs
-#print axioms old
-#print axioms added
-#print axioms base
-#print axioms layer
-#print axioms region
-#print axioms supported
 
 end Retreat
 end GNRS.Tiles

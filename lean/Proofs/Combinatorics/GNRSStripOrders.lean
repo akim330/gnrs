@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripChoose
-import Proofs.Combinatorics.GNRSDepthReorder
+module
+
+public import Proofs.Combinatorics.GNRSStripChoose
+public import Proofs.Combinatorics.GNRSDepthReorder
 
 /-!
 # Reading the old perimeter after choosing a strip
@@ -10,6 +12,8 @@ surgery order. When the wheels are distinct use either direction
 on the second one. In particular no mark is dropped when writing
 out the nonempty portions of the remaining perimeters.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -92,13 +96,5 @@ theorem pair {rev : Bool} (first : L ~r arc (m.block true) 0 w)
   rw [b]
   simpa [Depth.Strip.two,Depth.segment] using
     (List.isRotated_append (l := B) (l' := Depth.segment d.c d.O d.r ++ C))
-
-#print axioms extend
-#print axioms upper
-#print axioms lower
-#print axioms back
-#print axioms flat
-#print axioms twist
-#print axioms pair
 end Chosen
 end GNRS.Strip

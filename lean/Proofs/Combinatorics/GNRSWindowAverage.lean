@@ -1,6 +1,8 @@
-import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
-import Mathlib.MeasureTheory.Integral.Prod
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Integral.Prod
+public import Mathlib.Tactic.Ring
 
 /-!
 # Integrating a fixed-radius window over its centers
@@ -11,6 +13,8 @@ whose windows contain `s` form an interval of length twice the radius.
 We use Mathlib's `integrable_prod_iff'` on these sections before applying
 `integral_integral_swap`.  This works also for signed integrable functions.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -79,9 +83,5 @@ theorem integral_average (hg : Integrable g) (hr : 0 < r) :
   simp_rw [integral_centers hr]
   rw [integral_const_mul, ← mul_assoc, mul_left_comm (1 / r) 2 r, one_div,
     inv_mul_cancel₀ hr.ne', mul_one]
-
-#print axioms average_integrable
-#print axioms average_nonneg
-#print axioms integral_average
 
 end GNRS.Windows

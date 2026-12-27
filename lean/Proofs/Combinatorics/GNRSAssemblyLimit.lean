@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyTree
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyTree
 
 /-!
 # Closing an additive error in a prescribed-height law
@@ -9,6 +11,8 @@ coordinate is bounded by a single pair cost. The approximate laws
 therefore give points in a common compact box of pattern weights, even
 when their sample spaces and total masses vary.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.HeightLaw
@@ -162,6 +166,4 @@ theorem of_approx
   refine ⟨atOne.1,atOne.2.1,?_⟩
   rw [add_zero]
   exact le_of_forall_pos_le_add fun ε hε => (Set.mem_iInter.mp all ⟨ε,hε⟩ x y).2.2
-
-#print axioms of_approx
 end GNRS.Assembly.HeightLaw

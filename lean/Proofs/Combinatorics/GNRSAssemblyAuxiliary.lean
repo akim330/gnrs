@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSAssemblyCombine
-import Proofs.Combinatorics.GNRSAssemblyCoreCompare
-import Proofs.Combinatorics.GNRSAssemblyCoreSlots
-import Proofs.Combinatorics.GNRSAssemblyList
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCombine
+public import Proofs.Combinatorics.GNRSAssemblyCoreCompare
+public import Proofs.Combinatorics.GNRSAssemblyCoreSlots
+public import Proofs.Combinatorics.GNRSAssemblyList
 
 /-!
 # Auxiliary laws for prepared lists of paired slots
@@ -14,6 +16,8 @@ law. A reserved pair gives a simultaneous lower bound on all pairs
 in the bag. The construction here is deterministic after preparation.
 -/
 
+@[expose] public section
+
 noncomputable section
 namespace GNRS.Assembly.Slots
 open SimpleGraph Problem Finset Relation
@@ -24,7 +28,7 @@ variable {V : Type*} [Fintype V] {m n : ℕ} {M : ℝ} {h : V → ℝ}
 
 /-- A fixed sweep for each scalar with range in the common cutoff.
 The fallback only makes the definition total. -/
-private def sweep (M : ℝ) (u : V → ℝ) : Law V :=
+def sweep (M : ℝ) (u : V → ℝ) : Law V :=
   if h : ∃ L : Law V, L.Sweep M u then h.choose else Law.blank 0 le_rfl
 
 private lemma valid {u : V → ℝ} (hr : 0 ≤ M) (hu : ∀ x, |u x| ≤ M) :
@@ -103,10 +107,6 @@ theorem agree (hM : 0 ≤ M) (steps : ReflTransGen (Move M h X) f g) :
     intro H reads
     rw [integral,integral,pos.trace hM hf.1 hg.1 H reads,neg.trace hM hf.2 hg.2 H reads]
 
-#print axioms Averaged.trace
-#print axioms integral
-#print axioms agree
-
 /-- Averaging opposite signs cancels every perturbation exactly. -/
 lemma oneMass (hM : 0 ≤ M) (hm : 0 < m) (room : Room M h f) (x : V) :
     (law M h f).oneMass x = M + h x := by
@@ -175,11 +175,6 @@ lemma gain (hM : 0 ≤ M) (room : Room M h f) {i j : Fin m} (ne : i ≠ j)
   exact sum_le_sum_of_subset_of_nonneg (subset_univ _) fun _ _ _ =>
     le_max_of_le_left (abs_nonneg _)
 
-#print axioms oneMass
-#print axioms cost
-#print axioms fits
-#print axioms gain
-
 /-- The auxiliary law on a whole tree, given the lists after the
 updates in each bag. `history` tracks the averaging and size bounds
 along each path. `compatible` requires that the actual updates between
@@ -224,6 +219,4 @@ theorem auxiliary {G : SimpleGraph V} {l : V → V → ℝ}
   intro b i j ne u pair x hx y hy
   rw [(keep b).cost hx hy]
   exact gain hM (room b) ne u pair x y
-
-#print axioms auxiliary
 end GNRS.Assembly.Slots

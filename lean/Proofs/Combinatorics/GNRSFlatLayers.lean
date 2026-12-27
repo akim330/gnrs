@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatScreen
+module
+
+public import Proofs.Combinatorics.GNRSFlatScreen
 
 /-!
 # Nested clean windows
@@ -7,6 +9,8 @@ Apply the packing alternative simultaneously at several depths. A
 bounded set of deleted vertices and a bounded number of discarded
 windows suffice at every depth. The windows may be arbitrarily wide.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -95,8 +99,6 @@ theorem screen (sparse : A.Sparse G k) :
     have free : Disjoint (A.zone d i) (Z : Set V) := Set.disjoint_left.mpr
       (fun v hv hz => hi.2 (Finset.mem_image.mpr ⟨v,hz,(own v i hv).symm⟩))
     exact ⟨free,fun l h => ⟨free.mono_left (A.mono h le_rfl i),keep i hi.1 l h h⟩⟩
-
-#print axioms screen
 
 end Layers
 end GNRS.Flat

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSTilesPuncture
-import Proofs.Combinatorics.GNRSTilesSystem
+module
+
+public import Proofs.Combinatorics.GNRSTilesPuncture
+public import Proofs.Combinatorics.GNRSTilesSystem
 
 /-!
 # A halo cut inside an active cell
@@ -9,6 +11,8 @@ other active edges belong to the remaining graph and both ends
 survive on the society side. The latter graph can restore genuine
 edges omitted from the old society.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -49,8 +53,5 @@ theorem collar (ring : Tiles.Ring (h.sheet conn).graph h.core N M)
 /-- The new society may be used on every old cell subset. -/
 theorem rest_real (x y : V) (e : h.rest.Adj x y) :
     G.Adj x y ∧ x ∉ Z ∧ y ∉ Z := ⟨e.1.1,e.2⟩
-
-#print axioms collar
-#print axioms rest_real
 end Flat.Halo
 end GNRS

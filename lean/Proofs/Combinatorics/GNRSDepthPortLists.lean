@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthWhole
+module
+
+public import Proofs.Combinatorics.GNRSDepthWhole
 
 /-!
 # Ordered ports with their original positions
@@ -7,6 +9,8 @@ Although the actual drawing can use a larger ambient type, each
 port still has a unique original index. The definition of positions
 avoids casting back and forth along lengths of mapped lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -56,15 +60,6 @@ theorem spoke (a : W) (i : Fin q) :
     (∃ m : a ∈ ports η L, owner ⟨a,m⟩ = i) ↔ a ∈ (L i).map η :=
   ⟨fun ⟨m,h⟩ => (H.belongs inj ⟨a,m⟩ i).mp h,
    fun h => ⟨⟨i,h⟩,(H.belongs inj _ _).mpr h⟩⟩
-
-#print axioms ports
-#print axioms owner
-#print axioms member
-#print axioms site
-#print axioms belongs
-#print axioms named
-#print axioms exact
-#print axioms spoke
 
 end Perimeters
 end GNRS.Depth

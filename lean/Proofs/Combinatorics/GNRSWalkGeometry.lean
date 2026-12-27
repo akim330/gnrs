@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSWalkEstimate
-import Proofs.Combinatorics.GNRSWindowSlope
-import Proofs.Combinatorics.GNRSProbeRise
-import Proofs.Combinatorics.GNRSRecordContact
+module
+
+public import Proofs.Combinatorics.GNRSWalkEstimate
+public import Proofs.Combinatorics.GNRSWindowSlope
+public import Proofs.Combinatorics.GNRSProbeRise
+public import Proofs.Combinatorics.GNRSRecordContact
 
 /-!
 # From the probe experiment to the GNRS walk estimate
@@ -16,6 +18,8 @@ height sign is then chosen to give nonnegative slope on that half.
 The signed height, part and cone determine the whole tilted function.
 They must be sampled with the probability bounds in `Experiments`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Windows
@@ -208,9 +212,6 @@ theorem localRecords_of_experiments (hQ : LipschitzWith 1 Q) (hh : LipschitzWith
     fit hQ geo hstart hb happrox hlo hi ?_ (T.receive_int (piece.subset hj) hn)
   intro x hx
   exact (ex.variation j hj n hn t hl hr x hx).trans (by linarith only [hlo])
-
-#print axioms batch_estimate
-#print axioms localRecords_of_experiments
 
 end Table
 end GNRS.Windows

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthLeast
-import Proofs.Combinatorics.GNRSGridInterfaces
+module
+
+public import Proofs.Combinatorics.GNRSDepthLeast
+public import Proofs.Combinatorics.GNRSGridInterfaces
 
 /-!
 # Depth bounds along an ordered rim
@@ -9,6 +11,8 @@ two ends choose empty open sides so every vertex must enter a
 bag, even if it has no connection to the rim. The nested choice
 is made afterward, once for the entire sequence.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,16 +92,5 @@ theorem Separable.all (h : Separable G rim k) (hn : 0 < n) (hk : 0 < k) (t : ℕ
   · exact ⟨_,_,finish rim hn last,by simpa using hk⟩
   rw [prior,later,ite_eq_right last,ite_eq_right start]
   exact h t (Nat.pos_of_ne_zero start) (lt_of_not_ge last)
-
-#print axioms Bounded
-#print axioms Separable
-#print axioms Bounded.separable
-#print axioms prior
-#print axioms later
-#print axioms endpoints
-#print axioms finish
-#print axioms prefix_grows
-#print axioms suffix_shrinks
-#print axioms Separable.all
 
 end GNRS.Depth

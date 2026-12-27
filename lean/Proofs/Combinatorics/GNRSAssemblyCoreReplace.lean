@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyCoreProposal
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyCoreProposal
 
 /-!
 # Passing the averaged proposal to the next table
@@ -10,6 +12,8 @@ gives a legal list update. The submodular comparison applies on adding
 back the unchanged slots. A child's list can consequently be chosen
 before its new scalar, independently of the choices at other children.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Core
@@ -46,7 +50,7 @@ variable (B : Block S X)
 
 /-- A bijection from signed indices to the chosen slots. Only the
 cardinality of the block matters. -/
-private def allocate : (Fin (2^k) ⊕ Fin (2^k)) ≃ ↥B.U :=
+def allocate : (Fin (2^k) ⊕ Fin (2^k)) ≃ ↥B.U :=
   Fintype.equivOfCardEq (by
     rw [Fintype.card_sum, Fintype.card_fin, Fintype.card_coe, B.card, two_mul])
 
@@ -160,14 +164,6 @@ theorem accepts {Y : Draw V} (bound : ∀ i x, |Y.f i x| ≤ S.D)
   intro i H read hs
   apply le_of_mul_le_mul_left _ (Nat.cast_pos.mpr (size_pos k) : (0:ℝ) < size k)
   exact (prev H read hs).trans_eq (B.incoming (bound i) (zero i) read).symm
-
-#print axioms Core.slope_le
-#print axioms Core.perturbation_bounds
-#print axioms sum_replacement
-#print axioms history_replacement
-#print axioms table_replacement
-#print axioms pass_table
-#print axioms accepts
 
 end Block
 end GNRS.Assembly.Core

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesMarks
+module
+
+public import Proofs.Combinatorics.GNRSTilesMarks
 
 /-!
 # Exact attachments of the three pieces to the original rims
@@ -8,6 +10,8 @@ The first assumed intersection only specifies the two original
 bank intervals. The inherited intersections are computed with
 the same perimeter, without deleting the new cut endpoints.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,15 +95,6 @@ theorem flanks :
   exact ⟨E.first.before.mono_left E.first.site.left_flank,
     E.first.after.mono_left E.first.site.right_flank,
     E.second.after.mono_left E.second.site.right_flank⟩
-
-#print axioms Location.bank_union
-#print axioms Location.in_left
-#print axioms Location.in_right
-#print axioms Ladder.seams
-#print axioms Bisection.left_meet
-#print axioms Bisection.right_meet
-#print axioms meet
-#print axioms flanks
 
 end Division
 end GNRS.Tiles

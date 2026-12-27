@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryPortal
-import Proofs.Combinatorics.GNRSColumnGeometryLevel
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryPortal
+public import Proofs.Combinatorics.GNRSColumnGeometryLevel
 
 /-!
 # Which high components a short band path can visit
@@ -14,6 +16,8 @@ The radial comparison uses the definition of the capped distance. Each
 genuine source path can be extended by the given path and two vertical
 segments of length at most a/2. The cap is itself a separate competitor.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Contour.Band
@@ -91,10 +95,5 @@ theorem portal_entry (p : D.links.Travel I i s j t r) {d : ℝ}
     obtain ⟨c,q,bound⟩ := cover h hh
     exact ⟨c+w,by linarith only [bound,hw],q.join path⟩
   exact (portals k hk).imp (go x) (go y)
-
-#print axioms spread
-#print axioms entry
-#print axioms common
-#print axioms portal_entry
 
 end GNRS.Column.Root.Contour.Band

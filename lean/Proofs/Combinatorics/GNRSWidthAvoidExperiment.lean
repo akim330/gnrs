@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidNear
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidNear
 
 /-!
 # One separator experiment for a complete launch
@@ -9,6 +11,8 @@ partitions at these scales independently and draw one common coefficient
 grid fine enough for both the launch and later tests. All fields and
 test stations are quantified after the noise law is fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -88,9 +92,5 @@ theorem Launch.experiment (L : Launch B r) (S : Station dist H R A B π k m M b)
   intro i padded
   exact L.gap cfg Sc (le_max_right _ _) hM ha small hτ narrow hp hp'
     base ht mon lip geom z lo hi (parts i z) padded
-
-#print axioms launch_scales
-#print axioms outer
-#print axioms Launch.experiment
 
 end GNRS.Width.Avoid

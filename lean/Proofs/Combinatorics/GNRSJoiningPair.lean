@@ -1,8 +1,10 @@
-import Proofs.Combinatorics.GNRSJoiningEdges
-import Proofs.Combinatorics.GNRSJoiningMiddle
-import Proofs.Combinatorics.GNRSJoiningGlue
-import Proofs.Combinatorics.GNRSJoiningShrink
-import Proofs.Combinatorics.GNRSCappingFar
+module
+
+public import Proofs.Combinatorics.GNRSJoiningEdges
+public import Proofs.Combinatorics.GNRSJoiningMiddle
+public import Proofs.Combinatorics.GNRSJoiningGlue
+public import Proofs.Combinatorics.GNRSJoiningShrink
+public import Proofs.Combinatorics.GNRSCappingFar
 
 /-!
 # The two surfaces around a second strip
@@ -12,6 +14,8 @@ and the strip. The far surface contains the disks beyond two later rows
 and the prolonged middle part of the strip. Both have one opening in place
 of two, and one more surface parameter than before.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -180,9 +184,5 @@ theorem far_surface (fr : σ.Framed) (dis : Disjoint A₀.K A₁.K) (pos : 0 < k
       (d := σ.pin false i) (Q := E.Q) (R := E.P.reverse)).symm
   obtain ⟨B',ed'⟩ := same_surface B same
   exact ⟨same_perimeters per same,B',fun x y => (ed' x y).trans (ed x y)⟩
-
-#print axioms sides
-#print axioms near_surface
-#print axioms far_surface
 end ThreeCuts.Second
 end GNRS.Flat

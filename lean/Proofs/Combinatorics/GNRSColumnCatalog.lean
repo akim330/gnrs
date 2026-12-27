@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartTiling
-import Proofs.Combinatorics.GNRSColumnSeparationTransfer
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartTiling
+public import Proofs.Combinatorics.GNRSColumnSeparationTransfer
 
 /-!
 # Simultaneous origins and caps in each height band
@@ -9,6 +11,8 @@ interpolation problem. We choose them from the set of columns reachable
 at midheight. This set is unchanged on a component. Only origins are
 chosen here, independently of the later shifts of radial layers.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -123,12 +127,4 @@ theorem cap_floor (A : D.Valid (1/10^70) r false (F 0)) :
   have le : (oldAt A x).base.ceiling ≤ b := hb (Set.mem_range_self x)
   rw [e] at le
   exact le.trans (le_max_right ..)
-
-#print axioms Catalog.component_eq
-#print axioms Catalog.exists_catalog
-#print axioms Catalog.atHeight
-#print axioms Catalog.along
-#print axioms Catalog.subordinate
-#print axioms Catalog.same_cell
-#print axioms cap_floor
 end GNRS.Column.Root.Contour

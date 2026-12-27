@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChartLocal
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartLocal
 
 /-!
 # A common label space for every possible chart history
@@ -9,6 +11,8 @@ in reverse order. A chart that has not used the last sign reads by projection,
 so the next height winner can be evaluated on exactly the same space.
 Only histories within the declared length will be used.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -72,10 +76,6 @@ theorem moved {n : ℕ} (B : HeightBranch) {L : List HeightBranch} (hlen : L.len
     · rw [earlier n (L := B :: L) (by simp; omega)]
       funext p
       exact congrFun (ih (by omega)) p.1
-
-#print axioms ofDepth
-#print axioms earlier
-#print axioms moved
 
 end Tape
 end GNRS.Column

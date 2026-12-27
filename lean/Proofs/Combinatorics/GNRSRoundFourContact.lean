@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundFourCover
+module
+
+public import Proofs.Combinatorics.GNRSRoundFourCover
 
 /-!
 # Common boundaries of consecutive sectors
@@ -7,6 +9,8 @@ No common vertex can be internal to either disk. At an internal
 vertex the first disk already uses both directed incidences of
 every edge on the connected support.
 -/
+
+@[expose] public section
 noncomputable section
 open scoped Classical
 namespace GNRS.Round
@@ -47,10 +51,6 @@ theorem meet : E.face ∩ F.face = nodes M ∩ nodes N :=
       F.disjoint_contact E w.apart.symm h.2 h.1⟩)
     (fun _ h => ⟨E.rim h.1,F.rim h.2⟩)
 
-#print axioms roll
-#print axioms apart
-#print axioms meet
-
 end Four
 
 open Depth.Strip List
@@ -67,8 +67,6 @@ theorem split_of_sign (h : H.sign = C.sign) :
   obtain ⟨y,s⟩ := Step.out r.left.line.start r.left.line.last ne
   exact fun _ _ m _ _ => C.annular_sum H r.sheet r.flip.sheet r.loop_eq
     rfl rfl h (C.inside r.top) (r.seam_step s) m _
-
-#print axioms split_of_sign
 
 end Cuts
 end Sheet

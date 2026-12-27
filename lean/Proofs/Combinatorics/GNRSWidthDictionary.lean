@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthReversal
+module
+
+public import Proofs.Combinatorics.GNRSWidthReversal
 
 /-!
 # A bounded set of references for each ordered anchor pair
@@ -10,6 +12,8 @@ at the anchor. Intermediate scales are retained only as levels,
 and hence enter the lengths of the sorted lists, not the number
 of lists.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -138,10 +142,6 @@ theorem dictionary (hv : v ∈ A) (w : V) : Nonempty (Entry B π D H v w ℓ η 
     rw [abs_le]
     constructor <;> linarith only [h.1, h.2, (abs_le.mp e).1, (abs_le.mp e).2,
       lt_of_not_ge mid, mul_pos P.tol hd]
-
-#print axioms Entry
-#print axioms large_close
-#print axioms dictionary
 
 end Station
 end GNRS.Width

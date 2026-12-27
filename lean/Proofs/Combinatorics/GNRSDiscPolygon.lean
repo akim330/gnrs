@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDiscNext
+module
+
+public import Proofs.Combinatorics.GNRSDiscNext
 
 /-!
 # One polygon as an open disk
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSDiscNext
 Its directed edges are in bijection with its vertices by the first
 projection. A corner joins the two different neighbors of each vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc
@@ -60,10 +64,4 @@ lemma Polygon.patch (p : Polygon G S L) (nd : L.Nodup) (long : 3 ≤ L.length) :
       ext; exact uses_singleton
     rw [nodes_ncard nd,eq,Next.card nd (by omega),Set.ncard_singleton]
     omega
-
-#print axioms nodes_ncard
-#print axioms Next.card
-#print axioms uses_singleton
-#print axioms Faces.single
-#print axioms Polygon.patch
 end GNRS.Disc

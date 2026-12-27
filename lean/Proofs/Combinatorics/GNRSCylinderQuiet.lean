@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCylinderHost
-import Proofs.Combinatorics.GNRSCylinderProtected
-import Proofs.Combinatorics.GNRSDepthQuiet
+module
+
+public import Proofs.Combinatorics.GNRSCylinderHost
+public import Proofs.Combinatorics.GNRSCylinderProtected
+public import Proofs.Combinatorics.GNRSDepthQuiet
 
 /-!
 # Testing every circuit of a controlled flat wall
@@ -10,6 +12,8 @@ If the exterior at *any* interior level has no order-k crooked
 transaction, a central piece of width 16 k + 20 follows on
 restoration. No condition on the other levels is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -66,12 +70,6 @@ theorem Retains.local_piece {X : Set V} {r m : ℕ} {M : Grid.Model G m}
   rw [show 16*k+19 = max 3 (2*(8*k+10-1)+1) by omega,
     show 16*k+20 = 2*(8*k+10-1)+2 by omega]
   exact piece.local_piece link track hit (by omega) size
-
-#print axioms Crowded
-#print axioms Retains
-#print axioms quiet_level
-#print axioms Retains.local_piece
-#print axioms Depth.Central.restrict
 
 end Flat
 end GNRS

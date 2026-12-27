@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlagSupport
+module
+
+public import Proofs.Combinatorics.GNRSFlagSupport
 
 /-!
 # Sides of a face of a simple test graph
@@ -11,6 +13,8 @@ old vertex would lie on the boundary, contrary to the existence of
 a different neighbor. This handles possible repetitions on the
 boundary without a simple-cycle assumption.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,12 +123,5 @@ lemma next (e : D.edge i ∈ S \ R) :
   exact diff (none _ g hit.2 atx)
 
 end Web
-
-#print axioms Web
-#print axioms exit_new
-#print axioms Web.appears
-#print axioms Web.twice
-#print axioms Web.opposite
-#print axioms Web.next
 
 end GNRS.Vortex.FlagMap

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSOpeningChord
-import Proofs.Combinatorics.GNRSGluingCollar
-import Proofs.Combinatorics.GNRSLiftTail
+module
+
+public import Proofs.Combinatorics.GNRSOpeningChord
+public import Proofs.Combinatorics.GNRSGluingCollar
+public import Proofs.Combinatorics.GNRSLiftTail
 
 /-!
 # Routes beside a planar strip
@@ -13,6 +15,8 @@ reach the side of the strip, or an end of the route off this part. It
 would then cross one of the two bars. A single edge of the protected
 ring is excluded separately.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -261,9 +265,4 @@ theorem mid_of_gate (hc : 1 ≤ c) (cd : c < d) {t t' : ℕ} (lt : x.l < t) (tt 
   exact (off.2.1 on).elim
 
 end Extract
-
-#print axioms no_pass
-#print axioms Active.Cuts.split_edge
-#print axioms Extract.forward
-#print axioms Extract.mid_of_gate
 end GNRS.Tiles

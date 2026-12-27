@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSVortexDescent
+module
+
+public import Proofs.Combinatorics.GNRSVortexDescent
 
 /-!
 # Canonical oriented paths through the predecessor forest
@@ -8,6 +10,8 @@ A subwalk is again oriented, and the canonical path from any of its
 vertices is exactly the remaining suffix, by acyclicity. The connected
 components of the undirected forest are precisely the root fibers.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Vortex.Descent
@@ -133,18 +137,5 @@ theorem suffix (hz : z ∈ (D.route x).support) :
     rw [show D.route z = q from congrArg Subtype.val e]
   rw [he]
   exact (heq _ _ hq.2 hr).trans ⟨p, .nil, by simp⟩
-
-#print axioms follows_nil
-#print axioms follows_cons
-#print axioms follows_append
-#print axioms Follows.segment
-#print axioms Follows.height_le
-#print axioms Follows.isPath
-#print axioms Follows.fixed_end
-#print axioms route_exists
-#print axioms follows
-#print axioms reachable_iff
-#print axioms unique_root
-#print axioms suffix
 
 end GNRS.Vortex.Descent

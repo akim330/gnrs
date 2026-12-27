@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCappingRing
+module
+
+public import Proofs.Combinatorics.GNRSCappingRing
 
 /-!
 # The crosscap strip extended to row b
@@ -7,6 +9,8 @@ The middle piece of the strip and the two sectors at its ends form one
 twisted strip which ends on row b. The rim obtained by gluing it to
 row b is the far circuit of the new ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,7 +95,4 @@ theorem order_inner : (a.U.wheel b).rim ~r Depth.Strip.four
     (a.U.stop (b-1) (x.row.y (s.slot (z-1)))) y.X₄ := y.sectors.inner
 
 end Crown
-
-#print axioms Crown.strip
-#print axioms Crown.far_bare
 end GNRS.Tiles

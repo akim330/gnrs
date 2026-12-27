@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSProblem
+module
+
+public import Proofs.Combinatorics.GNRSProblem
 
 /-!
 # Suppressing a vertex of degree at most two in a minor model
@@ -14,6 +16,8 @@ Edges within a branch can collapse under this map. We use Mathlib's
 the empty walk for a collapsed edge. Across branches the images are
 disjoint, so the adjacency witnesses survive as genuine edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Problem
@@ -172,15 +176,5 @@ theorem clique (hk : 4 ≤ k) (hm : Minor (⊤ : SimpleGraph (Fin k)) F) :
   s.preserves (three_clique hk) hm
 
 end Suppression
-
-#print axioms connected_range
-#print axioms minor_of_images
-#print axioms Minor.injective_map
-#print axioms Suppression.survives_of_three
-#print axioms Suppression.three_clique
-#print axioms Suppression.preserves
-#print axioms Suppression.survives
-#print axioms Suppression.representative
-#print axioms Suppression.clique
 
 end GNRS.Problem

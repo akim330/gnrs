@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyScheduleSlopes
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyScheduleSlopes
 
 /-!
 # A common cutoff for all separator draws
@@ -9,6 +11,8 @@ and a separate finite upper bound on the absolute height, leaving an
 extra diameter at each end of the threshold interval. The cutoff is
 chosen before all partitions, coefficient blocks and tested pairs.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -104,10 +108,5 @@ theorem cutoff (P : Pieces T k) (he : 0 ≤ η) (hL : 0 < L)
     zero mag lip,?_⟩
   intro b x
   exact add_le_add ((prep.room b).1 (D.chosen v b).1 x) le_rfl
-
-#print axioms scales
-#print axioms Ready.ends
-#print axioms Ready.move
-#print axioms cutoff
 end Plan
 end GNRS.Assembly.Schedule

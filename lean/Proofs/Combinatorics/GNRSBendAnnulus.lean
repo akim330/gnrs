@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSBendBank
-import Proofs.Combinatorics.GNRSBendNested
-import Proofs.Combinatorics.GNRSBendPairGrid
+module
+
+public import Proofs.Combinatorics.GNRSBendBank
+public import Proofs.Combinatorics.GNRSBendNested
+public import Proofs.Combinatorics.GNRSBendPairGrid
 
 /-!
 # Nested crosses on an annulus force a clique minor
@@ -11,6 +13,8 @@ of successive positions on the first bank is matched to the opposite
 pair on the second in reverse order. After contracting the unused rim
 intervals we obtain two grids with a matching of adjacent crossed pairs.
 -/
+
+@[expose] public section
 
 namespace GNRS.Bend
 open SimpleGraph Grid.Route
@@ -151,11 +155,6 @@ theorem nested_clique (nested : Nested M q) (wide : PairGrid.needed p ≤ q) :
     Problem.Minor (completeGraph (Fin p)) G := by
   obtain ⟨_,⟨s⟩⟩ := nested.seam
   exact A.seam_clique s wide
-
-#print axioms Nested.seam
-#print axioms pairGrid
-#print axioms seam_clique
-#print axioms nested_clique
 
 end Annulus
 end GNRS.Bend

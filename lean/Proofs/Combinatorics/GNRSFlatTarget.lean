@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGridTarget
+module
+
+public import Proofs.Combinatorics.GNRSGridTarget
 
 /-!
 # Flat disk target for the unweighted structure theorem
@@ -11,6 +13,8 @@ This is a qualitative flat wall task. No embedding of the disk,
 subdivision of a specific elementary wall or quantitative growth
 rate is required in the output.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -68,11 +72,5 @@ def Extraction : Prop :=
       ∃ (Z D : Set V) (p : ℕ) (ports : Fin p → V) (H : SimpleGraph V),
         Z.ncard ≤ a ∧ Disk G Z D ports H ∧
           ∃ n ≥ r, ∃ N : Grid.Model H n, Cylinder D ports N ∧ Tracks G N X r
-
-#print axioms NoCross
-#print axioms Tracks
-#print axioms Disk
-#print axioms Cylinder
-#print axioms Extraction
 
 end GNRS.Flat

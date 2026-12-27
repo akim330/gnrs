@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyGrid
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyGrid
 
 /-!
 # From frozen threshold samples to both retirement tests
@@ -9,6 +11,8 @@ For an older launch use the padding event, compare at the leaf, and
 transport the gap back to the nearest vertex of the retirement station.
 The two resulting estimates concern one and the same averaged law.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Schedule
@@ -80,10 +84,6 @@ theorem Samples.gap {T : ℝ} (s : Samples E k N P y x z (θ*T/L) π)
   field_simp at h ⊢
   linarith only [h]
 
-#print axioms Samples.bound
-#print axioms Samples.launch
-#print axioms Samples.gap
-
 /-- Feed the preparation and threshold data into the deterministic
 retirement argument. For an older launch, `x` can be after retirement,
 so request the comparison only at a nearest retirement vertex. -/
@@ -115,6 +115,4 @@ theorem Route.tests_of_samples (A : Route V k n) {s : ℕ} {K : ℝ}
     have data := gap i t st tn live pos test z hz eq
     rw [show A.d x (A.retire K i) = dist x z from eq]
     exact data.gap (A.small t tn) hk hN hL pos hπ hθ upper
-
-#print axioms Route.tests_of_samples
 end GNRS.Assembly.Schedule

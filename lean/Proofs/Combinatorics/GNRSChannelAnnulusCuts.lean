@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusRotate
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusRotate
 
 /-!
 # Assigning every unused column to a selected column
@@ -7,6 +9,8 @@ Partition one interval [l,r) of the wheel after a prescribed cut.
 Begin a new block at each selected position after the first. Give
 the initial and final unused runs to the first and last blocks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat
 open SimpleGraph Disc Set Strip List
@@ -88,9 +92,6 @@ theorem whole (W : Wheel G n) :
       rw [← arc_add f (Nat.zero_le j) (by omega),arc_single,ih (by omega)]
       exact arc_add _ a b.le
   exact (concat w le_rfl).trans (by rw [Q.stop])
-
-#print axioms select
-#print axioms whole
 
 end Parts
 end GNRS.Flat

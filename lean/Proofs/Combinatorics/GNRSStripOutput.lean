@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripAssemble
-import Proofs.Combinatorics.GNRSDepthResidual
+module
+
+public import Proofs.Combinatorics.GNRSStripAssemble
+public import Proofs.Combinatorics.GNRSDepthResidual
 
 /-!
 # The disk patch relative to the entire old perimeter
@@ -9,6 +11,8 @@ the compression. The patch meets the old perimeter precisely on
 the selected two subarcs. Its only exits in the compressed graph
 are the two exposed side paths.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -81,10 +85,4 @@ theorem fit : Depth.Surface.BanksFit (A ∪ (Z ∩ S)) T (Z ∩ S) (d.fronts X Y
   exact e.disk.exit x hx.1 y ⟨u.resolve_right ne,out⟩ adj
 
 end Insert
-#print axioms Insert
-#print axioms Marks.rim_sub
-#print axioms Marks.rim_area
-#print axioms Piece.insert
-#print axioms Marks.insert
-#print axioms Insert.fit
 end GNRS.Strip

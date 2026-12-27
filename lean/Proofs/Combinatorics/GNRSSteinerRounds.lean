@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerAttach
+module
+
+public import Proofs.Combinatorics.GNRSSteinerAttach
 
 /-!
 # Advancing all eligible clusters simultaneously
@@ -7,6 +9,8 @@ Each selected cluster chooses one actual attachment to the old labeled
 set. The choice is indexed by the cluster name, so labels are constant
 on clusters even when there are many possible attachment vertices.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,8 +112,5 @@ theorem Ready.rounds (gc : G.Connected) (hl : Lengths G l) (hd : 0 < d)
   | succ n ih =>
     obtain ⟨_, _, _, h⟩ := ih
     exact h.next gc hl hd sc
-
-#print axioms Round.next
-#print axioms Ready.rounds
 
 end GNRS.Steiner

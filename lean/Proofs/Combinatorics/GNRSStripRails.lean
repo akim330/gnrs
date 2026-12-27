@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripArrive
+module
+
+public import Proofs.Combinatorics.GNRSStripArrive
 
 /-!
 # Guard columns between simultaneous windows
@@ -8,6 +10,8 @@ another clean window. At one deeper level, join two selected
 guard columns. This is a fence which all tests on other windows
 must avoid, including their common starting vertex.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -111,12 +115,4 @@ theorem impossible (lo : a+1 < t) (hi : t < c)
   exact remote_right (Blocks.before lr (W.center_mem l) hb) d.isLt (m.point e d.isLt)
 
 end Landing
-#print axioms Blocks.center
-#print axioms Blocks.center_mem
-#print axioms Blocks.before
-#print axioms Blocks.center_lt
-#print axioms Survey.other_mark
-#print axioms Survey.under
-#print axioms Approach.avoid
-#print axioms Landing.impossible
 end GNRS.Strip

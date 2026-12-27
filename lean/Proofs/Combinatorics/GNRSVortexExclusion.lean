@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSVortexFill
-import Proofs.Combinatorics.GNRSRealSuppression
-import Proofs.Combinatorics.GNRSMinorSize
+module
+
+public import Proofs.Combinatorics.GNRSVortexFill
+public import Proofs.Combinatorics.GNRSRealSuppression
+public import Proofs.Combinatorics.GNRSMinorSize
 
 /-!
 # Excluding a clique in the one-vortex host
@@ -12,6 +14,8 @@ Thus exclusion in the base and in all such quotients implies exclusion
 in the full graph, with no metric hypothesis or surface theorem.
 This supplies the input to the padding step of `lem:sphere`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -94,10 +98,5 @@ theorem excludes_union [Finite V] (gc : G.Connected)
   have hc := (D.labeled hf).connected gc
   rw [D.reinstall_eq hf] at hc ⊢
   exact all f hf hc
-
-#print axioms missed
-#print axioms marked
-#print axioms excludes
-#print axioms excludes_union
 
 end GNRS.Vortex.Base

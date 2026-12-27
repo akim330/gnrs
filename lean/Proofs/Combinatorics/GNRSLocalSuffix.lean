@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSLocalMetric
-import Proofs.Combinatorics.GNRSRealWitness
-import Proofs.Combinatorics.GNRSRealNetwork
+module
+
+public import Proofs.Combinatorics.GNRSLocalMetric
+public import Proofs.Combinatorics.GNRSRealWitness
+public import Proofs.Combinatorics.GNRSRealNetwork
 
 /-!
 # The suffix estimate for the changed height
@@ -11,6 +13,8 @@ any suffix. The choice `δ = a / 8` therefore leaves enough of the original
 length penalty for (S). We prove the estimate for every visit to a vertex
 and for every interior position of the changed geometric path.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -107,14 +111,6 @@ theorem changed_suffix (hi : i ∈ I) (hθ : 0 ≤ θ) (hκ : 0 ≤ κ)
       (θ * distance G A.ell (A.x i) (A.y i)) := by
   apply Network.suffix_tight _ (by linarith only [A.a_pos]) (by linarith only [A.a_small])
   exact fun q r he => A.suffix hi hθ hκ small tiny r (h q r he)
-
-#print axioms Network.suffix_tight
-#print axioms P_edge
-#print axioms P_drift
-#print axioms suffix_drift
-#print axioms budget_le
-#print axioms suffix
-#print axioms changed_suffix
 
 end Patch
 end GNRS.Trace

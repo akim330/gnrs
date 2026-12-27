@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationMovement
-import Proofs.Combinatorics.GNRSColumnChartSecondaryBatch
-import Proofs.Combinatorics.GNRSColumnGeometryClips
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationMovement
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryBatch
+public import Proofs.Combinatorics.GNRSColumnGeometryClips
 
 /-!
 # Successful secondary updates at the admitted endpoint
@@ -10,6 +12,8 @@ Selection in the actual simultaneous batch can only improve it. At
 the partner, suppression of all incident proposals keeps the original
 threshold regardless of offers elsewhere in its own component.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -73,9 +77,5 @@ theorem Secondary.Suitable.moved (h : H.Suitable x) (c : H.Component S)
   · rw [eq]; exact data.1
   · rw [eq]; exact data.2.1
   · rw [eq]; exact data.2.2
-
-#print axioms Region.SecondaryBatch.moved
-#print axioms Region.SecondaryBatch.untouched
-#print axioms Secondary.Suitable.moved
 
 end GNRS.Column.Root.Contour

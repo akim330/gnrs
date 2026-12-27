@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSProblem
-import Proofs.Combinatorics.GNRSDiscPath
+module
+
+public import Proofs.Combinatorics.GNRSProblem
+public import Proofs.Combinatorics.GNRSDiscPath
 
 /-!
 # Transporting branch-set minors
@@ -9,6 +11,8 @@ branch have edges or that its host be finite. In particular a model
 of a matching on an augmented grid can be composed with a clique
 model in that augmented grid.
 -/
+
+@[expose] public section
 
 namespace GNRS.Problem
 open SimpleGraph Disc
@@ -51,9 +55,5 @@ theorem Minor.trans (a : Minor F H) (b : Minor H G) : Minor F G := by
   obtain ⟨u,ui,v,vj,uv⟩ := e i j ij
   obtain ⟨x,hx,y,hy,xy⟩ := e' u v uv
   exact ⟨x,⟨u,ui,hx⟩,y,⟨v,vj,hy⟩,xy⟩
-
-#print axioms branchUnion
-#print axioms branchUnion_connected
-#print axioms Minor.trans
 
 end GNRS.Problem

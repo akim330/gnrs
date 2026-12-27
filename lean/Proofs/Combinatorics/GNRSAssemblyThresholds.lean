@@ -1,7 +1,9 @@
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Tactic.Linarith
+module
+
+public import Mathlib.Basic.Real.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.Linarith
 
 /-!
 # Monotone columns of an oriented cut
@@ -11,6 +13,8 @@ height hypothesis on a product. Along each vertical line a positive
 row has a single final segment of ones. The number of ones is a real
 scalar on the base, as in §1 of `Research/GNRSHeightProducts.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Columns
@@ -76,9 +80,4 @@ theorem charge (w : ℝ) (hp : Monotone p) (hq : Monotone q) :
   · exact ordered w le
   · rw [abs_sub_comm]
     simpa only [eq_comm (a := _) (b := _)] using ordered w ge
-
-#print axioms shift
-#print axioms nested
-#print axioms ordered
-#print axioms charge
 end GNRS.Assembly.Columns

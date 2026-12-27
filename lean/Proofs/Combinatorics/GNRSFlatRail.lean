@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFlatRect
+module
+
+public import Proofs.Combinatorics.GNRSFlatRect
 
 /-!
 # Grouping rail cells around the endpoints of a crossing
@@ -8,6 +10,8 @@ the unused cells before the next chosen column are added to the
 preceding position. Each selected row remains a path of connected
 branch sets, and the vertical edges at the selected columns remain.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Mesh
 open SimpleGraph Disc
@@ -132,9 +136,5 @@ def Rail.pair (a b : Fin q → ℕ) (order : ∀ i, l ≤ a i ∧ a i < b i ∧ 
           weave_odd _ _ _ hv] <;> omega
     rw [show i = 2*u by omega,show j = 2*u+1 by omega,weave_even _ _ _ hu,weave_odd _ _ _ hu]
     exact hu'.2.1
-
-#print axioms Rail.pair
-#print axioms Rail.dis
-#print axioms Rail.hor
 
 end GNRS.Flat.Mesh

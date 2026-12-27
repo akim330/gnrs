@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRetreatOne
+module
+
+public import Proofs.Combinatorics.GNRSTilesRetreatOne
 
 /-!
 # Simultaneous attachment of disjoint annuli
@@ -8,6 +10,8 @@ At the next index its old rim still belongs to the bare surface
 and meets no annulus inserted previously. Partial attachments can
 be taken in any order, with the same ordinary edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -87,14 +91,6 @@ theorem step (free : k ∉ J)
     (partial_clear (A := A) orders meet apart ring live sub)
   rw [base_insert,rims_insert]
   exact ⟨U.reindex (replace_eq _ _ _),h⟩
-
-#print axioms rimsAt
-#print axioms baseAt
-#print axioms rims_insert
-#print axioms base_insert
-#print axioms partial_meet
-#print axioms partial_clear
-#print axioms step
 
 end Retreat
 end GNRS.Tiles

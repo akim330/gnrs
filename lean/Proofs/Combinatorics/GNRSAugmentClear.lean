@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSAugmentArms
-import Proofs.Combinatorics.GNRSAugmentPartitionArms
+module
+
+public import Proofs.Combinatorics.GNRSAugmentArms
+public import Proofs.Combinatorics.GNRSAugmentPartitionArms
 
 /-!
 # Clearing the retained base paths
@@ -9,6 +11,8 @@ two families of reserves at once. Any base path meeting a rerouted
 arm then contains some arm start. Such starts are also the witnesses
 that identify all the extra chords that need further rerouting.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Finset
@@ -70,8 +74,5 @@ theorem clear [Fintype C] [Fintype I] [Fintype J] [DecidableEq C]
     apply Set.disjoint_left.mpr
     intro z hz hj
     exact hi (mem_filter.mpr ⟨mem_univ _,cover (.inr i) j ⟨z,hz,hj⟩⟩)
-
-#print axioms Pairs.sum
-#print axioms clear
 
 end GNRS.Augment

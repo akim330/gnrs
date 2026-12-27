@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSFanBasic
+module
+
+public import Proofs.Combinatorics.GNRSFanBasic
 
 /-!
 # Trimming a saturated linkage beyond a separator
@@ -9,6 +11,8 @@ every separator vertex. Hence every path avoids the entire separator
 after its initial vertex. Disjointness excludes visits to the other
 starts, and simplicity excludes returns to its own start.
 -/
+
+@[expose] public section
 
 namespace GNRS.Fan
 open SimpleGraph Set
@@ -92,7 +96,4 @@ theorem trim [Fintype V] (card : (A ∩ B).ncard = m) (free : Disjoint (A ∩ B)
   refine ⟨range w,sub,by rw [ncard_range_of_injective inj, Nat.card_fin],?_,paths⟩
   rintro _ ⟨i,rfl⟩
   exact ⟨s i,cut ▸ mem_range_self i,edge i⟩
-
-#print axioms trim_matched
-#print axioms trim
 end GNRS.Fan

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesCollar
+module
+
+public import Proofs.Combinatorics.GNRSTilesCollar
 
 /-!
 # Sliding one active society in an indexed system
@@ -7,6 +9,8 @@ The active index and every passive index stay fixed. This also
 preserves every attachment to a discarded component, since its
 set of neighbors is unchanged and the old base edges survive.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -102,12 +106,6 @@ theorem slide_keep (ok : Faithful G Z cell E) (no : NoBiclique G Z n) :
       System G Z B (update cell i C) E ∧ Faithful G Z (update cell i C) E ∧
       NoBiclique G Z n ∧ ∀ x y, B.Edge x y ↔ A.Edge x y ∨ P.Adj x y := by
   simpa only [update_eq_self] using h.slide_live b.keep ok no (fun _ _ _ _ e => e)
-
-#print axioms slide_meet
-#print axioms slide_orders
-#print axioms slide
-#print axioms slide_live
-#print axioms slide_keep
 
 end System
 end Surface

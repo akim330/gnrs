@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthInterval
+module
+
+public import Proofs.Combinatorics.GNRSDepthInterval
 
 /-!
 # Sewing a layer directly from its boundary arcs
@@ -8,6 +10,8 @@ interior repeated edges are handled by the mesh construction.
 A single nontrivial common arc keeps the Euler parameter and
 replaces just that interval. Other holes may be left untouched.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,13 +105,5 @@ theorem Surface.extend [Finite V] (A : Surface S (insert L R) d)
     ∃ B : Surface (S ∪ T) (insert (P ++ O) R) d,
       ∀ x y, B.Edge x y ↔ A.Edge x y ∨ Side (polygons F) x y :=
   A.sew D (h.sewing both off D.inside) rfl
-
-#print axioms rim_insert
-#print axioms Sewing
-#print axioms Surface.sew
-#print axioms Interval.full_seam
-#print axioms Interval.next_holes
-#print axioms Interval.sewing
-#print axioms Surface.extend
 
 end GNRS.Depth

@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSFlagParity
-import Proofs.Combinatorics.GNRSFlagLabel
+module
+
+public import Proofs.Combinatorics.GNRSFlagParity
+public import Proofs.Combinatorics.GNRSFlagLabel
 
 /-!
 # Switching the matching on four flags
@@ -10,6 +12,8 @@ forces the two new pairs to lie in the same component. Thus the
 operation merges exactly two components. In general the component
 count changes by at most one.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -120,18 +124,5 @@ theorem merge (h : D.place R (D.mate S i) ≠ D.place R i) :
   exact s.lower.antisymm lt
 
 end Switch
-
-#print axioms insert_switch
-#print axioms remove_switch
-#print axioms Switch.symm
-#print axioms Switch.fixed
-#print axioms Switch.commute
-#print axioms Switch.four
-#print axioms Switch.names
-#print axioms Switch.lower
-#print axioms Switch.upper
-#print axioms Switch.retain
-#print axioms Switch.preserves
-#print axioms Switch.merge
 
 end GNRS.Vortex.FlagMap

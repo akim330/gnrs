@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSDrawSweep
-import Proofs.Combinatorics.GNRSMarkedDrop
-import Proofs.Combinatorics.GNRSTightScale
-import Proofs.Combinatorics.RadialEdge
+module
+
+public import Proofs.Combinatorics.GNRSDrawSweep
+public import Proofs.Combinatorics.GNRSMarkedDrop
+public import Proofs.Combinatorics.GNRSTightScale
+public import Proofs.Combinatorics.RadialEdge
 
 /-!
 # Correcting a preliminary law to realize a prescribed height
@@ -12,6 +14,8 @@ sweep is exactly the absolute error in the one-mass difference.
 The two sides of this absolute value give the two ordered drop
 inequalities. These are used for erosion and directed extension.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Law
@@ -102,13 +106,5 @@ theorem paired (h f : V → ℝ) :
     rw [scale_cost, plus_cost, hp', hq', add_sub_add_comm, sub_sub_sub_comm, one_div,
       inv_mul_eq_div]
     exact (RadialEdge.signed_sweeps _ _ _ (le_max_left _ _) (le_max_right _ _)).1
-
-#print axioms plus_oneMass
-#print axioms drop_sub
-#print axioms drop_twice
-#print axioms correct
-#print axioms correct_dominated
-#print axioms weighted_sweep
-#print axioms paired
 
 end GNRS.Assembly.Law

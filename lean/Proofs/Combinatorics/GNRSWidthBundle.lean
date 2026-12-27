@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthBranch
+module
+
+public import Proofs.Combinatorics.GNRSWidthBranch
 
 /-!
 # Join every child before the local launch operations
@@ -8,6 +10,8 @@ bag as its exposed face. A child can be tested against a point
 of the parent or any sibling subtree. These facts persist through
 the attachment of all remaining children.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -95,14 +99,6 @@ theorem Bundle.update (h : Bundle D b s F P) {e : Fin (n+1)} (hb : e ∉ s) (Q :
   intro c hc j hj out y hy
   rw [Function.update_of_ne (show c ≠ e from fun ne => hb (ne ▸ hc))]
   exact h.cross c hc j hj out y hy
-
-#print axioms Fit
-#print axioms Bundle
-#print axioms bundle_empty
-#print axioms Bundle.meets
-#print axioms Bundle.attach
-#print axioms bundle
-#print axioms Bundle.update
 
 end Branch
 end GNRS.Width

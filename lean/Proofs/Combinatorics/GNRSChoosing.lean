@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSelectedCenters
+module
+
+public import Proofs.Combinatorics.GNRSSelectedCenters
 
 /-!
 # Descending selection for the GNRS changing-lengths construction
@@ -13,6 +15,8 @@ Demands at level `r` are represented by their center and length. Two demands
 with the same pair have identical tests. For different lengths at one center,
 we test each length separately before taking the union of selected centers.
 -/
+
+@[expose] public section
 
 namespace GNRS.Windows.SelectedCenters
 
@@ -107,9 +111,5 @@ theorem exists_centers (levels tests : Finset ℕ) (M J H : ℝ)
     exact hfar.not_ge (hle.trans hrd)
   unfold cutoff
   rw [hsame j hlt]
-
-#print axioms chosen_congr
-#print axioms descending
-#print axioms exists_centers
 
 end GNRS.Windows.SelectedCenters

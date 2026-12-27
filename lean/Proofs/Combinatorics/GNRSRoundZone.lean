@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundDirection
+module
+
+public import Proofs.Combinatorics.GNRSRoundDirection
 
 /-!
 # Recovering a region between two circuits from directed counts
@@ -8,6 +10,8 @@ inner boundary. The reverse direction belongs to a sector. Thus
 all boundary vertices survive in the annulus, including those
 with no radial edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -146,22 +150,6 @@ lemma union (sep : Disjoint (nodes L) (nodes O)) : E.face ∪ F.face = C.zone H 
   · exact .inl (E.vertices.mpr ⟨y,p⟩)
   exact .inr (F.vertices.mpr ⟨y,p⟩)
 
-#print axioms swap
-#print axioms sub
-#print axioms apart
-#print axioms clear
-#print axioms difference
-#print axioms meet
-#print axioms outer
-#print axioms inner
-#print axioms stays
-#print axioms union
-
 end Split
-#print axioms edge_contact
-#print axioms disjoint_contact
-#print axioms arrows_sub
-#print axioms zone
-#print axioms Split
 end Sheet
 end GNRS.Round

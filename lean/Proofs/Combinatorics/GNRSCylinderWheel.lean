@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCylinderProjection
-import Proofs.Combinatorics.GNRSRoundBand
-import Mathlib.Data.List.Flatten
+module
+
+public import Proofs.Combinatorics.GNRSCylinderProjection
+public import Proofs.Combinatorics.GNRSRoundBand
+public import Mathlib.Data.List.Flatten
 
 /-!
 # Cyclic lists of connected grid cells
@@ -10,6 +12,8 @@ cell between its two contacts. Concatenate the paths in column
 order. Their vertices will be the actual perimeter, including
 vertices other than the eventual radial contacts.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -121,19 +125,5 @@ theorem circuit : Round.Circuit H W.rim := by
   exact l.rel (W.line i).chain
 
 
-#print axioms rim
-#print axioms neat
-#print axioms listed
-#print axioms sub
-#print axioms seam
-#print axioms within
-#print axioms sites
-#print axioms circuit
-
 end Wheel
-#print axioms Wheel
-#print axioms Boundary.roll
-#print axioms Boundary.next_unique
-#print axioms Boundary.prev_unique
-#print axioms flat_rotation
 end GNRS.Flat

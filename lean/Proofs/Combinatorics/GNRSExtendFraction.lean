@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendRow
+module
+
+public import Proofs.Combinatorics.GNRSExtendRow
 
 /-!
 # Clipping a terminal row to a function on the whole space
@@ -8,6 +10,8 @@ A vertex with a nearby terminal can change value only if a terminal of
 the opposite bit lies in a controlled ball. Comparing two fractions
 involves both denominators, so either can supply the required scale.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend.Row
@@ -122,15 +126,5 @@ lemma loss (hg : P.g y < P.g x) :
     linarith only [h₅, h₆, hy]
   · apply (mul_le_mul_iff_left₀ (P.pos x)).mp
     linarith only [h₅, h₆, hx]
-
-#print axioms range
-#print axioms below
-#print axioms above
-#print axioms b_lt
-#print axioms a_lt
-#print axioms terminal
-#print axioms constant
-#print axioms cross
-#print axioms loss
 
 end GNRS.Extend.Row

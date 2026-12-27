@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSGrowCarry
-import Proofs.Combinatorics.GNRSGrowLeap
+module
+
+public import Proofs.Combinatorics.GNRSGrowCarry
+public import Proofs.Combinatorics.GNRSGrowLeap
 
 /-!
 # Planar base families in linear order
@@ -12,6 +14,8 @@ import Proofs.Combinatorics.GNRSGrowLeap
 Every planar transaction has this form from some cut. The form is kept
 by subfamilies and by relabellings that ride to the cut v.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -103,12 +107,5 @@ theorem relabel {w : Fin n'} (h : Lined P o) (r : Rides P τ o w) :
   exact ⟨m,A.relabel r,A.relabel_down r down,by rw [A.relabel_family r,e]⟩
 
 end Lined
-
-#print axioms Row.up_not_planar
-#print axioms Planar.lined
-#print axioms Lined.planar
-#print axioms Lined.transaction
-#print axioms Lined.mono
-#print axioms Lined.relabel
 
 end GNRS.Bend

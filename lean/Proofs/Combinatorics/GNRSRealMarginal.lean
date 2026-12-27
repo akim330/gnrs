@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRealShifts
+module
+
+public import Proofs.Combinatorics.GNRSRealShifts
 
 /-!
 # A finite shared shift with exact marginal probabilities
@@ -14,6 +16,8 @@ We construct a finite distribution directly by Mathlib's
 thresholds its length as mass at the left endpoint. This also covers
 the cases of no thresholds and intervals of length zero or one.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Shifts
@@ -155,11 +159,5 @@ theorem shared_law {V : Type*} [Fintype V] (L : Finset ℕ) (ψ : V → ℕ → 
     _ = ψ v j := by
       rw [sum_sub_distrib, hr, hl]
       exact add_sub_cancel_left _ _
-
-#print axioms finite_grid
-#print axioms ceil_shift
-#print axioms ceiling_law
-#print axioms hit_difference
-#print axioms shared_law
 
 end GNRS.Shifts

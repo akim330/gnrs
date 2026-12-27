@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSChordRank
-import Proofs.Combinatorics.GNRSChordArc
+module
+
+public import Proofs.Combinatorics.GNRSChordRank
+public import Proofs.Combinatorics.GNRSChordArc
 
 /-!
 # Assigning consecutive rungs to the chosen sites
@@ -10,6 +12,8 @@ are all distinct and in the required order. An arc on one bank whose
 two endpoints lie entirely before or entirely after these choices
 in rank order misses the active intervals of both banks.
 -/
+
+@[expose] public section
 
 namespace GNRS.Chord.Rungs
 open Bend
@@ -197,16 +201,5 @@ theorem slots (hq : 0 < q) (u : Fin (2*q) → Fin n) (free : ∀ i, R.free (u i)
       obtain ⟨hy, hz⟩ := high ⟨b.val/2, by omega⟩
       rw [eq]
       omega
-
-#print axioms left_after
-#print axioms left_before
-#print axioms right_after
-#print axioms right_before
-#print axioms arc_before
-#print axioms remote_off
-#print axioms blocks
-#print axioms block_slot
-#print axioms rung_indices
-#print axioms slots
 
 end GNRS.Chord.Rungs

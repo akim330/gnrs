@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAugmentBasic
-import Proofs.Combinatorics.GNRSAugmentSide
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSAugmentBasic
+public import Proofs.Combinatorics.GNRSAugmentSide
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # From a routed leap to terminal pairs and their separating columns
@@ -10,6 +12,8 @@ their union ensures that both ends of each jump avoid all column ends.
 Thus the Boolean Hamming distance on rim vertices counts exactly the
 separating columns, including between the designated major ends.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph
@@ -79,9 +83,5 @@ theorem input {k l : ℕ} (inj : Function.Injective f) (leap : Bend.Leap P Q k l
   · intro i j ij
     rw [distance_all hp inj _ _ (jump_unmarked leap i (ha i)) (jump_unmarked leap j (ha j))]
     exact sep _ i.property _ j.property (Subtype.val_injective.ne ij)
-
-#print axioms input_pairs
-#print axioms jump_unmarked
-#print axioms input
 
 end GNRS.Augment

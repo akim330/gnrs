@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAugmentAssemble
-import Proofs.Combinatorics.GNRSAugmentBasic
-import Proofs.Combinatorics.GNRSEarRoutes
+module
+
+public import Proofs.Combinatorics.GNRSAugmentAssemble
+public import Proofs.Combinatorics.GNRSAugmentBasic
+public import Proofs.Combinatorics.GNRSEarRoutes
 
 /-!
 # Joining rerouted reserves to a retained transaction
@@ -9,6 +11,8 @@ The retained chords use their original reserves. For new chords we
 convert vertex endpoints back into rim indices using injectivity of
 the rim listing. Both families stay disjoint from the spare path.
 -/
+
+@[expose] public section
 
 namespace GNRS.Augment
 open SimpleGraph Set
@@ -78,8 +82,5 @@ theorem join [Fintype I] (inj : Function.Injective f) (old : Ear.Routes G S f P 
     obtain ⟨i,rfl⟩ := mem_chords.mp hp
     rw [put]
     exact wn i
-
-#print axioms Pairs.route
-#print axioms join
 
 end GNRS.Augment

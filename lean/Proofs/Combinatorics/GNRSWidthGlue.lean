@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthPassage
+module
+
+public import Proofs.Combinatorics.GNRSWidthPassage
 
 /-!
 # Independent gluing along a common face
@@ -8,6 +10,8 @@ Their exposed traces agree before any trials are drawn. We retain
 every assertion on each side and upgrade one-column estimates to
 two-column estimates across the join.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -118,13 +122,6 @@ theorem cross_right (hy : y ∈ P.region) : Q.Cross (glue overlap) y := by
   exact ⟨fun x _ h => ⟨present x h.1.1, fun Z f => convert x h.1.1 Z f _ (h.2 Z f)⟩,
     fun _ _ x h => ⟨present x h.1.1, fun Z f d small clear =>
       convert x h.1.1 Z f _ (h.2 Z f d small clear)⟩⟩
-
-#print axioms meet
-#print axioms glue
-#print axioms glue_left
-#print axioms glue_right
-#print axioms cross_left
-#print axioms cross_right
 
 end Plot
 end GNRS.Width

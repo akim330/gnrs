@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesPolePair
+module
+
+public import Proofs.Combinatorics.GNRSTilesPolePair
 
 /-!
 # Partitioning a circulation into rim and interior
@@ -7,6 +9,8 @@ Each part is balanced away from the rim. Their completions at the
 pole have opposite rows there, so their local comparison sums at
 the pole agree. Flatness equates their ordinary comparison sums.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -76,14 +80,6 @@ theorem First.equal {D : Rotation (cone G L)} (h : First D) (v : Circulation G d
   rw [h.all (inner_partial u L) (inner_partial v L),
     h.all (rim_partial u L) (rim_partial v L),opposite u,opposite v]
   simp [pair]
-
-#print axioms row
-#print axioms rim
-#print axioms inner
-#print axioms rim_partial
-#print axioms inner_partial
-#print axioms opposite
-#print axioms First.equal
 
 end Pole
 end GNRS.Tiles

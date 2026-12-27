@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelAnnulusAlong
+module
+
+public import Proofs.Combinatorics.GNRSChannelAnnulusAlong
 
 /-!
 # Disjoint paths crossing a row of tiles
@@ -10,6 +12,8 @@ At an interface one tight family is enough. Its endpoint also
 lies on the corresponding path of the other family, so disjointness
 there rules out all contacts with paths of different indices.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List
@@ -120,12 +124,6 @@ theorem append (meet : S ∩ T = R) (tight : A.TightR ∨ B.TightL) :
   rw [cover _ hi] at k
   exact h i hi v (k.resolve_left fun n =>
     Set.disjoint_left.mp B.dis (common (A.sub i hi n) (B.right l)) l) l
-
-#print axioms diff
-#print axioms flip
-#print axioms tight_flip
-#print axioms contact
-#print axioms append
 
 end Rails
 end GNRS.Tiles

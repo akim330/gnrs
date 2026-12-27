@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarPullback
+module
+
+public import Proofs.Combinatorics.GNRSEarPullback
 
 /-!
 # Protected intervals from a local disk
@@ -9,6 +11,8 @@ is accompanied by a connection, outside the region, to the complementary
 arc of the disk. A disjoint connection starting between the ends of an
 internal route therefore cannot leave the region.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -104,11 +108,4 @@ theorem quiet (s : Shelter G S Z W O H K Y) :
     (List.sublist_append_of_sublist_left (ord _ yb (List.get_mem _ y)))
 
 end Shelter
-
-#print axioms cannot_exit
-#print axioms must_stay
-#print axioms Shelter
-#print axioms Shelter.confine
-#print axioms Shelter.first_three
-#print axioms Shelter.quiet
 end GNRS.Ear

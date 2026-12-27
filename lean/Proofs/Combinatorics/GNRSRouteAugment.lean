@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRouteFrontier
+module
+
+public import Proofs.Combinatorics.GNRSRouteFrontier
 
 /-!
 # Augmenting disjoint arms while preserving the labels
@@ -8,6 +10,8 @@ there is a sequence of single-arm moves at the end of which a new
 arm fits. The moves preserve the prescribed ends in Y. In particular
 any predicate on families stable under such moves survives augmentation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -58,10 +62,6 @@ theorem augment [Finite ι] (P : Rack G S Y r) (h : Strong G S Y (Nat.card ι + 
   obtain ⟨z,hz,a,b⟩ := last_target src c.last c.chain c.nd ⟨x,c.start,hx⟩
   exact ⟨Q,m,z,hz,a,b.trans f⟩
 
-
-#print axioms augment
-#print axioms GNRS.Route.Strong
-#print axioms GNRS.Route.last_target
 
 end Rack
 end GNRS.Route

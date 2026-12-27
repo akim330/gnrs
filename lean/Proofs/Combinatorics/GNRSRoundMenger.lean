@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundAnnulus
-import Proofs.Combinatorics.GNRSGridMenger
+module
+
+public import Proofs.Combinatorics.GNRSRoundAnnulus
+public import Proofs.Combinatorics.GNRSGridMenger
 
 /-!
 # Two disjoint paths between arbitrary rings
@@ -8,6 +10,8 @@ Apply finite vertex Menger on the support, then shorten both
 witnesses to remove all other contacts with the two circuits.
 The endpoints remain distinct on each circuit.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,10 +76,6 @@ lemma pair_supports (two : Tiles.Biconnected G S) :
   exact ⟨X 0,X 1,Set.disjoint_left.mpr (fun z => dis 0 1 (by decide) z),
     sub _,sub _,real _,real _,⟨_,source _,(h _).1⟩,⟨_,target _,(h _).2.1⟩,
     ⟨_,source _,(h _).1⟩,⟨_,target _,(h _).2.1⟩⟩
-
-#print axioms spare
-#print axioms pair_linkage
-#print axioms pair_supports
 
 end Sheet
 end GNRS.Round

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderShield
+module
+
+public import Proofs.Combinatorics.GNRSCylinderShield
 
 /-!
 # Nested circuits in a protected collar
@@ -7,6 +9,8 @@ For every nonterminal row the sign toward the old perimeter can
 be fixed using the first row. All intervening radial interiors
 have the sign of the nearer endpoint on the requested side.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -97,14 +101,5 @@ lemma mid_core (u : Nest G Z K R D₀ U) (hr : 0 < r) (rs : r ≤ s) (sd : s < d
     (j : Fin n) : nodes (U.mid s j) ⊆ h.core :=
   fun x m => ⟨(u.mid _ (hr.trans_le rs) sd j m).1,.inr (o.outward rs sd j x m).2⟩
 
-#print axioms inward
-#print axioms outward
-#print axioms behind
-#print axioms mid_core
-
 end Oriented
-#print axioms Oriented
-#print axioms Nest
-#print axioms Drum.safe
-#print axioms Drum.Follows.nest
 end GNRS.Flat

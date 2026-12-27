@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDiscSide
-import Mathlib.Tactic.FinCases
+module
+
+public import Proofs.Combinatorics.GNRSDiscSide
+public import Mathlib.Tactic.FinCases
 
 /-!
 # Three marked points on the chord and a terminal contact
@@ -9,6 +11,8 @@ from the middle mark, those two path segments and the terminal branch
 are the three arms of a tripod. Its centers are the middle mark and
 the linking interior.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Disc.Side
@@ -82,6 +86,4 @@ lemma no_contact (h : Side G S L a c P O D) (order : [x,y,z] <+ P)
       · exact ⟨c,p.rc,h.order.subset (by simp)⟩
       · exact ⟨t,bt,h.order.subset (by simp [ot])⟩
   exact trip.impossible h.clear h.distinct h.robust
-
-#print axioms no_contact
 end GNRS.Disc.Side

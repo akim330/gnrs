@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripHost
+module
+
+public import Proofs.Combinatorics.GNRSStripHost
 
 /-!
 # Reusing the active collars after the second cut
@@ -7,6 +9,8 @@ All the survey data are local to the collar in question, so they
 apply unchanged to any restriction keeping that part of the active
 society and all the indicated edges of the shifted channel.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -59,10 +63,5 @@ theorem joint_space (dis : Disjoint K J) :
     b'.active.society ∩ J ⊆ b.active.society ∩ b'.active.society :=
   ⟨fun _ h => ⟨h.1,b'.active.other dis h.2⟩,
     fun _ h => ⟨b.active.other dis.symm h.2,h.1⟩⟩
-
-#print axioms held
-#print axioms ready
-#print axioms survey
-#print axioms joint_space
 end ThreeCuts
 end GNRS.Flat

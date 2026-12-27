@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnChart
+module
+
+public import Proofs.Combinatorics.GNRSColumnChart
 
 /-!
 # The chronological displacement estimate in Appendix A
@@ -16,6 +18,8 @@ of the first coarse split, or at the end of all coarse steps if there is
 no split. The file proves the displacement bound from local step data.
 It does not construct the planar updates or prove their geometric inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -130,12 +134,5 @@ def Comparison.ofSteps {Ω X : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
   T := T
   slope := slope
   test ω v hv := (steps ω v hv).pull hr
-
-#print axioms Rebase.keep
-#print axioms Rebase.pull
-#print axioms FineSteps.pull
-#print axioms CoarseSteps.bound
-#print axioms TailSteps.pull
-#print axioms Comparison.ofSteps
 
 end GNRS.Column

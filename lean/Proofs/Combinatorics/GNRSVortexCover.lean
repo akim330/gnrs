@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSVortexShortest
-import Proofs.Combinatorics.GNRSGeodesicDeletion
+module
+
+public import Proofs.Combinatorics.GNRSVortexShortest
+public import Proofs.Combinatorics.GNRSGeodesicDeletion
 
 /-!
 # Deleting the vertices on a bounded set of perimeter routes
@@ -10,6 +12,8 @@ used by `Geodesic.prescribed`. Every deleted perimeter vertex is a
 chosen endpoint of a spoke. The set of such vertices has cardinality
 at most the number of selected paths, regardless of their overlaps.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -69,12 +73,5 @@ theorem covered (hs : S.card ≤ s) (sub : Z ⊆ A.cut S) :
   refine ⟨e ⟨x, hx⟩, ?_⟩
   change u ∈ (A.path (a (e ⟨x, hx⟩))).support
   exact (congrArg (fun y => u ∈ (A.path y).support) (he ⟨x, hx⟩)).mpr h
-
-#print axioms starts
-#print axioms cut_subset
-#print axioms closed
-#print axioms cut_terminals
-#print axioms count_terminals
-#print axioms covered
 
 end GNRS.Vortex.Forest

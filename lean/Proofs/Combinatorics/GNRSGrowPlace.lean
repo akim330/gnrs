@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSGrowRank
+module
+
+public import Proofs.Combinatorics.GNRSGrowRank
 
 /-!
 # Small patterns and their placement at prescribed sites
@@ -12,6 +14,8 @@ the pattern is read from v itself.
 For a leap the cut o is one from which its base is in nested order. For
 nested crosses and surface patterns it is the cut in the definition.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -146,16 +150,5 @@ theorem Successive.place (S : Successive F o g κ) (f : Fin N → Fin n') (v : F
   exact ⟨τ,h,hf,h.successive_at ⟨S⟩⟩
 
 end Place
-
-#print axioms Matching.marks_card
-#print axioms CrossPairs.small
-#print axioms Nested.small
-#print axioms small_surface
-#print axioms Successive.small
-#print axioms exists_list
-#print axioms exists_rides
-#print axioms Leap.place
-#print axioms Nested.place
-#print axioms Successive.place
 
 end GNRS.Bend

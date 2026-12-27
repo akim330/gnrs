@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRevised
+module
+
+public import Proofs.Combinatorics.GNRSTilesRevised
 
 /-!
 # A protected system on the revised bare rims
@@ -8,6 +10,8 @@ enlarged surface. The support and excluded minor are unaffected.
 The resulting active field at each new index uses the supplied
 channel itself, including all its old paths and their labels.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -80,10 +84,6 @@ def new_active (w : Retreat D B (incoming I n) (padded I Y) (padded I H))
     Active (revise I net (fun j => internal (fresh j) (block j) ⊔ H j) (placed I j))
       (revise I cell (fun j => block j ∪ Y j) (placed I j)) Z (revise I f r (placed I j)) k d :=
   (w.block_active sys clean j conn cross).rename (by rw [value]) (by rw [value]) (by rw [value])
-
-#print axioms return_system
-#print axioms block_active
-#print axioms new_active
 
 end Retreat
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripSix
+module
+
+public import Proofs.Combinatorics.GNRSStripSix
 
 /-!
 # The two collars required in a strip window
@@ -7,6 +9,8 @@ The return row on each side lies beyond the six usable levels.
 On a common wheel these two rows coincide. On distinct wheels
 the two open regions avoid the opposite return row.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -87,12 +91,5 @@ lemma separate (s : Survey U S K a c) (z : Survey T S J a' c') (d : Disjoint K J
   intro t lo hi
   exact d.mono (s.inside t (by omega) hi)
     ((z.side (t := a') le_rfl (by omega) (by omega)).trans (z.inside _ le_rfl (by omega)))
-
-#print axioms Behind
-#print axioms collars_of_deep
-#print axioms collars
-#print axioms common
-#print axioms separate
 end Approach
-#print axioms Frontier.turn
 end GNRS.Strip

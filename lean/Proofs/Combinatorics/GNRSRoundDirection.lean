@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoundRectangle
+module
+
+public import Proofs.Combinatorics.GNRSRoundRectangle
 
 /-!
 # Consistent orientation across a pair of disjoint circuits
@@ -8,6 +10,8 @@ outside both old circuits to strictly inside both. Its endpoint
 labels rule out the wrong sign for the second circuit. The
 argument never imposes an orientation on a supplied rotation.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -86,13 +90,6 @@ lemma annular_sum (eq : loop L = (loop M + loop N) + loop O)
   have r := C.balance H E F eq hu hx y v
   simp only [count,e,f,g,eq,Pi.add_apply] at base ⊢
   linear_combination base + C.sign * r
-
-#print axioms balance
-#print axioms height
-#print axioms outside
-#print axioms bounded
-#print axioms direction
-#print axioms annular_sum
 
 end Sheet
 end GNRS.Round

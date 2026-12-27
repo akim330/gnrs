@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSExtractingPress
-import Proofs.Combinatorics.GNRSExtractingArms
-import Proofs.Combinatorics.GNRSStripGaps
+module
+
+public import Proofs.Combinatorics.GNRSExtractingPress
+public import Proofs.Combinatorics.GNRSExtractingArms
+public import Proofs.Combinatorics.GNRSStripGaps
 
 /-!
 # The two gaps beside the first strip
@@ -14,6 +16,8 @@ gaps. The path was found in the search graph. It avoids the area of the
 strip, and that area contains the strip and all dropped vertices. So the
 path uses only kept vertices besides the deleted one.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -116,9 +120,5 @@ theorem of_paid (le : h.rest ≤ H)
   intro x hx
   obtain ⟨_,s,y,hy,f⟩ := Finset.mem_filter.mp hx
   exact (back s (Belt.inside_area hy).1 f).1.1.2.1
-
-#print axioms GNRS.Strip.Charged.both_gaps
-#print axioms bypass
-#print axioms of_paid
 
 end GNRS.Tiles.Hosts

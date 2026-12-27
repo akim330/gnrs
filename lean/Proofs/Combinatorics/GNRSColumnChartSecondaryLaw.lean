@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartSecondary
-import Proofs.Combinatorics.GNRSColumnSeparationSeeds
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartSecondary
+public import Proofs.Combinatorics.GNRSColumnSeparationSeeds
 
 /-!
 # Whole-ball persistence for the secondary maximum
@@ -11,6 +13,8 @@ these representatives. Domains meeting only part of the ball have
 already been excluded by the exact sphere test, before comparing any
 of the random inputs.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -119,9 +123,5 @@ theorem persistence (vis : Views S view x ρ) (wide : S.Wide)
       (fun b => (groups b.1).listed hm (draw b.1) vis hr width hk tiny rad low
         (fun ordinary y => ordered b.1 ordinary (b.2 x) y (b.2 y)))
       size (by positivity) (by positivity) (by positivity)
-
-#print axioms Surviving.select
-#print axioms Surviving.count
-#print axioms persistence
 end SecondaryClip
 end GNRS.Column.Root.Contour.Region

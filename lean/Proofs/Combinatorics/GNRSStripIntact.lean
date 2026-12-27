@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSStripProtected
+module
+
+public import Proofs.Combinatorics.GNRSStripProtected
 
 /-!
 # A strip containing every middle transaction bar
@@ -9,6 +11,8 @@ only patch boundary contacts are its original pins, and it misses
 the two exposed flanks. Thus the strip may be used again at an
 arbitrarily prescribed number of interior columns.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Strip
@@ -95,10 +99,4 @@ theorem paid_fit :
     fun x hx y hy a => e.fit.exit x hx y hy (lift a)⟩
 
 end Insert
-
-#print axioms Marks.Intact
-#print axioms Marks.intact_piece
-#print axioms Marks.intact
-#print axioms Insert.paid_small
-#print axioms Insert.paid_fit
 end GNRS.Strip

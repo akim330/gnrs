@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthAvoidExperiment
+module
+
+public import Proofs.Combinatorics.GNRSWidthAvoidExperiment
 
 /-!
 # The separator launch trial on the display
@@ -9,6 +11,8 @@ points lie outside the bump. In the second, a shortest-path witness
 in the current station forces every near anchor to have smaller
 launch distance. Pointwise projection handles every far marker.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -114,9 +118,5 @@ theorem separator (hK : 1 ≤ K)
   change |h x - h z| ≤ P.D (.inl x) (.inl z)
   rw [P.D_true]
   exact P.lip x z
-
-#print axioms launch
-#print axioms split
-#print axioms separator
 
 end GNRS.Width.Display

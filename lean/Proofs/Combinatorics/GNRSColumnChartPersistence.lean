@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnChartMainBatch
-import Proofs.Combinatorics.GNRSColumnChartSecondaryBatch
+module
+
+public import Proofs.Combinatorics.GNRSColumnChartMainBatch
+public import Proofs.Combinatorics.GNRSColumnChartSecondaryBatch
 
 /-!
 # Persistence of the actual winners on a closed disk
@@ -11,6 +13,8 @@ groups, signs and coins is now fixed. Only the finite interpolation
 table is random. The event below quantifies over *every* representative
 in the ball, including zero-distance representatives at switches.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,8 +82,6 @@ theorem persistence (hk : 0 < κ) (hr : 0 < r) (tiny : κ ≤ 1/10^6)
   refine (mass_mono (fun a => by unfold Separation.uniform; positivity) ?_).trans prob
   rintro a ⟨y,near,ne⟩
   exact ⟨⟨y,near⟩,ne⟩
-
-#print axioms persistence
 end MainBatch
 
 namespace SecondaryBatch
@@ -132,10 +134,6 @@ theorem persistence (hk : 0 < κ) (hr : 0 < r) (tiny : κ ≤ 1/10^6)
   refine (mass_mono (fun a => by unfold Separation.uniform; positivity) ?_).trans prob
   rintro a ⟨y,near,ne⟩
   exact ⟨⟨y,near⟩,ne⟩
-
-#print axioms persistence
 end SecondaryBatch
 end Region
-#print axioms Valid.old_variation
-#print axioms Valid.main_variation
 end GNRS.Column.Root.Contour

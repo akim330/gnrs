@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPlug
+module
+
+public import Proofs.Combinatorics.GNRSDepthPlug
 
 /-!
 # Several holes with vertex-disjoint cyclic orders
@@ -7,6 +9,8 @@ The intermediate mesh records the exact edge set and remaining
 boundary, plus the necessary angles at poles already attached.
 The order of closing the holes will not matter.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -102,16 +106,6 @@ theorem add [Finite V] (legs : Perimeters L)
     exact ⟨.inr k,u,v⟩
   obtain ⟨k,u,v⟩ := H.angle i hi x y e
   exact ⟨.inl k,u,v⟩
-
-#print axioms Perimeters
-#print axioms Spoke
-#print axioms Lids
-#print axioms start
-#print axioms open_cycle
-#print axioms new_pole
-#print axioms new_sides
-#print axioms new_border
-#print axioms add
 
 end Lids
 end GNRS.Depth

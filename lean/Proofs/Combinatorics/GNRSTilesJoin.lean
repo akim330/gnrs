@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesMerge
+module
+
+public import Proofs.Combinatorics.GNRSTilesMerge
 
 /-!
 # Sewing preassembled disks
@@ -7,6 +9,8 @@ The boundary calculation on the old names is sufficient.
 Identify the ordinary names and leave each drawing's own
 auxiliary vertices separate.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -61,9 +65,5 @@ theorem Row.join (s : Row G S a U b W c O r L)
   rw [eq] at t
   exact ((s.reorder (.inl right_first)).join t meet (by simp) (by simp)).reorder
     (.inl joined.symm)
-
-#print axioms sew_disk
-#print axioms Disk.join
-#print axioms Row.join
 
 end GNRS.Tiles

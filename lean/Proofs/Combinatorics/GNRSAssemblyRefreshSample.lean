@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSAssemblyRefreshKernel
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyRefreshKernel
 
 /-!
 # Sampling one sign of a prepared slot table
@@ -9,6 +11,8 @@ a bag has the exact summed sweep cost. The conditional formula below
 keeps a parent-side bit while integrating a child state, whichever
 branch contains the parent-side occurrence.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Assembly.Refresh
@@ -117,14 +121,6 @@ theorem charge {j i : Fin (n+1)} (out : ¬ T.Below j i) (y : V)
   refine A.R.mono fun r => ?_
   simp only [transitions, Kernel.chain_act]
   exact (A.update i).mono (lower _) _
-
-#print axioms exists_sample
-#print axioms legal
-#print axioms oneMass
-#print axioms cost
-#print axioms joint_cost
-#print axioms pull
-#print axioms charge
 
 end Sample
 end GNRS.Assembly.Refresh

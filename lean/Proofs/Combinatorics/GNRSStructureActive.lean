@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStructureCrowded
-import Proofs.Combinatorics.GNRSCylinderInitial
+module
+
+public import Proofs.Combinatorics.GNRSStructureCrowded
+public import Proofs.Combinatorics.GNRSCylinderInitial
 
 /-!
 # One active cell suffices for the unweighted structure theorem
@@ -9,6 +11,8 @@ The single bare disk has no handles and no crosscaps. Its edge
 complement contains a channel of any prescribed depth, without
 increasing either the exceptional set or the biclique parameter.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -37,7 +41,5 @@ theorem of_active {t a g p k N d : ℕ}
   have clean := h.flat.clean.mono_left (show h.core ⊆ K from fun x m => m.1)
   have z := construct size apex ex sys faith clean sup (fun _ => w)
   exact ⟨_,Nat.le_succ _,z.restrict fun _ m => h.rim m⟩
-
-#print axioms of_active
 
 end GNRS.Structure

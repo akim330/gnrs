@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPartingMerge
-import Proofs.Combinatorics.GNRSCylinderAvailable
+module
+
+public import Proofs.Combinatorics.GNRSPartingMerge
+public import Proofs.Combinatorics.GNRSCylinderAvailable
 
 /-!
 # Keeping selected columns of a channel
@@ -7,6 +9,8 @@ import Proofs.Combinatorics.GNRSCylinderAvailable
 All rows are kept. The radial paths of the selected columns are kept
 literally, and the wheels are the same circuits with merged blocks.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -65,9 +69,4 @@ theorem Available.selected {H : SimpleGraph V} {U : Channel G n d} {q : ℕ}
   intro i hi j
   rw [← v.channel_block hi]
   exact v.channel.choose_block Q hm pick inj i j
-
-#print axioms choose
-#print axioms choose_nodes
-#print axioms choose_block
-#print axioms Available.selected
 end GNRS.Flat.Channel

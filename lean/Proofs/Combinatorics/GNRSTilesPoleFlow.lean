@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesPoleOrder
+module
+
+public import Proofs.Combinatorics.GNRSTilesPoleOrder
 
 /-!
 # Returning an imbalance through the pole
@@ -7,6 +9,8 @@ A partial flow may fail to balance on the boundary. One new pole
 can absorb exactly these imbalances through its spokes. Its own
 balance follows by summing both directions of every old edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -90,13 +94,6 @@ theorem Partial.route (h : Partial G L c) : Circulation (cone G L) (lift c) := b
   rintro (_|x)
   · simp only [Fintype.sum_option,lift,h.total,add_zero]
   simp [Fintype.sum_option,lift]
-
-#print axioms cone
-#print axioms planar
-#print axioms Partial
-#print axioms lift
-#print axioms Partial.total
-#print axioms Partial.route
 
 end Pole
 end GNRS.Tiles

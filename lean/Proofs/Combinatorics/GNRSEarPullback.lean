@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEarQuiet
-import Proofs.Combinatorics.GNRSEarRendition
+module
+
+public import Proofs.Combinatorics.GNRSEarQuiet
+public import Proofs.Combinatorics.GNRSEarRendition
 
 /-!
 # Pulling a crooked transaction back across one peeled disk
@@ -7,6 +9,8 @@ import Proofs.Combinatorics.GNRSEarRendition
 Once the entire replacement path has been cleared, all endpoints
 belong to the common open arc O. Its order is unchanged.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -78,8 +82,4 @@ theorem lift [Finite V] [Fintype I] (h : Peel G S L a c W O P D E) (hk : 4 ≤ k
   exact h.pullback rot r m card pos off
 
 end Peel
-
-#print axioms Subcycle.strip
-#print axioms Peel.pullback
-#print axioms Peel.lift
 end GNRS.Ear

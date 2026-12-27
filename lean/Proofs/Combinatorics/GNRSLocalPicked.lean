@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSLocalInput
-import Proofs.Combinatorics.GNRSDistances
-import Proofs.Combinatorics.GNRSRealSign
+module
+
+public import Proofs.Combinatorics.GNRSLocalInput
+public import Proofs.Combinatorics.GNRSDistances
+public import Proofs.Combinatorics.GNRSRealSign
 
 /-!
 # A local law for the actual signed tests and selected lengths
@@ -10,6 +12,8 @@ and centers used in the walk induction. The hypotheses are the local
 parameter bounds, the radial input, and the original test witnesses on
 the current refinement. Both signs use the very same density and charts.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Changing.Picked
@@ -142,9 +146,5 @@ theorem local_law (gc : G.Connected) (hg : Geodesic N.Piece) (hh : N.h = D.h)
     intro i hi
     obtain ⟨z, hz, p, hp⟩ := hw i hi
     exact ⟨z, hz, p, hp.vertex, hp.edge⟩
-
-#print axioms exact_dist
-#print axioms local_of_probe
-#print axioms local_law
 
 end GNRS.Changing.Picked

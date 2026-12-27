@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarCrossing
+module
+
+public import Proofs.Combinatorics.GNRSEarCrossing
 
 /-!
 # A first exit across the guard paths
@@ -9,6 +11,8 @@ avoiding a guard has all its rim contacts between the ends of that
 guard. A connection to the other arc would thus alternate with every
 untouched guard.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -84,9 +88,4 @@ lemma guard_order {u v z : V} (rot : L ~r ((B ++ C ++ A) ++ O))
   have q : Subcycle [s.y i,u,s.x i,v] ((B ++ C ++ A) ++ O) :=
     ⟨_,List.IsRotated.refl _,kept.append (List.singleton_sublist.mpr vo)⟩
   exact q.turn.rotated rot.symm
-
-#print axioms Exits
-#print axioms untouched
-#print axioms exit_thread
-#print axioms guard_order
 end GNRS.Ear

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnSeparationPayment
-import Proofs.Combinatorics.GNRSColumnChartTiling
-import Proofs.Combinatorics.GNRSColumnChartIncrement
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationPayment
+public import Proofs.Combinatorics.GNRSColumnChartTiling
+public import Proofs.Combinatorics.GNRSColumnChartIncrement
 
 /-!
 # Either an endpoint is admitted or an actual increment pays
@@ -10,6 +12,8 @@ allowed to have distinct reference values and distinct narrow
 components. The sign in the second alternative is a single physical
 sign for the actual simultaneous operation on the two planes.
 -/
+
+@[expose] public section
 
 noncomputable section
 set_option maxRecDepth 4000
@@ -113,11 +117,5 @@ theorem alternative
     · exact .inl ⟨sign,.inl (.inr hx)⟩
     · exact .inl ⟨sign,.inr (.inr hy)⟩
     exact .inr ⟨sign,E.increment_pays A B h sign gain⟩
-
-#print axioms full
-#print axioms old_path
-#print axioms physical
-#print axioms increment_pays
-#print axioms alternative
 
 end GNRS.Column.Root.Contour.Eligible

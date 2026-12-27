@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChannelRingFlank
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingFlank
 
 /-!
 # Reserving columns from a single old sector
@@ -7,6 +9,8 @@ Consecutive columns strictly inside the narrowest crossing
 survive every new wheel. They may be used as the entire radial
 system of the new channel.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 open SimpleGraph Set Disc List Tiles
@@ -80,10 +84,5 @@ def window (h : U.Fan o a d x y)
     apply U.disjoint (a+r) (by omega) (a+s) (by omega)
     exact ne.imp (fun m => by omega)
       (fun m => (pick_inj (hi.trans (offset_lt _ _).le)).ne m)
-
-#print axioms pick_offset
-#print axioms pick_inj
-#print axioms pick_inside
-#print axioms window
 
 end GNRS.Flat.Channel.Fan

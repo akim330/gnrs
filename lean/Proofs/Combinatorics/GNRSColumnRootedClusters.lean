@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnContractible
-import Proofs.Combinatorics.GNRSColumnGeometryCone
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+module
+
+public import Proofs.Combinatorics.GNRSColumnContractible
+public import Proofs.Combinatorics.GNRSColumnGeometryCone
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 
 /-!
 # Contracting towards prescribed terminals
@@ -13,6 +15,8 @@ preserve connectivity by projecting paths. This yields a two-connected
 minor on exactly the designated terminals, stored as actual branch
 sets of the original graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -195,15 +199,6 @@ theorem rooted (two : Robust G S 2) (sub : U ⊆ S) (size : 2 ≤ U.ncard) :
     have lt : T \ {x} ⊂ T := ⟨sdiff_subset, fun he => (he hx).2 rfl⟩
     exact (ncard_lt_ncard lt).not_ge (least _ small)
   exact ⟨B, by rwa [Subset.antisymm ut tu]⟩
-
-#print axioms induce_one
-#print axioms preconnected_retract
-#print axioms lift_block
-#print axioms lift_adj
-#print axioms robust_merge
-#print axioms step
-#print axioms singletons
-#print axioms rooted
 
 end Clusters
 end GNRS.Column

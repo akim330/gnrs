@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSBendHandle
+module
+
+public import Proofs.Combinatorics.GNRSBendHandle
 
 /-!
 # Reserving end intervals of a row for two ladders
@@ -8,6 +10,8 @@ at its exposed end. The two bars just inside the middle ladder
 supply spare cut columns. None of the selected indices is a
 corner or a spare column.
 -/
+
+@[expose] public section
 
 namespace GNRS.Flat.Channel.Fan
 variable {n w l m z r d i j : ℕ}
@@ -92,19 +96,5 @@ def late (f : Fin w → Fin n) : Bank n where
   outer := f (h.slot z)
   inner := f (h.slot r)
   rail s := f (h.slot (down r s))
-
-#print axioms value
-#print axioms before
-#print axioms lm
-#print axioms mz
-#print axioms zr
-#print axioms up_mem
-#print axioms down_mem
-#print axioms up_lt
-#print axioms down_lt
-#print axioms up_inj
-#print axioms down_inj
-#print axioms early
-#print axioms late
 end Selection
 end GNRS.Flat.Channel.Fan

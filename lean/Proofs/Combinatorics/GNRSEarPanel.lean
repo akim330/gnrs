@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSEarEnd
-import Mathlib.Data.Fintype.Sum
+module
+
+public import Proofs.Combinatorics.GNRSEarEnd
+public import Mathlib.Data.Fintype.Sum
 
 /-!
 # Combining disjoint parts of a crooked transaction
@@ -9,6 +11,8 @@ use the same two cuts. Witnesses for the nonperipheral condition
 may be taken from the total set of used vertices, so different
 panels can witness one another.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -87,11 +91,4 @@ def Ladder.panel {A B : List V} {n : ℕ} (m : Ladder G S (nodes L) A B n)
   ⟨m.x,m.y,m.bar,rfl,m.path,m.apart,
     fun i => .inr (cross i).front,fun i => .inr (cross i).turn.turn.front,
     fun i => ⟨t,ht,(cross i).turn.front⟩,fun i => ⟨s,hs,(cross i).turn.turn.turn.front⟩⟩
-
-#print axioms Panel
-#print axioms Panel.sub
-#print axioms Panel.flip
-#print axioms Panel.join
-#print axioms Panel.complete
-#print axioms Ladder.panel
 end GNRS.Ear

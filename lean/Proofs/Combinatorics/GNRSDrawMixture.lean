@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDraw
-import Mathlib.Data.Fintype.Sigma
+module
+
+public import Proofs.Combinatorics.GNRSDraw
+public import Mathlib.Data.Fintype.Sigma
 
 /-!
 # Finite mixtures of scalar function laws
@@ -9,6 +11,8 @@ dependent sum of outcome types only after drawing the inner function.
 This keeps the same sample for all vertices and preserves every
 pointwise requirement, including on rows of zero weight.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Draw
@@ -56,8 +60,5 @@ theorem mixture {V α : Type*} (s : Finset α) (w : α → ℝ)
   · intro r
     obtain ⟨i, hi⟩ := hs r
     exact ⟨i, i.property, hi⟩
-
-#print axioms mixture_on
-#print axioms mixture
 
 end GNRS.Draw

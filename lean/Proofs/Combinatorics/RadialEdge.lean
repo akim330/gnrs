@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.CutOperations
+module
+
+public import Proofs.Combinatorics.CutOperations
 
 /-!
 # Passing an oriented height through an edge
@@ -8,6 +10,8 @@ One quarter of the old length remains available on every ordinary edge.
 The inherited edge is handled separately. See Research/GNRSRadial.md
 for the passage from these finite calculations to a tree of pieces.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.RadialEdge
@@ -144,12 +148,3 @@ theorem signed_sweeps (H F D : ℝ) (height : |H| ≤ D) (noise : |F| ≤ D) :
   split_ifs <;> linarith
 
 end GNRS.RadialEdge
-
-#print axioms GNRS.RadialEdge.level_orient
-#print axioms GNRS.RadialEdge.level_plus
-#print axioms GNRS.RadialEdge.directed
-#print axioms GNRS.RadialEdge.budget
-#print axioms GNRS.RadialEdge.tips
-#print axioms GNRS.RadialEdge.root_formula
-#print axioms GNRS.RadialEdge.combine
-#print axioms GNRS.RadialEdge.signed_sweeps

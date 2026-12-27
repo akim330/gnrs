@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthLayer
+module
+
+public import Proofs.Combinatorics.GNRSDepthLayer
 
 /-!
 # Directed side counts along a path
@@ -7,6 +9,8 @@ A chain of m distinct vertices with at least one edge has exactly
 2m minus two directed sides. We count the two orientations together
 so the conclusion is preserved under either direction of gluing.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -89,19 +93,6 @@ theorem incident (len : 2 ≤ L.length) (hx : x ∈ L) : ∃ y, Along L x y := b
     have h : l ≠ [] := by intro e; simp [e] at len
     refine ⟨l.getLast h,.inr ⟨l.dropLast,[],?_⟩⟩
     simpa using congrArg (· ++ [x]) (List.dropLast_append_getLast h).symm
-
-#print axioms Along
-#print axioms alongDarts
-#print axioms symm
-#print axioms left
-#print axioms right
-#print axioms reverse
-#print axioms reverse_iff
-#print axioms head
-#print axioms cons
-#print axioms disjoint
-#print axioms count
-#print axioms incident
 
 end Along
 end GNRS.Depth

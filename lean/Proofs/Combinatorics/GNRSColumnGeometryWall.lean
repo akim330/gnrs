@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnGeometrySpin
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometrySpin
 
 /-!
 # Projecting circulations across a separator of size at most two
@@ -8,6 +10,8 @@ boundary vertex. These values sum to zero. If there are two boundary
 vertices, join them by a virtual edge and give it the flow needed
 to restore conservation. At a single boundary vertex no edge is needed.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -191,17 +195,5 @@ theorem project (hc : Circulation G c) : Circulation (panel G A C) (projectFlow 
   · simp [projectFlow,ha,hx]
 
 end Wall
-
-#print axioms Wall.inside
-#print axioms Wall.outside
-#print axioms Wall.pair_set
-#print axioms Wall.flux_zero
-#print axioms Wall.opposite
-#print axioms Wall.interior
-#print axioms Wall.exterior
-#print axioms Wall.boundary
-#print axioms Wall.anti
-#print axioms Wall.support
-#print axioms Wall.project
 
 end GNRS.Column

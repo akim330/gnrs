@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnSeparationCode
-import Proofs.Combinatorics.GNRSColumnGeometryMetric
+module
+
+public import Proofs.Combinatorics.GNRSColumnSeparationCode
+public import Proofs.Combinatorics.GNRSColumnGeometryMetric
 
 /-!
 # The old distance field on a broad-band cell
@@ -14,6 +16,8 @@ The broad cap can be chosen above the old cap and above the current
 scale. This avoids assumptions that different surviving pairs have
 partners in the same broad component.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -176,17 +180,6 @@ theorem wide_above (D : R.Contour) (a m M : ℝ) (u : R.Index)
   intro x y hx hy
   obtain ⟨r,hr,p⟩ := w ⟨x.col,x.ht,x.mem⟩ ⟨y.col,y.ht,y.mem⟩ hx hy
   exact ⟨r,hr.trans room.le,p⟩
-
-#print axioms Links.Travel.field
-#print axioms Links.Travel.weak
-#print axioms capped_word
-#print axioms profile_word
-#print axioms metric_le
-#print axioms metric_of_short
-#print axioms Old.lip
-#print axioms Old.transfer
-#print axioms Old.sublevel
-#print axioms wide_above
 
 end Region
 end Contour

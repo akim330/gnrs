@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnCommon
-import Proofs.Combinatorics.GNRSColumnSeparationGrid
+module
+
+public import Proofs.Combinatorics.GNRSColumnCommon
+public import Proofs.Combinatorics.GNRSColumnSeparationGrid
 
 /-!
 # Finite interpolation on a band with a given noncrossing contour
@@ -10,6 +12,8 @@ includes every representative reachable by a path of cost at most ρ.
 The path estimate holds even when the path exceeds the cap used for
 the auxiliary pseudometric.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -108,9 +112,4 @@ theorem stability (thin : Thin A) (hm : 0 < m) (here : S.Here x.col)
       linarith only [(all y hy).1, S.radial_lower y, S.band.pos]
     · change S.b (S.port (threshold A (n-M)) z.col k) ≤ threshold A (n-M) + 2*S.a
       linarith only [level.2,S.band.pos]
-
-#print axioms line
-#print axioms travel
-#print axioms intrinsic
-#print axioms stability
 end GNRS.Column.Root.Contour.Region

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCylinderCuts
+module
+
+public import Proofs.Combinatorics.GNRSCylinderCuts
 
 /-!
 # Reading the order of two wheels on the same side
@@ -8,6 +10,8 @@ in a reading of the wheel, and use column 2 as a path missing the
 short sector. Its end one row earlier and its end one row later
 force the two signs to agree. This fixes all other cuts as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -60,8 +64,6 @@ lemma misses {z : Fin n} (ha : 1 ≤ a) (ab : a < b) (bd : b < d)
     exact Set.disjoint_left.mp (avoid le) hx ⟨b,by omega,by omega,.inl q⟩
   · exact Set.disjoint_left.mp (avoid ij.le) hx (extend _ (lm (by simp [Depth.segment,mem_nodes.mp f])))
   exact Set.disjoint_left.mp (avoid le_rfl) hx (extend _ (rn (by simp [Depth.segment,mem_nodes.mp f])))
-
-#print axioms misses
 
 end Oriented
 end GNRS.Flat

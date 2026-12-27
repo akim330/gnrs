@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSPolygonExpand
+module
+
+public import Proofs.Combinatorics.GNRSPolygonExpand
 
 /-!
 # Repairing bags after dropping a bounded set of indices
@@ -12,6 +14,8 @@ indices. A vertex unaffected by the change has no old occurrence
 at a deleted index. Its old connected occurrence graph therefore
 still maps onto its new occurrence graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -107,13 +111,5 @@ theorem occurs {M : SimpleGraph U} {x : ↥(Zᶜ)}
   intro i
   obtain ⟨t, hx, h⟩ := i.property
   exact ⟨⟨t, hx⟩, Subtype.ext (h.resolve_left (fun ht => he ⟨t, ht, hx⟩))⟩
-
-#print axioms site
-#print axioms contributors
-#print axioms union_bound
-#print axioms small
-#print axioms rim_connected
-#print axioms everywhere
-#print axioms occurs
 
 end GNRS.Vortex.Repair

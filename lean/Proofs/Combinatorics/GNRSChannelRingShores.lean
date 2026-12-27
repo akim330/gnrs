@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesRow
+module
+
+public import Proofs.Combinatorics.GNRSTilesRow
 
 /-!
 # Tracking the two horizontal sides of a row of tiles
@@ -7,6 +9,8 @@ Inside a glued row the two horizontal sides meet a vertical
 seam only at its two corners. Thus paths avoiding the horizontal
 sides tile by tile still avoid them when read across a whole row.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles
 open SimpleGraph Set Disc List Depth Depth.Strip
@@ -120,16 +124,5 @@ theorem agree_close (A : Row G S a U b W c O d L)
     tauto
   have := shores_right D.nd m (by rw [← Strip.reverse,nodes_reverse]; exact u)
   tauto
-
-#print axioms mem_shores
-#print axioms shores_sub
-#print axioms shores_join
-#print axioms shores_close
-#print axioms shores_right
-#print axioms shores_left
-#print axioms Agree.avoid
-#print axioms Agree.old_avoid
-#print axioms agree_join
-#print axioms agree_close
 
 end GNRS.Tiles

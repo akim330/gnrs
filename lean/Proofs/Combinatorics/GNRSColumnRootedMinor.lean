@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSColumnRootedClusters
+module
+
+public import Proofs.Combinatorics.GNRSColumnRootedClusters
 
 /-!
 # The two obstructions to splitting a contracted edge
@@ -10,6 +12,8 @@ diagonals. When those diagonals cannot be linked disjointly, all four
 sides are therefore present. Adding x,y gives actual models of the two
 forbidden minors in the graph before any contraction.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column
@@ -287,13 +291,4 @@ theorem no_alternating (ex : TwoExcluded G) (edge : G.Adj x y) (hx : x ∉ S) (h
     · exact side i j
     · exact (side j i).symm
     · simp at e
-
-#print axioms Clusters.outside
-#print axioms Clusters.enter
-#print axioms Clusters.not_both
-#print axioms Clusters.other
-#print axioms Clusters.diagonal
-#print axioms Clusters.triangle
-#print axioms no_shared_three
-#print axioms no_alternating
 end GNRS.Column

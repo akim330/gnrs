@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSLocalInput
+module
+
+public import Proofs.Combinatorics.GNRSLocalInput
 
 /-!
 # The largest height allowed by the suffix constraints
@@ -9,6 +11,8 @@ the one-edge recursion. The upper bound along any witness follows by induction
 on the walk, and a local increase gives a predecessor at every nonboundary
 vertex. These are the two directions needed to reweight the graph.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace.Radial
@@ -163,14 +167,5 @@ theorem predecessor (F : Feasible D Z a H)
   have t := top f hf x
   rw [show f x = b w by simp [f]] at t
   exact hlt.not_ge t
-
-#print axioms lengths
-#print axioms initial
-#print axioms Feasible.edge
-#print axioms Feasible.lip
-#print axioms Feasible.walk
-#print axioms Feasible.gap
-#print axioms maximal
-#print axioms predecessor
 
 end GNRS.Trace.Radial

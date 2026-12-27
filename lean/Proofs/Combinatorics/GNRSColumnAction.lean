@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSColumnPlane
-import Proofs.Combinatorics.GNRSColumnDraw
-import Proofs.Combinatorics.GNRSColumnSeparationHit
+module
+
+public import Proofs.Combinatorics.GNRSColumnPlane
+public import Proofs.Combinatorics.GNRSColumnDraw
+public import Proofs.Combinatorics.GNRSColumnSeparationHit
 
 /-!
 # The two systems at one scale
@@ -11,6 +13,8 @@ as well as both new states. The success event depends on these same
 numerical fields. Its two alternatives are the exact hypotheses of
 `Schedule.gap_hit` and `Schedule.barrier_hit`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root
@@ -80,7 +84,5 @@ lemma Pays.weaken (h : D.Pays r b F P x y) (hr : 0 ≤ r) {b' : ℝ} (le : b' �
   | tip q bar same tipName σ high =>
     refine .tip q bar same tipName σ fun z hz => ?_
     linarith only [hle,high z hz]
-
-#print axioms Pays.weaken
 end Links
 end GNRS.Column.Root

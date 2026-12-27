@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSExtendMark
+module
+
+public import Proofs.Combinatorics.GNRSExtendMark
 
 /-!
 # Directed control of the marked cell perturbation
@@ -11,6 +13,8 @@ drop. Across cells the slack alone suffices. Each expected drop is
 therefore at most twice the slack, and scaling by one quarter pays for
 the correction. This avoids dividing by a height slack, even at zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Extend
@@ -111,11 +115,5 @@ theorem field_drop {β : ℝ} (hm : M.mass = 1)
       mul_le_mul_of_nonneg_left (field_across P M h hh hw i) (M.pos i)
     rw [← sum_mul, hm, one_mul] at hu
     exact hu.trans (by linarith only [hs])
-
-#print axioms mass_le_cost
-#print axioms correct_sweep
-#print axioms field_step
-#print axioms field_across
-#print axioms field_drop
 
 end GNRS.Extend

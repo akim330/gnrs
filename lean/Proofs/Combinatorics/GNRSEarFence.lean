@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarSafe
+module
+
+public import Proofs.Combinatorics.GNRSEarSafe
 
 /-!
 # Compressing the local cross-free society
@@ -8,6 +10,8 @@ of order three. The safety criterion near the ear guarantees that
 compression keeps all vertices of the zone and their incident edges.
 The surviving parts of the guards remain connected in the torso.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -94,8 +98,4 @@ theorem step [Finite V] [Fintype I] (seed : Seed G w (D \ ⋃ i, B i) X T)
     seed.spans,arms,seed.apart,seed.off⟩ hk size
 
 end Fence
-
-#print axioms Fence
-#print axioms Fence.gate
-#print axioms Fence.step
 end GNRS.Ear

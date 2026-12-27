@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthProtected
+module
+
+public import Proofs.Combinatorics.GNRSWidthProtected
 
 /-!
 # Testing a reservation at any station before retirement
@@ -8,6 +10,8 @@ retirement. Their two levels differ by at most twice the travel
 distance. The uniform-offset estimate pays half that loss, and
 can already involve an independently glued comparison column.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -70,11 +74,6 @@ theorem single (h : P.Need i B x z) (lip : |H y - H x| ≤ dist y x)
   refine ⟨h.1, fun Z f => Estimate.success (O.restored Z f)
     (test _ (O.select Z f).prepared) (by positivity) dist_nonneg ?_⟩
   exact fun u hit => O.single_at Z f u h lip small hit
-
-#print axioms level
-#print axioms move
-#print axioms single_at
-#print axioms single
 
 end Offer
 end Plot

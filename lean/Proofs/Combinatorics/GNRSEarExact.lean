@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSEarMinimal
+module
+
+public import Proofs.Combinatorics.GNRSEarMinimal
 
 /-!
 # Simple paths in private reserves and insertion of new chords
@@ -7,6 +9,8 @@ Choose a minimum reserve for each path, so every vertex belongs to
 the simple path between its ends. The insertion lemmas implement one
 or two simultaneous replacements, keeping the other reserves fixed.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Ear
@@ -97,11 +101,4 @@ lemma Routes.rest (r : Routes G S f M U) (hp : p ∈ M) (s : D ⊆ U p) :
   have apart := (r.disjoint q m p hp ne).mono_right s
   exact ⟨a.sub,prune_connected (fun _ h => (Set.disjoint_left.mp apart h.1 h.2).elim)
     a.conn,a.ends⟩
-
-#print axioms Route.shrink
-#print axioms Exact
-#print axioms Routes.exact
-#print axioms Routes.add
-#print axioms Routes.two
-#print axioms Routes.rest
 end GNRS.Ear

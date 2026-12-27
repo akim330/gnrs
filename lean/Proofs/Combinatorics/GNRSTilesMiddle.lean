@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesMeeting
+module
+
+public import Proofs.Combinatorics.GNRSTilesMeeting
 
 /-!
 # The middle tile relative to the entire initial support
@@ -7,6 +9,8 @@ Every edge leaving the middle tile either leaves the full strip
 or heads into one of the flanks. The first case is impossible at
 a middle vertex. The second starts on one of the two new bars.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -75,14 +79,6 @@ theorem inner : Disjoint (d.fronts d.W d.N) E.B :=
   Set.disjoint_union_left.mpr
     ⟨E.flanks.2.mono_right Set.subset_union_right,
      E.flanks.1.mono_right Set.subset_union_left⟩
-
-#print axioms Bisection.remaining
-#print axioms fresh
-#print axioms center
-#print axioms order
-#print axioms fronts
-#print axioms leave
-#print axioms inner
 
 end Division
 end GNRS.Tiles

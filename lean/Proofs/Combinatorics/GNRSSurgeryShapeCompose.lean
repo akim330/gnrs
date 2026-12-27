@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSurgeryShapeStages
+module
+
+public import Proofs.Combinatorics.GNRSSurgeryShapeStages
 
 /-!
 # The surgery step follows from its stages
@@ -6,6 +8,8 @@ import Proofs.Combinatorics.GNRSSurgeryShapeStages
 The connectivity test between the two rings needs no stage of its own.
 It is `ThreeCuts.split` in the common graph of the two rings.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -91,7 +95,4 @@ theorem stepping_of_parts {t κ ℓ k s : ℕ} (extract : Extracting.{u} t s)
     exact (close tw X plain bound halves).more (by omega)
   left
   exact (join tw D₁ D₂ b b' x y u v (by omega) (by omega) small plain ix iy many).more (by omega)
-
-#print axioms Twin.test
-#print axioms stepping_of_parts
 end GNRS.Tiles

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthFaithful
+module
+
+public import Proofs.Combinatorics.GNRSDepthFaithful
 
 /-!
 # Preserving one excluded biclique order at every stage
@@ -8,6 +10,8 @@ model can use a discarded isolated label. Pull the model into
 the torso induced on the retained nonexceptional vertices, then
 use the lifting theorem for attachments of size at most three.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -101,14 +105,6 @@ theorem actual_all [Finite V] (apex : Z.ncard ≤ a) (ok : Faithful G Z cell E)
     Faithful (actual G R Z) Z K (reduced cell K E) ∧
     NoBiclique (actual G R Z) Z n :=
   ⟨h.actual_compression t apex,h.actual_system t,h.actual_faithful t ok,h.actual_excludes t no⟩
-
-#print axioms NoBiclique
-#print axioms NoBiclique.of_clique
-#print axioms NoBiclique.enlarge
-#print axioms NoBiclique.clique
-#print axioms actual_minor
-#print axioms actual_excludes
-#print axioms actual_all
 
 end System
 end Surface

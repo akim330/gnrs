@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSGridTarget
-import Mathlib.Combinatorics.Pigeonhole
-import Mathlib.Combinatorics.SimpleGraph.Metric
-import Mathlib.Data.Finset.Sort
+module
+
+public import Proofs.Combinatorics.GNRSGridTarget
+public import Mathlib.Combinatorics.Pigeonhole
+public import Mathlib.Combinatorics.SimpleGraph.Metric
+public import Mathlib.Data.Finset.Sort
 
 /-!
 # Selecting the rows for a grid
@@ -14,6 +16,8 @@ two points of the layer can communicate through the root without
 visiting a third point of that layer. Only the order of the tuple
 has to agree across columns, not the walks that witness its goodness.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,13 +119,5 @@ theorem repeated_tuple (hn : 0 < n) (hr : n * n ≤ r)
   refine ⟨f,g,fun i => ?_⟩
   rw [← (Finset.mem_filter.mp (hg i)).2]
   exact hF _
-
-#print axioms Good
-#print axioms select
-#print axioms level
-#print axioms last_level
-#print axioms long_walk
-#print axioms good_tuple
-#print axioms repeated_tuple
 
 end GNRS.Grid.Route

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerWalk
+module
+
+public import Proofs.Combinatorics.GNRSSteinerWalk
 
 /-!
 # Charging distinct clusters and maximal blocks
@@ -9,6 +11,8 @@ argument applies both to the number of rounds before a vertex receives
 its label and to distances between final labels. The second estimate
 pays for blocks out of their total cost including the leaving edge.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -115,9 +119,5 @@ theorem charge_blocks (l : V → V → ℝ) (a : V → ℝ)
     have hrec := ih r.length (by omega) r h2 le_rfl
     rw [Signed.cost_append, Signed.cost_cons]
     linarith only [hsmall, hrec]
-
-#print axioms entrance
-#print axioms charge_clusters
-#print axioms charge_blocks
 
 end GNRS.Steiner

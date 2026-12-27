@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSCappingStrip
-import Proofs.Combinatorics.GNRSGluingSystem
-import Proofs.Combinatorics.GNRSTilesIndexed
+module
+
+public import Proofs.Combinatorics.GNRSCappingStrip
+public import Proofs.Combinatorics.GNRSGluingSystem
+public import Proofs.Combinatorics.GNRSTilesIndexed
 
 /-!
 # Two surfaces for a crosscap
@@ -10,6 +12,8 @@ Its rim is the near circuit of the new ring. On it we have a system with
 one new cell. The far surface contains only the disk outside row b and
 the long strip. Its rim is the far circuit. The ring lies between them.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -141,6 +145,4 @@ theorem Extract.near_system (x : Extract a h W K false k room) (u : a.Cuts D)
       exact .inl (x.rung.exit v p w q e))
   simp only [update_self,ed,edges] at got
   rwa [revise_update,revise_update,revise_update] at got
-
-#print axioms Extract.near_system
 end GNRS.Tiles

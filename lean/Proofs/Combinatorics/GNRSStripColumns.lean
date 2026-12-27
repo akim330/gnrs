@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSStripGateway
-import Proofs.Combinatorics.GNRSCylinderEnvelope
+module
+
+public import Proofs.Combinatorics.GNRSStripGateway
+public import Proofs.Combinatorics.GNRSCylinderEnvelope
 
 /-!
 # A surviving radial route to an outgoing gate
@@ -9,6 +11,8 @@ To reach it from a surviving inner wheel, take a complete column
 up to its incoming gate and the last block of the active wheel.
 Other disjoint cuts do not change these edges.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Flat
@@ -42,11 +46,6 @@ lemma Local.conn (b : l.Local H) (s : X ⊆ K) (conn : (l.rest.induce X).Connect
 
 lemma Local.rim (b : l.Local H) : (H.induce (nodes L)).Connected :=
   b.conn (fun _ m => (l.rim m).1) l.circuit.connected
-
-#print axioms Local
-#print axioms local_inf
-#print axioms Local.conn
-#print axioms Local.rim
 end Halo
 
 namespace Oriented
@@ -75,7 +74,5 @@ theorem column_gate (hr : 1 ≤ r) (ra : r < a) (ad : a < d)
     ((U.wheel r).sub _ pt)).trans ((Via.along leg (inside.trans clear)
       (.inr ⟨r,hr,ra,.inl pt⟩) (.inl rfl)).trans ?_)
   exact Via.along end' (block.trans clear) (U.stop_block (by omega) ad.le i) (U.first a ad i)
-
-#print axioms column_gate
 end Oriented
 end GNRS.Flat

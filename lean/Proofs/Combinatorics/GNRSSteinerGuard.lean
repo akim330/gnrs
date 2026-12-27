@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSSteinerBuffer
+module
+
+public import Proofs.Combinatorics.GNRSSteinerBuffer
 
 /-!
 # Guarding a lost group
@@ -9,6 +11,8 @@ is a seed used in the buffer growth. Every free vertex left afterwards
 is therefore too far away for such a short walk. This argument guards
 against subsequent enlargement of the lost group as well.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -117,11 +121,5 @@ theorem Zone.grow [Fintype V] (Z : Zone G s S B) (H : Buffered G l h d s)
   · exact .inr ⟨E.count, Z.ne, fun x hx => E.free_iff.mpr ⟨Z.sub hx, fun h => ha ⟨x, h⟩⟩,
       Z.area, fun _ hx _ hy => Z.closed _ hx _ (E.free hy).1,
       fun x hx => E.rest x hx (fun h => ha ⟨x, h⟩)⟩
-
-#print axioms Grow.accepts
-#print axioms Grow.beyond
-#print axioms Grow.protected_walk
-#print axioms Grow.buffered
-#print axioms Zone.grow
 
 end GNRS.Steiner

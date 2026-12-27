@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSRoundLinear
-import Proofs.Combinatorics.GNRSDepthStrands
+module
+
+public import Proofs.Combinatorics.GNRSRoundLinear
+public import Proofs.Combinatorics.GNRSDepthStrands
 
 /-!
 # Cancellation along a shared path
@@ -8,6 +10,8 @@ Compute the signed circulation by adding the contributions of
 individual open paths. Reversing the cutting path on the second
 piece cancels every term of that path.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -78,14 +82,5 @@ lemma Circuit.on_arcs (nd : (two a U b W).Nodup)
     (last : ∀ ⦃x y⦄, Step (segment b W a) x y → G.Adj x y) :
     Circuit G (two a U b W) :=
   ⟨nd,long,fun _ _ n => ((next_arcs nd).mp n).elim (fun u => first u) (fun u => last u)⟩
-
-#print axioms chain
-#print axioms chain_rev
-#print axioms step_head
-#print axioms step_front
-#print axioms loop_two
-#print axioms loop_rotate
-#print axioms loop_split
-#print axioms Circuit.on_arcs
 
 end GNRS.Round

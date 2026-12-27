@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthIncidences
+module
+
+public import Proofs.Combinatorics.GNRSDepthIncidences
 
 /-!
 # The flag orbit at a vertex
@@ -8,6 +10,8 @@ endpoint exchanges exactly the two flags of that directed edge.
 The hypothesis on links supplies a path of corners joining any
 two incident edges. Thus these moves generate equal tails.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -98,17 +102,6 @@ theorem orbit (i j : I) (h : (e.symm i).tail = (e.symm j).tail) : EqvGen (T.step
   · rw [eq]
     exact .refl _
   exact .rel _ _ (.inr ((T.encode e _ a).trans (congrArg e eq.symm)))
-
-#print axioms move
-#print axioms decode
-#print axioms encode
-#print axioms twice
-#print axioms derange
-#print axioms step
-#print axioms pair
-#print axioms around
-#print axioms equal_tail
-#print axioms orbit
 
 end Tiles
 end GNRS.Depth

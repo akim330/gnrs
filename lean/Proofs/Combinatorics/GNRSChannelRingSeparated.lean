@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSChannelRingGuard
-import Proofs.Combinatorics.GNRSChannelRingNest
-import Proofs.Combinatorics.GNRSTilesRotation
+module
+
+public import Proofs.Combinatorics.GNRSChannelRingGuard
+public import Proofs.Combinatorics.GNRSChannelRingNest
+public import Proofs.Combinatorics.GNRSTilesRotation
 
 /-!
 # Identifying the two sides in every planar rotation of a tiled ring
@@ -9,6 +11,8 @@ Nesting of the wheel family gives the two opposite heights.
 The first contact and the protected path through the last wheel
 put the two prescribed rim circuits at those same heights.
 -/
+
+@[expose] public section
 
 namespace GNRS.Tiles.Crossing
 open SimpleGraph Set Disc List Flat Round
@@ -56,10 +60,4 @@ theorem ring (h : Crossing C S (nodes L) (nodes M)) (R : Ring G S L M)
       (∀ j < i, Drum.AtSide I (nodes (C.wheel j).rim) σ) ∧
       ∀ j, i < j → j ≤ q → Drum.AtSide I (nodes (C.wheel j).rim) (-σ) :=
   h.separates R.circuit.connected R.swap.circuit.connected I pos iq
-
-#print axioms near
-#print axioms mid
-#print axioms nest
-#print axioms separates
-#print axioms ring
 end GNRS.Tiles.Crossing

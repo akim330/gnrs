@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSPartingTrim
-import Proofs.Combinatorics.GNRSLiftTail
+module
+
+public import Proofs.Combinatorics.GNRSPartingTrim
+public import Proofs.Combinatorics.GNRSLiftTail
 
 /-!
 # Position of a trimmed cell in the parent
@@ -12,6 +14,8 @@ one. The rows beyond the next one are controlled by the old statement.
 On the row itself we need that the child's wheel contains the parent's
 whole blocks, which is the hypothesis `blocks`.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -112,8 +116,4 @@ theorem Inside.crop {A : Active G S Y N n₀ d₀} {a : Active E T Z M n d} {g :
   refine t.later b o hr hi iq (by omega) u v ?_
   by_contra no
   exact Set.disjoint_left.mp (w.tail (r+i+1) (by omega) (by omega) D k u (f j)) m ⟨sub hC,no⟩
-
-#print axioms Active.nested
-#print axioms Active.Cropped.later
-#print axioms Inside.crop
 end GNRS.Tiles

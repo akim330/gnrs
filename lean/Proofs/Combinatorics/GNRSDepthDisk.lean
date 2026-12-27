@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSDepthExterior
-import Proofs.Combinatorics.GNRSStructureSide
+module
+
+public import Proofs.Combinatorics.GNRSDepthExterior
+public import Proofs.Combinatorics.GNRSStructureSide
 
 /-!
 # From a flat disk with bounded exterior depth to a local piece
@@ -11,6 +13,8 @@ of requested vertices in each discarded component. The bounds
 depend only on the apex allowance and the exterior transaction
 threshold, with no constraint on the size of the disk.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -67,10 +71,5 @@ theorem bounded_disk [Fintype V] {m r : ℕ} {X : Set V} {M : Grid.Model H m}
   obtain ⟨long,hit⟩ := cylinder_hits c
   obtain ⟨P,_,sub,_⟩ := disk_patch d long apex depth
   exact local_piece P linked track (hit.mono (sub.trans Set.subset_union_left)) order size
-
-#print axioms cylinder_hits
-#print axioms disk_patch
-#print axioms local_piece
-#print axioms bounded_disk
 
 end GNRS.Depth

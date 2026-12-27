@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSWidthProduct
+module
+
+public import Proofs.Combinatorics.GNRSWidthProduct
 
 /-!
 # Carrying conditional lower bounds through a fork
@@ -8,6 +10,8 @@ integrals is unchanged in distribution. A one-column lower
 bound on one side becomes a pair lower bound across the fork
 by fixing the other side first.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -93,17 +97,6 @@ theorem across_right (hx : x ∈ K.right) (hy : y ∈ K.left) (lower : Spread Q 
   rw [h.total_right a b hx, h.total_left a b hy]
   congr 1
   ring
-
-#print axioms total_left
-#print axioms total_right
-#print axioms on_left
-#print axioms on_right
-#print axioms spread_left
-#print axioms spread_right
-#print axioms separate_left
-#print axioms separate_right
-#print axioms across_left
-#print axioms across_right
 
 end Fork.Ready
 end GNRS.Width

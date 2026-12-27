@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSJoiningBase
-import Proofs.Combinatorics.GNRSJoiningMouth
-import Proofs.Combinatorics.GNRSGluingSystem
+module
+
+public import Proofs.Combinatorics.GNRSJoiningBase
+public import Proofs.Combinatorics.GNRSJoiningMouth
+public import Proofs.Combinatorics.GNRSGluingSystem
 
 /-!
 # The system on the near surface after the second compression
@@ -15,6 +17,8 @@ societies of both cuts. These societies also contain vertices of other
 cells. The new cell therefore uses the retained vertices in T₂ only, and
 the strip has to lie in T₂.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -122,13 +126,6 @@ theorem compressed_real (hx : x ∈ T₂ ∩ σ.keep) (hy : y ∈ T₂ ∩ σ.ke
     exact ⟨u,hu,real l dx (sub hu).1.2⟩
   obtain ⟨u,hu,l⟩ := body.right
   exact ⟨u,hu,real l dy (sub hu).1.2⟩
-
-#print axioms held_retained
-#print axioms core_held
-#print axioms keep_held
-#print axioms surface_held
-#print axioms compressed_edge
-#print axioms compressed_real
 end Paired
 
 /-- The system on the surface which has absorbed both disks and the second
@@ -302,6 +299,4 @@ theorem Twin.near_system_inner {G H : SimpleGraph V} {S Z W K : Set V} {q m t n 
   have w := faith i
   rw [update_self,update_self] at w
   exact (w x k.2.1 y k.2.2 k).1
-
-#print axioms Twin.near_system_inner
 end GNRS.Tiles

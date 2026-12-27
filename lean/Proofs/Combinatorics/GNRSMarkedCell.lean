@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSMarkedLaw
-import Proofs.Combinatorics.GNRSLocalInput
+module
+
+public import Proofs.Combinatorics.GNRSMarkedLaw
+public import Proofs.Combinatorics.GNRSLocalInput
 
 /-!
 # Weighted bits within a sampled cell
@@ -10,6 +12,8 @@ sample has controlled downward variation on each oriented edge. Its
 expected absolute variation is controlled in both directions, and the
 lower bound persists if both weights are large.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Trace
@@ -108,12 +112,6 @@ theorem variation_upper (hm : L.mass = 1) (he : 0 < E)
   rw [hm] at h
   linarith only [h, (le_div_iff₀ he).mp hc]
 
-#print axioms GNRS.Trace.LocalLaw.randomize
-#print axioms weighted_step
-#print axioms weighted_range
-#print axioms variation_lower
-#print axioms variation_upper
-
 end GNRS.Assembly.Law
 
 namespace GNRS.Trace
@@ -149,7 +147,5 @@ theorem LocalLaw.weighted (hL : LocalLaw G T h len m I x y c L)
     refine le_trans ?_ (M.variation_lower w hx hy)
     have h := mul_le_mul_of_nonneg_left ((div_le_iff₀ he).mp (hl i hi)) hβ
     linarith only [h]
-
-#print axioms LocalLaw.weighted
 
 end GNRS.Trace

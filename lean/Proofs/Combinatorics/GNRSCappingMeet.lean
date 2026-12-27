@@ -1,7 +1,9 @@
-import Proofs.Combinatorics.GNRSCappingFrame
-import Proofs.Combinatorics.GNRSCylinderInclusion
-import Proofs.Combinatorics.GNRSTilesMeeting
-import Proofs.Combinatorics.GNRSTilesCoverage
+module
+
+public import Proofs.Combinatorics.GNRSCappingFrame
+public import Proofs.Combinatorics.GNRSCylinderInclusion
+public import Proofs.Combinatorics.GNRSTilesMeeting
+public import Proofs.Combinatorics.GNRSTilesCoverage
 
 /-!
 # Intersections around a crosscap strip
@@ -10,6 +12,8 @@ A piece of the strip and a sector of the annulus meet only on the rim of
 row c. Each of the eight incident pairs shares exactly one side, and all
 these sides are arcs of the list of the rim.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -173,11 +177,4 @@ theorem low_middle : y.low.sheet.face ∩ F.B =
   intro v; simp [Depth.segment]; tauto
 
 end Crown
-
-#print axioms Crown.gap_left
-#print axioms Crown.gap_right
-#print axioms Crown.gap'_left
-#print axioms Crown.gap'_right
-#print axioms Crown.top_middle
-#print axioms Crown.low_middle
 end GNRS.Tiles

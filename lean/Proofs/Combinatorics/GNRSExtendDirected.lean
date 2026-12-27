@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSExtendSweep
-import Mathlib.Topology.MetricSpace.Lipschitz
+module
+
+public import Proofs.Combinatorics.GNRSExtendSweep
+public import Mathlib.Topology.MetricSpace.Lipschitz
 
 /-!
 # Directed extension from ordered terminal laws
@@ -11,6 +13,8 @@ final theorem obtains these properties by restriction from a graph
 satisfying the bounded-treewidth law `thm:width`. Establishing that
 law for a given treewidth bound is a separate input.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -117,10 +121,5 @@ theorem of_width [Fintype V] [Fintype W] (hz : Z.Nonempty)
   obtain ⟨L, _, _, H⟩ := width.2 l hl u hu'
   have hB := zero_lt_one.trans_le hb
   exact directed hz hh (mul_pos hu hB) (H.terminals hc hB e lo hi he)
-
-#print axioms directed
-#print axioms extend_scalar
-#print axioms Ordered.terminals
-#print axioms of_width
 
 end GNRS.Extend

@@ -1,6 +1,8 @@
-import Proofs.Combinatorics.GNRSAssemblyApices
-import Proofs.Combinatorics.GNRSGeodesicClique
-import Proofs.Combinatorics.GNRSExtendPrescribed
+module
+
+public import Proofs.Combinatorics.GNRSAssemblyApices
+public import Proofs.Combinatorics.GNRSGeodesicClique
+public import Proofs.Combinatorics.GNRSExtendPrescribed
 
 /-!
 # Clique exclusion forced by uniform geodesic deletion
@@ -12,6 +14,8 @@ In particular the localization step of §11.3 needs no separate host
 minor estimate. We use `Finset.card_biUnion_le_card_mul` for the
 union without assuming that the paths are disjoint.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -72,9 +76,5 @@ theorem prescribed {β : ℝ} (hb : 0 < β) (hs : 0 < s)
   intro l hl
   obtain ⟨Z,cover,_,comp⟩ := source l hl
   exact ⟨Z,comp,cover⟩
-
-#print axioms Covered
-#print axioms excludes
-#print axioms prescribed
 
 end GNRS.Geodesic

@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSTilesPlaced
+module
+
+public import Proofs.Combinatorics.GNRSTilesPlaced
 
 /-!
 # Restoring the annuli on all newly cut rims
@@ -7,6 +9,8 @@ The bare surgery fixes the new rim family r. Attach the residual
 annuli at these indices, retaining the passive rim family. Every
 edge in either stage is recorded on the enlarged drawing.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -51,8 +55,6 @@ theorem on_new (D : Surface S (Set.range (revise I f r)) m)
   rw [all_sites] at ready
   obtain ⟨B,c,e⟩ := ready
   exact ⟨B,c,fun x y => (e x y).trans (or_congr Iff.rfl all_edges)⟩
-
-#print axioms on_new
 
 end Retreat
 end GNRS.Tiles

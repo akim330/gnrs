@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSChopRadial
+module
+
+public import Proofs.Combinatorics.GNRSChopRadial
 
 /-!
 # Extending a branch across a distance band
@@ -14,6 +16,8 @@ balls are for disjointness only. Accessibility is witnessed by trips
 in the current piece, as in the mark argument of §3 of
 `Research/GNRSTerminalFlow.md`.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Chop
@@ -110,11 +114,5 @@ lemma extend (short : Short G r) (hr : 0 < r) (ha : 10 * r < a)
     exact ⟨s, ⟨_, p'.append t'⟩, hs⟩
 
 end Radial
-
-#print axioms Touch.symm
-#print axioms Touch.mono
-#print axioms Radial.inner_mark
-#print axioms Radial.in_collar
-#print axioms Radial.extend
 
 end GNRS.Chop

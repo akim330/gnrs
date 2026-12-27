@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSColumnGeometryRoute
-import Proofs.Combinatorics.GNRSColumnDirected
+module
+
+public import Proofs.Combinatorics.GNRSColumnGeometryRoute
+public import Proofs.Combinatorics.GNRSColumnDirected
 
 /-!
 # Components of a measured activity field
@@ -15,6 +17,8 @@ union of finite intersections, even though switch heights are real.
 Both kinds of system then satisfy `System.Linked` by lifting adjacent
 vertices to an active common tip.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Column.Root.Links
@@ -183,18 +187,6 @@ theorem linked (μ : Measure Ω) (split : Bool) : (A.system μ split).Linked G :
   have ax := (A.system_active μ split ω x).mp hx
   have ay := (A.system_active μ split ω y).mp hy
   exact ⟨ax, ay, fun _ => (A.climb px rfl ax).2.trans (A.reverse_path (A.climb py rfl ay).2)⟩
-
-#print axioms reverse_link
-#print axioms reverse_path
-#print axioms climb
-#print axioms measurable_link
-#print axioms measurable_path
-#print axioms system
-#print axioms system_active
-#print axioms parent_peak
-#print axioms peak
-#print axioms peak_active
-#print axioms linked
 
 end Activity
 end GNRS.Column.Root.Links

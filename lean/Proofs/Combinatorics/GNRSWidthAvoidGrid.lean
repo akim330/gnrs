@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWidthTrial
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import Proofs.Combinatorics.GNRSWidthTrial
+public import Mathlib.Order.Interval.Finset.Fin
 
 /-!
 # Avoiding moving targets on finite grids
@@ -10,6 +12,8 @@ The count uses the extreme bad indices as in
 `GNRS.Column.Separation.grid_count`. A lower bound on the expansion of
 the scalar comparison suffices, including either sign of an affine slope.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -117,12 +121,5 @@ theorem many {I : Type*} (n : ℕ) (s : Finset I) (hδ : 0 < δ) (hc : 0 < c) (h
     have low := single_le_sum nn hi
     rw [show fail i u = 1 from ite_eq_left h] at low
     exact sub_nonpos.mpr low
-
-#print axioms unit_point
-#print axioms grid_unit
-#print axioms affine
-#print axioms count
-#print axioms failure
-#print axioms many
 
 end GNRS.Width.Avoid

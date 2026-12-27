@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSRoutePacking
+module
+
+public import Proofs.Combinatorics.GNRSRoutePacking
 
 /-!
 # Strict improvement by one or two new connections
@@ -7,6 +9,8 @@ Remove one old chord. Insert a replacement, or two disjoint pieces
 of the old route. Each new core may be arbitrarily placed inside
 the old core provided that it omits at least one point.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -79,10 +83,5 @@ lemma Tight.obstruction (h : Tight G H f M U) (hp : p ∈ M)
   obtain ⟨q,hq,t⟩ := h.retain big c size s.toPacking s.sub p hp
   exact s.loss q hq t
 
-
-#print axioms Trim
-#print axioms Packing.erase
-#print axioms Trim.add
-#print axioms Tight.obstruction
 
 end GNRS.Route

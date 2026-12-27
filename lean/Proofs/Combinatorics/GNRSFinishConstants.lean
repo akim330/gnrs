@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSLiftFinal
-import Proofs.Combinatorics.GNRSSurgeryShapeCompose
+module
+
+public import Proofs.Combinatorics.GNRSLiftFinal
+public import Proofs.Combinatorics.GNRSSurgeryShapeCompose
 
 /-!
 # The constants of the surgery step
@@ -12,6 +14,8 @@ margin for the constants in `SteppingAt`.
 `gnrs_of_stages` states what is left of the proof. The six stages are
 hypotheses in this file. They are not proved here.
 -/
+
+@[expose] public section
 
 noncomputable section
 namespace GNRS.Tiles
@@ -64,9 +68,4 @@ theorem gnrs_of_stages (extract : ∀ t s, Extracting.{u} t s)
     (close : ∀ t ℓ k s, Closing.{u} t ℓ k s) : Problem.Conjecture.{u,v} :=
   gnrs_of_stepping fun t _ s => stepping_of_parts (extract t s) (cap t _ s) (opening t s)
     (join t _ _ s (thickness_le_chords t)) (part t _ s) (close t _ _ s)
-
-#print axioms spread_large
-#print axioms order_le_jumps
-#print axioms thickness_le_chords
-#print axioms gnrs_of_stages
 end GNRS.Tiles

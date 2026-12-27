@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSDepthPatch
+module
+
+public import Proofs.Combinatorics.GNRSDepthPatch
 
 /-!
 # Polygon data for a closed cellular graph
@@ -9,6 +11,8 @@ two neighboring vertices of the face. The links and the faces
 are connected. No coherent orientation of the faces is required.
 This form also accepts polygons glued along twisted sides.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -68,8 +72,5 @@ structure Tiles (G : SimpleGraph V) (J : Type*) where
   /-- Neighbors of a vertex are linked through consecutive corners. -/
   link : ∀ ⦃x y z⦄, G.Adj x y → G.Adj x z →
     EqvGen (fun u v => ∃ j, side j x u ∧ side j x v) y z
-
-#print axioms lift_chain
-#print axioms Tiles
 
 end GNRS.Depth

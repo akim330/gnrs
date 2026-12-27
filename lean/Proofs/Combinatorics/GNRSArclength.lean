@@ -1,5 +1,7 @@
-import Proofs.Combinatorics.GNRSWalkLoss
-import Proofs.Combinatorics.GNRSWitnessTransfer
+module
+
+public import Proofs.Combinatorics.GNRSWalkLoss
+public import Proofs.Combinatorics.GNRSWitnessTransfer
 
 /-!
 # Original arclength in the GNRS walk estimate
@@ -11,6 +13,8 @@ with a subwalk and gives the original arclength integral. The endpoint
 distance bound then gives the speed bound, and `Local` gives (8) on the
 parameter interval. These implications include walks of length zero.
 -/
+
+@[expose] public section
 
 noncomputable section
 
@@ -104,12 +108,5 @@ theorem hasSegments (G : Walks X W) (hparam : ∀ p, ∃ Q, G.Parametrized p Q) 
   obtain ⟨Q, hp⟩ := hparam p
   exact ⟨Q, (hp.left 0 le_rfl).trans hsrc, (hp.right _ hlen.le).trans hdst,
     hp.lip.lipschitzOnWith⟩
-
-#print axioms Parametrized.segment
-#print axioms Parametrized.lip
-#print axioms Parametrized.geo
-#print axioms Parametrized.height
-#print axioms Parametrized.radial
-#print axioms hasSegments
 
 end GNRS.Changing.Walks

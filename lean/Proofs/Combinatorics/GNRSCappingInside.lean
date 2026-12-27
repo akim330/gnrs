@@ -1,4 +1,6 @@
-import Proofs.Combinatorics.GNRSCappingCell
+module
+
+public import Proofs.Combinatorics.GNRSCappingCell
 
 /-!
 # The new channel lies inside the parent
@@ -8,6 +10,8 @@ consecutive columns between the two ends of the strip. Beyond its last
 row these columns stay in the first gap up to row b. They do not meet
 the new wheels, and after row b they leave the ring.
 -/
+
+@[expose] public section
 
 noncomputable section
 open scoped Classical
@@ -139,7 +143,4 @@ theorem inside {N : SimpleGraph V} {C : Channel y.ringGraph width δ}
   exact rim (F.right_sub r)
 
 end Crown
-
-#print axioms Crown.gap_column
-#print axioms Crown.inside
 end GNRS.Tiles
