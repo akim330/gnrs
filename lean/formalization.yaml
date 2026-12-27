@@ -3,34 +3,209 @@
 version: "v0.4"
 
 project:
-  name: "The GNRS conjecture"
-  description: "Lean formalization of the Gupta–Newman–Rabinovich–Sinclair conjecture."
+  name: "The Gupta–Newman–Rabinovich–Sinclair (GNRS) conjecture"
+  description: >-
+    A Lean proof of the Gupta–Newman–Rabinovich–Sinclair conjecture on L1
+    embeddings of graph metrics. For every finite simple graph H there is a
+    constant C ≥ 1, depending only on H, such that for every finite connected
+    simple graph G with no H minor and every assignment of positive real lengths
+    to the edges of G, the shortest-path metric d of G embeds into a
+    finite-dimensional real ℓ1 space with distortion at most C. That is, there is
+    a map f with d(x,y) ≤ ‖f(x) − f(y)‖₁ ≤ C d(x,y) for all vertices x and y.
+    The constant is chosen before G and its edge lengths, and no explicit value
+    is given. The compared theorem is GNRS.gnrs. It has no unproved hypotheses.
+    The project also proves a stronger statement, GNRS.prescribed_heights, about
+    measures on oriented cuts whose one-sided masses follow a given 1-Lipschitz
+    function. That second theorem is not part of the compared statement.
   authors: ["Andrew Kim"]
+  responsible_maintainers: ["Andrew Kim"]
   license: "Apache-2.0"
 
 sources:
   - title: "The GNRS conjecture via prescribed heights"
     authors: ["Andrew Kim"]
-    id: ../preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/paper.pdf
-    type: article
+    id: https://github.com/akim330/gnrs/blob/main/preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/paper.pdf
+    type: paper
+    location: "Theorem 1.1 (GNRS.gnrs) and Theorem 1.3 (GNRS.prescribed_heights)"
+    relationship: formalizes
+    license: "CC-BY-4.0"
+    author_endorsement: participated
+    note: >-
+      The accompanying manuscript, in the same repository. It is a preprint and has
+      not been refereed. Its Section 13 compares it with the Lean proof.
+
+  - title: "Edge sums of graphs that become bounded-genus after one vertex deletion"
+    authors: ["Cinna Davis"]
+    id: https://github.com/1337isnot1337/solved-conjectures/tree/48b559bee5dd63fb15b33a7148a3f3f7514284ab/results/gnrs-edge-sums
+    type: other
+    relationship: adapts
+    license: "MIT"
+    author_endorsement: not-contacted
+    note: >-
+      Work of Cinna Davis using OpenAI Codex, December 14, 2026. A written partial
+      result with no Lean code. It proves bounded distortion for edge sums of pieces
+      that have bounded genus after deleting at most one vertex, formulates the
+      prescribed-height property for planar graphs, and leaves that property and the
+      general conjecture open. Our approach starts from this formulation. Lemmas 2.1, 2.5
+      and 10.2 of the manuscript adapt its constructions, and Lemma 3.2 uses its
+      observation about exact root distances.
+
+  - title: "Planar graph metrics embed into L1 with constant distortion"
+    authors: ["OpenAI"]
+    id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026
+    type: paper
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: not-contacted
+    note: >-
+      Preprint of September 23, 2026. We use its column construction and separation
+      estimate for planar graphs. Both are proved again in this library, for graphs with
+      neither K5 nor K3,3 as a minor. A copy of the sections used is in
+      Research/Sources/OpenAI-Planar.
+
+  - title: "L1 embeddings of graphs of bounded treewidth"
+    authors: ["OpenAI"]
+    id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/L1-Embeddings-of-Graphs-of-Bounded-Treewidth-September-23-2026
+    type: paper
+    relationship: adapts
+    license: "Apache-2.0"
+    author_endorsement: not-contacted
+    note: >-
+      Preprint of September 23, 2026. The assembly of pieces along a tree develops its
+      scalar lists and reservations.
+
+  - title: "Cuts, trees and ℓ1-embeddings of graphs"
+    authors: ["Anupam Gupta", "Ilan Newman", "Yuri Rabinovich", "Alistair Sinclair"]
+    id: https://doi.org/10.1007/s00493-004-0015-x
+    type: paper
+    relationship: background
+    note: >-
+      Combinatorica 24 (2004), 233–269. The source of the conjecture, which it states for
+      every nontrivial minor-closed family of graphs. It proves the case of
+      series-parallel graphs. Its Theorem 3.2 relates the distortion to the
+      multicommodity flow–cut gap. That relation is not formalized here.
+
+  - title: "On the geometry of graphs with a forbidden minor"
+    authors: ["James R. Lee", "Anastasios Sidiropoulos"]
+    id: https://doi.org/10.1145/1536414.1536450
+    type: paper
+    relationship: background
+    note: >-
+      STOC 2009, 245–254. Relates the conjecture to planar graphs and closure under clique sums.
+
+  - title: "Quickly excluding a non-planar graph"
+    authors: ["Ken-ichi Kawarabayashi", "Robin Thomas", "Paul Wollan"]
+    id: https://arxiv.org/abs/2010.12397v2
+    type: paper
+    relationship: background
+    note: >-
+      The proof of the weak graph minor structure theorem in this library draws on its methods.
+
+  - title: "Graph minors. XVI. Excluding a non-planar graph"
+    authors: ["Neil Robertson", "P. D. Seymour"]
+    id: https://doi.org/10.1016/S0095-8956(03)00042-X
+    type: paper
+    relationship: background
+    note: >-
+      J. Combin. Theory Ser. B 89 (2003), 43–76. The original graph minor structure theorem.
+      The library proves a weaker form sufficient for the argument.
+
+  - title: "Excluded minors, network decomposition, and multicommodity flow"
+    authors: ["Philip N. Klein", "Serge A. Plotkin", "Satish Rao"]
+    id: https://doi.org/10.1145/167088.167261
+    type: paper
+    relationship: background
+    note: >-
+      STOC 1993, 682–690. The library proves its padded partitions by this chopping method.
 
 related_formalizations:
   - id: https://github.com/leanprover-community/mathlib4
     relationship: builds-on
+    note: "The only dependency."
+  - id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/PlanarL1
+    relationship: independent
+    note: >-
+      OpenAI's Lean formalization of the planar case with a constant bound. This library
+      does not import it. Both formalize the construction of the same planar preprint.
 
-status:
-  scope: "Theorems 1.1 and 1.3 of the paper."
-  main_results:
-    - comparator_config: ComparatorChallenges/GNRS.json
-      declaration: GNRS.gnrs
-      file: Proofs/Combinatorics/GNRSTheorem.lean
-
-    - declaration: GNRS.prescribed_heights
-      file: Proofs/Combinatorics/GNRSHeightTheorem.lean
+classification:
+  arxiv: [math.CO, math.MG, cs.DS]
+  msc2020: [05C83, 46B85, 30L05, 05C12, 68R12]
 
 automation:
   methods:
     - method: agent
+      models: ["GPT-6.3 Astra"]
+      tool_setup: >-
+        Found the proof and wrote most of the Lean library and of the manuscript.
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Completed part of the Lean library, ported it to the Lean module system, and
+        helped write this metadata.
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      tool_setup: >-
+        Gave feedback on the exposition of the manuscript.
+  notes: >-
+    Andrew Kim directed the work and is responsible for it. The mathematical ideas, the
+    proof and the Lean code were produced by the AI systems listed here.
+
+status:
+  scope: >-
+    Theorems 1.1 and 1.3 of the manuscript, with every input they need beyond Mathlib.
+    Corollary 12.1 and Appendix B are not formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: GNRS.gnrs
+      file: Proofs/Combinatorics/GNRSTheorem.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: ComparatorChallenges/GNRS.json
+
+    - declaration: GNRS.prescribed_heights
+      file: Proofs/Combinatorics/GNRSHeightTheorem.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The statement matches the standard conjecture. The literature states it for every
+    proper minor-closed family of graphs. Each such family excludes some finite graph H,
+    and the graphs without an H minor form such a family, so the form with one excluded H
+    is equivalent. This equivalence is explained here and is not a Lean theorem. Edge lengths
+    must be strictly positive. Some authors also allow length zero, which gives a
+    pseudometric, and that variant is not stated here. The target is ℓ1 on a finite index
+    set, which for finite graphs is equivalent to L1. H may be disconnected or have isolated
+    vertices. If H is empty it is a minor of every graph and the statement is vacuous. G is
+    connected and nonempty. The proof differs from the manuscript in its inputs. Where the
+    manuscript cites the graph minor structure theorem, planar embeddings, padded
+    partitions or terminal contraction, the library proves versions sufficient for the
+    argument. Section 13 of the manuscript lists these differences.
 
 review:
-  status: unchecked
+  status: agent-reviewed
+  reviewers: ["Claude Opus 5.6"]
+  notes: >-
+    AI agents compared the manuscript with the Lean statement and proof, and reviewed the
+    manuscript's argument. No human expert has reviewed the statement or the
+    proof. A web search on December 27, 2026 found no earlier complete proof of the
+    conjecture and no earlier formalization. We make no stronger claim of priority.
+
+alignment:
+  - source: "Theorem 1.1 of the manuscript"
+    declaration: GNRS.gnrs
+    note: >-
+      Problem.Minor uses pairwise disjoint branch sets that induce connected, hence nonempty,
+      subgraphs. Problem.Lengths requires positive symmetric lengths on edges and ignores
+      other pairs. Problem.distance is the infimum of walk costs. Problem.Embeds gives a map
+      into PiLp 1 over a finite index type with both distortion bounds.
+      Problem.Forbidding chooses the constant before the host graph and its lengths.
+  - source: "Theorem 1.3 of the manuscript"
+    declaration: GNRS.prescribed_heights
+    note: >-
+      One factor 0 < c ≤ 1 for each excluded H, applied to each connected component in its
+      own metric.
