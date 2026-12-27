@@ -4,6 +4,8 @@ This repository contains a proof of the Gupta–Newman–Rabinovich–Sinclair (
 
 **Theorem (GNRS).** For every finite graph $H$ there is a constant $C_H$ such that the shortest-path metric of every finite connected graph without an $H$ minor, with arbitrary positive real edge lengths, embeds into a finite-dimensional real $\ell_1$ space with distortion at most $C_H$.
 
+The version for proper minor-closed families of graphs, with edge lengths of zero allowed, is also proved in Lean as [`GNRS.Family.gnrs_family`](lean/Proofs/Combinatorics/GNRSFamily.lean).
+
 ## Contents
 
 - [Paper (PDF)](preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/paper.pdf) and its [source and citation](preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/).
