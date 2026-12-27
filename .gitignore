@@ -1,0 +1,12 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk

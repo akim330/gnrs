@@ -1,0 +1,17 @@
+The GNRS conjecture via prescribed heights
+Copyright 2026 Andrew Kim
+
+The Lean code is distributed under the Apache License 2.0 (see LICENSE).
+The manuscript is licensed separately under CC BY 4.0, as described in
+preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/LICENSE.md.
+
+Research/Sources/OpenAI-Planar/build contains unmodified files from
+OpenAI, "Planar Graph Metrics Embed into L1 with Constant Distortion",
+https://github.com/openai/math, commit
+25d68c071b4859f800ddbe07a3d51f37830104d2, distributed under the Apache
+License 2.0. A copy of that license is in the same directory. The README
+there was written for this project.
+
+Parts of the Lean library formalize constructions described in those
+files. In particular, GNRSColumnGeometry.lean and
+GNRSColumnSeparation.lean name the sections they follow.

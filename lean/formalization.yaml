@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Paths are relative to lean/.
+version: "v0.4"
+
+project:
+  name: "The GNRS conjecture"
+  description: "Lean formalization of the Gupta–Newman–Rabinovich–Sinclair conjecture."
+  authors: ["Andrew Kim"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "The GNRS conjecture via prescribed heights"
+    authors: ["Andrew Kim"]
+    id: ../preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/paper.pdf
+    type: article
+
+related_formalizations:
+  - id: https://github.com/leanprover-community/mathlib4
+    relationship: builds-on
+
+status:
+  scope: "Theorems 1.1 and 1.3 of the paper."
+  main_results:
+    - comparator_config: ComparatorChallenges/GNRS.json
+      declaration: GNRS.gnrs
+      file: Proofs/Combinatorics/GNRSTheorem.lean
+
+    - declaration: GNRS.prescribed_heights
+      file: Proofs/Combinatorics/GNRSHeightTheorem.lean
+
+automation:
+  methods:
+    - method: agent
+
+review:
+  status: unchecked

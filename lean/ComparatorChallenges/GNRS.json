@@ -1,0 +1,14 @@
+{
+  "challenge_module": "ComparatorChallenges.GNRS",
+  "solution_module": "Proofs.Combinatorics.GNRSTheorem",
+  "theorem_names": [
+    "GNRS.gnrs"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
