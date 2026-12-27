@@ -34,6 +34,10 @@ Three points to check:
 
 [`GNRS.prescribed_heights`](../Proofs/Combinatorics/GNRSHeightTheorem.lean) is Theorem 1.3. For every finite `H` it gives one factor `c` with `0 < c ≤ 1` such that every finite graph without an `H` minor satisfies `Componentwise G c`: each connected component, in its own metric, has property $\mathcal H(c)$ of Definition 1.2. The property is `Prescribed` in [GNRSHeightProperty.lean](../Proofs/Combinatorics/GNRSHeightProperty.lean).
 
+## Minor-closed families and zero lengths
+
+[`GNRS.Family.gnrs_family`](../Proofs/Combinatorics/GNRSFamily.lean) is the version for proper minor-closed families of finite graphs. It allows edges of length zero, so the distance may vanish between distinct vertices. It follows from `GNRS.gnrs`, with the constant at most doubled.
+
 ## Not formalized
 
 - Corollary 12.1 and Appendix B.

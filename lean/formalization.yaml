@@ -16,7 +16,9 @@ project:
     is given. The compared theorem is GNRS.gnrs. It has no unproved hypotheses.
     The project also proves a stronger statement, GNRS.prescribed_heights, about
     measures on oriented cuts whose one-sided masses follow a given 1-Lipschitz
-    function. That second theorem is not part of the compared statement.
+    function, and GNRS.Family.gnrs_family, the version for proper minor-closed
+    families with edges of length zero allowed. Neither is part of the compared
+    statement.
   authors: ["Andrew Kim"]
   responsible_maintainers: ["Andrew Kim"]
   license: "Apache-2.0"
@@ -122,6 +124,11 @@ related_formalizations:
   - id: https://github.com/leanprover-community/mathlib4
     relationship: builds-on
     note: "The only dependency."
+  - id: https://github.com/google-deepmind/formal-conjectures/pull/11491
+    relationship: adapts
+    note: >-
+      A proposed statement of the conjecture, without a proof. The definitions and statement
+      of GNRS.Family.gnrs_family are adapted from it.
   - id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/Combinatorics/PlanarL1
     relationship: independent
     note: >-
@@ -171,14 +178,19 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
 
+    - declaration: GNRS.Family.gnrs_family
+      file: Proofs/Combinatorics/GNRSFamily.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
 fidelity:
   divergences: >-
     The statement matches the standard conjecture. The literature states it for every
     proper minor-closed family of graphs. Each such family excludes some finite graph H,
     and the graphs without an H minor form such a family, so the form with one excluded H
-    is equivalent. This equivalence is explained here and is not a Lean theorem. Edge lengths
-    must be strictly positive. Some authors also allow length zero, which gives a
-    pseudometric, and that variant is not stated here. The target is ℓ1 on a finite index
+    is equivalent. Edge lengths
+    must be strictly positive in GNRS.gnrs. The version for proper minor-closed families, with
+    length zero allowed, is proved from it as GNRS.Family.gnrs_family. The target is ℓ1 on a finite index
     set, which for finite graphs is equivalent to L1. H may be disconnected or have isolated
     vertices. If H is empty it is a minor of every graph and the statement is vacuous. G is
     connected and nonempty. The proof differs from the manuscript in its inputs. Where the

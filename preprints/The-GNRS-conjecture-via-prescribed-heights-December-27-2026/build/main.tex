@@ -96,6 +96,15 @@ In particular, $H$ may be disconnected and may have isolated vertices.
 For empty $H$ the theorem is vacuous, since every graph contains the empty minor.
 Every proper minor-closed class omits some finite $H$.
 
+The same bound with the same constant holds when edges may have length zero, although $d$
+may then vanish on distinct vertices. Contract each connected component of
+the subgraph formed by the edges of length zero, discard loops, and keep the shortest edge
+between each pair of new vertices. Walks project to the
+new graph and lift back along edges of length zero, so distances are preserved. The new graph is
+a minor of $G$ and therefore excludes $H$. All its lengths are positive.
+Theorem~\ref{thm:gnrs} embeds it, and all vertices of a component take the
+same image.
+
 \smallskip
 \noindent\emph{Flows and cuts.}
 For a fixed connected graph with at least two vertices, the
@@ -3649,6 +3658,9 @@ Minors are given by branch sets, distances are infima over walks, and the
 target is a finite real $\ell_1$ space, represented by \texttt{PiLp} with exponent one.
 The stronger Theorem~\ref{thm:height} is \texttt{GNRS.prescribed\_heights} in
 \texttt{GNRSHeightTheorem.lean}, for every finite excluded graph and one component at a time.
+The version of Theorem~\ref{thm:gnrs} for proper minor-closed classes, with edges of length
+zero allowed, is \texttt{GNRS.Family.gnrs\_family} in \texttt{GNRSFamily.lean}. Its proof adds
+a small length to every edge instead of contracting, and at most doubles the constant.
 The Lean files and this article are available at
 \url{https://github.com/akim330/gnrs}.
 
