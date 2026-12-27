@@ -13,7 +13,3 @@ This repository contains a proof of the Gupta–Newman–Rabinovich–Sinclair (
 - [Manuscript map](CONTENTS.md) and [history](history.md).
 
 The layout follows [openai/math](https://github.com/openai/math).
-
-## Licenses
-
-The Lean code is under [Apache 2.0](LICENSE). The manuscript is under [CC BY 4.0](preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/LICENSE.md). OpenAI's files remain under their own [Apache 2.0 license](Research/Sources/OpenAI-Planar/LICENSE). See [NOTICE](NOTICE).
