@@ -11,7 +11,7 @@ lake exe cache get
 lake build
 ```
 
-`GNRSTheorem.lean` prints the axioms of the final theorem. To print them again:
+Every file uses Lean's module system. To print the axioms of the two final theorems:
 
 ```sh
 printf 'import Proofs\n#print axioms GNRS.gnrs\n#print axioms GNRS.prescribed_heights\n' > /tmp/axioms.lean
@@ -22,7 +22,7 @@ The expected axioms for both are `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Paths in comments
 
-The Lean files are byte-for-byte copies from the working repository, so their comments use its paths.
+The Lean files come from a working repository, so their comments use its paths.
 
 | Path in a comment | Here |
 | --- | --- |
