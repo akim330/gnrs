@@ -23,11 +23,11 @@ small, so the constant is multiplied by two.
 
 namespace GNRS.Family
 
-/-- The length of a walk with respect to an edge-length function. -/
-def walkLength {V : Type*} {G : SimpleGraph V} (len : V → V → ℝ) :
-    ∀ {u v : V}, G.Walk u v → ℝ
-  | _, _, .nil => 0
-  | u, _, .cons (v := v) _ p => len u v + walkLength len p
+/-- The length of a walk with respect to an edge-length function. This is the walk
+cost used in `GNRS.gnrs`. -/
+noncomputable def walkLength {V : Type*} {G : SimpleGraph V} (len : V → V → ℝ)
+    {u v : V} (p : G.Walk u v) : ℝ :=
+  Signed.cost len p
 
 /-- Shortest-path distance for a nonnegative symmetric length function. -/
 noncomputable def weightedDist {V : Type*} (G : SimpleGraph V) (len : V → V → ℝ)
@@ -62,48 +62,44 @@ section Distance
 
 variable {V : Type*} {G : SimpleGraph V} {len : V → V → ℝ}
 
+theorem walkLength_nil (u : V) : walkLength len (.nil : G.Walk u u) = 0 := rfl
+
+theorem walkLength_cons {u v w : V} (h : G.Adj u v) (p : G.Walk v w) :
+    walkLength len (.cons h p) = len u v + walkLength len p := rfl
+
 theorem walkLength_append {u v w : V} (p : G.Walk u v) (q : G.Walk v w) :
     walkLength len (p.append q) = walkLength len p + walkLength len q := by
   induction p with
-  | nil => simp [walkLength]
-  | cons h p ih => simp [walkLength, ih, add_assoc]
+  | nil => simp [walkLength_nil]
+  | cons h p ih => simp [walkLength_cons, ih, add_assoc]
 
 theorem walkLength_nonneg (pos : ∀ u v, 0 ≤ len u v) {u v : V} (p : G.Walk u v) :
     0 ≤ walkLength len p := by
   induction p with
-  | nil => simp [walkLength]
-  | cons h p ih => exact add_nonneg (pos _ _) ih
+  | nil => simp [walkLength_nil]
+  | cons h p ih => rw [walkLength_cons]; exact add_nonneg (pos _ _) ih
 
 theorem walkLength_reverse (symm : ∀ u v, len u v = len v u) {u v : V} (p : G.Walk u v) :
     walkLength len p.reverse = walkLength len p := by
   induction p with
-  | nil => simp [walkLength]
+  | nil => simp [walkLength_nil]
   | @cons a b c h p ih =>
-    simp [walkLength, walkLength_append, ih, symm b a, add_comm]
+    simp [walkLength_nil, walkLength_cons, walkLength_append, ih, symm b a, add_comm]
 
 /-- Adding `ε` to each edge adds `ε` for every step of the walk. -/
 theorem walkLength_add (ε : ℝ) {u v : V} (p : G.Walk u v) :
     walkLength (fun x y => len x y + ε) p = walkLength len p + ε * p.length := by
   induction p with
-  | nil => simp [walkLength]
+  | nil => simp [walkLength_nil]
   | cons h p ih =>
-    simp only [walkLength, ih, SimpleGraph.Walk.length_cons, Nat.cast_add, Nat.cast_one]
+    simp only [walkLength_cons, ih, SimpleGraph.Walk.length_cons, Nat.cast_add, Nat.cast_one]
     ring
-
-/-- The walk length here is the walk cost used in `GNRS.gnrs`. -/
-theorem walkLength_eq_cost {u v : V} (p : G.Walk u v) :
-    walkLength len p = Signed.cost len p := by
-  induction p with
-  | nil => simp [walkLength, Signed.cost]
-  | cons h p ih => simp [walkLength, Signed.cost, ih]
 
 theorem weightedDist_eq (G : SimpleGraph V) (len : V → V → ℝ) :
     weightedDist G len = Problem.distance G len := by
   funext u v
   unfold weightedDist Problem.distance
   congr 1
-  ext r
-  simp [walkLength_eq_cost]
 
 theorem dist_le (pos : ∀ u v, 0 ≤ len u v) {u v : V} (p : G.Walk u v) :
     weightedDist G len u v ≤ walkLength len p :=
@@ -121,7 +117,7 @@ theorem dist_nonneg' (pos : ∀ u v, 0 ≤ len u v) (conn : G.Connected) (u v : 
 
 theorem dist_self' (pos : ∀ u v, 0 ≤ len u v) (conn : G.Connected) (u : V) :
     weightedDist G len u u = 0 :=
-  le_antisymm (by simpa [walkLength] using dist_le pos (.nil : G.Walk u u))
+  le_antisymm (by simpa [walkLength_nil] using dist_le pos (.nil : G.Walk u u))
     (dist_nonneg' pos conn u u)
 
 theorem dist_symm (pos : ∀ u v, 0 ≤ len u v) (symm : ∀ u v, len u v = len v u)

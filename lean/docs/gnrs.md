@@ -60,4 +60,4 @@ Three points to check:
 
 | Result | Comparator statement |
 | --- | --- |
-| GNRS | [GNRS.lean](../ComparatorChallenges/GNRS.lean) |
+| `GNRS.gnrs` and `GNRS.Family.gnrs_family` | [GNRS.lean](../ComparatorChallenges/GNRS.lean) |

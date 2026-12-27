@@ -21,8 +21,14 @@ public import Mathlib.Topology.Order.Lattice
 /-!
 # The GNRS theorem, stated with Mathlib alone
 
-The definitions repeat those in `Proofs/Combinatorics/SignedPotential.lean`
-and `Proofs/Combinatorics/GNRSProblem.lean`, under the same names.
+There are two theorems. `GNRS.gnrs` is the conjecture for graphs excluding a fixed
+minor, with positive edge lengths. `GNRS.Family.gnrs_family` is the form for proper
+minor-closed families, with edge lengths of zero allowed.
+
+The definitions repeat those in `Proofs/Combinatorics/SignedPotential.lean`,
+`Proofs/Combinatorics/GNRSProblem.lean` and `Proofs/Combinatorics/GNRSFamily.lean`,
+under the same names. Those in `GNRS.Family` are adapted from pull request 11491 of
+google-deepmind/formal-conjectures (Apache 2.0, The Formal Conjectures Authors).
 The imports are the Mathlib modules those files use. With `import Mathlib`
 Lean finds other, equal instances for `Disjoint` in `Minor`, and Comparator
 compares definitions term by term.
@@ -89,7 +95,68 @@ namespace GNRS
 
 universe u v
 
+/-- The GNRS theorem. For every finite graph `H` there is a constant `C ≥ 1` such that
+the shortest-path metric of every finite connected graph without an `H` minor, under all
+positive edge lengths, embeds into a finite-dimensional real ℓ₁ space with distortion at
+most `C`. -/
 theorem gnrs : Problem.Conjecture.{u,v} := by
   sorry
 
 end GNRS
+
+namespace GNRS.Family
+
+/-- The length of a walk: the sum of `len` over its steps, as in `Signed.cost`. -/
+noncomputable def walkLength {V : Type*} {G : SimpleGraph V} (len : V → V → ℝ)
+    {u v : V} (p : G.Walk u v) : ℝ :=
+  Signed.cost len p
+
+/-- Shortest-path distance: the infimum of the lengths of all walks from `u` to `v`.
+It is used with connected graphs and nonnegative symmetric lengths. Distinct vertices
+may be at distance zero. -/
+noncomputable def weightedDist {V : Type*} (G : SimpleGraph V) (len : V → V → ℝ)
+    (u v : V) : ℝ :=
+  sInf {r | ∃ w : G.Walk u v, walkLength len w = r}
+
+/-- `H` is a minor of `G`: the vertices of `H` have pairwise disjoint nonempty connected
+branch sets in `G`, and `G` has an edge between the sets of any two adjacent vertices. -/
+def IsMinor {V W : Type*} (H : SimpleGraph W) (G : SimpleGraph V) : Prop :=
+  ∃ branch : W → Set V,
+    (∀ w, (branch w).Nonempty) ∧
+      (∀ w, (G.induce (branch w)).Connected) ∧
+        (∀ w₁ w₂, w₁ ≠ w₂ → Disjoint (branch w₁) (branch w₂)) ∧
+          ∀ w₁ w₂, H.Adj w₁ w₂ →
+            ∃ v₁ ∈ branch w₁, ∃ v₂ ∈ branch w₂, G.Adj v₁ v₂
+
+/-- The ℓ₁ distance on a finite-dimensional real coordinate space. -/
+def l1Dist {d : ℕ} (x y : Fin d → ℝ) : ℝ :=
+  ∑ i, |x i - y i|
+
+/-- A family of finite graphs, given as a set of graphs on `Fin n` for each `n`, is
+minor-closed: it contains every minor of each of its members. Since isomorphic graphs
+are minors of each other, it is also closed under isomorphism. -/
+def MinorClosed (F : ∀ n, Set (SimpleGraph (Fin n))) : Prop :=
+  ∀ ⦃m n : ℕ⦄ (G : SimpleGraph (Fin n)) (H : SimpleGraph (Fin m)),
+    G ∈ F n → IsMinor H G → H ∈ F m
+
+/-- Some map into a finite-dimensional real ℓ₁ space has distortion at most `D` for
+the shortest-path distance. Vertices at distance zero have the same image. -/
+def HasL1Distortion {V : Type*} (G : SimpleGraph V) (len : V → V → ℝ) (D : ℝ) : Prop :=
+  ∃ (d : ℕ) (f : V → Fin d → ℝ),
+    ∀ u v, weightedDist G len u v ≤ l1Dist (f u) (f v) ∧
+      l1Dist (f u) (f v) ≤ D * weightedDist G len u v
+
+/-- The GNRS theorem for families, with edge lengths of zero allowed. For every proper
+minor-closed family `F` of finite graphs there is one constant `D` such that the
+shortest-path distance of every connected graph in `F`, under all nonnegative symmetric
+lengths, embeds into a finite-dimensional real ℓ₁ space with distortion at most `D`.
+The family is proper when it omits some finite graph. -/
+theorem gnrs_family (F : ∀ n, Set (SimpleGraph (Fin n))) (hF : MinorClosed F)
+    (hproper : ∃ m, ∃ H : SimpleGraph (Fin m), H ∉ F m) :
+    ∃ D : ℝ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)), G ∈ F n → G.Connected →
+      ∀ len : Fin n → Fin n → ℝ,
+        (∀ u v, 0 ≤ len u v) → (∀ u v, len u v = len v u) →
+          HasL1Distortion G len D := by
+  sorry
+
+end GNRS.Family

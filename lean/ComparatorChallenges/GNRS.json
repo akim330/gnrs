@@ -1,8 +1,9 @@
 {
   "challenge_module": "ComparatorChallenges.GNRS",
-  "solution_module": "Proofs.Combinatorics.GNRSTheorem",
+  "solution_module": "Proofs.Combinatorics.GNRSFamily",
   "theorem_names": [
-    "GNRS.gnrs"
+    "GNRS.gnrs",
+    "GNRS.Family.gnrs_family"
   ],
   "definition_names": [],
   "permitted_axioms": [

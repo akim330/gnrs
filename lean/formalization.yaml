@@ -13,12 +13,14 @@ project:
     finite-dimensional real ℓ1 space with distortion at most C. That is, there is
     a map f with d(x,y) ≤ ‖f(x) − f(y)‖₁ ≤ C d(x,y) for all vertices x and y.
     The constant is chosen before G and its edge lengths, and no explicit value
-    is given. The compared theorem is GNRS.gnrs. It has no unproved hypotheses.
-    The project also proves a stronger statement, GNRS.prescribed_heights, about
-    measures on oriented cuts whose one-sided masses follow a given 1-Lipschitz
-    function, and GNRS.Family.gnrs_family, the version for proper minor-closed
-    families with edges of length zero allowed. Neither is part of the compared
-    statement.
+    is given. This is GNRS.gnrs. A second compared theorem,
+    GNRS.Family.gnrs_family, is the version for proper minor-closed families of
+    finite graphs: one constant works for every connected graph in the family and
+    all nonnegative symmetric edge lengths, so edges of length zero are allowed.
+    Neither theorem has unproved hypotheses. The project also proves a stronger
+    form of the first, GNRS.prescribed_heights, about measures on oriented cuts
+    whose one-sided masses follow a given 1-Lipschitz function. It is not part of
+    the compared statements.
   authors: ["Andrew Kim"]
   responsible_maintainers: ["Andrew Kim"]
   license: "Apache-2.0"
@@ -28,7 +30,9 @@ sources:
     authors: ["Andrew Kim"]
     id: https://github.com/akim330/gnrs/blob/main/preprints/The-GNRS-conjecture-via-prescribed-heights-December-27-2026/paper.pdf
     type: paper
-    location: "Theorem 1.1 (GNRS.gnrs) and Theorem 1.3 (GNRS.prescribed_heights)"
+    location: >-
+      Theorem 1.1 (GNRS.gnrs), the paragraph on zero lengths after it
+      (GNRS.Family.gnrs_family) and Theorem 1.3 (GNRS.prescribed_heights)
     relationship: formalizes
     license: "CC-BY-4.0"
     author_endorsement: participated
@@ -161,8 +165,8 @@ automation:
 
 status:
   scope: >-
-    Theorems 1.1 and 1.3 of the manuscript, with every input they need beyond Mathlib.
-    Corollary 12.1 and Appendix B are not formalized.
+    Theorems 1.1 and 1.3 of the manuscript and the case of zero lengths, with every
+    input they need beyond Mathlib. Corollary 12.1 and Appendix B are not formalized.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -182,6 +186,7 @@ status:
       file: Proofs/Combinatorics/GNRSFamily.lean
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: ComparatorChallenges/GNRS.json
 
 fidelity:
   divergences: >-
@@ -216,6 +221,15 @@ alignment:
       other pairs. Problem.distance is the infimum of walk costs. Problem.Embeds gives a map
       into PiLp 1 over a finite index type with both distortion bounds.
       Problem.Forbidding chooses the constant before the host graph and its lengths.
+  - source: "Theorem 1.1 of the manuscript, for proper minor-closed families with zero lengths"
+    declaration: GNRS.Family.gnrs_family
+    note: >-
+      A family is a set of graphs on Fin n for each n. MinorClosed asks it to contain every
+      minor of its members, and it is proper when it omits some finite graph. Lengths are
+      nonnegative and symmetric on all pairs, and only their values on edges are used.
+      weightedDist is the infimum of walk lengths, so it may vanish between distinct
+      vertices, which then have the same image. l1Dist is the sum of absolute coordinate
+      differences on Fin d. The constant depends only on the family.
   - source: "Theorem 1.3 of the manuscript"
     declaration: GNRS.prescribed_heights
     note: >-
