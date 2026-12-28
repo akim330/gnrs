@@ -1,6 +1,6 @@
 # [The GNRS conjecture via prescribed heights](paper.pdf)
 
-**Author:** Andrew Kim
+**Contributed by:** Andrew Kim
 
 **Date:** December 27, 2026
 
