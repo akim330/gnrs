@@ -38,6 +38,8 @@ Three points to check:
 
 [`GNRS.Family.gnrs_family`](../Proofs/Combinatorics/GNRSFamily.lean) is the version for proper minor-closed families of finite graphs. It allows edges of length zero, so the distance may vanish between distinct vertices. It follows from `GNRS.gnrs`, with the constant at most doubled.
 
+[`GNRS.LeftToSolve.main`](../Proofs/Combinatorics/GNRSLeftToSolve.lean) derives from it the exact statement given at [Left to Solve](https://lefttosolve.com/p/wp-gnrs-conjecture), whose target is the sequence space $\ell_1$.
+
 ## Not formalized
 
 - Corollary 12.1 and Appendix B.
