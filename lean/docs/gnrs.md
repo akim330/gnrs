@@ -42,6 +42,8 @@ Three points to check:
 
 ## Not formalized
 
+None of these is needed for the Lean proof of the main theorem, which is complete.
+
 - Corollary 12.1 and Appendix B.
 - The passage from an arbitrary embedding to a cellular one, and the disconnected case in Section 11. The formal structure theorem supplies connected cellular cores directly.
 - The outside theorems the paper cites, as they are stated there. Lean proves versions sufficient for this argument, including a weaker form of the graph minor structure theorem.
