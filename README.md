@@ -12,6 +12,7 @@ The version for proper minor-closed families of graphs, with edge lengths of zer
 - [Lean library](lean/README.md), with the final theorem [`GNRS.gnrs`](lean/Proofs/Combinatorics/GNRSTheorem.lean), the stronger [`GNRS.prescribed_heights`](lean/Proofs/Combinatorics/GNRSHeightTheorem.lean) and the [definitions it uses](lean/Proofs/Combinatorics/GNRSProblem.lean).
 - [What the Lean theorem says](lean/docs/gnrs.md), written for checking it against the paper.
 - [Comparator challenge](lean/ComparatorChallenges/README.md), a short statement of both theorems that depends on Mathlib alone.
+- [Palomar entry PALOMAR-2027-01-01-000270](https://palomar-registry.org/entry.html?id=PALOMAR-2027-01-01-000270), the public registration of both theorems.
 - [Manuscript map](CONTENTS.md) and [history](history.md).
 
 The layout follows [openai/math](https://github.com/openai/math).
